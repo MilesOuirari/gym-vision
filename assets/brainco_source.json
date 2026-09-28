@@ -1,8 +1,0 @@
-{
-  "repository": "https://github.com/BrainCoTech/brainco-description",
-  "revision": "f332a6f0dc944e26b82976b637074b03f7ee8a2c",
-  "source": "revoarm_system/mjcf/revoarm_bimanual_revo3.xml",
-  "retrieved": "2026-09-10",
-  "usage": "Local simulation; original source files remain unmodified. Adaptations are generated in memory.",
-  "license": "No LICENSE file at pinned revision; upstream README says license information will be provided with the public release. Assets are fetched locally, not vendored for redistribution."
-}

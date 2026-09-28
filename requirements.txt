@@ -4,5 +4,3 @@ mediapipe==0.10.21
 opencv-contrib-python==4.11.0.86
 mujoco==3.3.7
 pyrealsense2==2.57.7.10387
-jax==0.4.35
-jaxlib==0.4.35
