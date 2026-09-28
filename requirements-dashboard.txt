@@ -1,0 +1,2 @@
+# Optional legacy dashboard only. The default arm demo does not import PyQt.
+PyQt5==5.15.10

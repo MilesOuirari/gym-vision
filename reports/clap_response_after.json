@@ -1,0 +1,8 @@
+{
+  "input": "synthetic direct commands; not live camera accuracy",
+  "wrist_60deg_after_300ms_deg": 59.927774524727695,
+  "fist_after_500ms_index_deg": 76.62006681856285,
+  "near_camera_direct_step_arm_change_rad": 1.5404358507403015,
+  "near_camera_clipped": true,
+  "ideal_detected_clap_gap_after_1s_m": 0.012359597117167434
+}

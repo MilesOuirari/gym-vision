@@ -1,0 +1,23 @@
+{
+  "input": "synthetic",
+  "robot_backend": "unitree_g1_single_arm_hand_v2",
+  "learned_skill": null,
+  "learned_execution_completed": false,
+  "startup_s": 2.8577000193763524e-05,
+  "elapsed_s": 3.000307463000354,
+  "processed_frames": 90,
+  "valid_palm_frames": 90,
+  "tracking_hz": 29.996925685075826,
+  "simulation_rtf": 0.9992309244872778,
+  "visualization_fps": 0.0,
+  "processing_ms_mean": 0.0,
+  "processing_ms_p95": 0.0,
+  "receive_to_processed_ms_p95": 0.0,
+  "camera_frames": null,
+  "camera_frame_number_gaps": null,
+  "capture_mailbox_replacements": null,
+  "result_mailbox_replacements": null,
+  "last_tracking_reason": "SYNTHETIC input",
+  "latency_scope": "exposure/USB/display latency not measured",
+  "ros_enabled": false
+}

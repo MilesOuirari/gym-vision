@@ -1,0 +1,23 @@
+{
+  "input": "learned_skill",
+  "robot_backend": "unitree_g1_fixed_base_arm_hand_v1",
+  "learned_skill": "/home/ghost/realsense_vla_ws/src/hand_teleop/learned_skills/20260907-223141.json",
+  "learned_execution_completed": true,
+  "startup_s": 0.11454952500207582,
+  "elapsed_s": 10.001711115000944,
+  "processed_frames": 0,
+  "valid_palm_frames": 0,
+  "tracking_hz": 0.0,
+  "simulation_rtf": 0.9996289519904668,
+  "visualization_fps": 0.0,
+  "processing_ms_mean": null,
+  "processing_ms_p95": null,
+  "receive_to_processed_ms_p95": null,
+  "camera_frames": null,
+  "camera_frame_number_gaps": null,
+  "capture_mailbox_replacements": null,
+  "result_mailbox_replacements": null,
+  "last_tracking_reason": "Camera not required for learned skill execution",
+  "latency_scope": "exposure/USB/display latency not measured",
+  "ros_enabled": false
+}

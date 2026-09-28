@@ -1,0 +1,20 @@
+{
+  "input": "synthetic",
+  "startup_s": 1.559000156703405e-05,
+  "elapsed_s": 3.0002431129978504,
+  "processed_frames": 90,
+  "valid_palm_frames": 90,
+  "tracking_hz": 29.99756906701863,
+  "simulation_rtf": 0.9985857436087343,
+  "visualization_fps": 0.0,
+  "processing_ms_mean": 0.0,
+  "processing_ms_p95": 0.0,
+  "receive_to_processed_ms_p95": 0.0,
+  "camera_frames": null,
+  "camera_frame_number_gaps": null,
+  "capture_mailbox_replacements": null,
+  "result_mailbox_replacements": null,
+  "last_tracking_reason": "SYNTHETIC input",
+  "latency_scope": "exposure/USB/display latency not measured",
+  "ros_enabled": false
+}

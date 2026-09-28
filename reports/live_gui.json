@@ -1,0 +1,20 @@
+{
+  "input": "live_realsense",
+  "startup_s": 2.272731279001164,
+  "elapsed_s": 100.02247544599959,
+  "processed_frames": 2996,
+  "valid_palm_frames": 1127,
+  "tracking_hz": 29.953267869454887,
+  "simulation_rtf": 0.9997952915491399,
+  "visualization_fps": 25.234328472130887,
+  "processing_ms_mean": 21.2173158474658,
+  "processing_ms_p95": 36.90596100204857,
+  "receive_to_processed_ms_p95": 44.99719849991379,
+  "camera_frames": 3023,
+  "camera_frame_number_gaps": 28,
+  "capture_mailbox_replacements": 3,
+  "result_mailbox_replacements": 23,
+  "last_tracking_reason": "selected hand not detected",
+  "latency_scope": "exposure/USB/display latency not measured",
+  "ros_enabled": true
+}

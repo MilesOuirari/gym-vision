@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+.pytest_cache/
+sessions/
+learned_skills/
+assets/*.task
+assets/mujoco_menagerie/
+assets/brainco-description/
+assets/runtime_wheels/
+*.egg-info/
+# Generated CAD exports are large; keep the parametric source and MuJoCo XML.
+cad_output/*.stl
+cad_output/*.step
+cad_output/*.FCStd
+cad_output/*.FCBak
+assets/myo_sim/

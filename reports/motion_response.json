@@ -1,0 +1,22 @@
+{
+  "input": "synthetic filter benchmark; not end-to-end camera latency",
+  "resting_tau_s": 0.06,
+  "ramp_speed_rad_s": 1.2,
+  "rates": {
+    "15": {
+      "adaptive_lag_ms": 15.653660256567322,
+      "previous_lag_ms": 32.71527409477889,
+      "lag_reduction_percent": 52.15182910827109
+    },
+    "30": {
+      "adaptive_lag_ms": 29.085911873748742,
+      "previous_lag_ms": 44.86769518699447,
+      "lag_reduction_percent": 35.1740450394704
+    },
+    "60": {
+      "adaptive_lag_ms": 37.466511508228066,
+      "previous_lag_ms": 52.05067169551945,
+      "lag_reduction_percent": 28.019158470431027
+    }
+  }
+}

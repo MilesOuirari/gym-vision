@@ -1,0 +1,46 @@
+{
+  "input": "live_realsense",
+  "robot_backend": "brainco_revoarm_revo3_both_v1",
+  "tracking_mode": "hands",
+  "learned_skill": null,
+  "learned_execution_completed": false,
+  "startup_s": 0.8160459829960018,
+  "elapsed_s": 8.000161235002452,
+  "processed_frames": 240,
+  "valid_control_frames": 0,
+  "valid_arm_frames": 0,
+  "valid_hand_pose_frames": 0,
+  "valid_frames_by_hand": {
+    "Left": 0,
+    "Right": 0
+  },
+  "both_hands_valid_frames": 0,
+  "both_hands_detected_frames": 0,
+  "both_hands_assigned_frames": 0,
+  "motion_profile": "imitation",
+  "finger_tracking_frames_by_hand": {
+    "Left": 0,
+    "Right": 0
+  },
+  "tracking_hz": 29.999395380926526,
+  "simulation_rtf": 0.9994798561078141,
+  "visualization_fps": 0.0,
+  "processing_ms_mean": 25.52403060035431,
+  "processing_ms_p95": 37.82563074491918,
+  "receive_to_processed_ms_p95": 42.818859155522645,
+  "camera_frames": 242,
+  "camera_configuration": {
+    "device": "Intel RealSense D435I",
+    "serial": "035422073570",
+    "depth_scale_m": 0.0010000000474974513,
+    "width": 1280,
+    "height": 720,
+    "fps": 30
+  },
+  "camera_frame_number_gaps": 4,
+  "capture_mailbox_replacements": 2,
+  "result_mailbox_replacements": 0,
+  "last_tracking_reason": "Left: selected hand not detected | Right: selected hand not detected",
+  "latency_scope": "exposure/USB/display latency not measured",
+  "ros_enabled": false
+}

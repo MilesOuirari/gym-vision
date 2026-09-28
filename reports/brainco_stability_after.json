@@ -1,0 +1,160 @@
+{
+  "input": "synthetic noisy landmarks; not a live accuracy measurement",
+  "camera_opened": false,
+  "windows_opened": false,
+  "seed": 34,
+  "frames": 180,
+  "fps": 30,
+  "discarded_startup_frames": 30,
+  "noise_sigma": {
+    "wrist_m": 0.002,
+    "palm_rotvec_rad": 0.035,
+    "finger_landmark_m": 0.0007
+  },
+  "arms": {
+    "Left": {
+      "arm_std_deg": [
+        0.17322878133207326,
+        0.18158225724087312,
+        0.1741726631091559,
+        0.30587260874476324,
+        0.32390376669312576,
+        0.4911370782761439,
+        0.7534573226879838
+      ],
+      "finger_std_deg": [
+        0.8124071677305199,
+        0.532102205531534,
+        1.1088618446191572,
+        0.5417647898085048,
+        0.9848789207044043,
+        0.19686935715080156,
+        0.1297570510335029,
+        0.4128041028492594,
+        1.2302247449586539,
+        0.4299984206242282,
+        0.3108127169578179,
+        0.4331313595111246,
+        1.0282271693529474,
+        0.2377320183537441,
+        0.12701544433738582,
+        0.6269990504015884,
+        1.5239817841794732,
+        0.23562873907816234,
+        0.26815226246708224,
+        0.4673607948915986,
+        0.9731043649444325
+      ],
+      "max_arm_command_step_deg": 2.810905157845698,
+      "max_finger_command_step_deg": 3.6730164340405764,
+      "recovery_attempts": 0,
+      "compute_seconds": 0.5648338059982052,
+      "approach": [
+        {
+          "requested_angle_deg": 0,
+          "first_wrist_error_m": 0.00019980484218868867,
+          "wrist_error_m": 0.0,
+          "orientation_error_rad": 1.5516808167396586e-16,
+          "position_priority": false,
+          "mean_control_compute_ms": 1.4186680998439745
+        },
+        {
+          "requested_angle_deg": 30,
+          "first_wrist_error_m": 0.0021329717587458413,
+          "wrist_error_m": 0.0020849698320278575,
+          "orientation_error_rad": 0.3301337421809468,
+          "position_priority": true,
+          "mean_control_compute_ms": 1.5840278332082864
+        },
+        {
+          "requested_angle_deg": 60,
+          "first_wrist_error_m": 0.00022488081216111077,
+          "wrist_error_m": 0.0001798899359194953,
+          "orientation_error_rad": 0.6558758285410595,
+          "position_priority": true,
+          "mean_control_compute_ms": 1.8388532334938645
+        },
+        {
+          "requested_angle_deg": 90,
+          "first_wrist_error_m": 0.00028870608898273,
+          "wrist_error_m": 0.0001840130902410245,
+          "orientation_error_rad": 0.9644287389042032,
+          "position_priority": true,
+          "mean_control_compute_ms": 1.727691983251134
+        }
+      ]
+    },
+    "Right": {
+      "arm_std_deg": [
+        0.16714681851434493,
+        0.17948677898739177,
+        0.16742373892692552,
+        0.2954130811937873,
+        0.37991365197244237,
+        0.666244425627154,
+        0.5393952389454049
+      ],
+      "finger_std_deg": [
+        0.8798636743022834,
+        0.5492001026967406,
+        1.2799187329658022,
+        0.6516880820472964,
+        0.9220852014395529,
+        0.26645727942945846,
+        0.14049000410124926,
+        0.46361994694574193,
+        1.3091735421351316,
+        0.2995438444774468,
+        0.27953620097048015,
+        0.4147515273351979,
+        1.0370865821194917,
+        0.31297864837183664,
+        0.22668092375336266,
+        0.5728350165760656,
+        1.2130796408271074,
+        0.29237639796824616,
+        0.414460188669806,
+        0.5960504234153271,
+        0.9650198085726491
+      ],
+      "max_arm_command_step_deg": 2.4562293473906163,
+      "max_finger_command_step_deg": 2.949539089727071,
+      "recovery_attempts": 0,
+      "compute_seconds": 0.5301613210031064,
+      "approach": [
+        {
+          "requested_angle_deg": 0,
+          "first_wrist_error_m": 0.00019980467461310451,
+          "wrist_error_m": 1.3877787807814457e-17,
+          "orientation_error_rad": 6.691626947686432e-17,
+          "position_priority": false,
+          "mean_control_compute_ms": 1.4963618666418672
+        },
+        {
+          "requested_angle_deg": 30,
+          "first_wrist_error_m": 0.002132970075221048,
+          "wrist_error_m": 0.002084968214254334,
+          "orientation_error_rad": 0.33013352391956213,
+          "position_priority": true,
+          "mean_control_compute_ms": 1.6800082999300987
+        },
+        {
+          "requested_angle_deg": 60,
+          "first_wrist_error_m": 0.00022488068684279545,
+          "wrist_error_m": 0.00017988982941746456,
+          "orientation_error_rad": 0.6558755369825285,
+          "position_priority": true,
+          "mean_control_compute_ms": 2.3615847998977793
+        },
+        {
+          "requested_angle_deg": 90,
+          "first_wrist_error_m": 0.0002887059716007454,
+          "wrist_error_m": 0.00018401303366551803,
+          "orientation_error_rad": 0.9644285412152764,
+          "position_priority": true,
+          "mean_control_compute_ms": 1.9249859166545018
+        }
+      ]
+    }
+  }
+}

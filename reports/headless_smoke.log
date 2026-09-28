@@ -1,0 +1,55 @@
+{
+  "held_during_teaching": true,
+  "events": [
+    "fit",
+    "restart",
+    "stop",
+    "teach"
+  ],
+  "input": "synthetic",
+  "camera_opened": false,
+  "windows_opened": false,
+  "uses_wrist_pivot": true,
+  "independent_execution_completed": true,
+  "fit_rmse_rad": 0.012031212046986718,
+  "skill_file": "/home/ghost/realsense_vla_ws/src/hand_teleop/learned_skills/20260910-164153.json",
+  "performance": {
+    "input": "synthetic",
+    "robot_backend": "brainco_revoarm_revo3_both_v1",
+    "tracking_mode": "hands",
+    "learned_skill": "/home/ghost/realsense_vla_ws/src/hand_teleop/learned_skills/20260910-164153.json",
+    "learned_execution_completed": true,
+    "startup_s": 0.0009676469926489517,
+    "elapsed_s": 11.669889876997331,
+    "processed_frames": 341,
+    "valid_control_frames": 121,
+    "valid_arm_frames": 121,
+    "valid_hand_pose_frames": 121,
+    "valid_frames_by_hand": {
+      "Left": 121,
+      "Right": 121
+    },
+    "both_hands_valid_frames": 121,
+    "both_hands_detected_frames": 0,
+    "both_hands_assigned_frames": 0,
+    "motion_profile": "imitation",
+    "finger_tracking_frames_by_hand": {
+      "Left": 121,
+      "Right": 121
+    },
+    "tracking_hz": 29.220498530337416,
+    "simulation_rtf": 0.9713887722577644,
+    "visualization_fps": 0.0,
+    "processing_ms_mean": 0.0,
+    "processing_ms_p95": 0.0,
+    "receive_to_processed_ms_p95": 0.0,
+    "camera_frames": null,
+    "camera_configuration": null,
+    "camera_frame_number_gaps": null,
+    "capture_mailbox_replacements": null,
+    "result_mailbox_replacements": null,
+    "last_tracking_reason": "tracking stopped",
+    "latency_scope": "exposure/USB/display latency not measured",
+    "ros_enabled": false
+  }
+}

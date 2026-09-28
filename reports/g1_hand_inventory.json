@@ -1,0 +1,161 @@
+{
+  "model_path": "/home/ghost/Monster_ws/src/unitree_ros/robots/g1_description/g1_29dof_with_hand.xml",
+  "joints": [
+    {
+      "name": "left_hand_thumb_0_joint",
+      "pos": "0 0 0",
+      "axis": "0 1 0",
+      "range": "-1.0472 1.0472",
+      "actuatorfrcrange": "-2.45 2.45"
+    },
+    {
+      "name": "left_hand_thumb_1_joint",
+      "pos": "0 0 0",
+      "axis": "0 0 1",
+      "range": "-0.724312 1.0472",
+      "actuatorfrcrange": "-1.4 1.4"
+    },
+    {
+      "name": "left_hand_thumb_2_joint",
+      "pos": "0 0 0",
+      "axis": "0 0 1",
+      "range": "0 1.74533",
+      "actuatorfrcrange": "-1.4 1.4"
+    },
+    {
+      "name": "left_hand_middle_0_joint",
+      "pos": "0 0 0",
+      "axis": "0 0 1",
+      "range": "-1.5708 0",
+      "actuatorfrcrange": "-1.4 1.4"
+    },
+    {
+      "name": "left_hand_middle_1_joint",
+      "pos": "0 0 0",
+      "axis": "0 0 1",
+      "range": "-1.74533 0",
+      "actuatorfrcrange": "-1.4 1.4"
+    },
+    {
+      "name": "left_hand_index_0_joint",
+      "pos": "0 0 0",
+      "axis": "0 0 1",
+      "range": "-1.5708 0",
+      "actuatorfrcrange": "-1.4 1.4"
+    },
+    {
+      "name": "left_hand_index_1_joint",
+      "pos": "0 0 0",
+      "axis": "0 0 1",
+      "range": "-1.74533 0",
+      "actuatorfrcrange": "-1.4 1.4"
+    },
+    {
+      "name": "right_hand_thumb_0_joint",
+      "pos": "0 0 0",
+      "axis": "0 1 0",
+      "range": "-1.0472 1.0472",
+      "actuatorfrcrange": "-2.45 2.45"
+    },
+    {
+      "name": "right_hand_thumb_1_joint",
+      "pos": "0 0 0",
+      "axis": "0 0 1",
+      "range": "-1.0472 0.724312",
+      "actuatorfrcrange": "-1.4 1.4"
+    },
+    {
+      "name": "right_hand_thumb_2_joint",
+      "pos": "0 0 0",
+      "axis": "0 0 1",
+      "range": "-1.74533 0",
+      "actuatorfrcrange": "-1.4 1.4"
+    },
+    {
+      "name": "right_hand_middle_0_joint",
+      "pos": "0 0 0",
+      "axis": "0 0 1",
+      "range": "0 1.5708",
+      "actuatorfrcrange": "-1.4 1.4"
+    },
+    {
+      "name": "right_hand_middle_1_joint",
+      "pos": "0 0 0",
+      "axis": "0 0 1",
+      "range": "0 1.74533",
+      "actuatorfrcrange": "-1.4 1.4"
+    },
+    {
+      "name": "right_hand_index_0_joint",
+      "pos": "0 0 0",
+      "axis": "0 0 1",
+      "range": "0 1.5708",
+      "actuatorfrcrange": "-1.4 1.4"
+    },
+    {
+      "name": "right_hand_index_1_joint",
+      "pos": "0 0 0",
+      "axis": "0 0 1",
+      "range": "0 1.74533",
+      "actuatorfrcrange": "-1.4 1.4"
+    }
+  ],
+  "actuators": [
+    {
+      "name": "left_hand_thumb_0_joint",
+      "joint": "left_hand_thumb_0_joint"
+    },
+    {
+      "name": "left_hand_thumb_1_joint",
+      "joint": "left_hand_thumb_1_joint"
+    },
+    {
+      "name": "left_hand_thumb_2_joint",
+      "joint": "left_hand_thumb_2_joint"
+    },
+    {
+      "name": "left_hand_middle_0_joint",
+      "joint": "left_hand_middle_0_joint"
+    },
+    {
+      "name": "left_hand_middle_1_joint",
+      "joint": "left_hand_middle_1_joint"
+    },
+    {
+      "name": "left_hand_index_0_joint",
+      "joint": "left_hand_index_0_joint"
+    },
+    {
+      "name": "left_hand_index_1_joint",
+      "joint": "left_hand_index_1_joint"
+    },
+    {
+      "name": "right_hand_thumb_0_joint",
+      "joint": "right_hand_thumb_0_joint"
+    },
+    {
+      "name": "right_hand_thumb_1_joint",
+      "joint": "right_hand_thumb_1_joint"
+    },
+    {
+      "name": "right_hand_thumb_2_joint",
+      "joint": "right_hand_thumb_2_joint"
+    },
+    {
+      "name": "right_hand_index_0_joint",
+      "joint": "right_hand_index_0_joint"
+    },
+    {
+      "name": "right_hand_index_1_joint",
+      "joint": "right_hand_index_1_joint"
+    },
+    {
+      "name": "right_hand_middle_0_joint",
+      "joint": "right_hand_middle_0_joint"
+    },
+    {
+      "name": "right_hand_middle_1_joint",
+      "joint": "right_hand_middle_1_joint"
+    }
+  ]
+}

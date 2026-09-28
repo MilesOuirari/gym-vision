@@ -1,0 +1,39 @@
+{
+  "held_during_teaching": true,
+  "events": [
+    "restart",
+    "start",
+    "stop",
+    "teach"
+  ],
+  "single_arm_dofs": 14,
+  "skill_file": "/home/ghost/realsense_vla_ws/src/hand_teleop/learned_skills/20260908-190244.json",
+  "fit_rmse_rad": 0.006088538904714087,
+  "independent_execution_completed": true,
+  "camera_valid_at_end": false,
+  "performance": {
+    "input": "synthetic",
+    "robot_backend": "unitree_g1_single_arm_hand_v2",
+    "learned_skill": "/home/ghost/realsense_vla_ws/src/hand_teleop/learned_skills/20260908-190244.json",
+    "learned_execution_completed": true,
+    "startup_s": 0.6636776469968027,
+    "elapsed_s": 17.11128227000154,
+    "processed_frames": 506,
+    "valid_palm_frames": 137,
+    "valid_arm_frames": 137,
+    "valid_hand_pose_frames": 137,
+    "tracking_hz": 29.57113277752939,
+    "simulation_rtf": 0.982275888784038,
+    "visualization_fps": 29.512691803660754,
+    "processing_ms_mean": 0.0,
+    "processing_ms_p95": 0.0,
+    "receive_to_processed_ms_p95": 0.0,
+    "camera_frames": null,
+    "camera_frame_number_gaps": null,
+    "capture_mailbox_replacements": null,
+    "result_mailbox_replacements": null,
+    "last_tracking_reason": "tracking stopped",
+    "latency_scope": "exposure/USB/display latency not measured",
+    "ros_enabled": false
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "received_messages": {
+    "measurements": 125,
+    "robot": 124,
+    "tf": 186,
+    "pose": 60
+  },
+  "last_measurement": {
+    "valid": true,
+    "reason": "tracked; finger geometry model-inferred",
+    "side": "Right"
+  }
+}
