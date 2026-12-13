@@ -121,6 +121,8 @@ Verified where this was written (no Snapdragon phone was available):
 - All four models find the processor test's drawn figure (mean joint error 2–3 % of the image).
 - The release APK builds, installs and starts on an Android 13 emulator: the camera opens, the
   model loads on the CPU, and frames flow from the camera through the model to the screen.
+- On that emulator, which has no Qualcomm hardware, choosing the NPU does what it should on an
+  unsupported device: the app reports that the NPU is unavailable and carries on with the CPU.
 
 Not verified, and to be checked on a real phone:
 
@@ -128,6 +130,10 @@ Not verified, and to be checked on a real phone:
   Qualcomm's and Google's documentation, and any failure is caught and shown as a message, but
   whether your chip accepts the model — and how fast it is — can only be seen on the device. The
   processor test screen is the quickest way to find out.
+- How much of the model each delegate takes. A GPU or NPU delegate runs the layers it supports
+  and leaves the rest (typically the last few post-processing steps) on the CPU; the app shows
+  the processor it asked for, not a per-layer breakdown. `adb logcat -s tflite` prints how many
+  nodes were handed over.
 - Per-core pinning, the core frequency strip and the chip name, which depend on what the phone's
   kernel exposes.
 - How the screens look: the emulator available here could not draw them, so the layout was only
