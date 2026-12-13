@@ -1,0 +1,152 @@
+package com.gymassistant.inference
+
+import android.content.Context
+import android.os.SystemClock
+import com.gymassistant.pose.MoveNetDecoder
+import com.gymassistant.soc.CpuAffinity
+import com.gymassistant.soc.CpuCore
+import com.gymassistant.soc.CpuTopology
+
+/**
+ * The compute self-test: runs the pose model on every CPU core by itself, on several cores
+ * together, on the GPU and on the NPU. Each run is timed and its answer is checked against the
+ * known joints of [TestFigure], so a processor only passes if it computes the right pose.
+ */
+class ComputeBenchmark(private val context: Context, private val size: ModelSize) {
+
+    enum class Section(val title: String, val subtitle: String) {
+        CPU_CORES("Each CPU core", "One thread pinned to one core at a time"),
+        CPU_THREADS("CPU cores together", "The scheduler spreads threads across the cores"),
+        GPU("GPU", "Adreno, through the LiteRT GPU delegate"),
+        NPU("NPU", "Hexagon, through Qualcomm AI Engine Direct"),
+    }
+
+    data class Case(
+        val id: String,
+        val section: Section,
+        val title: String,
+        val detail: String,
+        val model: ModelSpec,
+        val target: ComputeTarget,
+        /** The core to pin the test thread to, or null to let the scheduler decide. */
+        val pinnedCpu: Int? = null,
+    )
+
+    sealed interface Result {
+        data class Measured(val latency: LatencyStats, val verdict: PoseCheck.Verdict, val note: String? = null) : Result {
+            val pass: Boolean get() = verdict.pass
+        }
+
+        /** The test could not run on this device; [reason] says why. */
+        data class Unavailable(val reason: String) : Result
+    }
+
+    private val preprocessor = FramePreprocessor()
+    private val figure by lazy { TestFigure.render(size.inputSize) }
+
+    fun cases(cores: List<CpuCore>): List<Case> {
+        val float = ModelSpec(size, Precision.FP16)
+        val int8 = ModelSpec(size, Precision.INT8)
+        val coreCount = cores.size.coerceAtLeast(1)
+        return buildList {
+            for (core in cores) {
+                add(
+                    Case(
+                        id = "core${core.index}",
+                        section = Section.CPU_CORES,
+                        title = "Core ${core.index}",
+                        detail = "up to ${CpuTopology.formatGhz(core.maxKhz)}",
+                        model = float,
+                        target = ComputeTarget.Cpu(1),
+                        pinnedCpu = core.index,
+                    ),
+                )
+            }
+            for (threads in listOf(1, 2, 4, coreCount).filter { it <= coreCount }.distinct()) {
+                add(
+                    Case(
+                        id = "threads$threads",
+                        section = Section.CPU_THREADS,
+                        title = if (threads == 1) "1 thread" else "$threads threads",
+                        detail = float.label,
+                        model = float,
+                        target = ComputeTarget.Cpu(threads),
+                    ),
+                )
+            }
+            add(
+                Case(
+                    id = "threads${coreCount}_int8",
+                    section = Section.CPU_THREADS,
+                    title = if (coreCount == 1) "1 thread · int8" else "$coreCount threads · int8",
+                    detail = int8.label,
+                    model = int8,
+                    target = ComputeTarget.Cpu(coreCount),
+                ),
+            )
+            add(Case("gpu", Section.GPU, "Adreno GPU", float.label, float, ComputeTarget.Gpu))
+            add(Case("npu_int8", Section.NPU, "Hexagon NPU · int8", int8.label, int8, ComputeTarget.Npu))
+            add(Case("npu_float", Section.NPU, "Hexagon NPU · float", float.label, float, ComputeTarget.Npu))
+        }
+    }
+
+    /** Runs one case to completion. Blocks; call it from a worker thread. */
+    fun run(case: Case): Result {
+        val originalMask = CpuAffinity.currentMask()
+        try {
+            if (case.pinnedCpu != null && !CpuAffinity.pinTo(case.pinnedCpu)) {
+                return Result.Unavailable(
+                    if (CpuAffinity.isAvailable) "Core is offline or reserved by the system" else "Core pinning is unavailable",
+                )
+            }
+            val engine = try {
+                PoseEngine.create(context, case.model, case.target)
+            } catch (e: EngineUnavailableException) {
+                return Result.Unavailable(e.message ?: "Not available")
+            }
+            try {
+                return measure(engine, case)
+            } catch (t: Throwable) {
+                return Result.Unavailable("Failed while running: ${t.message ?: t.javaClass.simpleName}")
+            } finally {
+                engine.close()
+            }
+        } finally {
+            if (case.pinnedCpu != null && originalMask != 0L) CpuAffinity.setMask(originalMask)
+        }
+    }
+
+    private fun measure(engine: PoseEngine, case: Case): Result {
+        val output = FloatArray(MoveNetDecoder.OUTPUT_SIZE)
+        preprocessor.fill(figure, engine.input)
+
+        // The first runs include one-off setup (kernel compilation, cache warm-up); leave them out.
+        val warmUpDeadline = SystemClock.elapsedRealtime() + WARM_UP_BUDGET_MS
+        var warmUps = 0
+        while (warmUps < WARM_UP_RUNS && (warmUps < 2 || SystemClock.elapsedRealtime() < warmUpDeadline)) {
+            engine.run(output)
+            warmUps++
+        }
+
+        val samples = LongArray(MAX_RUNS)
+        var runs = 0
+        var strayed = false
+        val deadline = SystemClock.elapsedRealtime() + RUN_BUDGET_MS
+        while (runs < MAX_RUNS && (runs < MIN_RUNS || SystemClock.elapsedRealtime() < deadline)) {
+            samples[runs++] = engine.run(output)
+            if (case.pinnedCpu != null && CpuAffinity.currentCpu() != case.pinnedCpu) strayed = true
+        }
+
+        val verdict = PoseCheck.verify(output, TestFigure.JOINTS)
+        val note = if (strayed) "thread left the core during the test" else null
+        return Result.Measured(LatencyStats.of(samples.copyOf(runs)), verdict, note)
+    }
+
+    private companion object {
+        const val WARM_UP_RUNS = 5
+        const val WARM_UP_BUDGET_MS = 1500L
+        const val MIN_RUNS = 5
+        const val MAX_RUNS = 40
+        const val RUN_BUDGET_MS = 2500L
+    }
+}

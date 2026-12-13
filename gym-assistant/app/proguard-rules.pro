@@ -1,0 +1,3 @@
+-keep class com.qualcomm.qti.** { *; }
+-keep class org.tensorflow.lite.** { *; }
+-keep class com.gymassistant.soc.CpuAffinity { *; }

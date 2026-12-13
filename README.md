@@ -9,6 +9,10 @@ and hand landmarks in a second window.
 This is a simulation and gesture-learning prototype. It does not control a
 physical robot and it does not require ROS or PyQt.
 
+The repository also holds a separate Android app, [Gym Assistant](gym-assistant/README.md):
+a camera-based exercise form checker that runs its pose model on the CPU cores, GPU or
+NPU of a Qualcomm Snapdragon phone. It shares no code with the hand tracker.
+
 ## Requirements
 
 - Ubuntu 24.04 (or a similar Linux system)

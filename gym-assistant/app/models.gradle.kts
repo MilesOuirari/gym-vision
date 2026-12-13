@@ -1,0 +1,85 @@
+// Downloads the MoveNet single-pose models (Apache 2.0, Google) into src/main/assets/models and
+// verifies each file against a pinned SHA-256. The files are not committed to the repository.
+
+import java.net.HttpURLConnection
+import java.net.URI
+import java.security.MessageDigest
+
+tasks.register("downloadModels") {
+    description = "Fetches the MoveNet .tflite models and verifies their checksums."
+    group = "build setup"
+
+    // File name -> (variant path on TF Hub, SHA-256).
+    val models = mapOf(
+        "movenet_lightning_fp16.tflite" to
+            ("lightning/tflite/float16/4" to "0fac2226112d0371903ca86e3853cec24ef603a0b2f96f589b180f0ebdd135ab"),
+        "movenet_lightning_int8.tflite" to
+            ("lightning/tflite/int8/4" to "cd7cc22fa946e5d146a7b98d496853e1923e22828d3972d579973f27f91bb105"),
+        "movenet_thunder_fp16.tflite" to
+            ("thunder/tflite/float16/4" to "41641538679ec79b07d4101e591dda47d098c09af29607674b2a40b8a3798dd3"),
+        "movenet_thunder_int8.tflite" to
+            ("thunder/tflite/int8/4" to "b72fed22707cd6fb94b5a248b9bddb9c062b9f445471b4fa263407cf6d222011"),
+    )
+    val hub = "https://tfhub.dev/google/lite-model/movenet/singlepose"
+    val targetDir = layout.projectDirectory.dir("src/main/assets/models")
+
+    inputs.property("models", models.toString())
+    outputs.dir(targetDir)
+
+    doLast {
+        fun sha256Of(file: File): String {
+            val digest = MessageDigest.getInstance("SHA-256")
+            file.inputStream().use { input ->
+                val buffer = ByteArray(1 shl 16)
+                while (true) {
+                    val read = input.read(buffer)
+                    if (read < 0) break
+                    digest.update(buffer, 0, read)
+                }
+            }
+            return digest.digest().joinToString("") { "%02x".format(it) }
+        }
+
+        fun download(url: String, target: File) {
+            var current = url
+            repeat(8) {
+                val connection = URI(current).toURL().openConnection() as HttpURLConnection
+                connection.instanceFollowRedirects = false
+                connection.connectTimeout = 30_000
+                connection.readTimeout = 120_000
+                val code = connection.responseCode
+                if (code in 300..399) {
+                    val location = connection.getHeaderField("Location")
+                        ?: throw GradleException("Redirect without a Location header from $current")
+                    current = URI(current).resolve(location).toString()
+                    connection.disconnect()
+                } else if (code == 200) {
+                    connection.inputStream.use { input -> target.outputStream().use { input.copyTo(it) } }
+                    return
+                } else {
+                    throw GradleException("HTTP $code while downloading $url")
+                }
+            }
+            throw GradleException("Too many redirects while downloading $url")
+        }
+
+        val dir = targetDir.asFile.apply { mkdirs() }
+        for ((fileName, source) in models) {
+            val (variant, expected) = source
+            val target = File(dir, fileName)
+            if (target.exists() && sha256Of(target) == expected) continue
+            logger.lifecycle("Downloading $fileName")
+            val partial = File(dir, "$fileName.part")
+            download("$hub/$variant?lite-format=tflite", partial)
+            val actual = sha256Of(partial)
+            if (actual != expected) {
+                partial.delete()
+                throw GradleException("Checksum mismatch for $fileName: expected $expected, got $actual")
+            }
+            target.delete()
+            if (!partial.renameTo(target)) throw GradleException("Could not move $partial into place")
+        }
+    }
+}
+
+tasks.matching { it.name == "preBuild" }.configureEach { dependsOn("downloadModels") }

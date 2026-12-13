@@ -1,0 +1,12 @@
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+.cxx/
+.externalNativeBuild/
+captures/
+*.apk
+*.aab
+# MoveNet models are downloaded and checksum-verified by the build (see app/models.gradle.kts).
+app/src/main/assets/models/*.tflite
