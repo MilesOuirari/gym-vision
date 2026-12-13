@@ -1,6 +1,9 @@
 package com.gymassistant
 
 import com.gymassistant.inference.LatencyStats
+import com.gymassistant.inference.MoveNetGraph
+import com.gymassistant.inference.NpuScope
+import com.gymassistant.inference.Precision
 import com.gymassistant.inference.PoseCheck
 import com.gymassistant.pose.Joint
 import com.gymassistant.pose.MoveNetDecoder
@@ -94,7 +97,18 @@ class PoseCheckTest {
 
     @Test
     fun `fails an output with the joints in the wrong place`() {
-        assertFalse(PoseCheck.verify(output(shiftX = 0.2f), truth).pass)
+        val verdict = PoseCheck.verify(output(shiftX = 0.2f), truth)
+        assertFalse(verdict.pass)
+        assertEquals(truth.size, verdict.misplacedJoints)
+    }
+
+    @Test
+    fun `counts the joints that are out of place`() {
+        val values = output()
+        values[Joint.LEFT_ANKLE.ordinal * 3] = 0.2f
+        values[Joint.RIGHT_ANKLE.ordinal * 3] = 0.2f
+        assertEquals(2, PoseCheck.verify(values, truth).misplacedJoints)
+        assertEquals(0, PoseCheck.verify(output(shiftX = 0.02f), truth).misplacedJoints)
     }
 
     @Test
@@ -106,5 +120,31 @@ class PoseCheckTest {
     fun `fails garbage`() {
         assertFalse(PoseCheck.verify(FloatArray(MoveNetDecoder.OUTPUT_SIZE), truth).pass)
         assertFalse(PoseCheck.verify(FloatArray(MoveNetDecoder.OUTPUT_SIZE) { Float.NaN }, truth).pass)
+    }
+}
+
+class MoveNetGraphTest {
+    @Test
+    fun `the whole model is offered to the NPU only when asked`() {
+        for (precision in Precision.entries) {
+            assertEquals(0, MoveNetGraph.nodesKeptOnCpu(precision, NpuScope.WHOLE).size)
+            assertTrue(MoveNetGraph.nodesKeptOnCpu(precision, NpuScope.NETWORK).isNotEmpty())
+        }
+    }
+
+    @Test
+    fun `the nodes kept on the CPU are the read-out of each model file`() {
+        // Counted in the pinned model files: 157 nodes in the integer model, 297 in the float one.
+        val int8 = MoveNetGraph.nodesKeptOnCpu(Precision.INT8, NpuScope.NETWORK)
+        assertEquals(2 + 13 + 2 + 45, int8.size)
+        assertEquals(int8.size, int8.toSet().size)
+        assertTrue(int8.all { it in 0..156 })
+        // The network itself stays on the NPU: the backbone and the four heads.
+        assertTrue((2..86).none { it in int8 } && (100..103).none { it in int8 } && (106..111).none { it in int8 })
+
+        val float = MoveNetGraph.nodesKeptOnCpu(Precision.FP16, NpuScope.NETWORK)
+        assertEquals(1 + 12 + 42, float.size)
+        assertTrue(float.all { it in 0..296 })
+        assertTrue((1..217).none { it in float } && (230..254).none { it in float })
     }
 }

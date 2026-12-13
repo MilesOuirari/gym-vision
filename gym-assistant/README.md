@@ -31,7 +31,7 @@ processor reports PASS or FAIL (did it find the joints?), the time per run and r
 | CPU cores, one at a time | One thread pinned to each core in turn, so every core is exercised by itself |
 | CPU cores together | 1, 2, 4 and all threads, plus the integer model on all threads |
 | Adreno GPU | The float model through the GPU delegate |
-| Hexagon NPU | The integer model and the float model through Qualcomm's QNN delegate |
+| Hexagon NPU | The integer model and the float model through Qualcomm's QNN delegate; each row says how much of the model the NPU ran |
 
 A processor the phone does not have, or that refuses the model, is shown as "N/A" with the reason.
 
@@ -94,7 +94,12 @@ camera frame ─► crop around the body ─► MoveNet (CPU / GPU / NPU) ─►
   `sched_setaffinity` (a few lines of C in `app/src/main/jni`).
 - **GPU** — LiteRT GPU delegate (OpenCL / OpenGL on Adreno).
 - **NPU** — Qualcomm AI Engine Direct (QNN) LiteRT delegate on the HTP backend. The integer model
-  is tried first, because every Hexagon NPU runs it; the float model needs a newer chip.
+  is tried first, because every Hexagon NPU runs it; the float model needs a newer chip. The NPU
+  is given the neural network only; the model's last steps, which turn heat maps into joint
+  coordinates, stay on the CPU (`MoveNetGraph` in `inference/Compute.kt`).
+- **Self-check** — a GPU or NPU can accept a model and still compute it wrongly. Before either is
+  used for coaching, the app runs the drawn test figure through it and compares the joints with
+  the known answer; if they are wrong it says so and uses the CPU.
 - **Form checking** — plain Kotlin geometry on the joints (angles, ratios, alignment) feeding a
   small state machine that decides when a rep starts, reaches full range and ends. No second
   neural network is involved.

@@ -22,6 +22,8 @@ import org.tensorflow.lite.gpu.GpuDelegateFactory
 class PoseEngine private constructor(
     val model: ModelSpec,
     val target: ComputeTarget,
+    /** How much of the model the NPU was given; null on the other processors. */
+    val npuScope: NpuScope?,
     private val interpreter: Interpreter,
     private val delegate: AutoCloseable?,
 ) : AutoCloseable {
@@ -49,6 +51,18 @@ class PoseEngine private constructor(
         return elapsed
     }
 
+    /**
+     * Runs the model on the drawn test figure and compares the joints it finds with where they
+     * really are. A GPU or NPU can accept a model and still compute it wrongly; this is how the
+     * app notices.
+     */
+    fun selfCheck(): PoseCheck.Verdict {
+        FramePreprocessor().fill(TestFigure.render(inputSize), input)
+        val output = FloatArray(MoveNetDecoder.OUTPUT_SIZE)
+        run(output)
+        return PoseCheck.verify(output, TestFigure.JOINTS)
+    }
+
     override fun close() {
         interpreter.close()
         runCatching { delegate?.close() }
@@ -57,8 +71,16 @@ class PoseEngine private constructor(
     companion object {
         private const val TAG = "PoseEngine"
 
-        /** @throws EngineUnavailableException if [target] cannot run [model] on this device */
-        fun create(context: Context, model: ModelSpec, target: ComputeTarget): PoseEngine {
+        /**
+         * @param npuScope how much of the model to hand to the NPU; ignored for other targets
+         * @throws EngineUnavailableException if [target] cannot run [model] on this device
+         */
+        fun create(
+            context: Context,
+            model: ModelSpec,
+            target: ComputeTarget,
+            npuScope: NpuScope = NpuScope.NETWORK,
+        ): PoseEngine {
             val modelBuffer = try {
                 mapAsset(context, model.assetPath)
             } catch (e: Exception) {
@@ -83,14 +105,14 @@ class PoseEngine private constructor(
                         options.addDelegate(gpu)
                     }
                     ComputeTarget.Npu -> {
-                        val qnn = QnnDelegate(npuOptions(context, model))
+                        val qnn = QnnDelegate(npuOptions(context, model, npuScope))
                         delegate = qnn
                         options.addDelegate(qnn)
                     }
                 }
                 val interpreter = Interpreter(modelBuffer, options)
                 checkSignature(interpreter, model)
-                return PoseEngine(model, target, interpreter, delegate)
+                return PoseEngine(model, target, npuScope.takeIf { target == ComputeTarget.Npu }, interpreter, delegate)
             } catch (t: Throwable) {
                 // Covers both a delegate that rejects the model (an exception) and vendor
                 // libraries that are not on this device at all (a LinkageError).
@@ -100,7 +122,7 @@ class PoseEngine private constructor(
             }
         }
 
-        private fun npuOptions(context: Context, model: ModelSpec) = QnnDelegate.Options().apply {
+        private fun npuOptions(context: Context, model: ModelSpec, scope: NpuScope) = QnnDelegate.Options().apply {
             setBackendType(QnnDelegate.Options.BackendType.HTP_BACKEND)
             // The Hexagon processor loads its half of the runtime ("skel" libraries) from here.
             setSkelLibraryDir(context.applicationInfo.nativeLibraryDir)
@@ -112,6 +134,8 @@ class PoseEngine private constructor(
                 },
             )
             setLogLevel(QnnDelegate.Options.LogLevel.LOG_LEVEL_WARN)
+            val onCpu = MoveNetGraph.nodesKeptOnCpu(model.precision, scope)
+            if (onCpu.isNotEmpty()) setSkipNodeIds(onCpu)
         }
 
         private fun checkSignature(interpreter: Interpreter, model: ModelSpec) {

@@ -74,6 +74,9 @@ class PosePipeline(context: Context) {
 
     // Everything below is touched only on the executor thread.
     private var engine: PoseEngine? = null
+    /** What to try on the NPU, per model size; narrowed to the arrangement that worked. */
+    private val npuPlans = HashMap<ModelSize, List<Attempt>>()
+    private val npuFailures = HashMap<ModelSize, String>()
     private var appliedConfig: Config? = null
     private var analyzer: ExerciseAnalyzer = ExerciseAnalyzer.create(exercise)
     private val voiceCoach = VoiceCoach()
@@ -160,29 +163,41 @@ class PosePipeline(context: Context) {
 
         val float = ModelSpec(wanted.modelSize, Precision.FP16)
         val int8 = ModelSpec(wanted.modelSize, Precision.INT8)
-        val cpu = ComputeTarget.Cpu(wanted.cpuThreads)
+        val cpu = Attempt(float, ComputeTarget.Cpu(wanted.cpuThreads))
         val attempts = when (wanted.unit) {
-            ComputeUnit.CPU -> listOf(float to cpu)
-            ComputeUnit.GPU -> listOf(float to ComputeTarget.Gpu)
+            ComputeUnit.CPU -> listOf(cpu)
+            ComputeUnit.GPU -> listOf(Attempt(float, ComputeTarget.Gpu))
             // The NPU is an integer processor first; float models run on it only on newer chips.
-            ComputeUnit.NPU -> listOf(int8 to ComputeTarget.Npu, float to ComputeTarget.Npu)
+            ComputeUnit.NPU -> npuPlans.getOrPut(wanted.modelSize) {
+                listOf(
+                    Attempt(int8, ComputeTarget.Npu, NpuScope.NETWORK),
+                    Attempt(float, ComputeTarget.Npu, NpuScope.NETWORK),
+                    Attempt(int8, ComputeTarget.Npu, NpuScope.WHOLE),
+                )
+            }
         }
 
-        var failure: String? = null
-        for ((model, target) in attempts) {
+        val onNpu = wanted.unit == ComputeUnit.NPU
+        var failure: String? = if (onNpu) npuFailures[wanted.modelSize] else null
+        for (attempt in attempts) {
             try {
-                engine = PoseEngine.create(appContext, model, target)
+                engine = load(attempt)
                 break
             } catch (e: EngineUnavailableException) {
                 if (failure == null) failure = e.message
             }
+        }
+        if (onNpu) {
+            // Next time go straight to the arrangement that worked, or straight to the CPU.
+            npuPlans[wanted.modelSize] = attempts.filter { it.model == engine?.model && it.npuScope == engine?.npuScope }
+            if (engine == null && failure != null) npuFailures[wanted.modelSize] = failure
         }
 
         var problem: String? = null
         if (engine == null && wanted.unit != ComputeUnit.CPU) {
             problem = "${wanted.unit.title} unavailable: $failure. Running on the CPU instead."
             try {
-                engine = PoseEngine.create(appContext, float, cpu)
+                engine = load(cpu)
             } catch (e: EngineUnavailableException) {
                 problem = "No processor could load the model: ${e.message}"
             }
@@ -194,6 +209,27 @@ class PosePipeline(context: Context) {
         smoother.reset()
         inferenceMs = 0f
         publish(EngineState(wanted.unit, engine?.target, engine?.model, loading = false, problem = problem))
+    }
+
+    /**
+     * Loads the model and, on the GPU and NPU, makes sure it also computes the right answer:
+     * those processors can accept a model and still get it wrong.
+     */
+    private fun load(attempt: Attempt): PoseEngine {
+        val loaded = PoseEngine.create(appContext, attempt.model, attempt.target, attempt.npuScope)
+        if (attempt.target is ComputeTarget.Cpu) return loaded
+        val verdict = try {
+            loaded.selfCheck()
+        } catch (t: Throwable) {
+            loaded.close()
+            throw EngineUnavailableException("it failed while running (${t.message ?: t.javaClass.simpleName})", t)
+        }
+        if (!verdict.pass) {
+            loaded.close()
+            Log.w(TAG, "${attempt.target.label} ${attempt.model.label} ${attempt.npuScope}: wrong answer, $verdict")
+            throw EngineUnavailableException("it computes the wrong joint positions on this chip")
+        }
+        return loaded
     }
 
     private fun publish(state: EngineState) {
@@ -237,6 +273,12 @@ class PosePipeline(context: Context) {
         }
         return bitmap
     }
+
+    private data class Attempt(
+        val model: ModelSpec,
+        val target: ComputeTarget,
+        val npuScope: NpuScope = NpuScope.NETWORK,
+    )
 
     private companion object {
         const val TAG = "PosePipeline"

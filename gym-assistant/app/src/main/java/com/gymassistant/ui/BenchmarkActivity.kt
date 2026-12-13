@@ -19,9 +19,9 @@ import com.gymassistant.R
 import com.gymassistant.inference.ComputeBenchmark
 import com.gymassistant.inference.ComputeBenchmark.Result
 import com.gymassistant.inference.ComputeBenchmark.Section
+import com.gymassistant.inference.ComputeTarget
 import com.gymassistant.inference.ModelSize
 import com.gymassistant.inference.NpuSupport
-import com.gymassistant.inference.PoseCheck
 import com.gymassistant.inference.TestFigure
 import com.gymassistant.soc.CpuCore
 import com.gymassistant.soc.CpuTopology
@@ -204,11 +204,13 @@ class BenchmarkActivity : AppCompatActivity() {
                 row.value.text = String.format(
                     Locale.US, "%.1f ms · %.0f/s", result.latency.medianMs, result.latency.perSecond,
                 )
-                val notes = listOfNotNull(
-                    if (result.pass) null else describeFailure(result.verdict),
-                    result.note,
-                )
-                showNote(row, notes.joinToString(" · ").ifEmpty { null })
+                // An NPU row that failed already lists what each arrangement got wrong.
+                val failure = if (result.pass || case.target == ComputeTarget.Npu) {
+                    null
+                } else {
+                    "wrong answer: ${ComputeBenchmark.describe(result.verdict)}"
+                }
+                showNote(row, listOfNotNull(failure, result.note).joinToString(" · ").ifEmpty { null })
             }
             is Result.Unavailable -> {
                 row.status.text = "N/A"
@@ -219,13 +221,6 @@ class BenchmarkActivity : AppCompatActivity() {
         }
         rescaleBars()
     }
-
-    private fun describeFailure(verdict: PoseCheck.Verdict): String =
-        if (verdict.meanError.isFinite()) {
-            "wrong answer: joints off by ${(verdict.meanError * 100).roundToInt()}% of the image"
-        } else {
-            "wrong answer: the output is not a number"
-        }
 
     private fun showNote(row: Row, text: String?) {
         row.note.text = text.orEmpty()

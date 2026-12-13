@@ -2,6 +2,7 @@ package com.gymassistant.inference
 
 import android.content.Context
 import android.os.SystemClock
+import com.gymassistant.pose.Joint
 import com.gymassistant.pose.MoveNetDecoder
 import com.gymassistant.soc.CpuAffinity
 import com.gymassistant.soc.CpuCore
@@ -92,27 +93,66 @@ class ComputeBenchmark(private val context: Context, private val size: ModelSize
 
     /** Runs one case to completion. Blocks; call it from a worker thread. */
     fun run(case: Case): Result {
-        val originalMask = CpuAffinity.currentMask()
-        try {
-            if (case.pinnedCpu != null && !CpuAffinity.pinTo(case.pinnedCpu)) {
-                return Result.Unavailable(
+        val cpu = case.pinnedCpu ?: return runWherever(case)
+
+        // A pinned case gets a thread of its own that ends with the case, so that the pin can
+        // never carry over to the threads of a later case.
+        var result: Result = Result.Unavailable("The test was interrupted")
+        val thread = Thread({
+            result = if (CpuAffinity.pinTo(cpu)) {
+                runWherever(case)
+            } else {
+                Result.Unavailable(
                     if (CpuAffinity.isAvailable) "Core is offline or reserved by the system" else "Core pinning is unavailable",
                 )
             }
-            val engine = try {
-                PoseEngine.create(context, case.model, case.target)
-            } catch (e: EngineUnavailableException) {
-                return Result.Unavailable(e.message ?: "Not available")
+        }, "compute-test-core$cpu")
+        thread.start()
+        try {
+            thread.join()
+        } catch (e: InterruptedException) {
+            thread.join()
+            Thread.currentThread().interrupt()
+        }
+        return result
+    }
+
+    private fun runWherever(case: Case): Result {
+        if (case.target != ComputeTarget.Npu) return runOnce(case, NpuScope.NETWORK)
+
+        // The NPU is first given the network alone, then the whole model; the first arrangement
+        // that computes the right pose is the result.
+        var firstFailure: Result? = null
+        val failures = ArrayList<String>()
+        for (scope in NpuScope.entries) {
+            val result = runOnce(case, scope)
+            if (result is Result.Measured && result.pass) {
+                return result.copy(note = listOfNotNull(scope.description, result.note).joinToString(" · "))
             }
-            try {
-                return measure(engine, case)
-            } catch (t: Throwable) {
-                return Result.Unavailable("Failed while running: ${t.message ?: t.javaClass.simpleName}")
-            } finally {
-                engine.close()
+            if (firstFailure == null) firstFailure = result
+            failures += when (result) {
+                is Result.Measured -> "${scope.description}: ${describe(result.verdict)}"
+                is Result.Unavailable -> "${scope.description}: ${result.reason}"
             }
+        }
+        return when (val failure = firstFailure) {
+            is Result.Measured -> failure.copy(note = failures.joinToString(" · "))
+            else -> Result.Unavailable(failures.distinct().joinToString(" · "))
+        }
+    }
+
+    private fun runOnce(case: Case, npuScope: NpuScope): Result {
+        val engine = try {
+            PoseEngine.create(context, case.model, case.target, npuScope)
+        } catch (e: EngineUnavailableException) {
+            return Result.Unavailable(e.message ?: "Not available")
+        }
+        try {
+            return measure(engine, case)
+        } catch (t: Throwable) {
+            return Result.Unavailable("Failed while running: ${t.message ?: t.javaClass.simpleName}")
         } finally {
-            if (case.pinnedCpu != null && originalMask != 0L) CpuAffinity.setMask(originalMask)
+            engine.close()
         }
     }
 
@@ -142,11 +182,18 @@ class ComputeBenchmark(private val context: Context, private val size: ModelSize
         return Result.Measured(LatencyStats.of(samples.copyOf(runs)), verdict, note)
     }
 
-    private companion object {
-        const val WARM_UP_RUNS = 5
-        const val WARM_UP_BUDGET_MS = 1500L
-        const val MIN_RUNS = 5
-        const val MAX_RUNS = 40
-        const val RUN_BUDGET_MS = 2500L
+    companion object {
+        /** What is wrong with an answer that failed the check, in a few words. */
+        fun describe(verdict: PoseCheck.Verdict): String = when {
+            !verdict.meanError.isFinite() -> "the output is not a number"
+            else -> "joints off by ${(verdict.meanError * 100).toInt()}% of the image, " +
+                "${verdict.misplacedJoints} of ${Joint.COUNT} misplaced, ${verdict.confidentJoints} seen"
+        }
+
+        private const val WARM_UP_RUNS = 5
+        private const val WARM_UP_BUDGET_MS = 1500L
+        private const val MIN_RUNS = 5
+        private const val MAX_RUNS = 40
+        private const val RUN_BUDGET_MS = 2500L
     }
 }
