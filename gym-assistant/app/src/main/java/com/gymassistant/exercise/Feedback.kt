@@ -3,12 +3,34 @@ package com.gymassistant.exercise
 import com.gymassistant.pose.Joint
 import com.gymassistant.pose.Pose
 
-enum class ExerciseType(val title: String, val cameraHint: String, val isHold: Boolean = false) {
+enum class ExerciseType(
+    val title: String,
+    val cameraHint: String,
+    val isHold: Boolean = false,
+    /** What one repetition is called. */
+    val repWord: String = "rep",
+    /** What the timed halves of a repetition are called: the judged one, then the other. */
+    val loweringWord: String = "down",
+    val liftingWord: String = "up",
+) {
     SQUAT("Squat", "Whole body in frame, side-on or facing the camera"),
     PUSH_UP("Push-up", "Whole body in frame, side-on to the camera"),
     BICEP_CURL("Bicep curl", "Upper body in frame, side-on or facing the camera"),
     SHOULDER_PRESS("Shoulder press", "Upper body and raised arms in frame, facing the camera"),
+    BOXING(
+        "Boxing",
+        "Straight punches. Upper body in frame, side-on, punching across the picture",
+        repWord = "punch",
+        loweringWord = "strike",
+        liftingWord = "back",
+    ),
     PLANK("Plank", "Whole body in frame, side-on to the camera", isHold = true),
+    ;
+
+    val repWordPlural: String get() = if (repWord.endsWith("ch")) "${repWord}es" else "${repWord}s"
+
+    /** "1 rep", "4 reps", "3 punches". */
+    fun count(repetitions: Int): String = if (repetitions == 1) "1 $repWord" else "$repetitions $repWordPlural"
 }
 
 /** One thing wrong with the movement, and the joints to highlight for it. */
@@ -107,6 +129,7 @@ interface ExerciseAnalyzer {
             ExerciseType.PUSH_UP -> PushUpAnalyzer()
             ExerciseType.BICEP_CURL -> BicepCurlAnalyzer()
             ExerciseType.SHOULDER_PRESS -> ShoulderPressAnalyzer()
+            ExerciseType.BOXING -> BoxingAnalyzer()
             ExerciseType.PLANK -> PlankAnalyzer()
         }
     }

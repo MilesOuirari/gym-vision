@@ -171,6 +171,48 @@ object Figures {
     }
 
     /**
+     * A boxer seen from the side, facing right, throwing a straight punch with the left hand.
+     * @param elbowAngle of the punching arm: about 45 in the guard, 170 at full reach
+     * @param guardElbowAngle of the other arm: 45 with the fist at the chin; larger lets it sink
+     * @param guardSwing how far the other upper arm hangs forward of vertical
+     * @param punchSwing the same for the punching arm; by default it rises to horizontal as the
+     *   arm straightens
+     */
+    fun punchSide(
+        elbowAngle: Float,
+        timeMs: Long,
+        guardElbowAngle: Float = 45f,
+        guardSwing: Float = 20f,
+        torsoTilt: Float = 4f,
+        punchSwing: Float? = null,
+        noise: Random? = null,
+        hidden: Set<Joint> = emptySet(),
+    ): Pose {
+        val b = Builder(480, 640)
+        val hip = P(200f, 420f)
+        val shoulder = hip + up(150f, torsoTilt)
+        // The arms are aimed at the target, whichever way the body leans.
+        val down = P(0f, 1f)
+        fun arm(side: Side, angle: Float, swing: Float) {
+            val upperArm = down.rotated(-swing)
+            val elbow = shoulder + upperArm * 90f
+            val wrist = elbow + (upperArm * -1f).rotated(angle) * 80f
+            b[side.elbow] = elbow
+            b[side.wrist] = wrist
+        }
+        // The upper arm swings up to horizontal as the punching arm straightens.
+        val reach = ((elbowAngle - 45f) / 125f).coerceIn(0f, 1f)
+        arm(Side.LEFT, elbowAngle, punchSwing ?: (20f + 70f * reach))
+        arm(Side.RIGHT, guardElbowAngle, guardSwing)
+        b.both(Side::hip, hip)
+        b.both(Side::shoulder, shoulder)
+        b.both(Side::knee, P(205f, 520f))
+        b.both(Side::ankle, P(200f, 625f))
+        b[Joint.NOSE] = shoulder + up(50f, torsoTilt) + P(12f, 0f)
+        return b.build(timeMs, noise, hidden)
+    }
+
+    /**
      * An overhead press seen from the front.
      * @param left how far the person's left arm is pressed: 0 racked at the shoulder, 1 locked out
      * @param right likewise for the right arm; null with [left] null means arms hanging down

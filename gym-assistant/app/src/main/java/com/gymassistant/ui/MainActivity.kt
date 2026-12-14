@@ -201,7 +201,7 @@ class MainActivity : AppCompatActivity(), PosePipeline.Listener {
             repDetail.setTextColor(color(R.color.text_primary))
         } else {
             repCount.text = feedback.goodReps.toString()
-            repUnit.text = getString(R.string.good_reps)
+            repUnit.text = "good ${feedback.exercise.repWordPlural}"
             repDetail.text = if (feedback.badReps > 0) "${feedback.badReps} with a fault" else ""
             repDetail.setTextColor(color(R.color.fault))
         }
@@ -240,8 +240,8 @@ class MainActivity : AppCompatActivity(), PosePipeline.Listener {
             val score = reps.map { it.score }.average().roundToInt()
             setScore.text = score.toString()
             setScore.setTextColor(ScoreColors.text(this, score))
-            val count = if (reps.size == 1) "1 rep" else "${reps.size} reps"
-            setSummary.text = "set score · $count · last rep ${reps.last().score}"
+            val exercise = pipeline.exercise
+            setSummary.text = "set score · ${exercise.count(reps.size)} · last ${exercise.repWord} ${reps.last().score}"
         }
     }
 

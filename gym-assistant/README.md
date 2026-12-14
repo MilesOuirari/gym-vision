@@ -12,7 +12,7 @@ Everything runs on the phone. No picture is stored or sent anywhere.
 **Coaching screen**
 
 - Live camera picture with the detected skeleton drawn over it. Joints involved in a fault turn red.
-- Five exercises: squat, push-up, bicep curl, shoulder press, plank.
+- Six exercises: squat, push-up, bicep curl, shoulder press, boxing (straight punches), plank.
 - A rep counter that separates good reps from reps with a fault, a range-of-motion gauge, and a
   one-line instruction ("Too shallow — thighs down to parallel"). The verdict on each rep can also
   be spoken.
@@ -56,6 +56,7 @@ A processor the phone does not have, or that refuses the model, is shown as "N/A
 | Push-up | side | elbows bend to about 90° and lock out | too shallow, no lockout, hips sagging, hips too high |
 | Bicep curl | side | forearm comes all the way up and back down | partial curl, arm not straightened, elbow drifting forward, swinging the body |
 | Shoulder press | front | arms lock out overhead and return to the shoulders | no lockout, not lowering, uneven arms, leaning back |
+| Boxing | side | the punching arm straightens and the hand returns to the guard | punch stopping short, hand not back to the guard, other hand dropping, leaning into the punch |
 | Plank | side | — (timed hold) | time only runs while shoulders, hips and ankles are in a line; hips sagging, hips too high |
 
 ### How a rep is scored
@@ -67,6 +68,7 @@ Every rep starts at 100 and loses points on each check, up to that check's weigh
 | Squat | depth (35), knee width, front view (25), torso lean, side view (25), standing fully up (15), lowering time (10) |
 | Push-up | elbow angle at the bottom (40), body line (35), lockout (15), lowering time (10) |
 | Bicep curl | elbow angle at the top (30), upper-arm swing (25), body swing (20), full extension (15), lowering time (10) |
+| Boxing | elbow angle at full reach (35), back to the guard (20), guard hand drop (20), body lean (15), strike time (10) |
 | Shoulder press | arm reach overhead (30), difference between the arms (25), leaning back (20), return to the shoulders (15), lowering time (10) |
 
 A check is **on target** (no points lost), **borderline** (up to half its points) or **fix** (half
@@ -74,6 +76,15 @@ to all of them, growing with how far off it was). "Fix" is only given when the s
 held long enough to count against the rep, so a rep counted as good never shows a "fix". Lowering
 time is advisory: less than a second on the way down is borderline at worst. A view that cannot
 show a check (knee width from the side) leaves it out. The plank is timed, not scored.
+
+**Boxing** counts one straight punch (jab or cross) as a rep: out from the guard and back. Stand
+side-on so the punch travels across the picture; a punch thrown toward the camera cannot be
+measured from a flat image. Whichever raised arm is straighter is the punching arm, the other is
+the guard hand, and a far arm hidden behind the body is simply left out of the score. Instead of
+lowering time the advisory check is strike time, from leaving the guard to full reach (0.35 s or
+less is on target). Hand speed in metres per second is not shown: it cannot be had from one
+camera at 30 frames a second with any honesty. Hooks, uppercuts, footwork and hip rotation are
+not judged.
 
 The thresholds are in the analyzers under `app/src/main/java/com/gymassistant/exercise/`. This is a
 demonstration, not medical or training advice.
@@ -172,11 +183,12 @@ Changed since then, and **not yet re-run on the phone**:
   to the multi-thread rows, and each case is warmed up for a fixed time before it is timed. The
   multi-thread rows now report how many threads really shared the work, so the next run shows
   whether the thread count takes effect.
-- Rep scores, live measurements and the set report (version 1.1) have not been tried on a phone.
+- Rep scores, live measurements and the set report (version 1.1) and boxing (version 1.2) have not
+  been tried on a phone.
 
 Where this was written:
 
-- 104 tests pass. They drive every analyzer with simulated movement (good reps, each fault,
+- 115 tests pass. They drive every analyzer with simulated movement (good reps, each fault,
   jitter, people leaving the frame) and cover the rep state machine, the scoring of each check,
   the set report, pose decoding, cropping, smoothing, CPU topology parsing and the pass/fail rule
   of the processor test.
@@ -186,12 +198,15 @@ Where this was written:
 - The workout screen's score card, the set report and the camera overlay are built and drawn to
   pictures by tests (`ScreenTest`, pictures in `app/build/renders`), and were looked at.
 - All four models find the processor test's drawn figure (mean joint error 2–3 % of the image).
-- The release APK builds, installs and starts on an Android 13 emulator.
+- The release APK of version 1.1 installed and started on an Android 13 emulator and stayed up.
+  Version 1.2 builds; its start-up was checked only by the screen tests, not on the emulator.
 
 Not verified:
 
-- Scores for push-ups, curls and presses on real people: only the squat was replayed on footage;
-  the others are tested on simulated movement. The thresholds are reasonable defaults, not
+- Scores for push-ups, curls, presses and punches on real people: only the squat was replayed on
+  footage; the others are tested on simulated movement. Boxing is the least certain: a punch lasts
+  a few camera frames, and whether the pose model keeps hold of a fast, blurred hand on a real
+  phone is untested. The thresholds are reasonable defaults, not
   calibrated against a coach's judgement.
 - How much of the model each delegate takes beyond what the app asks for. `adb logcat -s tflite`
   prints how many nodes were handed over.

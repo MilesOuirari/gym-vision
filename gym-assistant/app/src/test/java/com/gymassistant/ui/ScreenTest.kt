@@ -8,6 +8,7 @@ import android.widget.TextView
 import com.gymassistant.Figures
 import com.gymassistant.R
 import com.gymassistant.Simulation
+import com.gymassistant.exercise.BoxingAnalyzer
 import com.gymassistant.exercise.ExerciseType
 import com.gymassistant.exercise.Feedback
 import com.gymassistant.exercise.SquatAnalyzer
@@ -79,6 +80,27 @@ class ScreenTest {
         assertTrue(shown.any { it.startsWith("4 reps · 2 without a fault") })
         assertEquals(sim.reps.map { it.score }.average(), activity.findViewById<TextView>(R.id.score).text.toString().toDouble(), 0.5)
         save(activity.findViewById<ViewGroup>(R.id.root).getChildAt(0), "report")
+    }
+
+    @Test
+    fun `the set report speaks of punches for boxing`() {
+        val sim = Simulation(BoxingAnalyzer()).hold(500) { Figures.punchSide(45f, it) }
+        sim.cycles(2, from = 45f, to = 170f, periodMs = 400) { angle, t -> Figures.punchSide(angle, t) }
+        sim.cycles(1, from = 45f, to = 138f, periodMs = 500) { angle, t -> Figures.punchSide(angle, t) }
+        sim.cycles(1, from = 45f, to = 170f, periodMs = 600) { angle, t ->
+            val out = (angle - 45f) / 125f
+            Figures.punchSide(angle, t, guardElbowAngle = 45f + 75f * out, guardSwing = 20f - 15f * out)
+        }
+        assertEquals(4, sim.reps.size)
+        WorkoutLog.clear(ExerciseType.BOXING)
+        sim.reps.forEach { WorkoutLog.add(ExerciseType.BOXING, it) }
+
+        val activity = Robolectric.buildActivity(ReportActivity::class.java).setup().get()
+        val shown = texts(activity.findViewById(R.id.root))
+        assertTrue("Boxing · set report" in shown)
+        for (label in listOf("Arm at full reach", "Guard hand drop", "Back to guard", "Strike time")) assertTrue(label, label in shown)
+        assertTrue(shown.toString(), shown.any { it.contains(" s strike · ") && it.endsWith(" s back") })
+        save(activity.findViewById<ViewGroup>(R.id.root).getChildAt(0), "report_boxing")
     }
 
     @Test

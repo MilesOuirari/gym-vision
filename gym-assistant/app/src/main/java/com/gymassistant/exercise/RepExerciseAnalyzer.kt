@@ -57,7 +57,10 @@ abstract class RepExerciseAnalyzer(final override val type: ExerciseType) : Exer
     /** Clears whatever a subclass remembers between frames. */
     protected open fun resetMeasurement() {}
 
-    protected val tracker = RepTracker()
+    /** When a movement counts as a repetition; a fast exercise overrides the timings. */
+    protected open fun trackerConfig(): RepTracker.Config = RepTracker.Config()
+
+    protected val tracker by lazy { RepTracker(trackerConfig()) }
     private val scorer = RepScorer()
 
     private var goodReps = 0
