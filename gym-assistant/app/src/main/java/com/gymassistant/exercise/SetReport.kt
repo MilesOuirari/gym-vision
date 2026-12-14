@@ -13,6 +13,8 @@ class SetReport(val exercise: ExerciseType, val reps: List<RepResult>) {
         val check: CheckSpec,
         /** The value in each repetition, in order; "–" where it could not be measured. */
         val values: List<String>,
+        /** The grade in each repetition; null where it could not be measured. */
+        val grades: List<Grade?>,
         /** The worst grade any repetition got. */
         val grade: Grade,
         val conclusion: String,
@@ -21,6 +23,12 @@ class SetReport(val exercise: ExerciseType, val reps: List<RepResult>) {
 
     /** Mean of the repetition scores, or 0 for an empty set. */
     val score: Int = if (reps.isEmpty()) 0 else reps.map { it.score }.average().roundToInt()
+
+    val goodReps: Int = reps.count { it.correct }
+
+    /** Average seconds on the way down and on the way up; 0 where it was not timed. */
+    val loweringSeconds: Float = averageSeconds(reps.map { it.loweringMs })
+    val liftingSeconds: Float = averageSeconds(reps.map { it.liftingMs })
 
     val rows: List<Row> = buildRows()
 
@@ -33,12 +41,13 @@ class SetReport(val exercise: ExerciseType, val reps: List<RepResult>) {
         .sortedByDescending { it.pointsLost }
         .take(MAX_NEXT_STEPS)
         .map { row ->
-            val measured = row.values.filter { it != NOT_MEASURED && it != "yes" && it != "no" }.distinct()
-            val now = when {
-                measured.isEmpty() -> ""
-                measured.size == 1 -> " Now ${measured.first()}."
-                else -> " Now ${measured.joinToString(", ")}."
-            }
+            // Only the repetitions that missed the target say what there is to change.
+            val missed = row.values
+                .filterIndexed { index, _ -> row.grades[index] != null && row.grades[index] != Grade.ON_TARGET }
+                .filter { it != "yes" && it != "no" }
+                .distinct()
+            val aim = row.check.aim
+            val now = if (missed.isEmpty() || aim == null) "" else " Now ${missed.joinToString(", ")}; aim for $aim."
             "${row.check.advice}.$now"
         }
 
@@ -76,11 +85,17 @@ class SetReport(val exercise: ExerciseType, val reps: List<RepResult>) {
             Row(
                 check = check,
                 values = perRep.map { it?.valueText ?: NOT_MEASURED },
+                grades = perRep.map { it?.grade },
                 grade = grade,
                 conclusion = conclusion,
                 pointsLost = measured.sumOf { it.pointsLost.toDouble() }.toFloat(),
             )
         }
+    }
+
+    private fun averageSeconds(times: List<Long>): Float {
+        val timed = times.filter { it > 0 }
+        return if (timed.isEmpty()) 0f else (timed.average() / 1000.0).toFloat()
     }
 
     private fun buildNotes(): List<String> = buildList {

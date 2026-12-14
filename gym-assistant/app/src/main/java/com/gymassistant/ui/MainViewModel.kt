@@ -10,6 +10,11 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     var frontCamera = true
     var voiceEnabled = true
 
+    init {
+        // The rep counts start from zero with a new pipeline, so the set does too.
+        WorkoutLog.clear(pipeline.exercise)
+    }
+
     override fun onCleared() {
         pipeline.shutdown()
     }

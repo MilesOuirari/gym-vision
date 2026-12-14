@@ -99,6 +99,10 @@ class CheckSpec(
         return if (unit == "°" || unit == "%") number + unit else "$number $unit".trim()
     }
 
+    /** What to aim for, e.g. "45° or less"; null for a check without a number. */
+    val aim: String?
+        get() = if (pick == Pick.FLAG) null else format(target) + if (higherIsBetter) " or more" else " or less"
+
     private fun isBeyond(value: Float, threshold: Float): Boolean =
         if (higherIsBetter) value < threshold else value > threshold
 

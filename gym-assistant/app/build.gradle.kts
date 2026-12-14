@@ -14,8 +14,8 @@ android {
         applicationId = "com.gymassistant"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
 
         ndk {
             // arm64-v8a is the Snapdragon target. x86_64 only exists so the app can be
@@ -73,6 +73,8 @@ android {
 
     testOptions {
         unitTests.isReturnDefaultValues = true
+        // The screen tests build real layouts, so they need the app's resources.
+        unitTests.isIncludeAndroidResources = true
     }
 
     lint {
@@ -105,4 +107,7 @@ dependencies {
     implementation("com.qualcomm.qti:qnn-litert-delegate:$qnn")
 
     testImplementation("junit:junit:4.13.2")
+    // Builds and draws the app's screens on the build machine, without a device.
+    testImplementation("org.robolectric:robolectric:4.16")
+    testImplementation("androidx.test:core:1.7.0")
 }

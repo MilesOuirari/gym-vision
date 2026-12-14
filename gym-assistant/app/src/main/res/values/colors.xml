@@ -13,6 +13,7 @@
     <color name="info">#5CC8FF</color>
     <color name="on_info">#001E2E</color>
     <color name="warn">#FFC857</color>
+    <color name="on_warn">#2A1C00</color>
     <color name="neutral_pill">#CC151B23</color>
     <color name="skeleton">#E8EEF5</color>
 </resources>

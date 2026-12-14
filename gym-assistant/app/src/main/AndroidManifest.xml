@@ -30,6 +30,11 @@
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
             android:exported="false"
             android:label="@string/processor_test" />
+
+        <activity
+            android:name=".ui.ReportActivity"
+            android:exported="false"
+            android:label="@string/set_report" />
     </application>
 
     <!-- Lets the app find the device's text-to-speech engine for spoken rep counts. -->

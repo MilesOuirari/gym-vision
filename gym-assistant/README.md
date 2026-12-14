@@ -16,10 +16,23 @@ Everything runs on the phone. No picture is stored or sent anywhere.
 - A rep counter that separates good reps from reps with a fault, a range-of-motion gauge, and a
   one-line instruction ("Too shallow — thighs down to parallel"). The verdict on each rep can also
   be spoken.
+- **A score out of 100 for every rep**, from graded checks (depth, knee width, torso lean, body
+  line, elbow drift, lockout, evenness, lowering time…). A tile per rep and the score of the set
+  are shown under the camera picture.
+- **Live measurements on the picture**: a numbered marker on each joint being measured, the list
+  of those numbers as they change, and the phase of the rep (for a squat: stand · down · bottom · up).
 - A processor switch: **CPU** (1, 2, 4 or all threads), **GPU**, **NPU**. The status line shows
   what the model is really running on, the time per frame and the frame rate. If the chosen
   processor is not available the app says why and carries on with the CPU.
 - A strip with the current frequency of every CPU core, grouped by cluster.
+
+**Set report screen** ("Set report")
+
+After a set: its score and a one-line verdict, the score of every rep, and for each check the
+value it measured in every rep with the verdict (on target / borderline / fix). Below that, what
+already works, up to three things to work on next ("Sit deeper… Now 59°; aim for 72° or more"),
+and notes such as the way up getting slower toward the end of the set. A set is not saved; it is
+gone when a new one starts or the app is closed.
 
 **Processor test screen** ("Test every core, the GPU and the NPU")
 
@@ -29,7 +42,7 @@ processor reports PASS or FAIL (did it find the joints?), the time per run and r
 | Section | What is run |
 | --- | --- |
 | CPU cores, one at a time | One thread pinned to each core in turn, so every core is exercised by itself |
-| CPU cores together | 1, 2, 4 and all threads, plus the integer model on all threads |
+| CPU cores together | 1, 2, 4 and all threads, plus the integer model on all threads; each row says how many threads really shared the work |
 | Adreno GPU | The float model through the GPU delegate |
 | Hexagon NPU | The integer model and the float model through Qualcomm's QNN delegate; each row says how much of the model the NPU ran |
 
@@ -44,6 +57,23 @@ A processor the phone does not have, or that refuses the model, is shown as "N/A
 | Bicep curl | side | forearm comes all the way up and back down | partial curl, arm not straightened, elbow drifting forward, swinging the body |
 | Shoulder press | front | arms lock out overhead and return to the shoulders | no lockout, not lowering, uneven arms, leaning back |
 | Plank | side | — (timed hold) | time only runs while shoulders, hips and ankles are in a line; hips sagging, hips too high |
+
+### How a rep is scored
+
+Every rep starts at 100 and loses points on each check, up to that check's weight:
+
+| Exercise | Checks (points at stake) |
+| --- | --- |
+| Squat | depth (35), knee width, front view (25), torso lean, side view (25), standing fully up (15), lowering time (10) |
+| Push-up | elbow angle at the bottom (40), body line (35), lockout (15), lowering time (10) |
+| Bicep curl | elbow angle at the top (30), upper-arm swing (25), body swing (20), full extension (15), lowering time (10) |
+| Shoulder press | arm reach overhead (30), difference between the arms (25), leaning back (20), return to the shoulders (15), lowering time (10) |
+
+A check is **on target** (no points lost), **borderline** (up to half its points) or **fix** (half
+to all of them, growing with how far off it was). "Fix" is only given when the same fault was
+held long enough to count against the rep, so a rep counted as good never shows a "fix". Lowering
+time is advisory: less than a second on the way down is borderline at worst. A view that cannot
+show a check (knee width from the side) leaves it out. The plank is timed, not scored.
 
 The thresholds are in the analyzers under `app/src/main/java/com/gymassistant/exercise/`. This is a
 demonstration, not medical or training advice.
@@ -100,6 +130,9 @@ camera frame ─► crop around the body ─► MoveNet (CPU / GPU / NPU) ─►
 - **Self-check** — a GPU or NPU can accept a model and still compute it wrongly. Before either is
   used for coaching, the app runs the drawn test figure through it and compares the joints with
   the known answer; if they are wrong it says so and uses the CPU.
+- **Scoring** — each analyzer names its checks (`CheckSpec` in `exercise/Scoring.kt`: target, limit,
+  worst value, weight). During a rep the values are collected, at the end each check is graded
+  and the points added up; `SetReport` turns the reps of a set into the report.
 - **Form checking** — plain Kotlin geometry on the joints (angles, ratios, alignment) feeding a
   small state machine that decides when a rep starts, reaches full range and ends. No second
   neural network is involved.
@@ -109,42 +142,60 @@ Source layout, under `app/src/main/java/com/gymassistant/`:
 | Package | Contents |
 | --- | --- |
 | `pose` | joints, model output decoding, body crop, smoothing |
-| `exercise` | one analyzer per exercise, rep state machine, voice phrases |
+| `exercise` | one analyzer per exercise, rep state machine, scoring and set report, voice phrases |
 | `inference` | model loading per processor, camera frame preparation, pipeline, processor test |
 | `soc` | chip name, CPU cores and clusters, core pinning, GPU name |
-| `ui` | the two screens and the skeleton overlay |
+| `ui` | the three screens, the camera overlay and the rep score tiles |
 
 ## What has been verified, and what has not
 
-Verified where this was written (no Snapdragon phone was available):
+On a Snapdragon phone (Samsung Galaxy S25, Snapdragon 8 Elite), with version 1.0 of the app:
 
-- 70 unit tests pass. They drive every analyzer with simulated movement (good reps, each fault,
-  jitter, people leaving the frame) and cover the rep state machine, pose decoding, cropping,
-  smoothing, CPU topology parsing and the pass/fail rule of the processor test.
+- The app installs and runs; the chip, its eight cores, the Adreno GPU and the NPU's abilities are
+  identified, and the processor test screen looks as intended.
+- Processor test: all 8 CPU cores passed one by one, and the GPU passed (about 3 ms per run with
+  the fast model).
+- The NPU **failed** in 1.0: it ran the model in under a millisecond but put the joints in the
+  wrong places (off by 14 % of the image with the integer model, 22 % with the float model). The
+  processor test caught it, which is what it is for.
+- The rows for 1, 2, 4 and 8 threads all showed the same time, that of the last core tested, so
+  the thread count was not having an effect there.
+
+Changed since then, and **not yet re-run on the phone**:
+
+- The NPU is now given the neural network only, and the model's last steps, which compute joint
+  coordinates with integer index arithmetic, stay on the CPU. That those steps are what the NPU
+  got wrong is the likely cause, not a confirmed one. Whatever the cause, the app now checks the
+  NPU's and GPU's answer on the test figure before coaching with it and falls back to the CPU if
+  it is wrong.
+- Each single-core test now runs on a thread of its own, so its pinning can no longer carry over
+  to the multi-thread rows, and each case is warmed up for a fixed time before it is timed. The
+  multi-thread rows now report how many threads really shared the work, so the next run shows
+  whether the thread count takes effect.
+- Rep scores, live measurements and the set report (version 1.1) have not been tried on a phone.
+
+Where this was written:
+
+- 104 tests pass. They drive every analyzer with simulated movement (good reps, each fault,
+  jitter, people leaving the frame) and cover the rep state machine, the scoring of each check,
+  the set report, pose decoding, cropping, smoothing, CPU topology parsing and the pass/fail rule
+  of the processor test.
 - The squat checker was replayed on real footage: the poses each of the four models produced on a
-  video of two barbell squats (see credits) give exactly two good reps and no false faults.
+  video of two barbell squats (see credits) give exactly two good reps, no false faults, scores
+  of 97–100 and no check marked "fix".
+- The workout screen's score card, the set report and the camera overlay are built and drawn to
+  pictures by tests (`ScreenTest`, pictures in `app/build/renders`), and were looked at.
 - All four models find the processor test's drawn figure (mean joint error 2–3 % of the image).
-- The release APK builds, installs and starts on an Android 13 emulator: the camera opens, the
-  model loads on the CPU, and frames flow from the camera through the model to the screen.
-- On that emulator, which has no Qualcomm hardware, choosing the NPU does what it should on an
-  unsupported device: the app reports that the NPU is unavailable and carries on with the CPU.
+- The release APK builds, installs and starts on an Android 13 emulator.
 
-Not verified, and to be checked on a real phone:
+Not verified:
 
-- The GPU and NPU paths have never run on real Adreno / Hexagon hardware here. They follow
-  Qualcomm's and Google's documentation, and any failure is caught and shown as a message, but
-  whether your chip accepts the model — and how fast it is — can only be seen on the device. The
-  processor test screen is the quickest way to find out.
-- How much of the model each delegate takes. A GPU or NPU delegate runs the layers it supports
-  and leaves the rest (typically the last few post-processing steps) on the CPU; the app shows
-  the processor it asked for, not a per-layer breakdown. `adb logcat -s tflite` prints how many
-  nodes were handed over.
-- Per-core pinning, the core frequency strip and the chip name, which depend on what the phone's
-  kernel exposes.
-- How the screens look: the emulator available here could not draw them, so the layout was only
-  checked structurally.
-- Push-up, curl, press and plank checking on real people (only the squat was replayed on footage),
-  and the voice output.
+- Scores for push-ups, curls and presses on real people: only the squat was replayed on footage;
+  the others are tested on simulated movement. The thresholds are reasonable defaults, not
+  calibrated against a coach's judgement.
+- How much of the model each delegate takes beyond what the app asks for. `adb logcat -s tflite`
+  prints how many nodes were handed over.
+- The voice output.
 
 ## Credits and licences
 

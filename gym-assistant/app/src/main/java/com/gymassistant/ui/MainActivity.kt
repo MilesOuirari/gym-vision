@@ -33,6 +33,7 @@ import com.google.android.material.chip.Chip
 import com.google.android.material.chip.ChipDrawable
 import com.google.android.material.chip.ChipGroup
 import com.gymassistant.R
+import com.gymassistant.exercise.ExerciseAnalyzer
 import com.gymassistant.exercise.ExerciseType
 import com.gymassistant.exercise.RepResult
 import com.gymassistant.inference.ComputeUnit
@@ -45,6 +46,7 @@ import java.util.concurrent.Executors
 import java.util.concurrent.ScheduledExecutorService
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicReference
+import kotlin.math.roundToInt
 
 /** The workout screen: camera, skeleton, rep count, coaching, and the processor switch. */
 class MainActivity : AppCompatActivity(), PosePipeline.Listener {
@@ -67,6 +69,10 @@ class MainActivity : AppCompatActivity(), PosePipeline.Listener {
     private lateinit var coreStrip: CoreStripView
     private lateinit var voiceButton: MaterialButton
     private lateinit var permissionPanel: View
+    private lateinit var setCard: View
+    private lateinit var setScore: TextView
+    private lateinit var setSummary: TextView
+    private lateinit var repTiles: RepTilesView
 
     private val pendingFrame = AtomicReference<PosePipeline.Frame?>()
     private val drawPendingFrame = Runnable { pendingFrame.getAndSet(null)?.let(::showFrame) }
@@ -116,6 +122,10 @@ class MainActivity : AppCompatActivity(), PosePipeline.Listener {
         coreStrip = findViewById(R.id.coreStrip)
         voiceButton = findViewById(R.id.voiceButton)
         permissionPanel = findViewById(R.id.permissionPanel)
+        setCard = findViewById(R.id.setCard)
+        setScore = findViewById(R.id.setScore)
+        setSummary = findViewById(R.id.setSummary)
+        repTiles = findViewById(R.id.repTiles)
 
         cores = SocInfo.cores()
 
@@ -140,6 +150,7 @@ class MainActivity : AppCompatActivity(), PosePipeline.Listener {
         super.onStart()
         pipeline.listener = this
         showEngineState(pipeline.engineState)
+        showSet()
         if (hasCameraPermission() && permissionPanel.visibility == View.VISIBLE) startCamera()
         startCoreSampler()
     }
@@ -165,7 +176,7 @@ class MainActivity : AppCompatActivity(), PosePipeline.Listener {
         val rep = frame.feedback.completedRep
         if (rep != null || frame.phrase != null) {
             runOnUiThread {
-                rep?.let(::showVerdict)
+                rep?.let { showVerdict(frame.feedback.exercise, it) }
                 frame.phrase?.let(::speak)
             }
         }
@@ -206,11 +217,32 @@ class MainActivity : AppCompatActivity(), PosePipeline.Listener {
         statsText.text = String.format(Locale.US, "%.1f ms · %.0f fps", frame.inferenceMs, frame.framesPerSecond)
     }
 
-    private fun showVerdict(rep: RepResult) {
+    private fun showVerdict(exercise: ExerciseType, rep: RepResult) {
+        // A rep that was still on its way here when the exercise was switched belongs to no set.
+        if (exercise != pipeline.exercise) return
+        WorkoutLog.add(exercise, rep)
+        showSet()
         verdictGood = rep.correct
-        verdictText = if (rep.correct) "✓  Good rep" else "✗  ${rep.faults.first().message}"
+        verdictText = if (rep.correct) "✓  Good rep · ${rep.score}" else "✗  ${rep.faults.first().message} · ${rep.score}"
         verdictUntilMs = SystemClock.elapsedRealtime() + VERDICT_MS
         setMessage(verdictText, if (verdictGood) Tone.GOOD else Tone.FAULT)
+    }
+
+    /** The score of the set so far and a tile for each of its repetitions. */
+    private fun showSet() {
+        val reps = if (WorkoutLog.exercise == pipeline.exercise) WorkoutLog.reps else emptyList()
+        repTiles.setReps(reps)
+        if (reps.isEmpty()) {
+            setScore.text = "–"
+            setScore.setTextColor(color(R.color.text_primary))
+            setSummary.text = "every rep is scored out of 100"
+        } else {
+            val score = reps.map { it.score }.average().roundToInt()
+            setScore.text = score.toString()
+            setScore.setTextColor(ScoreColors.text(this, score))
+            val count = if (reps.size == 1) "1 rep" else "${reps.size} reps"
+            setSummary.text = "set score · $count · last rep ${reps.last().score}"
+        }
     }
 
     private fun showEngineState(state: PosePipeline.EngineState) {
@@ -236,6 +268,9 @@ class MainActivity : AppCompatActivity(), PosePipeline.Listener {
     private fun showExercise(type: ExerciseType) {
         exerciseLabel.text = type.title
         cameraHint.text = type.cameraHint
+        overlay.phaseNames = ExerciseAnalyzer.create(type).phaseNames
+        // A hold is timed, not scored rep by rep.
+        setCard.visibility = if (type.isHold) View.GONE else View.VISIBLE
     }
 
     private enum class Tone { NEUTRAL, GOOD, FAULT }
@@ -282,7 +317,9 @@ class MainActivity : AppCompatActivity(), PosePipeline.Listener {
             if (type != pipeline.exercise) {
                 pipeline.exercise = type
                 verdictUntilMs = 0
+                WorkoutLog.clear(type)
                 showExercise(type)
+                showSet()
             }
         }
     }
@@ -348,6 +385,11 @@ class MainActivity : AppCompatActivity(), PosePipeline.Listener {
         findViewById<View>(R.id.resetButton).setOnClickListener {
             pipeline.requestReset()
             verdictUntilMs = 0
+            WorkoutLog.clear(pipeline.exercise)
+            showSet()
+        }
+        findViewById<View>(R.id.reportButton).setOnClickListener {
+            startActivity(Intent(this, ReportActivity::class.java))
         }
         findViewById<View>(R.id.flipButton).setOnClickListener {
             viewModel.frontCamera = !viewModel.frontCamera

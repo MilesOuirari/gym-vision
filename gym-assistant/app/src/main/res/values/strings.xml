@@ -26,6 +26,19 @@
     <string name="camera_needed">The camera is needed to watch your exercise.\nNothing is recorded or sent anywhere.</string>
     <string name="allow_camera">Allow camera</string>
 
+    <string name="this_set">This set</string>
+    <string name="no_reps_yet">Rep scores appear here</string>
+    <string name="set_report">Set report</string>
+    <string name="last_rep">last rep</string>
+    <string name="report_title">%1$s · set report</string>
+    <string name="report_empty">Do a few reps of a counted exercise, then open the report again.</string>
+    <string name="report_each_rep">What each rep showed</string>
+    <string name="report_works">What works</string>
+    <string name="report_next">Next set: work on this</string>
+    <string name="report_notes">Notes</string>
+    <string name="report_scores">Rep scores</string>
+    <string name="report_method">Scores come from the joint positions the pose model sees in the camera picture. They show how consistent the movement is; they are not a medical or professional assessment.</string>
+
     <string name="test_intro">Runs the pose model on every CPU core by itself, on the cores together, on the Adreno GPU and on the Hexagon NPU. A processor passes only if it finds the joints of the test figure in the right places.</string>
     <string name="run_test">Run the test</string>
     <string name="stop_test">Stop</string>
