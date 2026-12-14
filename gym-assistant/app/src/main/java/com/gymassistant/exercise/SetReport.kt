@@ -1,0 +1,108 @@
+package com.gymassistant.exercise
+
+import kotlin.math.roundToInt
+
+/**
+ * What a set of repetitions showed, check by check: the numbers of every rep, what already
+ * works, and what to change next time.
+ */
+class SetReport(val exercise: ExerciseType, val reps: List<RepResult>) {
+
+    /** One check across all the repetitions of the set. */
+    class Row(
+        val check: CheckSpec,
+        /** The value in each repetition, in order; "–" where it could not be measured. */
+        val values: List<String>,
+        /** The worst grade any repetition got. */
+        val grade: Grade,
+        val conclusion: String,
+        val pointsLost: Float,
+    )
+
+    /** Mean of the repetition scores, or 0 for an empty set. */
+    val score: Int = if (reps.isEmpty()) 0 else reps.map { it.score }.average().roundToInt()
+
+    val rows: List<Row> = buildRows()
+
+    /** Checks that were on target in every repetition. */
+    val works: List<Row> = rows.filter { it.grade == Grade.ON_TARGET }
+
+    /** The most costly problems first, at most three, each with what to do about it. */
+    val nextSteps: List<String> = rows
+        .filter { it.grade != Grade.ON_TARGET }
+        .sortedByDescending { it.pointsLost }
+        .take(MAX_NEXT_STEPS)
+        .map { row ->
+            val measured = row.values.filter { it != NOT_MEASURED && it != "yes" && it != "no" }.distinct()
+            val now = when {
+                measured.isEmpty() -> ""
+                measured.size == 1 -> " Now ${measured.first()}."
+                else -> " Now ${measured.joinToString(", ")}."
+            }
+            "${row.check.advice}.$now"
+        }
+
+    /** Observations that are not faults, such as slowing down toward the end. */
+    val notes: List<String> = buildNotes()
+
+    val verdict: String = when {
+        reps.isEmpty() -> "No repetitions yet."
+        rows.none { it.grade != Grade.ON_TARGET } -> "Clean set: every check on target in every rep."
+        score >= 90 -> "Solid, repeatable technique with small things to tidy up."
+        score >= 75 -> "A good set with a few things to tighten up."
+        else -> "Several things to fix before adding weight or reps."
+    }
+
+    private fun buildRows(): List<Row> {
+        // Keep the checks in the order the exercise lists them, across all reps.
+        val order = LinkedHashMap<String, CheckSpec>()
+        for (rep in reps) for (result in rep.checks) order.putIfAbsent(result.check.id, result.check)
+
+        return order.values.map { check ->
+            val perRep = reps.map { rep -> rep.checks.firstOrNull { it.check.id == check.id } }
+            val measured = perRep.filterNotNull()
+            val grade = measured.maxOf { it.grade }
+            val affected = perRep.withIndex().filter { it.value?.grade == grade }.map { it.index + 1 }
+            val where = when {
+                affected.size == reps.size && reps.size > 1 -> "every rep"
+                affected.size == 1 -> "rep ${affected.first()}"
+                else -> "reps ${affected.joinToString(", ")}"
+            }
+            val conclusion = when (grade) {
+                Grade.ON_TARGET -> "on target, ${check.praise}"
+                Grade.BORDERLINE -> "borderline in $where"
+                Grade.FIX -> "fix in $where"
+            }
+            Row(
+                check = check,
+                values = perRep.map { it?.valueText ?: NOT_MEASURED },
+                grade = grade,
+                conclusion = conclusion,
+                pointsLost = measured.sumOf { it.pointsLost.toDouble() }.toFloat(),
+            )
+        }
+    }
+
+    private fun buildNotes(): List<String> = buildList {
+        val lifts = reps.map { it.liftingMs }.filter { it > 0 }
+        if (lifts.size >= 3 && lifts.size == reps.size) {
+            val first = lifts.first().toFloat()
+            val last = lifts.last().toFloat()
+            if (last >= first * FATIGUE_SLOWDOWN) {
+                val percent = ((last / first - 1f) * 100f).roundToInt()
+                add("The way up took $percent% longer by rep ${reps.size} than in rep 1: a sign of fatigue.")
+            }
+        }
+        val best = reps.maxByOrNull { it.score }
+        val worst = reps.minByOrNull { it.score }
+        if (best != null && worst != null && best.score - worst.score >= 10) {
+            add("Best rep: ${best.number} (${best.score}). Weakest: ${worst.number} (${worst.score}).")
+        }
+    }
+
+    companion object {
+        const val NOT_MEASURED = "–"
+        private const val MAX_NEXT_STEPS = 3
+        private const val FATIGUE_SLOWDOWN = 1.2f
+    }
+}

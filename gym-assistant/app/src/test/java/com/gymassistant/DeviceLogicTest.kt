@@ -10,6 +10,7 @@ import com.gymassistant.pose.MoveNetDecoder
 import com.gymassistant.soc.CpuCore
 import com.gymassistant.soc.CpuTopology
 import com.gymassistant.soc.Snapdragon
+import com.gymassistant.soc.ThreadUsage
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -146,5 +147,31 @@ class MoveNetGraphTest {
         assertEquals(1 + 12 + 42, float.size)
         assertTrue(float.all { it in 0..296 })
         assertTrue((1..217).none { it in float } && (230..254).none { it in float })
+    }
+}
+
+class ThreadUsageTest {
+    @Test
+    fun `reads user plus system time from a stat line`() {
+        val line = "4242 (pool-2-thread-1) R 1 1 0 0 -1 4194368 10 0 0 0 37 5 0 0 20 0 9 0 100 1000 200 " +
+            "18446744073709551615 1 1 0 0 0 0 0 0 0 0 0 0 17 6 0 0 0 0 0"
+        assertEquals(42L, ThreadUsage.parseTicks(line))
+    }
+
+    @Test
+    fun `a thread name with spaces and brackets does not shift the fields`() {
+        val line = "7 (a (weird) name) S 1 1 0 0 -1 0 0 0 0 0 8 3 0 0 20 0 9 0 1 1 1"
+        assertEquals(11L, ThreadUsage.parseTicks(line))
+        assertEquals(null, ThreadUsage.parseTicks("garbage"))
+    }
+
+    @Test
+    fun `counts the threads that shared the work`() {
+        val before = ThreadUsage.Snapshot(mapOf(1 to 100L, 2 to 50L, 3 to 50L, 4 to 7L))
+        val four = ThreadUsage.Snapshot(mapOf(1 to 160L, 2 to 105L, 3 to 104L, 4 to 60L, 5 to 1L))
+        assertEquals(4, ThreadUsage.busyThreads(before, four))
+        val one = ThreadUsage.Snapshot(mapOf(1 to 160L, 2 to 51L, 3 to 50L, 4 to 9L))
+        assertEquals(1, ThreadUsage.busyThreads(before, one))
+        assertEquals(0, ThreadUsage.busyThreads(before, before))
     }
 }

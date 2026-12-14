@@ -21,6 +21,9 @@ data class Fault(
     val joints: Set<Joint>,
 )
 
+/** Where in a repetition the movement is. */
+enum class Phase { START, OUTWARD, TURN, RETURN }
+
 enum class Stage {
     /** Nobody is detected. */
     NO_PERSON,
@@ -46,6 +49,12 @@ data class RepResult(
     /** Furthest point reached, where 1 is the full range of motion. */
     val peakProgress: Float,
     val durationMs: Long,
+    /** 0-100: 100 minus what each check cost. */
+    val score: Int = 100,
+    val checks: List<CheckResult> = emptyList(),
+    /** Time spent on the way down, and on the way up, in the sense of the load. */
+    val loweringMs: Long = 0,
+    val liftingMs: Long = 0,
 )
 
 /** What the assistant concluded from one camera frame. */
@@ -70,6 +79,10 @@ data class Feedback(
     val bestHoldMs: Long = 0,
     /** Set only on the frame in which a repetition finishes. */
     val completedRep: RepResult? = null,
+    /** The numbers this exercise is judged on, as they stand in this frame. */
+    val readings: List<Reading> = emptyList(),
+    /** Null when the exercise has no phases, or nobody is in position. */
+    val phase: Phase? = null,
 ) {
     val totalReps: Int get() = goodReps + badReps
 
@@ -84,6 +97,9 @@ interface ExerciseAnalyzer {
 
     /** Clears counts and any movement in progress. */
     fun reset()
+
+    /** What the four [Phase]s are called in this exercise; empty if it has none. */
+    val phaseNames: List<String> get() = emptyList()
 
     companion object {
         fun create(type: ExerciseType): ExerciseAnalyzer = when (type) {

@@ -18,6 +18,30 @@ class PushUpAnalyzer : RepExerciseAnalyzer(ExerciseType.PUSH_UP) {
         spoken = "Push all the way up",
         joints = setOf(Joint.LEFT_ELBOW, Joint.RIGHT_ELBOW),
     )
+    override val returnCheck = CheckSpec(
+        id = "pushup_lockout", label = "Lockout", unit = "", pick = Pick.FLAG,
+        target = 0f, limit = 0f, worst = 1f, weight = 15, faultIds = setOf("pushup_no_lockout"),
+        praise = "arms straighten at the top",
+        advice = "Push all the way up before the next rep",
+    )
+    override val tempoCheck = loweringTempo("pushup_lowering")
+    override val lowersOnTheWayOut = true
+    override val phaseNames = listOf("top", "down", "bottom", "up")
+
+    private val depthCheck = CheckSpec(
+        id = "pushup_depth", label = "Elbow at the bottom", unit = "°", pick = Pick.LOWEST,
+        target = BOTTOM_ELBOW_ANGLE, limit = BOTTOM_ELBOW_ANGLE, worst = 125f, weight = 40,
+        faultIds = setOf("pushup_shallow"),
+        praise = "chest comes all the way down",
+        advice = "Go lower, until your elbows bend to a right angle",
+    )
+    private val lineCheck = CheckSpec(
+        id = "pushup_line", label = "Body line", unit = "°", pick = Pick.LOWEST_HELD,
+        target = 170f, limit = SAG_BELOW, worst = 140f, weight = 35,
+        faultIds = setOf("hips_sag", "hips_high"),
+        praise = "shoulders, hips and feet stay in one line",
+        advice = "Brace your core so that shoulders, hips and feet stay in one straight line",
+    )
     override val readyMessage = "Ready — lower your chest"
     override val outwardMessage = "Down — elbows to 90°"
     override val returnMessage = "Good depth — push up"
@@ -45,7 +69,11 @@ class PushUpAnalyzer : RepExerciseAnalyzer(ExerciseType.PUSH_UP) {
             BodyLine.Break.PIKE -> listOf(BodyLine.pikeFault(side))
             null -> emptyList()
         }
-        return Measurement.Ready(progress, faults, elbowAngle, side.elbow)
+        val readings = listOf(
+            Reading(depthCheck, elbowAngle, side.elbow),
+            Reading(lineCheck, Geometry.angle(shoulder, hip, pose[foot]), side.hip),
+        )
+        return Measurement.Ready(progress, faults, elbowAngle, side.elbow, readings)
     }
 
     companion object {

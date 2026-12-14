@@ -33,6 +33,10 @@ class RepTracker(private val config: Config = Config()) {
         /** False when the next repetition began before the start position was reached. */
         val returnedToStart: Boolean,
         val faults: List<Fault>,
+        /** From leaving the start position to the furthest point. */
+        val outwardMs: Long = 0,
+        /** From leaving the furthest point to the end of the repetition. */
+        val returnMs: Long = 0,
     )
 
     var inRep = false
@@ -41,6 +45,13 @@ class RepTracker(private val config: Config = Config()) {
         private set
 
     private var startMs = 0L
+
+    // When the movement really began (the last moment at rest), when it was furthest out, and
+    // when it was last near that point: the outward and return phases lie between them.
+    private var lastRestMs = NEVER
+    private var moveStartMs = 0L
+    private var peakMs = 0L
+    private var lastNearPeakMs = 0L
     private var valley = 0f
     private var valleyMs = 0L
     private val faultSince = HashMap<String, Long>()
@@ -52,9 +63,13 @@ class RepTracker(private val config: Config = Config()) {
     /** Faults that have persisted long enough to count against the current repetition. */
     val confirmedFaults: List<Fault> get() = confirmed.values.toList()
 
+    /** True while the movement is at its furthest point so far, give or take a little. */
+    fun nearPeak(progress: Float): Boolean = inRep && progress >= peak - NEAR_PEAK
+
     fun reset() {
         inRep = false
         peak = 0f
+        lastRestMs = NEVER
         faultSince.clear()
         confirmed.clear()
     }
@@ -65,14 +80,17 @@ class RepTracker(private val config: Config = Config()) {
      */
     fun update(progress: Float, timeMs: Long, faults: List<Fault>): Outcome? {
         if (!inRep) {
+            if (progress <= config.restBelow) lastRestMs = timeMs
             if (progress < config.startAbove) return null
-            begin(progress, timeMs)
+            val sinceRest = timeMs - lastRestMs
+            begin(progress, timeMs, if (lastRestMs != NEVER && sinceRest in 0..MAX_LEAD_IN_MS) lastRestMs else timeMs)
         }
 
         trackFaults(faults, timeMs)
 
         if (progress > peak) {
             peak = progress
+            peakMs = timeMs
             valley = progress
             valleyMs = timeMs
         } else if (progress < valley) {
@@ -80,7 +98,10 @@ class RepTracker(private val config: Config = Config()) {
             valleyMs = timeMs
         }
 
+        if (progress >= peak - NEAR_PEAK) lastNearPeakMs = timeMs
+
         if (progress <= config.restBelow) {
+            lastRestMs = timeMs
             return finish(timeMs, returnedToStart = true)
         }
 
@@ -88,16 +109,19 @@ class RepTracker(private val config: Config = Config()) {
         if (cameBack && progress >= valley + config.reboundRise) {
             // Went out, came part of the way back, and is going out again.
             val outcome = finish(valleyMs, returnedToStart = false)
-            begin(progress, valleyMs)
+            begin(progress, valleyMs, valleyMs)
             trackFaults(faults, timeMs)
             return outcome
         }
         return null
     }
 
-    private fun begin(progress: Float, timeMs: Long) {
+    private fun begin(progress: Float, timeMs: Long, movingSinceMs: Long) {
         inRep = true
         startMs = timeMs
+        moveStartMs = movingSinceMs
+        peakMs = timeMs
+        lastNearPeakMs = timeMs
         peak = progress
         valley = progress
         valleyMs = timeMs
@@ -120,6 +144,8 @@ class RepTracker(private val config: Config = Config()) {
             reachedTarget = peak >= 1f,
             returnedToStart = returnedToStart,
             faults = confirmed.values.toList(),
+            outwardMs = (peakMs - moveStartMs).coerceAtLeast(0),
+            returnMs = (endMs - lastNearPeakMs).coerceAtLeast(0),
         )
         val counts = peak >= config.attemptAbove && outcome.durationMs >= config.minRepMs
         inRep = false
@@ -127,5 +153,15 @@ class RepTracker(private val config: Config = Config()) {
         faultSince.clear()
         confirmed.clear()
         return if (counts) outcome else null
+    }
+
+    private companion object {
+        const val NEVER = Long.MIN_VALUE
+
+        /** A movement that started longer ago than this is timed from where it was noticed. */
+        const val MAX_LEAD_IN_MS = 3000L
+
+        /** How close to the furthest point still counts as being there. */
+        const val NEAR_PEAK = 0.1f
     }
 }

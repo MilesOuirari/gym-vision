@@ -7,6 +7,7 @@ import com.gymassistant.pose.MoveNetDecoder
 import com.gymassistant.soc.CpuAffinity
 import com.gymassistant.soc.CpuCore
 import com.gymassistant.soc.CpuTopology
+import com.gymassistant.soc.ThreadUsage
 
 /**
  * The compute self-test: runs the pose model on every CPU core by itself, on several cores
@@ -160,25 +161,38 @@ class ComputeBenchmark(private val context: Context, private val size: ModelSize
         val output = FloatArray(MoveNetDecoder.OUTPUT_SIZE)
         preprocessor.fill(figure, engine.input)
 
-        // The first runs include one-off setup (kernel compilation, cache warm-up); leave them out.
-        val warmUpDeadline = SystemClock.elapsedRealtime() + WARM_UP_BUDGET_MS
+        // The first runs include one-off setup (kernel compilation, cache warm-up), and a core
+        // that was idle needs a moment to reach full clock speed; leave both out of the timing.
+        val warmUpStart = SystemClock.elapsedRealtime()
         var warmUps = 0
-        while (warmUps < WARM_UP_RUNS && (warmUps < 2 || SystemClock.elapsedRealtime() < warmUpDeadline)) {
+        while (warmUps < MAX_WARM_UPS) {
+            val elapsed = SystemClock.elapsedRealtime() - warmUpStart
+            if (warmUps >= MIN_WARM_UPS && elapsed >= WARM_UP_MS) break
             engine.run(output)
             warmUps++
         }
 
+        val watchThreads = case.section == Section.CPU_THREADS
+        val usageBefore = if (watchThreads) ThreadUsage.snapshot() else null
         val samples = LongArray(MAX_RUNS)
         var runs = 0
         var strayed = false
-        val deadline = SystemClock.elapsedRealtime() + RUN_BUDGET_MS
-        while (runs < MAX_RUNS && (runs < MIN_RUNS || SystemClock.elapsedRealtime() < deadline)) {
+        val start = SystemClock.elapsedRealtime()
+        while (runs < MAX_RUNS) {
+            val elapsed = SystemClock.elapsedRealtime() - start
+            if (runs >= MIN_RUNS && elapsed >= MEASURE_MS) break
             samples[runs++] = engine.run(output)
             if (case.pinnedCpu != null && CpuAffinity.currentCpu() != case.pinnedCpu) strayed = true
         }
+        val busyThreads = usageBefore?.let { ThreadUsage.busyThreads(it, ThreadUsage.snapshot()) } ?: 0
 
         val verdict = PoseCheck.verify(output, TestFigure.JOINTS)
-        val note = if (strayed) "thread left the core during the test" else null
+        val note = when {
+            strayed -> "thread left the core during the test"
+            busyThreads == 1 -> "the work ran on 1 thread"
+            busyThreads > 1 -> "the work ran on $busyThreads threads"
+            else -> null
+        }
         return Result.Measured(LatencyStats.of(samples.copyOf(runs)), verdict, note)
     }
 
@@ -190,10 +204,11 @@ class ComputeBenchmark(private val context: Context, private val size: ModelSize
                 "${verdict.misplacedJoints} of ${Joint.COUNT} misplaced, ${verdict.confidentJoints} seen"
         }
 
-        private const val WARM_UP_RUNS = 5
-        private const val WARM_UP_BUDGET_MS = 1500L
+        private const val MIN_WARM_UPS = 2
+        private const val MAX_WARM_UPS = 200
+        private const val WARM_UP_MS = 400L
         private const val MIN_RUNS = 5
-        private const val MAX_RUNS = 40
-        private const val RUN_BUDGET_MS = 2500L
+        private const val MAX_RUNS = 400
+        private const val MEASURE_MS = 700L
     }
 }

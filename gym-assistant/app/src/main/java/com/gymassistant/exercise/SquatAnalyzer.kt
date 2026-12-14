@@ -29,6 +29,37 @@ class SquatAnalyzer : RepExerciseAnalyzer(ExerciseType.SQUAT) {
         spoken = "Stand all the way up",
         joints = setOf(Joint.LEFT_HIP, Joint.RIGHT_HIP, Joint.LEFT_KNEE, Joint.RIGHT_KNEE),
     )
+    override val returnCheck = CheckSpec(
+        id = "squat_stand", label = "Standing up", unit = "", pick = Pick.FLAG,
+        target = 0f, limit = 0f, worst = 1f, weight = 15, faultIds = setOf("squat_no_lockout"),
+        praise = "stands fully up between reps",
+        advice = "Stand all the way up before the next rep",
+    )
+    override val tempoCheck = loweringTempo("squat_lowering")
+    override val lowersOnTheWayOut = true
+    override val phaseNames = listOf("stand", "down", "bottom", "up")
+
+    private val depthCheck = CheckSpec(
+        id = "squat_depth", label = "Depth", unit = "°", pick = Pick.HIGHEST,
+        target = PARALLEL_THIGH_ANGLE, limit = PARALLEL_THIGH_ANGLE, worst = 46f, weight = 35,
+        faultIds = setOf("squat_shallow"),
+        praise = "thighs reach parallel",
+        advice = "Sit deeper, until your thighs are parallel to the floor",
+    )
+    private val kneeCheck = CheckSpec(
+        id = "squat_knees", label = "Knee width", unit = "%", pick = Pick.LOWEST_HELD,
+        target = 90f, limit = KNEE_CAVE_RATIO * 100f, worst = 50f, weight = 25,
+        faultIds = setOf("squat_knees_in"),
+        praise = "knees stay over the feet",
+        advice = "Push your knees out, in line with your toes",
+    )
+    private val torsoCheck = CheckSpec(
+        id = "squat_torso", label = "Torso lean", unit = "°", pick = Pick.HIGHEST_HELD,
+        target = 45f, limit = MAX_TORSO_TILT, worst = 75f, weight = 25,
+        faultIds = setOf("squat_chest_down"),
+        praise = "chest stays up",
+        advice = "Keep your chest up and your back from tipping forward",
+    )
     override val readyMessage = "Ready — squat down"
     override val outwardMessage = "Down — hips back, thighs to parallel"
     override val returnMessage = "Good depth — drive up"
@@ -76,11 +107,22 @@ class SquatAnalyzer : RepExerciseAnalyzer(ExerciseType.SQUAT) {
         val progress = progressBetween(thighAngle, STANDING_THIGH_ANGLE, PARALLEL_THIGH_ANGLE)
 
         val frontal = Body.isFrontal(pose)
+        val readings = ArrayList<Reading>()
+        readings += Reading(depthCheck, thighAngle, legs.maxBy { pose[it.knee].score }.hip)
         val faults = buildList {
-            if (frontal && legs.size == 2 && kneesCaveIn(pose)) add(kneesIn)
+            if (frontal && legs.size == 2) {
+                val kneeWidth = kneeWidthRatio(pose)
+                if (kneeWidth != null) {
+                    readings += Reading(kneeCheck, kneeWidth * 100f, Joint.LEFT_KNEE)
+                    if (kneeWidth < KNEE_CAVE_RATIO) add(kneesIn)
+                }
+            }
             if (!frontal) {
                 val tilt = Body.torsoTilt(pose, legs.first())
-                if (tilt != null && tilt > MAX_TORSO_TILT) add(chestDown)
+                if (tilt != null) {
+                    readings += Reading(torsoCheck, tilt, legs.first().shoulder)
+                    if (tilt > MAX_TORSO_TILT) add(chestDown)
+                }
             }
         }
 
@@ -89,7 +131,7 @@ class SquatAnalyzer : RepExerciseAnalyzer(ExerciseType.SQUAT) {
         val kneeAngle = if (frontal) null else {
             Geometry.angle(pose[angleSide.hip], pose[angleSide.knee], pose[angleSide.ankle])
         }
-        return Measurement.Ready(progress, faults, kneeAngle, if (kneeAngle != null) angleSide.knee else null)
+        return Measurement.Ready(progress, faults, kneeAngle, if (kneeAngle != null) angleSide.knee else null, readings)
     }
 
     /**
@@ -106,7 +148,8 @@ class SquatAnalyzer : RepExerciseAnalyzer(ExerciseType.SQUAT) {
         }.coerceIn(MIN_STANDING_RATIO, MAX_STANDING_RATIO)
     }
 
-    private fun kneesCaveIn(pose: Pose): Boolean {
+    /** The gap between the knees as a fraction of the gap between the ankles, or null if it cannot be judged. */
+    private fun kneeWidthRatio(pose: Pose): Float? {
         val kneeGap = abs(pose[Joint.LEFT_KNEE].x - pose[Joint.RIGHT_KNEE].x)
         val ankleGap = abs(pose[Joint.LEFT_ANKLE].x - pose[Joint.RIGHT_ANKLE].x)
         val shank = max(
@@ -114,8 +157,8 @@ class SquatAnalyzer : RepExerciseAnalyzer(ExerciseType.SQUAT) {
             Geometry.distance(pose[Joint.RIGHT_KNEE], pose[Joint.RIGHT_ANKLE]),
         )
         // With the feet almost together the gaps are too small to compare.
-        if (ankleGap < 0.25f * shank) return false
-        return kneeGap < KNEE_CAVE_RATIO * ankleGap
+        if (ankleGap < 0.25f * shank) return null
+        return kneeGap / ankleGap
     }
 
     companion object {

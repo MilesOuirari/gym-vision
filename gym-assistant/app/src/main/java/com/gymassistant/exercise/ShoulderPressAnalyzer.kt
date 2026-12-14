@@ -24,6 +24,37 @@ class ShoulderPressAnalyzer : RepExerciseAnalyzer(ExerciseType.SHOULDER_PRESS) {
         spoken = "Lower to your shoulders",
         joints = setOf(Joint.LEFT_ELBOW, Joint.RIGHT_ELBOW, Joint.LEFT_WRIST, Joint.RIGHT_WRIST),
     )
+    override val returnCheck = CheckSpec(
+        id = "press_return", label = "Back to the shoulders", unit = "", pick = Pick.FLAG,
+        target = 0f, limit = 0f, worst = 1f, weight = 15, faultIds = setOf("press_no_return"),
+        praise = "hands come back down to the shoulders",
+        advice = "Lower your hands to shoulder height before the next rep",
+    )
+    override val tempoCheck = loweringTempo("press_lowering")
+    override val lowersOnTheWayOut = false
+    override val phaseNames = listOf("rack", "press", "lockout", "lower")
+
+    private val lockoutCheck = CheckSpec(
+        id = "press_lockout", label = "Arm reach overhead", unit = "%", pick = Pick.HIGHEST,
+        target = LOCKOUT_ELEVATION * 100f, limit = LOCKOUT_ELEVATION * 100f, worst = 70f, weight = 30,
+        faultIds = setOf("press_no_lockout"),
+        praise = "arms lock out overhead",
+        advice = "Press all the way up until your arms are straight",
+    )
+    private val evenCheck = CheckSpec(
+        id = "press_even", label = "Arm difference", unit = "%", pick = Pick.HIGHEST_HELD,
+        target = 10f, limit = MAX_ARM_DIFFERENCE * 100f, worst = 40f, weight = 25,
+        faultIds = setOf("press_uneven"),
+        praise = "both arms move together",
+        advice = "Press both arms at the same speed and to the same height",
+    )
+    private val leanCheck = CheckSpec(
+        id = "press_lean", label = "Lean back", unit = "°", pick = Pick.HIGHEST_HELD,
+        target = 6f, limit = MAX_LEAN, worst = 25f, weight = 20,
+        faultIds = setOf("press_lean"),
+        praise = "torso stays upright",
+        advice = "Brace your core and keep from leaning back as you press",
+    )
     override val readyMessage = "Ready — press overhead"
     override val outwardMessage = "Up — press to lockout"
     override val returnMessage = "Locked out — lower with control"
@@ -61,13 +92,22 @@ class ShoulderPressAnalyzer : RepExerciseAnalyzer(ExerciseType.SHOULDER_PRESS) {
             restTilt = restTilt?.let { it + (tilt - it) * 0.1f } ?: tilt
         }
 
-        val faults = buildList {
-            if (elevations.size == 2 && abs(elevations[0] - elevations[1]) > MAX_ARM_DIFFERENCE) add(uneven)
-            val rest = restTilt
-            if (tilt != null && rest != null && tilt - rest > MAX_LEAN) add(leaning)
-        }
         val angleSide = arms.maxBy { pose[it.elbow].score }
-        return Measurement.Ready(progress, faults, Body.elbowAngle(pose, angleSide), angleSide.elbow)
+        val readings = ArrayList<Reading>()
+        readings += Reading(lockoutCheck, elevation * 100f, angleSide.wrist)
+        val faults = buildList {
+            if (elevations.size == 2) {
+                val difference = abs(elevations[0] - elevations[1])
+                readings += Reading(evenCheck, difference * 100f, arms.first { it != angleSide }.wrist)
+                if (difference > MAX_ARM_DIFFERENCE) add(uneven)
+            }
+            val rest = restTilt
+            if (tilt != null && rest != null) {
+                readings += Reading(leanCheck, (tilt - rest).coerceAtLeast(0f), angleSide.shoulder)
+                if (tilt - rest > MAX_LEAN) add(leaning)
+            }
+        }
+        return Measurement.Ready(progress, faults, Body.elbowAngle(pose, angleSide), angleSide.elbow, readings)
     }
 
     private fun wristElevation(pose: Pose, side: Side): Float {

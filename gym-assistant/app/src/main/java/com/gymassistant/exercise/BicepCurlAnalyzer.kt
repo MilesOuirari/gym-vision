@@ -20,6 +20,37 @@ class BicepCurlAnalyzer : RepExerciseAnalyzer(ExerciseType.BICEP_CURL) {
         spoken = "Straighten your arms at the bottom",
         joints = setOf(Joint.LEFT_ELBOW, Joint.RIGHT_ELBOW),
     )
+    override val returnCheck = CheckSpec(
+        id = "curl_extension", label = "Full extension", unit = "", pick = Pick.FLAG,
+        target = 0f, limit = 0f, worst = 1f, weight = 15, faultIds = setOf("curl_no_extension"),
+        praise = "arm straightens at the bottom",
+        advice = "Lower all the way until your arm is straight",
+    )
+    override val tempoCheck = loweringTempo("curl_lowering")
+    override val lowersOnTheWayOut = false
+    override val phaseNames = listOf("down", "curl", "top", "lower")
+
+    private val heightCheck = CheckSpec(
+        id = "curl_height", label = "Elbow at the top", unit = "°", pick = Pick.LOWEST,
+        target = CURLED_ELBOW_ANGLE, limit = CURLED_ELBOW_ANGLE, worst = 100f, weight = 30,
+        faultIds = setOf("curl_partial"),
+        praise = "curls all the way up",
+        advice = "Curl higher, until your forearm comes right up",
+    )
+    private val elbowCheck = CheckSpec(
+        id = "curl_elbow", label = "Upper arm swing", unit = "°", pick = Pick.HIGHEST_HELD,
+        target = 20f, limit = MAX_UPPER_ARM_SWING, worst = 55f, weight = 25,
+        faultIds = setOf("curl_elbow_drift"),
+        praise = "elbows stay at your sides",
+        advice = "Pin your elbows to your sides and move only the forearm",
+    )
+    private val swingCheck = CheckSpec(
+        id = "curl_swing", label = "Body swing", unit = "°", pick = Pick.HIGHEST_HELD,
+        target = 6f, limit = MAX_BODY_SWING, worst = 25f, weight = 20,
+        faultIds = setOf("curl_body_swing"),
+        praise = "body stays still",
+        advice = "Stand still and lift with the arm, not with a swing of the body",
+    )
     override val readyMessage = "Ready — curl up"
     override val outwardMessage = "Up — squeeze to your shoulders"
     override val returnMessage = "Good squeeze — lower slowly"
@@ -45,15 +76,21 @@ class BicepCurlAnalyzer : RepExerciseAnalyzer(ExerciseType.BICEP_CURL) {
             restTilt = restTilt?.let { it + (tilt - it) * 0.1f } ?: tilt
         }
 
+        val readings = ArrayList<Reading>()
+        readings += Reading(heightCheck, elbowAngle, side.elbow)
         val faults = buildList {
             if (pose.isVisible(side.hip)) {
                 val upperArmSwing = Geometry.angle(pose[side.elbow], pose[side.shoulder], pose[side.hip])
+                readings += Reading(elbowCheck, upperArmSwing, side.shoulder)
                 if (upperArmSwing > MAX_UPPER_ARM_SWING) add(elbowDrift(side))
             }
             val rest = restTilt
-            if (tilt != null && rest != null && abs(tilt - rest) > MAX_BODY_SWING) add(bodySwing)
+            if (tilt != null && rest != null) {
+                readings += Reading(swingCheck, abs(tilt - rest), side.hip)
+                if (abs(tilt - rest) > MAX_BODY_SWING) add(bodySwing)
+            }
         }
-        return Measurement.Ready(progress, faults, elbowAngle, side.elbow)
+        return Measurement.Ready(progress, faults, elbowAngle, side.elbow, readings)
     }
 
     private fun elbowDrift(side: Side) = Fault(

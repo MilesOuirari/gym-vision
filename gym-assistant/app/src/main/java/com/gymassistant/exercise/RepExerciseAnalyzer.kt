@@ -15,6 +15,8 @@ sealed interface Measurement {
         val faults: List<Fault> = emptyList(),
         val angle: Float? = null,
         val angleJoint: Joint? = null,
+        /** The numbers the repetition will be scored on. */
+        val readings: List<Reading> = emptyList(),
     ) : Measurement
 }
 
@@ -38,12 +40,25 @@ abstract class RepExerciseAnalyzer(final override val type: ExerciseType) : Exer
     /** Shown once full range is reached. */
     protected abstract val returnMessage: String
 
+    /** The check that goes with [returnFault]; it has no number of its own. */
+    protected abstract val returnCheck: CheckSpec
+
+    /** Judges how long the lowering half of the repetition took. */
+    protected abstract val tempoCheck: CheckSpec
+
+    /**
+     * True when the weight goes down on the way out (squat, push-up) and false when it goes
+     * down on the way back (curl, press).
+     */
+    protected abstract val lowersOnTheWayOut: Boolean
+
     protected abstract fun measure(pose: Pose): Measurement
 
     /** Clears whatever a subclass remembers between frames. */
     protected open fun resetMeasurement() {}
 
     protected val tracker = RepTracker()
+    private val scorer = RepScorer()
 
     private var goodReps = 0
     private var badReps = 0
@@ -51,6 +66,7 @@ abstract class RepExerciseAnalyzer(final override val type: ExerciseType) : Exer
 
     override fun reset() {
         tracker.reset()
+        scorer.clear()
         goodReps = 0
         badReps = 0
         notReadySinceMs = -1L
@@ -75,6 +91,7 @@ abstract class RepExerciseAnalyzer(final override val type: ExerciseType) : Exer
         notReadySinceMs = -1L
         // Faults only mean something during the movement, not while standing around between reps.
         val faults = if (measurement.progress >= FAULT_CHECK_ABOVE) measurement.faults else emptyList()
+        val wasInRep = tracker.inRep
         val outcome = tracker.update(measurement.progress, timeMs, faults)
 
         var completed: RepResult? = null
@@ -85,14 +102,27 @@ abstract class RepExerciseAnalyzer(final override val type: ExerciseType) : Exer
                 if (!outcome.returnedToStart) add(returnFault)
             }
             if (repFaults.isEmpty()) goodReps++ else badReps++
+            val loweringMs = if (lowersOnTheWayOut) outcome.outwardMs else outcome.returnMs
+            val liftingMs = if (lowersOnTheWayOut) outcome.returnMs else outcome.outwardMs
+            val checks = scorer.judge(
+                extra = listOf(returnCheck to null, tempoCheck to loweringMs / 1000f),
+                faultIds = repFaults.mapTo(HashSet()) { it.id },
+            )
             completed = RepResult(
                 number = goodReps + badReps,
                 correct = repFaults.isEmpty(),
                 faults = repFaults,
                 peakProgress = outcome.peakProgress,
                 durationMs = outcome.durationMs,
+                score = RepScorer.score(checks),
+                checks = checks,
+                loweringMs = loweringMs,
+                liftingMs = liftingMs,
             )
         }
+        // A finished repetition, or one dropped as fidgeting, takes its readings with it.
+        if (outcome != null || (wasInRep && !tracker.inRep)) scorer.clear()
+        if (tracker.inRep) scorer.collect(measurement.readings, sustained = measurement.progress >= FAULT_CHECK_ABOVE)
 
         val stage = if (tracker.inRep) Stage.MOVING else Stage.READY
         val message = when {
@@ -113,13 +143,23 @@ abstract class RepExerciseAnalyzer(final override val type: ExerciseType) : Exer
             goodReps = goodReps,
             badReps = badReps,
             completedRep = completed,
+            readings = measurement.readings,
+            phase = when {
+                !tracker.inRep -> Phase.START
+                !tracker.nearPeak(measurement.progress) -> Phase.RETURN
+                tracker.reachedTarget -> Phase.TURN
+                else -> Phase.OUTWARD
+            },
         )
     }
 
     /** A repetition is dropped, uncounted, if the person stays out of view or out of position. */
     private fun abandonRepIfLost(timeMs: Long) {
         if (notReadySinceMs < 0) notReadySinceMs = timeMs
-        if (tracker.inRep && timeMs - notReadySinceMs > LOST_TIMEOUT_MS) tracker.reset()
+        if (tracker.inRep && timeMs - notReadySinceMs > LOST_TIMEOUT_MS) {
+            tracker.reset()
+            scorer.clear()
+        }
     }
 
     private fun idle(stage: Stage, message: String) = Feedback(
@@ -135,6 +175,22 @@ abstract class RepExerciseAnalyzer(final override val type: ExerciseType) : Exer
         const val MIN_VISIBLE_JOINTS = 5
         private const val FAULT_CHECK_ABOVE = 0.30f
         private const val LOST_TIMEOUT_MS = 1500L
+
+        /** The lowering half of a repetition should take about a second or more. */
+        fun loweringTempo(id: String) = CheckSpec(
+            id = id,
+            label = "Lowering time",
+            unit = "s",
+            pick = Pick.TIMING,
+            target = 1.0f,
+            limit = 0.6f,
+            worst = 0.3f,
+            weight = 10,
+            advisory = true,
+            praise = "controlled on the way down",
+            advice = "Lower more slowly: take a full second or more on the way down",
+            decimals = 1,
+        )
 
         /** Maps [value] linearly so that [start] gives 0 and [target] gives 1. */
         fun progressBetween(value: Float, start: Float, target: Float): Float =

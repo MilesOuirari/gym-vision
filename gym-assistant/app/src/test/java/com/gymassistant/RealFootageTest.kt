@@ -1,5 +1,6 @@
 package com.gymassistant
 
+import com.gymassistant.exercise.Grade
 import com.gymassistant.exercise.RepResult
 import com.gymassistant.exercise.SquatAnalyzer
 import com.gymassistant.pose.Keypoint
@@ -45,6 +46,8 @@ class RealFootageTest {
         assertTrue("both reps judged correct in $resource: ${replay.reps}", replay.reps.all { it.correct })
         assertTrue("no fault flagged in $resource: ${replay.faultsSeen}", replay.faultsSeen.isEmpty())
         assertEquals("frames in which the legs were lost in $resource", 0, replay.framesNotReady)
+        assertTrue("both reps score 90 or more in $resource: ${replay.reps.map { it.score }}", replay.reps.all { it.score >= 90 })
+        assertTrue("no check reads \"fix\" in $resource", replay.reps.all { rep -> rep.checks.none { it.grade == Grade.FIX } })
     }
 
     @Test fun `two real squats are counted as two good reps with the accurate float model`() =
