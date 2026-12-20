@@ -1,0 +1,89 @@
+/**
+ * Typed access to the Android app (window.GymNative, see contracts/bridge.ts). In a normal
+ * browser the object is missing and realistic sample data stands in, so every screen works.
+ *
+ * Sets arriving from the camera coach (window.onNativeSet) are kept in a small history on the
+ * phone (app/history.ts).
+ */
+import type { DeviceInfo, GymNative, SetRecord } from '../contracts/bridge'
+import type { Lang } from '../contracts/catalogue'
+import { SAMPLE_COACHED, SAMPLE_DEVICE, sampleSet } from './sample'
+
+const native = (): GymNative | undefined => (typeof window !== 'undefined' ? window.GymNative : undefined)
+
+export const isNative = (): boolean => !!native()
+
+function parse<T>(json: string | undefined | null, fallback: T): T {
+  if (!json) return fallback
+  try { return JSON.parse(json) as T } catch { return fallback }
+}
+
+/** Light shape check, so a malformed set from the host cannot crash a screen. */
+export function isSetRecord(v: unknown): v is SetRecord {
+  const o = v as SetRecord
+  return !!o && typeof o === 'object' && typeof o.exercise === 'string' && typeof o.score === 'number'
+    && Array.isArray(o.reps) && Array.isArray(o.checks)
+}
+
+let previewLang: () => Lang = () => 'en'
+/** Where the browser preview finds the language for its sample sentences (the real coach speaks the phone's language). */
+export const setPreviewLanguage = (get: () => Lang): void => { previewLang = get }
+
+type SetListener = (record: SetRecord) => void
+const setListeners = new Set<SetListener>()
+
+export const bridge = {
+  deviceInfo(): DeviceInfo {
+    const n = native()
+    return n ? parse<DeviceInfo>(n.deviceInfo(), SAMPLE_DEVICE) : SAMPLE_DEVICE
+  },
+
+  coachedExercises(): string[] {
+    const n = native()
+    const list = n ? parse<unknown>(n.coachedExercises(), null) : null
+    return Array.isArray(list) ? list.filter((x): x is string => typeof x === 'string') : [...SAMPLE_COACHED]
+  },
+
+  /** The most recent set the coach recorded; in the browser, a sample set. */
+  lastSet(): SetRecord | null {
+    const n = native()
+    if (!n) return sampleSet(previewLang())
+    const v = parse<unknown>(n.lastSet(), null)
+    return isSetRecord(v) ? v : null
+  },
+
+  /**
+   * Opens the camera coach. In the browser there is no camera: a sample set "arrives" a moment
+   * later through the same path a real one takes, so the report flow can be tried.
+   */
+  startCoaching(exercise: string): void {
+    const n = native()
+    if (n) { n.startCoaching(exercise); return }
+    window.setTimeout(() => window.onNativeSet?.(JSON.stringify(sampleSet(previewLang(), Date.now()))), 700)
+  },
+
+  /** Returns false when there is no phone to run it on. */
+  openProcessorTest(): boolean {
+    const n = native()
+    if (!n) return false
+    n.openProcessorTest()
+    return true
+  },
+
+  speak(text: string): void { native()?.speak(text) },
+  haptic(kind: 'tick' | 'success' | 'warning'): void { native()?.haptic(kind) },
+
+  onSet(listener: SetListener): () => void {
+    setListeners.add(listener)
+    return () => setListeners.delete(listener)
+  },
+}
+
+/** Installs window.onNativeSet once; every set is handed to the listeners. */
+export function installNativeSetHandler(): void {
+  window.onNativeSet = (json: string) => {
+    const v = parse<unknown>(json, null)
+    if (!isSetRecord(v)) return
+    setListeners.forEach((l) => l(v))
+  }
+}
