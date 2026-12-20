@@ -129,6 +129,19 @@ class MainActivity : AppCompatActivity(), PosePipeline.Listener {
 
         cores = SocInfo.cores()
 
+        // The web interface opens this screen for one exercise.
+        if (savedInstanceState == null) {
+            intent.getStringExtra(EXTRA_EXERCISE)?.let { name ->
+                val type = NativeBridge.exerciseNamed(name)
+                if (type == null) {
+                    Log.w(TAG, "Unknown exercise \"$name\"; keeping ${pipeline.exercise.name}")
+                } else if (type != pipeline.exercise) {
+                    pipeline.exercise = type
+                    WorkoutLog.clear(type)
+                }
+            }
+        }
+
         setUpExerciseChips()
         setUpComputeControls()
         setUpButtons()
@@ -172,11 +185,14 @@ class MainActivity : AppCompatActivity(), PosePipeline.Listener {
     // --- Pipeline callbacks (pipeline thread) -------------------------------------------------
 
     override fun onFrame(frame: PosePipeline.Frame) {
+        // The movement of the rep in progress is kept here, on the pipeline's thread, and handed
+        // over with the rep when it completes.
+        val motion = viewModel.recorder.record(frame.pose, frame.feedback)
         // A finished rep or a spoken phrase must never be skipped, so each is delivered by itself.
         val rep = frame.feedback.completedRep
         if (rep != null || frame.phrase != null) {
             runOnUiThread {
-                rep?.let { showVerdict(frame.feedback.exercise, it) }
+                rep?.let { showVerdict(frame.feedback.exercise, it, motion ?: RepMotion.EMPTY) }
                 frame.phrase?.let(::speak)
             }
         }
@@ -217,10 +233,10 @@ class MainActivity : AppCompatActivity(), PosePipeline.Listener {
         statsText.text = String.format(Locale.US, "%.1f ms · %.0f fps", frame.inferenceMs, frame.framesPerSecond)
     }
 
-    private fun showVerdict(exercise: ExerciseType, rep: RepResult) {
+    private fun showVerdict(exercise: ExerciseType, rep: RepResult, motion: RepMotion) {
         // A rep that was still on its way here when the exercise was switched belongs to no set.
         if (exercise != pipeline.exercise) return
-        WorkoutLog.add(exercise, rep)
+        WorkoutLog.add(exercise, rep, motion)
         showSet()
         verdictGood = rep.correct
         verdictText = if (rep.correct) "✓  Good rep · ${rep.score}" else "✗  ${rep.faults.first().message} · ${rep.score}"
@@ -388,6 +404,8 @@ class MainActivity : AppCompatActivity(), PosePipeline.Listener {
             WorkoutLog.clear(pipeline.exercise)
             showSet()
         }
+        // Back to the web interface, which picks up the set (see WebActivity).
+        findViewById<View>(R.id.finishButton).setOnClickListener { finish() }
         findViewById<View>(R.id.reportButton).setOnClickListener {
             startActivity(Intent(this, ReportActivity::class.java))
         }
@@ -481,10 +499,13 @@ class MainActivity : AppCompatActivity(), PosePipeline.Listener {
 
     private fun color(id: Int) = ContextCompat.getColor(this, id)
 
-    private companion object {
-        const val TAG = "MainActivity"
-        const val VERDICT_MS = 1800L
-        const val CORE_SAMPLE_MS = 500L
-        val ANALYSIS_SIZE = Size(640, 480)
+    companion object {
+        /** The [ExerciseType] name to start with, e.g. "SQUAT". */
+        const val EXTRA_EXERCISE = "com.gymassistant.EXERCISE"
+
+        private const val TAG = "MainActivity"
+        private const val VERDICT_MS = 1800L
+        private const val CORE_SAMPLE_MS = 500L
+        private val ANALYSIS_SIZE = Size(640, 480)
     }
 }

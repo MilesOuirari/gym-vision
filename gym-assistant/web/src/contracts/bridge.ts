@@ -70,7 +70,8 @@ export interface RepRecord {
   faults: Array<{ id: string; message: string; joints: JointName[] }>
   /**
    * The movement as the camera saw it: frames of the 17 joints in the order of JOINTS, each
-   * [x, y, confidence] with x and y as fractions of the picture (y down). Up to ~60 frames.
+   * [x, y, confidence] with x and y as fractions of the upright camera picture (y down, never
+   * mirrored). `tMs` counts from the repetition's first frame. Up to 60 frames.
    */
   frames: Array<{ tMs: number; points: number[][] }>
 }
@@ -80,5 +81,7 @@ declare global {
     GymNative?: GymNative
     /** Called by the Android app when it returns from the camera coach with a new set. */
     onNativeSet?: (json: string) => void
+    /** Called for the phone's back button; return true if the interface handled it. */
+    onNativeBack?: () => boolean
   }
 }

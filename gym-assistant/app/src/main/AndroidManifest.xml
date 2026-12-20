@@ -16,14 +16,25 @@
              load it on Snapdragon devices; "required=false" keeps the app installable elsewhere. -->
         <uses-native-library android:name="libcdsprpc.so" android:required="false" />
 
+        <!-- The web interface (built from web/ into assets/web) is the front door. Rotation and
+             resizing are handled by the WebView itself, so the page is never reloaded for them. -->
         <activity
-            android:name=".ui.MainActivity"
-            android:exported="true">
+            android:name=".ui.WebActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|density|uiMode"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/Theme.GymAssistant.Web"
+            android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- The camera coach, opened from the web interface. -->
+        <activity
+            android:name=".ui.MainActivity"
+            android:exported="false" />
 
         <activity
             android:name=".ui.BenchmarkActivity"

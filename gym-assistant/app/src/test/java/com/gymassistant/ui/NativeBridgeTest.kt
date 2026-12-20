@@ -1,0 +1,88 @@
+package com.gymassistant.ui
+
+import com.gymassistant.exercise.ExerciseType
+import org.json.JSONArray
+import org.json.JSONObject
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35])
+class NativeBridgeTest {
+
+    private class FakeHost : NativeBridge.Host {
+        val opened = ArrayList<ExerciseType>()
+        val spoken = ArrayList<String>()
+        val haptics = ArrayList<NativeBridge.Haptic>()
+        var processorTests = 0
+        override fun onMain(block: Runnable) = block.run()
+        override fun deviceModel() = "Test Phone"
+        override fun chipset() = "Snapdragon \"8\""
+        override fun appVersion() = "1.2"
+        override fun openCoach(exercise: ExerciseType) { opened += exercise }
+        override fun openProcessorTest() { processorTests++ }
+        override fun speak(text: String) { spoken += text }
+        override fun haptic(kind: NativeBridge.Haptic) { haptics += kind }
+    }
+
+    @Test
+    fun `exercise names are looked up by the camera coach's names`() {
+        assertEquals(ExerciseType.SQUAT, NativeBridge.exerciseNamed("SQUAT"))
+        assertEquals(ExerciseType.PUSH_UP, NativeBridge.exerciseNamed("PUSH_UP"))
+        assertEquals(ExerciseType.JUMPING_JACK, NativeBridge.exerciseNamed(" jumping_jack "))
+        for (type in ExerciseType.entries) assertEquals(type, NativeBridge.exerciseNamed(type.name))
+        assertNull(NativeBridge.exerciseNamed("Push-up"))
+        assertNull(NativeBridge.exerciseNamed("BENCH_PRESS"))
+        assertNull(NativeBridge.exerciseNamed(""))
+        assertNull(NativeBridge.exerciseNamed(null))
+    }
+
+    @Test
+    fun `startCoaching opens the coach for known exercises and ignores the rest`() {
+        val host = FakeHost()
+        val bridge = NativeBridge(host)
+        bridge.startCoaching("LUNGE")
+        bridge.startCoaching("YOGA")
+        bridge.startCoaching(null)
+        assertEquals(listOf(ExerciseType.LUNGE), host.opened)
+        bridge.openProcessorTest()
+        assertEquals(1, host.processorTests)
+    }
+
+    @Test
+    fun `the other calls answer in the contract's shapes`() {
+        val host = FakeHost()
+        val bridge = NativeBridge(host)
+        val info = JSONObject(bridge.deviceInfo())
+        assertEquals("Test Phone", info.getString("model"))
+        assertEquals("Snapdragon \"8\"", info.getString("chipset"))
+        assertEquals("1.2", info.getString("appVersion"))
+
+        val names = JSONArray(bridge.coachedExercises())
+        assertEquals(ExerciseType.entries.map { it.name }, (0 until names.length()).map(names::getString))
+
+        bridge.speak("  Nice set  ")
+        bridge.speak("   ")
+        assertEquals(listOf("Nice set"), host.spoken)
+
+        bridge.haptic("tick")
+        bridge.haptic("SUCCESS")
+        bridge.haptic("warning")
+        bridge.haptic("boom")
+        assertEquals(listOf(NativeBridge.Haptic.TICK, NativeBridge.Haptic.SUCCESS, NativeBridge.Haptic.WARNING), host.haptics)
+
+        WorkoutLog.clear(ExerciseType.SQUAT)
+        assertEquals("", bridge.lastSet())
+        WorkoutLog.add(ExerciseType.SQUAT, com.gymassistant.exercise.RepResult(1, true, emptyList(), 1f, 2000, score = 97))
+        val set = JSONObject(bridge.lastSet())
+        assertEquals("SQUAT", set.getString("exercise"))
+        assertEquals(97, set.getInt("score"))
+        assertTrue(set.getJSONArray("reps").length() == 1)
+        WorkoutLog.clear(ExerciseType.SQUAT)
+    }
+}

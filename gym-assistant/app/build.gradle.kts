@@ -4,6 +4,7 @@ plugins {
 }
 
 apply(from = "models.gradle.kts")
+apply(from = "web.gradle.kts")
 
 android {
     namespace = "com.gymassistant"
@@ -95,6 +96,9 @@ dependencies {
     implementation("androidx.camera:camera-camera2:$cameraX")
     implementation("androidx.camera:camera-lifecycle:$cameraX")
     implementation("androidx.camera:camera-view:$cameraX")
+
+    // Serves the bundled web interface from the APK's assets over a secure origin.
+    implementation("androidx.webkit:webkit:1.14.0")
 
     // LiteRT (TensorFlow Lite) interpreter: Kryo CPU through XNNPACK.
     implementation("com.google.ai.edge.litert:litert:1.4.2")

@@ -279,6 +279,13 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/set_report" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/finishButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:text="@string/finish_set" />
                 </LinearLayout>
 
                 <com.gymassistant.ui.RepTilesView

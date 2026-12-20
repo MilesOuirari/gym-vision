@@ -1,0 +1,86 @@
+<!doctype html>
+<!-- Debug builds only. Calls every method of window.GymNative and logs what came back, which
+     WebActivity forwards to logcat under the tag GymWeb. Open it with:
+     adb shell am start -n com.gymassistant/.ui.WebActivity -e com.gymassistant.WEB_PAGE bridge-test/index.html -->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <title>GymNative bridge test</title>
+  <style>
+    html, body { margin: 0; background: #0b0f14; color: #e8eef5; font: 15px/1.45 system-ui, sans-serif; }
+    body { padding: calc(var(--safe-top, 0px) + 16px) 16px calc(var(--safe-bottom, 0px) + 16px); }
+    h1 { font-size: 20px; margin: 0 0 12px; }
+    pre { white-space: pre-wrap; word-break: break-word; background: #151c25; padding: 12px; border-radius: 10px; font-size: 12px; }
+    .ok { color: #6be29a; } .bad { color: #ff7a7a; }
+  </style>
+</head>
+<body>
+  <h1>GymNative bridge test</h1>
+  <div id="insets"></div>
+  <pre id="out"></pre>
+  <script>
+    const out = document.getElementById('out')
+    function log(ok, line) {
+      const tag = ok ? 'PASS' : 'FAIL'
+      console.log('[bridge-test] ' + tag + ' ' + line)
+      const span = document.createElement('div')
+      span.className = ok ? 'ok' : 'bad'
+      span.textContent = tag + ' ' + line
+      out.appendChild(span)
+    }
+    function check(name, fn, verify) {
+      try {
+        const value = fn()
+        const verdict = verify ? verify(value) : true
+        log(verdict === true, name + ' -> ' + JSON.stringify(value).slice(0, 300) + (verdict === true ? '' : ' (' + verdict + ')'))
+        return value
+      } catch (e) {
+        log(false, name + ' threw ' + e)
+      }
+    }
+    window.onNativeSet = (json) => {
+      const set = JSON.parse(json)
+      log(typeof set.exercise === 'string' && Array.isArray(set.reps),
+        'onNativeSet: ' + set.exercise + ' score ' + set.score + ', ' + set.reps.length + ' reps, ' +
+        set.reps.map(r => r.frames.length).join('/') + ' frames')
+      return true
+    }
+    window.onNativeBack = () => { console.log('[bridge-test] onNativeBack called'); return false }
+
+    const G = window.GymNative
+    log(!!G, 'window.GymNative is ' + (G ? 'present' : 'missing'))
+    if (G) {
+      check('deviceInfo()', () => JSON.parse(G.deviceInfo()),
+        v => ['model', 'chipset', 'appVersion'].every(k => typeof v[k] === 'string') || 'missing a field')
+      const names = check('coachedExercises()', () => JSON.parse(G.coachedExercises()),
+        v => (Array.isArray(v) && v.includes('SQUAT')) || 'no SQUAT')
+      check('lastSet()', () => G.lastSet(), v => {
+        if (v === '') return true
+        const s = JSON.parse(v)
+        return (typeof s.score === 'number' && Array.isArray(s.checks)) || 'bad SetRecord'
+      })
+      check('speak("Bridge test")', () => G.speak('Bridge test'), v => v === undefined || 'returned a value')
+      for (const kind of ['tick', 'success', 'warning']) check('haptic(' + kind + ')', () => G.haptic(kind))
+      check('startCoaching("NOT_AN_EXERCISE")', () => G.startCoaching('NOT_AN_EXERCISE'))
+      fetch('https://example.com/').then(
+        () => log(false, 'network fetch succeeded but should be blocked'),
+        () => log(true, 'network fetch blocked'),
+      )
+      // Opening other screens leaves this page; only when asked for in the URL hash.
+      if (location.hash === '#coach') setTimeout(() => G.startCoaching((names && names[0]) || 'SQUAT'), 1500)
+      if (location.hash === '#processor') setTimeout(() => G.openProcessorTest(), 1500)
+    }
+    requestAnimationFrame(() => {
+      const s = getComputedStyle(document.documentElement)
+      const text = '--safe-top ' + s.getPropertyValue('--safe-top') + ', --safe-bottom ' + s.getPropertyValue('--safe-bottom')
+      document.getElementById('insets').textContent = text
+    })
+    setTimeout(() => {
+      const s = getComputedStyle(document.documentElement)
+      console.log('[bridge-test] insets: --safe-top=' + s.getPropertyValue('--safe-top') + ' --safe-bottom=' + s.getPropertyValue('--safe-bottom'))
+      console.log('[bridge-test] done')
+    }, 1000)
+  </script>
+</body>
+</html>

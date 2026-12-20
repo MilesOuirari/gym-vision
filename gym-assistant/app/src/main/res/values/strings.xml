@@ -29,6 +29,9 @@
     <string name="this_set">This set</string>
     <string name="no_reps_yet">Rep scores appear here</string>
     <string name="set_report">Set report</string>
+    <string name="finish_set">Finish set</string>
+    <string name="web_crashed">The interface stopped working on this phone.\n\nClose the app and open it again.</string>
+    <string name="web_missing">The interface is not part of this build.\n\nBuild it with ./gradlew buildWeb (or without -PskipWebBuild) and install the app again.</string>
     <string name="last_rep">last rep</string>
     <string name="report_title">%1$s · set report</string>
     <string name="report_empty">Do a few reps of a counted exercise, then open the report again.</string>

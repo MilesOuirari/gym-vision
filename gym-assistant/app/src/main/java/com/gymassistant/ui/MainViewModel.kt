@@ -10,6 +10,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     var frontCamera = true
     var voiceEnabled = true
 
+    /** Keeps the poses of the repetition in progress. Used on the pipeline's thread only. */
+    val recorder = RepFrameRecorder()
+
     init {
         // The rep counts start from zero with a new pipeline, so the set does too.
         WorkoutLog.clear(pipeline.exercise)

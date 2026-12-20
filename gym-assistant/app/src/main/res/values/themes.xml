@@ -20,6 +20,11 @@
         <item name="android:navigationBarColor">@android:color/transparent</item>
     </style>
 
+    <!-- Dark from the first frame, so the web interface never flashes white while it loads. -->
+    <style name="Theme.GymAssistant.Web">
+        <item name="android:windowBackground">@color/bg</item>
+    </style>
+
     <style name="SectionLabel">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
