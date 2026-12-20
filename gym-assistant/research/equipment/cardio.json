@@ -1,0 +1,1338 @@
+[
+  {
+    "id": "treadmill",
+    "name_en": "Treadmill",
+    "aliases_en": [
+      "motorised treadmill",
+      "motorized treadmill",
+      "running machine",
+      "electric treadmill",
+      "incline trainer"
+    ],
+    "name_de": "Laufband",
+    "name_fr": "Tapis de course",
+    "name_ar": "جهاز المشي",
+    "category": "cardio",
+    "resistance": "cardio",
+    "primary_muscles": [
+      "quadriceps",
+      "hamstrings",
+      "glutes",
+      "calves"
+    ],
+    "secondary_muscles": [
+      "hip flexors",
+      "core",
+      "shins"
+    ],
+    "main_exercises": [
+      "steady walking or jogging",
+      "incline walking",
+      "interval running",
+      "sprint intervals",
+      "warm-up / cool-down walk"
+    ],
+    "setup": [
+      "Stand on the side rails, clip the safety key to your clothing and press start",
+      "Step onto the belt once it is moving slowly and bring the speed up gradually",
+      "Set incline and speed with the console or handrail buttons",
+      "To finish, slow to a walk and let the belt stop fully before stepping off"
+    ],
+    "form_cues": [
+      "Stay in the middle of the belt with an upright torso and eyes forward",
+      "Let the arms swing freely at your sides instead of holding the rails",
+      "Land with the foot under the body using short, quick, quiet steps",
+      "Keep a slight forward lean from the ankles, not from the waist"
+    ],
+    "common_mistakes": [
+      "Gripping the handrails or console, especially on steep inclines",
+      "Looking down at the feet or the screen so the back rounds",
+      "Overstriding with a heavy heel strike far in front of the body",
+      "Drifting to the back of the belt or jumping off while it is still moving"
+    ],
+    "looks_like": "A flat, motor-driven belt on a long deck with two uprights, side handrails and a console at the front; most easily confused with a curved self-powered treadmill, which has a bowed belt and no motor hood.",
+    "camera_coaching": "good",
+    "camera_note": "Side-on view shows the whole gait; the side rail and deck edge can hide the feet at ground contact and the console hides the front view.",
+    "example_models": [
+      "Life Fitness Integrity+ Treadmill",
+      "Technogym Excite+ Run",
+      "Matrix Performance Treadmill"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Treadmill",
+      "https://www.lifefitness.com/en-us/catalog/cardio",
+      "https://us.matrixfitness.com/eng/cardio/catalog",
+      "https://www.technogym.com/de-DE/category/laufbaender/",
+      "https://www.technogym.com/fr-FR/category/tapis-de-course/",
+      "https://www.technogym.com/ar-AE/category/treadmills/"
+    ]
+  },
+  {
+    "id": "curved_treadmill",
+    "name_en": "Curved treadmill",
+    "aliases_en": [
+      "self-powered treadmill",
+      "non-motorised treadmill",
+      "manual treadmill",
+      "curve runner",
+      "air runner"
+    ],
+    "name_de": "Curved Laufband",
+    "name_fr": "Tapis de course incurvé",
+    "name_ar": "جهاز المشي المنحني",
+    "category": "cardio",
+    "resistance": "cardio",
+    "primary_muscles": [
+      "glutes",
+      "hamstrings",
+      "calves",
+      "quadriceps"
+    ],
+    "secondary_muscles": [
+      "core",
+      "hip flexors"
+    ],
+    "main_exercises": [
+      "sprint intervals",
+      "self-paced running",
+      "walking",
+      "tempo runs"
+    ],
+    "setup": [
+      "Hold the handrails and step onto the lowest point of the curve",
+      "Start walking; the belt only moves when your feet drive it",
+      "Move a little forward on the curve to speed up and drift back to slow down",
+      "To stop, slow your steps, hold the rails and step onto the side frames"
+    ],
+    "form_cues": [
+      "Run tall with the hips over the feet and land on the mid-foot",
+      "Use short, fast steps and push the belt back behind you",
+      "Stay near the centre of the curve and control speed with body position",
+      "Keep the arms driving forward and back, relaxed shoulders"
+    ],
+    "common_mistakes": [
+      "Running too far up the front of the curve so the belt speeds away",
+      "Leaning on the handrails while running",
+      "Long reaching strides with a hard heel strike",
+      "Starting at a sprint before getting used to the self-driven belt"
+    ],
+    "looks_like": "A treadmill whose running surface is a shallow concave arc of slats or belt with no motor housing and only a small display; easily confused with a motorised treadmill or with a sled treadmill, which adds push handles and a resistance lever.",
+    "camera_coaching": "good",
+    "camera_note": "Side-on view is best and shows posture and foot strike; the tall side frames hide the feet and ankles at the bottom of the curve.",
+    "example_models": [
+      "Woodway Curve",
+      "Assault Fitness AssaultRunner Pro",
+      "Woodway Curve Trainer"
+    ],
+    "sources": [
+      "https://www.woodway.com/",
+      "https://assaultfit.com/",
+      "https://motionsports.de/collections/curved-laufbander",
+      "https://evofitness.ch/fr/tapis-de-course-courbe-difference-avantages",
+      "https://www.blkboxfitness.com/fr-fr/products/assault-air-runner",
+      "https://www.technogym.com/ar-AE/category/treadmills/"
+    ]
+  },
+  {
+    "id": "sled_treadmill",
+    "name_en": "Sled treadmill",
+    "aliases_en": [
+      "push treadmill",
+      "sled push treadmill",
+      "self-powered performance treadmill",
+      "HIIT mill",
+      "resistance treadmill"
+    ],
+    "name_de": "",
+    "name_fr": "",
+    "name_ar": "",
+    "category": "cardio",
+    "resistance": "cardio",
+    "primary_muscles": [
+      "glutes",
+      "quadriceps",
+      "hamstrings",
+      "calves"
+    ],
+    "secondary_muscles": [
+      "core",
+      "shoulders",
+      "triceps",
+      "chest"
+    ],
+    "main_exercises": [
+      "sled push",
+      "resisted sprint",
+      "resisted walk",
+      "lateral shuffle",
+      "backward walk / reverse sled drag"
+    ],
+    "setup": [
+      "Pick the resistance level with the brake lever or dial before stepping on",
+      "Stand on the belt and take the push handles (high or low grip) or attach the harness",
+      "Lean in and drive the belt with your legs; it only moves under your power",
+      "Lower the resistance and hold the handles for free running or agility drills"
+    ],
+    "form_cues": [
+      "Lean the whole body forward in one straight line from head to heel when pushing",
+      "Drive through the balls of the feet with strong, full leg extension",
+      "Brace the trunk and keep the arms firm so leg force goes into the handles",
+      "Keep the hips low and square, taking powerful, even steps"
+    ],
+    "common_mistakes": [
+      "Rounding the back or letting the hips shoot up while pushing",
+      "Choppy steps on the toes with no real leg drive",
+      "Resistance set so high that posture collapses",
+      "Arms bending and straightening on every step instead of staying locked in"
+    ],
+    "looks_like": "A non-motorised treadmill with sturdy sled-style push bars at the front and a resistance lever or brake handles, often with a harness or plate-loaded arms; easily confused with a plain curved treadmill.",
+    "camera_coaching": "good",
+    "camera_note": "Side-on view shows the body lean and leg drive clearly; the side frames hide the feet and the push bars hide the hands and forearms from the front.",
+    "example_models": [
+      "Technogym Skillmill",
+      "Matrix S-Drive Performance Trainer",
+      "Throwdown (StairMaster) HIITMill X"
+    ],
+    "sources": [
+      "https://www.nuffieldhealth.com/article/whats-the-skillmill-and-how-do-you-use-it",
+      "https://campusrecmag.com/s-drive-performance-trainer/",
+      "https://www.corehandf.com/products/throwdown-hiitmillx-hiit",
+      "https://www.technogym.com/de-DE/category/laufbaender/"
+    ]
+  },
+  {
+    "id": "elliptical",
+    "name_en": "Elliptical trainer",
+    "aliases_en": [
+      "cross-trainer",
+      "elliptical",
+      "elliptical cross-trainer",
+      "strider",
+      "ascent trainer (incline elliptical)"
+    ],
+    "name_de": "Crosstrainer",
+    "name_fr": "Vélo elliptique",
+    "name_ar": "جهاز إليبتيكال",
+    "category": "cardio",
+    "resistance": "cardio",
+    "primary_muscles": [
+      "quadriceps",
+      "glutes",
+      "hamstrings",
+      "calves"
+    ],
+    "secondary_muscles": [
+      "chest",
+      "upper back",
+      "biceps",
+      "triceps",
+      "shoulders",
+      "core"
+    ],
+    "main_exercises": [
+      "steady forward striding",
+      "reverse (backward) pedalling",
+      "resistance or incline intervals",
+      "legs-only striding holding the fixed handles"
+    ],
+    "setup": [
+      "Hold the fixed handles and step onto the lower pedal first",
+      "Start pedalling to wake the console, then choose resistance and, if available, incline",
+      "Take the moving handles at about chest height",
+      "To get off, let the pedals come to a complete stop and step down from the lower one"
+    ],
+    "form_cues": [
+      "Stand tall with the hips over the feet and the chest lifted",
+      "Keep the whole foot in contact with the pedal and press through the heel",
+      "Push and pull the handles in rhythm with the legs",
+      "Keep the knees tracking over the toes with a smooth, even stride"
+    ],
+    "common_mistakes": [
+      "Hunching over and resting body weight on the handles or console",
+      "Riding up on the toes until the feet go numb",
+      "Resistance so low that the pedals fly and the body bounces",
+      "Letting the arms just go along for the ride without pushing or pulling"
+    ],
+    "looks_like": "Two long foot pedals that travel in an oval path with a pair of tall moving arm levers and a flywheel housing at the front or rear; easily confused with an arc trainer or an adaptive motion trainer.",
+    "camera_coaching": "partial",
+    "camera_note": "Side-on view shows posture and knee path, but the moving arm levers, pedal arms and flywheel housing cross in front of the legs and hide the far side.",
+    "example_models": [
+      "Life Fitness Aspire Elliptical",
+      "Technogym Excite+ Synchro",
+      "Matrix Performance Elliptical"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Elliptical_trainer",
+      "https://www.lifefitness.com/en-us/catalog/cardio",
+      "https://us.matrixfitness.com/eng/cardio/catalog",
+      "https://www.technogym.com/de-DE/category/crosstrainer-ellipsentrainer/",
+      "https://www.technogym.com/fr-FR/",
+      "https://www.technogym.com/ar-AE/",
+      "https://www.keiser.com/fitness-equipment/cardio-training/"
+    ]
+  },
+  {
+    "id": "arc_trainer",
+    "name_en": "Arc trainer",
+    "aliases_en": [
+      "Cybex Arc Trainer",
+      "arc cross-trainer",
+      "total body arc trainer",
+      "lower body arc trainer"
+    ],
+    "name_de": "Arc Trainer",
+    "name_fr": "Arc Trainer",
+    "name_ar": "",
+    "category": "cardio",
+    "resistance": "cardio",
+    "primary_muscles": [
+      "glutes",
+      "quadriceps",
+      "hamstrings"
+    ],
+    "secondary_muscles": [
+      "calves",
+      "core",
+      "shoulders",
+      "arms"
+    ],
+    "main_exercises": [
+      "low-incline glide",
+      "mid-incline stride",
+      "high-incline climb",
+      "high-resistance power intervals"
+    ],
+    "setup": [
+      "Step on from the rear onto the foot plates while holding the handles",
+      "Start striding to switch the console on",
+      "Choose an incline (low for gliding, middle for striding, high for climbing) and a resistance",
+      "Use the moving arms on a total-body model or the fixed bars on a lower-body model"
+    ],
+    "form_cues": [
+      "Stay upright with the hips under the shoulders",
+      "Keep the feet flat on the plates and push down and back through the whole foot",
+      "Take full-length strides rather than short shuffles",
+      "Grip the handles lightly so the legs carry your weight"
+    ],
+    "common_mistakes": [
+      "Leaning forward and propping the upper body on the handles",
+      "Bouncing up and down instead of driving through the legs",
+      "Tiny, fast strides at very low resistance",
+      "Heels lifting so the load shifts onto the toes and knees"
+    ],
+    "looks_like": "Looks like an elliptical, but the foot plates hang from swinging arms and sweep along an arc (like a pendulum) rather than an oval, with a steep adjustable incline; most often mistaken for an elliptical cross-trainer.",
+    "camera_coaching": "partial",
+    "camera_note": "Side-on view shows trunk lean and hip and knee bend; the swinging leg links, arm levers and rear frame cover the lower legs and feet.",
+    "example_models": [
+      "Life Fitness Total Body Arc Trainer",
+      "Life Fitness Lower Body Arc Trainer",
+      "Life Fitness HD SPARC"
+    ],
+    "sources": [
+      "https://www.lifefitness.com/en-us/catalog/cardio/arc-trainers",
+      "https://www.lifefitness.com/en-us/catalog/cardio",
+      "https://www.lifefitness.com/de-de/catalog/cardio",
+      "https://www.lifefitness.com/fr-fr/catalog/cardio"
+    ]
+  },
+  {
+    "id": "adaptive_motion_trainer",
+    "name_en": "Adaptive motion trainer",
+    "aliases_en": [
+      "AMT",
+      "open-stride trainer",
+      "variable-stride trainer",
+      "variable stride elliptical",
+      "Vario"
+    ],
+    "name_de": "",
+    "name_fr": "",
+    "name_ar": "",
+    "category": "cardio",
+    "resistance": "cardio",
+    "primary_muscles": [
+      "quadriceps",
+      "glutes",
+      "hamstrings",
+      "calves"
+    ],
+    "secondary_muscles": [
+      "chest",
+      "upper back",
+      "arms",
+      "core"
+    ],
+    "main_exercises": [
+      "short stepping motion",
+      "mid-length jogging stride",
+      "long running stride",
+      "deep climbing stride",
+      "stride-change intervals"
+    ],
+    "setup": [
+      "Hold the fixed handles and step onto the pedals, which hang level when not in use",
+      "Begin with small up-and-down steps to start the console",
+      "Lengthen or shorten the stride just by reaching further or stepping shorter; no button is needed",
+      "Set resistance and, where fitted, the stride height on the console"
+    ],
+    "form_cues": [
+      "Stand tall and change stride length from the hips, not by leaning",
+      "Keep the full foot on the pedal through the whole stride",
+      "Push and pull the arm levers in time with the opposite leg",
+      "Keep the movement smooth when switching between step, jog and run strides"
+    ],
+    "common_mistakes": [
+      "Staying in a tiny stepping motion and never opening the stride",
+      "Leaning onto the handles to take weight off the legs",
+      "Jerky, uneven strides that make the pedals clunk",
+      "Rising onto the toes at the back of the stride"
+    ],
+    "looks_like": "An elliptical-like machine whose pedals are suspended from overhead or rear links and are not tied to a fixed oval, so stride length changes freely from a stair-step to a long run; easily confused with an elliptical or an arc trainer.",
+    "camera_coaching": "partial",
+    "camera_note": "Side-on view is best for stride length and posture; the hanging pedal links, arm levers and large rear housing hide the hips and lower legs at times.",
+    "example_models": [
+      "Precor AMT 800 Adaptive Motion Trainer",
+      "Technogym Excite+ Vario",
+      "Technogym Artis Vario"
+    ],
+    "sources": [
+      "https://www.precor.com/en-US/cardio/amt",
+      "https://www.technogym.com/de-DE/category/crosstrainer-ellipsentrainer/"
+    ]
+  },
+  {
+    "id": "lateral_trainer",
+    "name_en": "Lateral trainer",
+    "aliases_en": [
+      "lateral elliptical",
+      "side-to-side elliptical",
+      "lateral cross-trainer",
+      "LateralX"
+    ],
+    "name_de": "",
+    "name_fr": "",
+    "name_ar": "",
+    "category": "cardio",
+    "resistance": "cardio",
+    "primary_muscles": [
+      "glutes",
+      "outer hips (abductors)",
+      "inner thighs (adductors)",
+      "quadriceps"
+    ],
+    "secondary_muscles": [
+      "hamstrings",
+      "calves",
+      "core",
+      "arms"
+    ],
+    "main_exercises": [
+      "side-to-side skating stride",
+      "narrow stepping stride",
+      "width-change intervals",
+      "reverse-direction stride"
+    ],
+    "setup": [
+      "Hold the fixed handles and step onto both pedals",
+      "Start stepping to switch the console on",
+      "Set resistance and the lateral width (narrow for stepping, wide for a skating motion)",
+      "Take the moving handles once the rhythm feels steady"
+    ],
+    "form_cues": [
+      "Keep the chest up and hips level while the legs move out to the side",
+      "Push out and down through the whole foot, as in a skating stride",
+      "Keep the knees in line with the toes as the legs travel sideways",
+      "Stay slightly bent at the knees and hips throughout"
+    ],
+    "common_mistakes": [
+      "Knees collapsing inward on the wide setting",
+      "Swaying the upper body from side to side instead of moving the legs",
+      "Hanging on the handles",
+      "Using a width setting too wide to control"
+    ],
+    "looks_like": "A compact stand-up machine like a short elliptical whose pedals travel outward to the sides as well as up and down, with moving arm handles; easily confused with a stepper or a standard elliptical.",
+    "camera_coaching": "partial",
+    "camera_note": "A front or rear view is needed to see the sideways leg path and knee alignment; the console, handlebars and shrouds hide the hips and feet.",
+    "example_models": [
+      "Octane Fitness LateralX"
+    ],
+    "sources": [
+      "https://octanefitness.com/product-category/lateral-ellipticals/"
+    ]
+  },
+  {
+    "id": "stair_climber",
+    "name_en": "Stair climber",
+    "aliases_en": [
+      "stepmill",
+      "stair mill",
+      "revolving staircase",
+      "StairMaster",
+      "climb mill",
+      "power mill",
+      "stair machine"
+    ],
+    "name_de": "Treppensteiger",
+    "name_fr": "Simulateur d'escalier",
+    "name_ar": "جهاز صعود الدرج",
+    "category": "cardio",
+    "resistance": "cardio",
+    "primary_muscles": [
+      "glutes",
+      "quadriceps",
+      "hamstrings",
+      "calves"
+    ],
+    "secondary_muscles": [
+      "core",
+      "hip flexors"
+    ],
+    "main_exercises": [
+      "steady stair climb",
+      "speed intervals",
+      "skip-a-step climb",
+      "side-step climb"
+    ],
+    "setup": [
+      "Climb onto the stairs using the handrails while the steps are locked",
+      "Stand on the upper steps and press start at a low level",
+      "Raise the step speed gradually to a pace you can hold without leaning",
+      "Press stop and wait for the stairs to lock before climbing down"
+    ],
+    "form_cues": [
+      "Stand upright with the hips under the shoulders",
+      "Put the whole foot on each step and push up through the heel",
+      "Rest the hands lightly on the rails for balance only",
+      "Stay in the upper half of the staircase with an even rhythm"
+    ],
+    "common_mistakes": [
+      "Bending over and hanging body weight on the handrails or console",
+      "Stepping only on the toes at the edge of the step",
+      "Speed set so fast that you cling on and drift toward the bottom step",
+      "Looking down so the back rounds"
+    ],
+    "looks_like": "A tall machine with a short escalator-like flight of real revolving steps between high side handrails and a console at the top; confused with a pedal stepper, which has two foot pedals instead of real stairs.",
+    "camera_coaching": "partial",
+    "camera_note": "A side or rear three-quarter view shows trunk lean and hip drive; the side panels and handrails hide the feet and lower legs.",
+    "example_models": [
+      "Life Fitness PowerMill Climber",
+      "Matrix Performance ClimbMill",
+      "StairMaster 8Gx"
+    ],
+    "sources": [
+      "https://www.lifefitness.com/en-us/catalog/cardio/stair-climbers-stepper-machines",
+      "https://us.matrixfitness.com/eng/cardio/catalog",
+      "https://corehandf.com/product-brand/stairmaster/",
+      "https://www.technogym.com/de-DE/category/stepper/",
+      "https://www.technogym.com/fr-FR/category/simulateur-escalier/",
+      "https://www.technogym.com/ar-AE/category/stair-climbers/"
+    ]
+  },
+  {
+    "id": "stepper",
+    "name_en": "Stepper",
+    "aliases_en": [
+      "stair stepper",
+      "pedal stepper",
+      "step machine",
+      "pedal stair climber",
+      "mini stepper (small home version)"
+    ],
+    "name_de": "Stepper",
+    "name_fr": "Stepper",
+    "name_ar": "",
+    "category": "cardio",
+    "resistance": "cardio",
+    "primary_muscles": [
+      "quadriceps",
+      "glutes",
+      "calves"
+    ],
+    "secondary_muscles": [
+      "hamstrings",
+      "core"
+    ],
+    "main_exercises": [
+      "steady stepping",
+      "resistance intervals",
+      "short quick steps",
+      "deep slow steps"
+    ],
+    "setup": [
+      "Hold the handrails and place one foot on each pedal",
+      "Start stepping to wake the console and choose a level",
+      "Find a step depth where the pedals neither hit the bottom nor the top stop",
+      "Let the pedals settle to the floor before stepping off"
+    ],
+    "form_cues": [
+      "Stand tall and keep the body weight over the feet",
+      "Keep the whole foot on the pedal and press down through the heel",
+      "Use a medium step depth with a steady rhythm",
+      "Hold the rails with a light touch only"
+    ],
+    "common_mistakes": [
+      "Locking the arms and leaning on the rails to take weight off the legs",
+      "Very shallow, rapid steps",
+      "Letting the pedals bang against the bottom stop",
+      "Knees dropping inward on each step"
+    ],
+    "looks_like": "An upright machine with two independent foot pedals that move up and down under the user, front handrails and a console; confused with a revolving stair climber (real steps) or a small elliptical.",
+    "camera_coaching": "partial",
+    "camera_note": "Side-on view shows posture and knee bend; the handrails, front column and pedal housings hide the feet and part of the legs.",
+    "example_models": [
+      "Matrix Endurance Stepper"
+    ],
+    "sources": [
+      "https://us.matrixfitness.com/eng/cardio/catalog",
+      "https://de.wikipedia.org/wiki/Stepper_(Sportgerät)",
+      "https://www.fitshop.de/stepper",
+      "https://www.fitshop.fr/",
+      "https://corehandf.com/product-brand/stairmaster/"
+    ]
+  },
+  {
+    "id": "recumbent_stepper",
+    "name_en": "Recumbent stepper",
+    "aliases_en": [
+      "recumbent cross trainer",
+      "seated stepper",
+      "NuStep",
+      "seated elliptical",
+      "recumbent elliptical"
+    ],
+    "name_de": "",
+    "name_fr": "",
+    "name_ar": "",
+    "category": "cardio",
+    "resistance": "cardio",
+    "primary_muscles": [
+      "quadriceps",
+      "glutes",
+      "hamstrings"
+    ],
+    "secondary_muscles": [
+      "calves",
+      "chest",
+      "upper back",
+      "arms",
+      "core"
+    ],
+    "main_exercises": [
+      "seated total-body stepping",
+      "legs-only stepping",
+      "arms-only pushing and pulling",
+      "low-impact rehabilitation cardio"
+    ],
+    "setup": [
+      "Sit down (many seats swivel to the side) and slide the seat so the knee stays slightly bent at full push",
+      "Place the feet on the pedals and fasten the straps if fitted",
+      "Set the arm handles to a length that leaves the elbows a little bent at full reach",
+      "Begin stepping to switch the console on and choose a resistance level"
+    ],
+    "form_cues": [
+      "Sit back against the backrest with the chest lifted",
+      "Push through the whole foot and stop just short of locking the knee",
+      "Push and pull the handles in time with the opposite leg",
+      "Keep a smooth rhythm without the pedals hitting their end stops"
+    ],
+    "common_mistakes": [
+      "Seat too close or too far, so the knees are cramped or snap straight",
+      "Slumping forward off the backrest",
+      "Letting the arms do nothing",
+      "Short, hurried strokes"
+    ],
+    "looks_like": "A seated machine with a wide chair and backrest, two large foot pedals that push forward alternately and two long arm levers beside the seat; easily confused with a recumbent bike, which has rotating pedals and no moving arm levers.",
+    "camera_coaching": "partial",
+    "camera_note": "Side-on view shows knee and elbow extension; the seat, backrest and arm levers hide the hips and the far-side limbs.",
+    "example_models": [
+      "NuStep T6PRO",
+      "Keiser M7i Total Body Recumbent Stepper",
+      "Life Fitness StepOne Recumbent Stepper"
+    ],
+    "sources": [
+      "https://www.nustep.com/",
+      "https://www.nustep.com/products/",
+      "https://www.keiser.com/fitness-equipment/cardio-training/",
+      "https://www.lifefitness.com/en-us/catalog/cardio/stair-climbers-stepper-machines",
+      "https://octanefitness.com/product-category/recumbent-ellipticals/"
+    ]
+  },
+  {
+    "id": "upright_bike",
+    "name_en": "Upright exercise bike",
+    "aliases_en": [
+      "stationary bike",
+      "exercise bike",
+      "upright cycle",
+      "bike ergometer",
+      "Lifecycle"
+    ],
+    "name_de": "Fahrradergometer",
+    "name_fr": "Vélo droit",
+    "name_ar": "الدراجة القائمة",
+    "category": "cardio",
+    "resistance": "cardio",
+    "primary_muscles": [
+      "quadriceps",
+      "glutes",
+      "hamstrings",
+      "calves"
+    ],
+    "secondary_muscles": [
+      "hip flexors",
+      "core"
+    ],
+    "main_exercises": [
+      "steady-state cycling",
+      "resistance (hill) intervals",
+      "warm-up or cool-down spin",
+      "heart-rate or watt-controlled programme"
+    ],
+    "setup": [
+      "Set the saddle to about hip-bone height when standing beside the bike",
+      "Sit on and check the knee keeps a slight bend at the bottom of the pedal stroke",
+      "Tighten the pedal straps over the widest part of the foot",
+      "Start pedalling to wake the console and choose a level or programme"
+    ],
+    "form_cues": [
+      "Sit tall with a long back, hinging slightly at the hips",
+      "Keep the knees tracking straight over the feet",
+      "Pedal in smooth circles with the ball of the foot over the pedal axle",
+      "Keep shoulders relaxed and a light grip on the bars"
+    ],
+    "common_mistakes": [
+      "Saddle too low, so the knees stay sharply bent and flare outward",
+      "Saddle too high, so the hips rock from side to side",
+      "Rounding the back and slumping onto the handlebars",
+      "Pedalling with almost no resistance and bouncing on the seat"
+    ],
+    "looks_like": "A bike-shaped machine with an enclosed flywheel housing, a wide padded saddle, upright handlebars with a large console and no visible open flywheel; confused with an indoor cycling (spin) bike, which has an exposed heavy flywheel and racing-style bars.",
+    "camera_coaching": "good",
+    "camera_note": "Side-on view shows knee angle, hip rock and back position well; the far leg is hidden by the frame and the console covers the hands from the front.",
+    "example_models": [
+      "Life Fitness Integrity+ Lifecycle Upright Bike",
+      "Technogym Excite+ Bike",
+      "Matrix Performance Upright Cycle"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Stationary_bicycle",
+      "https://us.matrixfitness.com/eng/cardio/catalog",
+      "https://www.lifefitness.com/de-de/produkte/cardio/bikes-indoor-cycles",
+      "https://www.lifefitness.com/fr-fr/catalog/cardio/bikes-indoor-cycling",
+      "https://www.technogym.com/ar-AE/category/exercise-bikes/",
+      "https://de.wikipedia.org/wiki/Ergometer"
+    ]
+  },
+  {
+    "id": "recumbent_bike",
+    "name_en": "Recumbent bike",
+    "aliases_en": [
+      "recumbent exercise bike",
+      "recumbent cycle",
+      "semi-recumbent bike",
+      "reclined bike"
+    ],
+    "name_de": "Liegeergometer",
+    "name_fr": "Vélo semi-allongé",
+    "name_ar": "دراجة الاستلقاء",
+    "category": "cardio",
+    "resistance": "cardio",
+    "primary_muscles": [
+      "quadriceps",
+      "glutes",
+      "hamstrings"
+    ],
+    "secondary_muscles": [
+      "calves",
+      "hip flexors"
+    ],
+    "main_exercises": [
+      "steady-state cycling",
+      "low-impact rehabilitation cycling",
+      "resistance intervals",
+      "warm-up"
+    ],
+    "setup": [
+      "Step through the low frame and sit back fully into the seat",
+      "Slide the seat until the knee is slightly bent when the pedal is furthest away",
+      "Strap the feet onto the pedals",
+      "Start pedalling to wake the console and pick a level"
+    ],
+    "form_cues": [
+      "Keep the lower back and shoulders against the backrest",
+      "Push through the whole foot without locking the knee at full reach",
+      "Keep the knees in line with the hips and feet",
+      "Hold the side handles lightly and keep an even cadence"
+    ],
+    "common_mistakes": [
+      "Seat too far back, so the hips shift and the knee locks out to reach the pedal",
+      "Seat too close, so the knees come up high toward the chest",
+      "Slouching or sliding the hips forward on the seat",
+      "Pushing only with the toes"
+    ],
+    "looks_like": "A low, long bike with a chair-style seat and backrest, pedals out in front of the body and handles beside the seat; confused with a recumbent stepper, which has moving arm levers and pedals that push instead of rotate.",
+    "camera_coaching": "partial",
+    "camera_note": "Side-on view shows knee extension and trunk position; the seat, backrest and frame hide the hips and the far leg.",
+    "example_models": [
+      "Technogym Excite+ Recline",
+      "Matrix Performance Recumbent Cycle",
+      "Life Fitness Aspire Lifecycle Recumbent Exercise Bike"
+    ],
+    "sources": [
+      "https://www.technogym.com/de-DE/category/heimtrainer/",
+      "https://us.matrixfitness.com/eng/cardio/catalog",
+      "https://www.lifefitness.com/de-de/produkte/cardio/bikes-indoor-cycles",
+      "https://www.fitshop.de/",
+      "https://www.fitshop.fr/",
+      "https://www.technogym.com/ar-AE/category/exercise-bikes/"
+    ]
+  },
+  {
+    "id": "indoor_cycle",
+    "name_en": "Indoor cycling bike",
+    "aliases_en": [
+      "spin bike",
+      "spinning bike",
+      "indoor cycle",
+      "indoor bike",
+      "group cycle",
+      "studio bike",
+      "bike erg"
+    ],
+    "name_de": "Indoor Cycle",
+    "name_fr": "Vélo de biking",
+    "name_ar": "الدراجة الدوارة",
+    "category": "cardio",
+    "resistance": "cardio",
+    "primary_muscles": [
+      "quadriceps",
+      "glutes",
+      "hamstrings",
+      "calves"
+    ],
+    "secondary_muscles": [
+      "core",
+      "hip flexors",
+      "shoulders",
+      "arms"
+    ],
+    "main_exercises": [
+      "seated flat ride",
+      "seated climb",
+      "standing climb",
+      "sprint intervals",
+      "group cycling class"
+    ],
+    "setup": [
+      "Set saddle height to about hip level and check for a slight knee bend at the bottom of the stroke",
+      "Slide the saddle forward or back so the front knee sits over the pedal axle when the cranks are level",
+      "Set the handlebars level with or a little above the saddle",
+      "Clip in or tighten the toe cages, then add resistance with the knob or lever before speeding up"
+    ],
+    "form_cues": [
+      "Hinge forward from the hips with a flat back and soft elbows",
+      "Keep the knees tracking straight and the pedal stroke round",
+      "Always keep enough resistance to control the flywheel",
+      "When standing, keep the hips back over the saddle and weight in the legs"
+    ],
+    "common_mistakes": [
+      "Pedalling very fast with no resistance and bouncing in the saddle",
+      "Rounded back with locked elbows and weight dumped on the handlebars",
+      "Saddle too low, with the knees pushing outward",
+      "Trying to stop the pedals suddenly instead of using the brake or resistance"
+    ],
+    "looks_like": "A slim, road-bike-like frame with a heavy exposed flywheel (front or rear), a narrow saddle, multi-position handlebars and a resistance knob or lever, usually with a small or no console; confused with an upright exercise bike or, when it has a fan wheel, with an air bike (which has moving arm handles).",
+    "camera_coaching": "good",
+    "camera_note": "Side-on view shows knee, hip and back angles in and out of the saddle; the far leg is hidden and the handlebars cover the hands from the front.",
+    "example_models": [
+      "Life Fitness IC7 Indoor Cycle",
+      "Keiser M3i Indoor Bike",
+      "Technogym Group Cycle Connect"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Stationary_bicycle",
+      "https://www.lifefitness.com/de-de/produkte/cardio/bikes-indoor-cycles",
+      "https://www.keiser.com/fitness-equipment/cardio-training/",
+      "https://www.technogym.com/de-DE/category/heimtrainer/",
+      "https://www.fitshop.fr/",
+      "https://www.technogym.com/ar-AE/category/exercise-bikes/",
+      "https://www.concept2.com/"
+    ]
+  },
+  {
+    "id": "air_bike",
+    "name_en": "Air bike",
+    "aliases_en": [
+      "fan bike",
+      "assault bike",
+      "dual-action bike",
+      "echo bike",
+      "airdyne"
+    ],
+    "name_de": "Air Bike",
+    "name_fr": "Air bike",
+    "name_ar": "",
+    "category": "cardio",
+    "resistance": "cardio",
+    "primary_muscles": [
+      "quadriceps",
+      "glutes",
+      "hamstrings",
+      "shoulders",
+      "chest",
+      "upper back"
+    ],
+    "secondary_muscles": [
+      "biceps",
+      "triceps",
+      "core",
+      "calves"
+    ],
+    "main_exercises": [
+      "all-out sprint intervals",
+      "calorie or distance intervals",
+      "steady-state ride",
+      "arms-only push-pull (feet on the pegs)",
+      "legs-only pedalling"
+    ],
+    "setup": [
+      "Set the saddle height so the knee keeps a slight bend at the bottom of the stroke",
+      "Slide the saddle so you can reach the handles at full extension without locking the elbows",
+      "Put the feet on the pedals and take both handles",
+      "Just start pedalling and pushing; the fan gives more resistance the harder you go"
+    ],
+    "form_cues": [
+      "Sit tall with a braced trunk and keep the hips planted on the saddle",
+      "Push one handle while pulling the other, in time with the legs",
+      "Drive down through the whole foot with the knees tracking straight",
+      "Build speed gradually and keep breathing steadily"
+    ],
+    "common_mistakes": [
+      "Saddle too low or too high, which strains the knees",
+      "Rocking and twisting the torso wildly to move the handles",
+      "Using only the legs and letting the arms go slack",
+      "Starting flat out and fading after a few seconds"
+    ],
+    "looks_like": "An upright bike with a large caged fan wheel at the front and two tall handles that move back and forth with the pedals; confused with an upright exercise bike or a spin bike, neither of which has moving arm levers.",
+    "camera_coaching": "partial",
+    "camera_note": "Side-on view shows knee extension and trunk rocking; the big fan cage and the moving arm levers hide the lower legs and the far side of the body.",
+    "example_models": [
+      "Assault Fitness AssaultBike Classic",
+      "Assault Fitness AssaultBike Elite",
+      "Life Fitness HD Air Bike"
+    ],
+    "sources": [
+      "https://assaultfit.com/",
+      "https://conseilsport.decathlon.fr/assault-bike-air-bike-echo-bike-machines-aux-multiples-bienfaits",
+      "https://www.lifefitness.com/de-de/produkte/cardio/bikes-indoor-cycles",
+      "https://www.perform-better.de/Studioausstattung/Cardiogeraete/",
+      "https://motionsports.de/collections/curved-laufbander"
+    ]
+  },
+  {
+    "id": "rowing_machine",
+    "name_en": "Rowing machine",
+    "aliases_en": [
+      "indoor rower",
+      "rower",
+      "rowing ergometer",
+      "erg",
+      "air rower",
+      "water rower",
+      "magnetic rower"
+    ],
+    "name_de": "Rudergerät",
+    "name_fr": "Rameur",
+    "name_ar": "جهاز التجديف",
+    "category": "cardio",
+    "resistance": "cardio",
+    "primary_muscles": [
+      "quadriceps",
+      "glutes",
+      "hamstrings",
+      "upper back",
+      "lats"
+    ],
+    "secondary_muscles": [
+      "biceps",
+      "forearms",
+      "core",
+      "lower back",
+      "calves",
+      "rear shoulders"
+    ],
+    "main_exercises": [
+      "steady-state rowing",
+      "distance pieces (for example 500 m or 2000 m)",
+      "power-stroke intervals",
+      "legs-only or arms-only technique drills"
+    ],
+    "setup": [
+      "Sit on the seat and strap the feet in with the strap across the widest part of the foot",
+      "Set the resistance (damper lever on air rowers, level on magnetic ones; water rowers depend on tank fill)",
+      "Take the handle with a loose overhand grip, arms straight",
+      "Slide forward until the shins are upright, then begin with easy strokes"
+    ],
+    "form_cues": [
+      "Drive in order: legs push first, then the body swings back, then the arms pull",
+      "Return in reverse order: arms away, body forward from the hips, then bend the knees",
+      "Keep the back long and the shoulders low, finishing with the handle just below the ribs",
+      "Move the handle in a straight, level line and make the recovery slower than the drive"
+    ],
+    "common_mistakes": [
+      "Pulling with the arms or opening the back before the legs have pushed",
+      "Rounding the back or hunching the shoulders at the front of the stroke",
+      "Bending the knees too early on the way forward so the handle has to lift over them",
+      "Leaning far back at the finish or shooting the seat back without the handle moving"
+    ],
+    "looks_like": "A long, low rail with a sliding seat, footplates and a handle on a chain or strap leading to a flywheel at the front: a caged fan on air rowers, a round water tank on water rowers, a closed disc on magnetic ones; confused with a ski ergometer (same fan, but upright) or a low seated cable row.",
+    "camera_coaching": "good",
+    "camera_note": "Side-on view shows the whole stroke sequence, back angle and shin position; only the far arm and leg are hidden.",
+    "example_models": [
+      "Concept2 RowErg",
+      "Technogym Skillrow",
+      "Assault Fitness AssaultRower Elite"
+    ],
+    "sources": [
+      "https://www.concept2.com/",
+      "https://www.concept2.com/training/rowing-technique",
+      "https://en.wikipedia.org/wiki/Indoor_rower",
+      "https://assaultfit.com/",
+      "https://www.technogym.com/de-DE/",
+      "https://www.technogym.com/fr-FR/",
+      "https://www.technogym.com/ar-AE/"
+    ]
+  },
+  {
+    "id": "ski_ergometer",
+    "name_en": "Ski ergometer",
+    "aliases_en": [
+      "SkiErg",
+      "ski erg",
+      "ski trainer",
+      "ski machine",
+      "Nordic ski machine"
+    ],
+    "name_de": "Ski-Ergometer",
+    "name_fr": "",
+    "name_ar": "",
+    "category": "cardio",
+    "resistance": "cardio",
+    "primary_muscles": [
+      "lats",
+      "triceps",
+      "abdominals",
+      "shoulders"
+    ],
+    "secondary_muscles": [
+      "glutes",
+      "hamstrings",
+      "quadriceps",
+      "lower back",
+      "forearms"
+    ],
+    "main_exercises": [
+      "double-pole pull",
+      "alternating single-arm pull",
+      "sprint intervals",
+      "steady-state distance work"
+    ],
+    "setup": [
+      "Set the damper lever on the fan housing to a moderate setting",
+      "Stand facing the machine about half a metre away with the feet shoulder-width apart",
+      "Reach up and take one handle in each hand, elbows bent and hands just above eye level",
+      "Begin with smooth, easy pulls to find a rhythm"
+    ],
+    "form_cues": [
+      "Start each pull by crunching the trunk and dropping the chest, then let the arms follow",
+      "Hinge at the hips with soft knees; push the hips back instead of squatting",
+      "Finish with the hands beside the thighs, wrists straight and elbows slightly bent",
+      "Stand tall again on the return and take about twice as long coming up as going down"
+    ],
+    "common_mistakes": [
+      "Pulling with the arms only and not using the trunk and hips",
+      "Turning the movement into a deep squat",
+      "Rising onto the toes at the top of each stroke",
+      "Bending the wrists or locking the arms straight at the finish"
+    ],
+    "looks_like": "A tall, narrow post (wall-mounted or on a floor stand) with a caged fan flywheel at the top or bottom, a small monitor and two separate cord handles hanging from above; confused with a cable machine or with a rowing machine stood on end.",
+    "camera_coaching": "good",
+    "camera_note": "Side-on view shows the hip hinge, trunk crunch and arm path with almost nothing in the way; from the front the post hides little but depth is lost.",
+    "example_models": [
+      "Concept2 SkiErg",
+      "Throwdown HIIT Ski",
+      "Perform Better PB Extreme Ski Trainer"
+    ],
+    "sources": [
+      "https://www.concept2.com/",
+      "https://www.concept2.com/training/skierg-technique",
+      "https://corehandf.com/product-brand/stairmaster/",
+      "https://www.perform-better.de/Studioausstattung/Cardiogeraete/",
+      "https://motionsports.de/collections/curved-laufbander"
+    ]
+  },
+  {
+    "id": "vertical_climber",
+    "name_en": "Vertical climber",
+    "aliases_en": [
+      "VersaClimber",
+      "climber machine",
+      "vertical climbing machine",
+      "CLMBR"
+    ],
+    "name_de": "",
+    "name_fr": "",
+    "name_ar": "",
+    "category": "cardio",
+    "resistance": "cardio",
+    "primary_muscles": [
+      "quadriceps",
+      "glutes",
+      "lats",
+      "shoulders"
+    ],
+    "secondary_muscles": [
+      "hamstrings",
+      "calves",
+      "biceps",
+      "triceps",
+      "core"
+    ],
+    "main_exercises": [
+      "full-body vertical climb",
+      "short-step sprint intervals",
+      "long-stroke climb",
+      "legs-only climb holding the fixed rails",
+      "squat-position climb"
+    ],
+    "setup": [
+      "Set the handle height to suit your reach",
+      "Step onto the pedals and secure the foot straps",
+      "Take the moving handles (palms away or palms toward you) or the fixed side rails",
+      "Start with short steps, then lengthen the stroke as you warm up"
+    ],
+    "form_cues": [
+      "Stay close to the column with the body weight over the pedals",
+      "Move the same-side arm and leg together in a climbing rhythm",
+      "Keep the arms slightly bent and the trunk braced and upright",
+      "Use even, controlled strokes of a length you can keep up"
+    ],
+    "common_mistakes": [
+      "Leaning back and hanging from the handles with straight arms",
+      "Very short, choppy steps all the time",
+      "Letting the hips sway from side to side",
+      "Starting long, fast strokes before building up to them"
+    ],
+    "looks_like": "A tall, slim, near-vertical column on a small base with two foot pedals and two hand grips that slide up and down the column; confused with a ladder climber (angled belt of rungs) or a ski ergometer (hanging cords, no pedals).",
+    "camera_coaching": "good",
+    "camera_note": "A side or rear three-quarter view shows arm and leg reach and trunk position; the central column hides the front of the body.",
+    "example_models": [
+      "VersaClimber",
+      "CLMBR Connected",
+      "CLMBR Pure"
+    ],
+    "sources": [
+      "https://versaclimber.com/",
+      "https://versaclimber.com/pages/workouts",
+      "https://www.woodway.com/"
+    ]
+  },
+  {
+    "id": "ladder_climber",
+    "name_en": "Ladder climber",
+    "aliases_en": [
+      "Jacobs Ladder",
+      "ladder machine",
+      "ladder mill",
+      "climbing ladder treadmill",
+      "endless ladder"
+    ],
+    "name_de": "",
+    "name_fr": "",
+    "name_ar": "",
+    "category": "cardio",
+    "resistance": "cardio",
+    "primary_muscles": [
+      "quadriceps",
+      "glutes",
+      "shoulders",
+      "lats"
+    ],
+    "secondary_muscles": [
+      "hamstrings",
+      "calves",
+      "core",
+      "forearms",
+      "biceps"
+    ],
+    "main_exercises": [
+      "continuous ladder climb",
+      "climbing sprint intervals",
+      "steady low-position climb"
+    ],
+    "setup": [
+      "Fasten the waist belt and adjust the tether so the belt sits level at your height",
+      "Step onto the lower rungs and hold a rung at about chest height",
+      "Start climbing; the ladder is self-paced and speeds up the higher you climb",
+      "To stop, let yourself drift back down until the rungs brake, then step off"
+    ],
+    "form_cues": [
+      "Climb with opposite hand and foot moving together",
+      "Keep the back flat and the trunk braced along the line of the ladder",
+      "Put the ball of the foot firmly on each rung and push with the legs",
+      "Hold a steady height on the ladder to keep a steady speed"
+    ],
+    "common_mistakes": [
+      "Pulling mostly with the arms instead of driving with the legs",
+      "Rounding the back or letting the hips sag",
+      "Climbing too high too soon so the rungs run faster than you can manage",
+      "Missing rungs through rushed, uneven steps"
+    ],
+    "looks_like": "A sloping frame at roughly 40 degrees carrying an endless loop of wooden or metal rungs, with a waist belt and cable; confused with a vertical climber (upright column with pedals) or a revolving stair climber.",
+    "camera_coaching": "partial",
+    "camera_note": "Side-on view shows back angle and limb timing; the side frame and the rungs hide the hands and feet and the far-side limbs.",
+    "example_models": [
+      "Jacobs Ladder",
+      "Jacobs Ladder 2"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Jacobs_Ladder_(exercise_machine)",
+      "https://www.corehandf.com/products/jacobs-ladder-2",
+      "https://corehandf.com/product-brand/stairmaster/"
+    ]
+  },
+  {
+    "id": "upper_body_ergometer",
+    "name_en": "Upper-body ergometer",
+    "aliases_en": [
+      "arm bike",
+      "arm ergometer",
+      "UBE",
+      "hand cycle",
+      "arm crank",
+      "upper body trainer"
+    ],
+    "name_de": "Handkurbelergometer",
+    "name_fr": "Vélo de bras",
+    "name_ar": "دراجة الذراع",
+    "category": "cardio",
+    "resistance": "cardio",
+    "primary_muscles": [
+      "shoulders",
+      "chest",
+      "upper back",
+      "biceps",
+      "triceps"
+    ],
+    "secondary_muscles": [
+      "core",
+      "forearms",
+      "lats"
+    ],
+    "main_exercises": [
+      "forward arm cycling",
+      "backward arm cycling",
+      "standing arm cycling",
+      "single-arm cranking",
+      "upper-body intervals"
+    ],
+    "setup": [
+      "Set the seat distance, or remove the seat for standing or wheelchair use",
+      "Adjust the crank height so the crank axle is about level with the shoulders",
+      "Set the crank arm length or distance so the elbows stay slightly bent at full reach",
+      "Grip the handles and start turning to wake the console, then choose a resistance"
+    ],
+    "form_cues": [
+      "Sit or stand tall with the trunk braced and facing square to the cranks",
+      "Keep a soft bend in the elbow at the far point of the circle",
+      "Turn smooth, full circles with both arms sharing the work",
+      "Keep the shoulders down away from the ears"
+    ],
+    "common_mistakes": [
+      "Rocking or twisting the torso to throw the cranks around",
+      "Shrugging the shoulders and tensing the neck",
+      "Sitting too far away so the arms lock out and the back rounds",
+      "Only ever cranking forward and never in reverse"
+    ],
+    "looks_like": "A pedestal with a pair of hand cranks at chest or shoulder height and a console, usually with a removable seat in front and no foot pedals; confused with an upright bike (cranks at the feet) or a cable crossover column.",
+    "camera_coaching": "good",
+    "camera_note": "Side-on view shows shoulder, elbow and trunk movement clearly; the crank housing hides the hands at the far point and the far arm is hidden.",
+    "example_models": [
+      "Technogym Excite+ Top",
+      "NuStep UE8PRO",
+      "Throwdown HIIT UBE"
+    ],
+    "sources": [
+      "https://www.technogym.com/us/excite-top.html",
+      "https://www.technogym.com/de-DE/product/excite-top_DF7U-SLS.html",
+      "https://www.technogym.com/fr-FR/product/excite-top_DF7U-SLS.html",
+      "https://www.technogym.com/ar-AE/product/excite-top_DF7U-SLS.html",
+      "https://www.nustep.com/products/",
+      "https://corehandf.com/product-brand/stairmaster/",
+      "https://de.wikipedia.org/wiki/Ergometer"
+    ]
+  },
+  {
+    "id": "rope_trainer",
+    "name_en": "Rope trainer",
+    "aliases_en": [
+      "endless rope machine",
+      "rope climber",
+      "rope pull machine",
+      "rope climbing machine"
+    ],
+    "name_de": "",
+    "name_fr": "",
+    "name_ar": "",
+    "category": "cardio",
+    "resistance": "cardio",
+    "primary_muscles": [
+      "lats",
+      "biceps",
+      "forearms",
+      "upper back"
+    ],
+    "secondary_muscles": [
+      "rear shoulders",
+      "core",
+      "glutes",
+      "legs (when standing)"
+    ],
+    "main_exercises": [
+      "hand-over-hand vertical rope pull",
+      "seated rope pull",
+      "high row pull",
+      "low row pull",
+      "timed pulling intervals"
+    ],
+    "setup": [
+      "Choose the pulling direction or mode (vertical, high row or low row) if the machine allows it",
+      "Set the resistance level",
+      "Sit on the seat or stand in a braced, staggered stance facing the rope",
+      "Grip the rope and pull hand over hand at a steady rhythm"
+    ],
+    "form_cues": [
+      "Pull with long, full hand-over-hand reaches",
+      "Keep the chest up and draw the shoulder blades back and down on each pull",
+      "Brace the trunk so the body does not swing with the rope",
+      "When standing, keep the knees soft and the weight balanced over both feet"
+    ],
+    "common_mistakes": [
+      "Short, snatchy pulls using only the forearms",
+      "Rounding the back and being dragged toward the machine",
+      "Twisting the whole body with every pull",
+      "Gripping so hard that the forearms tire before the back"
+    ],
+    "looks_like": "A frame or wall unit with a thick continuous loop of rope running over a resistance drum, sometimes with a seat; confused with a cable station fitted with a rope handle or with loose battle ropes.",
+    "camera_coaching": "good",
+    "camera_note": "A side or front three-quarter view shows the arm reach, shoulder and trunk position; the rope and upright frame partly hide the hands and face.",
+    "example_models": [
+      "Marpo VMX Multi-Mode Rope Climber",
+      "Throwdown HIIT Rope"
+    ],
+    "sources": [
+      "https://www.healthclubmanagement.co.uk/health-club-management-products/Marpo-on-the-pull/94043",
+      "https://corehandf.com/product-brand/stairmaster/"
+    ]
+  }
+]

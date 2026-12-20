@@ -10,3 +10,5 @@ captures/
 *.aab
 # MoveNet models are downloaded and checksum-verified by the build (see app/models.gradle.kts).
 app/src/main/assets/models/*.tflite
+# The web interface is built from web/ into the app's assets by the build.
+app/src/main/assets/web/

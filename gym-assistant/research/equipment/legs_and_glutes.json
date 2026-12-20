@@ -1,0 +1,1802 @@
+[
+ {
+  "id": "leg_press_45",
+  "name_en": "45-Degree Leg Press",
+  "aliases_en": [
+   "incline leg press",
+   "angled leg press",
+   "sled leg press",
+   "linear leg press",
+   "plate-loaded leg press"
+  ],
+  "name_de": "45-Grad-Beinpresse",
+  "name_fr": "Presse à cuisses inclinée (45°)",
+  "name_ar": "جهاز ضغط الأرجل المائل",
+  "category": "legs_and_glutes",
+  "resistance": "plate_loaded",
+  "primary_muscles": [
+   "quadriceps",
+   "glutes"
+  ],
+  "secondary_muscles": [
+   "hamstrings",
+   "adductors",
+   "calves"
+  ],
+  "main_exercises": [
+   "leg press",
+   "single-leg leg press",
+   "calf press on the sled",
+   "wide-stance leg press"
+  ],
+  "setup": [
+   "Load equal plates on both sides of the sled",
+   "Set the backrest angle and the safety stops for your depth",
+   "Sit low in the seat with hips and back against the pads and feet about shoulder width in the middle of the platform",
+   "Push the sled up slightly and turn the side handles outward to release the catches",
+   "Re-engage the catches before taking your feet off"
+  ],
+  "form_cues": [
+   "Lower until knees are roughly at a right angle while the hips stay on the pad",
+   "Knees travel in line with the toes",
+   "Press through the whole foot and stop just short of locking the knees",
+   "Keep lower back and head in contact with the pad"
+  ],
+  "common_mistakes": [
+   "Going so deep that the pelvis rolls off the seat and the lower back rounds",
+   "Snapping the knees into full lock at the top",
+   "Knees collapsing inward",
+   "Loading heavy and moving only a few centimetres"
+  ],
+  "looks_like": "A large reclined seat at floor level facing a foot platform that slides up rails angled about 45 degrees with plate horns on the carriage; most easily confused with a hack squat, where the user's back rides on the moving sled instead of the feet pushing it.",
+  "camera_coaching": "partial",
+  "camera_note": "Best from the side at seat height: knee and ankle are visible, but the hip and lower back are hidden by the seat, side frame and plates.",
+  "example_models": [
+   "Technogym Pure Strength Leg Press",
+   "Hammer Strength Plate Loaded Linear Leg Press",
+   "gym80 Pure Kraft 45 Grad Beinpresse (4023)"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Leg_press",
+   "https://www.lifefitness.com/en-us/catalog/strength-training/plate-loaded",
+   "https://www.technogym.com/en-IE/category/pure-strength/",
+   "https://gym80.de/?s=beinpresse",
+   "https://ar.wikipedia.org/wiki/ضغط_الأرجل",
+   "https://www.fitnessboutique.fr/collections/musculation-poste-cuisses-mollets"
+  ]
+ },
+ {
+  "id": "leg_press_horizontal",
+  "name_en": "Seated Leg Press",
+  "aliases_en": [
+   "horizontal leg press",
+   "selectorized leg press",
+   "seated leg press machine",
+   "lying leg press",
+   "dual leg press"
+  ],
+  "name_de": "Beinpresse sitzend",
+  "name_fr": "Presse à cuisses horizontale",
+  "name_ar": "جهاز ضغط الأرجل",
+  "category": "legs_and_glutes",
+  "resistance": "selectorized",
+  "primary_muscles": [
+   "quadriceps",
+   "glutes"
+  ],
+  "secondary_muscles": [
+   "hamstrings",
+   "adductors",
+   "calves"
+  ],
+  "main_exercises": [
+   "seated leg press",
+   "single-leg press",
+   "calf press"
+  ],
+  "setup": [
+   "Choose the load with the pin",
+   "Slide the seat or backrest so the knees start bent to about a right angle with feet flat on the plate",
+   "Place feet hip to shoulder width, mid-height on the plate",
+   "Hold the side handles and press"
+  ],
+  "form_cues": [
+   "Push the plate (or yourself) away smoothly and return under control without letting the stack touch down hard",
+   "Keep hips and back pressed into the seat",
+   "Knees track over the toes",
+   "Leave a slight bend in the knees at full reach"
+  ],
+  "common_mistakes": [
+   "Seat set too close so the hips lift and the back rounds at the bottom",
+   "Locking the knees hard",
+   "Heels lifting off the plate",
+   "Pushing on the knees with the hands"
+  ],
+  "looks_like": "An upright or slightly reclined seat facing a vertical foot plate with a covered weight stack beside it, the seat or the plate travelling horizontally; confused with the 45-degree sled press (which has plates and an angled track) and with a seated calf press.",
+  "camera_coaching": "partial",
+  "camera_note": "Best from the side opposite the weight stack: knees and ankles show well, hips are partly hidden by the seat frame and handles.",
+  "example_models": [
+   "Technogym Selection 900 Leg Press",
+   "Hammer Strength Select Seated Leg Press",
+   "Matrix Ultra Leg Press (G7-S70)"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Leg_press",
+   "https://www.technogym.com/en-IE/category/selection-900/",
+   "https://www.lifefitness.com/en-us/catalog/strength-training/selectorized/hammer-strength-select",
+   "https://us.matrixfitness.com/eng/strength/catalog?series=ultra",
+   "https://www.uwo.ca/campusrec/orientation/equipment_guides/legs.html",
+   "https://gym80.de/?s=beinpresse",
+   "https://www.lifefitness.com/ar-sa/catalog/strength-training/selectorized/axiom-series",
+   "https://www.fitnessboutique.fr/collections/musculation-poste-cuisses-mollets"
+  ]
+ },
+ {
+  "id": "leg_press_vertical",
+  "name_en": "Vertical Leg Press",
+  "aliases_en": [
+   "vertical press",
+   "lying vertical leg press"
+  ],
+  "name_de": "Vertikale Beinpresse",
+  "name_fr": "Presse à cuisses verticale",
+  "name_ar": "جهاز ضغط الأرجل العمودي",
+  "category": "legs_and_glutes",
+  "resistance": "plate_loaded",
+  "primary_muscles": [
+   "quadriceps",
+   "glutes"
+  ],
+  "secondary_muscles": [
+   "hamstrings",
+   "calves"
+  ],
+  "main_exercises": [
+   "vertical leg press",
+   "vertical calf press"
+  ],
+  "setup": [
+   "Load plates evenly and set the safety stops high enough that the platform cannot reach your chest",
+   "Lie on your back on the floor pad with hips directly under the platform",
+   "Place feet flat on the platform about shoulder width",
+   "Press up a little and rotate the catches out of the way"
+  ],
+  "form_cues": [
+   "Lower the platform straight down until the knees approach the chest without the tailbone curling off the pad",
+   "Press straight up, stopping before the knees lock",
+   "Keep the lower back and head flat on the pad"
+  ],
+  "common_mistakes": [
+   "Letting the hips roll up off the pad at the bottom",
+   "Locking the knees under a load that sits directly above the body",
+   "Using it without the safety stops set"
+  ],
+  "looks_like": "A compact upright frame with a foot platform that moves straight up and down on vertical guide rods above a small back pad on the floor; confused with a Smith machine or a 45-degree leg press seen from the front.",
+  "camera_coaching": "partial",
+  "camera_note": "Best from the side at floor level: legs point upward and knees are clear, but the torso lies on the floor behind the frame posts.",
+  "example_models": [
+   "gym80 Pure Kraft Vertical Leg Press (4354)"
+  ],
+  "sources": [
+   "https://gym80.de/en/product/4354/",
+   "https://gym80.de/?s=beinpresse",
+   "https://en.wikipedia.org/wiki/Leg_press",
+   "https://www.fitnessboutique.fr/collections/musculation-poste-cuisses-mollets",
+   "https://ar.wikipedia.org/wiki/ضغط_الأرجل"
+  ]
+ },
+ {
+  "id": "hack_squat",
+  "name_en": "Hack Squat Machine",
+  "aliases_en": [
+   "hack squat",
+   "sled hack squat",
+   "linear hack squat",
+   "hack slide",
+   "reverse hack squat machine"
+  ],
+  "name_de": "Hackenschmidt",
+  "name_fr": "Hack squat",
+  "name_ar": "جهاز الهاك سكوات",
+  "category": "legs_and_glutes",
+  "resistance": "plate_loaded",
+  "primary_muscles": [
+   "quadriceps"
+  ],
+  "secondary_muscles": [
+   "glutes",
+   "hamstrings",
+   "adductors",
+   "calves"
+  ],
+  "main_exercises": [
+   "hack squat",
+   "reverse hack squat (facing the pad)",
+   "calf raise on the hack squat"
+  ],
+  "setup": [
+   "Load plates evenly on both sides",
+   "Step in, back flat on the pad and shoulders snug under the shoulder pads",
+   "Feet shoulder width on the angled plate, slightly forward of the hips",
+   "Straighten the legs and swing the safety handles to unlock the sled",
+   "Lock the handles back in before stepping out"
+  ],
+  "form_cues": [
+   "Sit down between the heels until the thighs are at least parallel to the foot plate",
+   "Keep the whole back and hips against the pad",
+   "Knees follow the line of the toes",
+   "Drive up through mid-foot without bouncing at the bottom"
+  ],
+  "common_mistakes": [
+   "Heels lifting off the plate",
+   "Hips or lower back peeling away from the pad at the bottom",
+   "Knees caving inward on the way up",
+   "Cutting the depth short with too much weight"
+  ],
+  "looks_like": "An angled sled on rails carrying a long back pad and two shoulder pads, with a fixed tilted foot plate at the bottom; confused with the 45-degree leg press (seat is fixed, feet move the sled) and with the pendulum squat (which swings on an arm instead of sliding on rails).",
+  "camera_coaching": "good",
+  "camera_note": "Best from the side: hip, knee and ankle are all visible; only the back and shoulders are covered by the pads.",
+  "example_models": [
+   "Hammer Strength Plate Loaded Hack Squat",
+   "Technogym Pure Strength Hack Squat",
+   "gym80 Pure Kraft Hackenschmidt (4159N)"
+  ],
+  "sources": [
+   "https://www.lifefitness.com/en-us/catalog/strength-training/plate-loaded",
+   "https://www.technogym.com/en-IE/category/pure-strength/",
+   "https://gym80.de/?s=hack",
+   "https://www.uwo.ca/campusrec/orientation/equipment_guides/legs.html",
+   "https://www.fitnessboutique.fr/collections/musculation-poste-cuisses-mollets",
+   "https://www.healthclubmanagement.co.uk/health-club-management-products/Phil-Heath-7x-Mr-Olympia-shares-machine-only-leg-workout-routine/353018"
+  ]
+ },
+ {
+  "id": "pendulum_squat",
+  "name_en": "Pendulum Squat",
+  "aliases_en": [
+   "pendulum squat machine",
+   "pendulum-x squat",
+   "super pendulum squat"
+  ],
+  "name_de": "Pendulum Squat",
+  "name_fr": "Machine à squat pendulaire",
+  "name_ar": "",
+  "category": "legs_and_glutes",
+  "resistance": "plate_loaded",
+  "primary_muscles": [
+   "quadriceps",
+   "glutes"
+  ],
+  "secondary_muscles": [
+   "hamstrings",
+   "adductors"
+  ],
+  "main_exercises": [
+   "pendulum squat",
+   "narrow-stance pendulum squat"
+  ],
+  "setup": [
+   "Load plates on the weight arm(s)",
+   "Adjust the foot platform angle or position and the range-of-motion stop",
+   "Stand on the platform with back against the pad and shoulders under the pads",
+   "Stand tall to lift the arm off the rack and move the racking lever aside"
+  ],
+  "form_cues": [
+   "Descend slowly along the arc, letting the knees travel forward while heels stay down",
+   "Keep back and hips against the pad the whole way",
+   "Go as deep as you can control, then push up without bouncing"
+  ],
+  "common_mistakes": [
+   "Heels rising because the feet are too low on the platform",
+   "Dropping quickly into the bottom",
+   "Stopping well above parallel",
+   "Losing contact between lower back and pad"
+  ],
+  "looks_like": "A back pad and shoulder pads hanging from a long arm that pivots high on the frame, so the user swings down and back in an arc over a foot platform, with a counter-arm holding plates; confused with a hack squat, which slides on straight rails.",
+  "camera_coaching": "good",
+  "camera_note": "Best from the side: hip, knee and ankle angles are clear; the swinging arm and plates can cross in front of the shoulders.",
+  "example_models": [
+   "Hammer Strength Plate Loaded Pendulum-X Squat",
+   "gym80 Pure Kraft Pendulum Squat (4353N)",
+   "Precor Glutebuilder Pendulum Squat Pro"
+  ],
+  "sources": [
+   "https://www.lifefitness.com/en-us/catalog/strength-training/plate-loaded/pendulum-x-squat",
+   "https://www.lifefitness.com/en-us/catalog/strength-training/plate-loaded",
+   "https://gym80.de/?s=squat",
+   "https://www.precor.com/strength/glutebuilder/plate-loaded",
+   "https://www.healthclubmanagement.co.uk/health-club-management-products/Phil-Heath-7x-Mr-Olympia-shares-machine-only-leg-workout-routine/353018"
+  ]
+ },
+ {
+  "id": "v_squat",
+  "name_en": "V-Squat Machine",
+  "aliases_en": [
+   "V squat",
+   "reverse V-squat",
+   "power squat",
+   "leverage squat",
+   "lever squat machine",
+   "super squat",
+   "squat machine"
+  ],
+  "name_de": "",
+  "name_fr": "",
+  "name_ar": "",
+  "category": "legs_and_glutes",
+  "resistance": "plate_loaded",
+  "primary_muscles": [
+   "quadriceps",
+   "glutes"
+  ],
+  "secondary_muscles": [
+   "hamstrings",
+   "adductors",
+   "core"
+  ],
+  "main_exercises": [
+   "V-squat (back to the pad)",
+   "reverse V-squat (facing the pad)",
+   "standing calf raise",
+   "split squat on the platform"
+  ],
+  "setup": [
+   "Load plates evenly on both lever arms",
+   "Set the start height so the knees are only slightly bent when the shoulders meet the pads",
+   "Stand on the foot platform, shoulders under the pads and back on the back pad (or chest to the pad for the reverse version)",
+   "Stand up and release the safety lever"
+  ],
+  "form_cues": [
+   "Sit back and down to about thighs parallel, following the arc of the lever",
+   "Keep the feet flat and the trunk braced",
+   "Stand up fully without locking the knees hard"
+  ],
+  "common_mistakes": [
+   "Rising onto the toes",
+   "Folding forward so the load shifts onto the lower back",
+   "Shallow half reps",
+   "Forgetting to re-engage the safety before stepping out"
+  ],
+  "looks_like": "A standing squat station with two shoulder pads on a lever arm hinged low at the rear, plates loaded on the arm ends and a large tilted foot platform, no rails; confused with the hack squat (rails, reclined) and the standing calf raise (same shoulder pads but only a narrow foot step).",
+  "camera_coaching": "good",
+  "camera_note": "Best from the side: the body is upright and open so hip, knee and ankle are visible; the lever arm and plates cover the shoulders.",
+  "example_models": [
+   "Hammer Strength Plate Loaded Reverse V-Squat",
+   "gym80 Pure Kraft Leverage Squat (4389)"
+  ],
+  "sources": [
+   "https://www.lifefitness.com/en-us/catalog/strength-training/plate-loaded/reverse-v-squat",
+   "https://www.lifefitness.com/en-us/catalog/strength-training/plate-loaded",
+   "https://gym80.de/en/product/4389/",
+   "https://www.uwo.ca/campusrec/orientation/equipment_guides/legs.html",
+   "https://gym80.de/?s=kniebeuge"
+  ]
+ },
+ {
+  "id": "belt_squat",
+  "name_en": "Belt Squat Machine",
+  "aliases_en": [
+   "belt squat",
+   "hip belt squat",
+   "belt squat / step-up"
+  ],
+  "name_de": "Belt Squat",
+  "name_fr": "Belt squat",
+  "name_ar": "",
+  "category": "legs_and_glutes",
+  "resistance": "plate_loaded",
+  "primary_muscles": [
+   "quadriceps",
+   "glutes"
+  ],
+  "secondary_muscles": [
+   "hamstrings",
+   "adductors",
+   "calves"
+  ],
+  "main_exercises": [
+   "belt squat",
+   "belt-loaded split squat",
+   "belt-loaded step-up",
+   "belt squat march"
+  ],
+  "setup": [
+   "Load plates on the lever horns",
+   "Fasten the padded belt low around the hips and clip it to the lever's attachment point",
+   "Stand on the platform with feet either side of the lever, about shoulder width",
+   "Stand tall and pull or push the handle to release the lock"
+  ],
+  "form_cues": [
+   "Squat straight down with the chest up; the hands only steady you on the handles",
+   "Keep the belt on the hips, not the waist",
+   "Knees track over the toes and heels stay down",
+   "Finish each rep with hips fully extended"
+  ],
+  "common_mistakes": [
+   "Pulling yourself up with the handles",
+   "Belt riding up onto the lower back",
+   "Leaning far back against the pull of the belt",
+   "Not re-locking the lever before unclipping"
+  ],
+  "looks_like": "A low platform with a gap or lever in the middle, a plate-loaded arm under or behind it, a hip belt on a strap and an upright handle bar in front, with no bar or pads on the shoulders; confused with a deadlift platform or a T-bar row.",
+  "camera_coaching": "good",
+  "camera_note": "Best from the side or a front three-quarter angle: nothing covers the trunk or legs, only the handle frame may cross the hands.",
+  "example_models": [
+   "Hammer Strength Plate Loaded Belt Squat",
+   "Technogym Pure Strength Belt Squat",
+   "gym80 Pure Kraft Belt Squat (4360)"
+  ],
+  "sources": [
+   "https://www.lifefitness.com/en-us/catalog/strength-training/plate-loaded/hammer-strength-plate-loaded-belt-squat",
+   "https://www.technogym.com/en-IE/category/pure-strength/",
+   "https://gym80.de/?s=squat",
+   "https://uwo.ca/campusrec/orientation/equipment_guides/hips_and_glutes.html",
+   "https://www.precor.com/strength/glutebuilder/plate-loaded",
+   "https://www.lifefitness.com/fr-fr/catalog/strength-training/plate-loaded"
+  ]
+ },
+ {
+  "id": "leg_extension",
+  "name_en": "Leg Extension Machine",
+  "aliases_en": [
+   "leg extension",
+   "knee extension machine",
+   "quad extension",
+   "seated leg extension"
+  ],
+  "name_de": "Beinstrecker",
+  "name_fr": "Leg extension",
+  "name_ar": "جهاز تمديد الساقين",
+  "category": "legs_and_glutes",
+  "resistance": "selectorized",
+  "primary_muscles": [
+   "quadriceps"
+  ],
+  "secondary_muscles": [],
+  "main_exercises": [
+   "leg extension",
+   "single-leg extension"
+  ],
+  "setup": [
+   "Select the weight with the pin",
+   "Move the backrest so the knee joint lines up with the machine's pivot and the back of the knee sits at the seat edge",
+   "Set the shin roller just above the ankle",
+   "Set the start angle if adjustable and hold the side handles"
+  ],
+  "form_cues": [
+   "Straighten the knees smoothly and pause briefly at the top",
+   "Lower over two to three seconds without letting the plates rest",
+   "Keep hips and back pressed into the seat",
+   "Toes point up, thighs stay parallel"
+  ],
+  "common_mistakes": [
+   "Kicking the weight up with momentum",
+   "Hips lifting off the seat",
+   "Roller sitting on the feet or too high on the shin",
+   "Knees not lined up with the pivot"
+  ],
+  "looks_like": "A seat with a backrest and a padded roller hanging in front of the shins on a lever arm, weight stack at the side; most easily confused with the seated leg curl, which has an extra pad clamping down on the thighs and a roller that starts high in front of the ankles and is pulled down and back.",
+  "camera_coaching": "good",
+  "camera_note": "Best from the side opposite the weight stack: knee and ankle movement is fully visible, only the hip is partly behind the seat frame.",
+  "example_models": [
+   "Technogym Selection 900 Leg Extension",
+   "Life Fitness Insignia Series Leg Extension",
+   "gym80 Leg Extension (3001)"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Leg_extension",
+   "https://www.technogym.com/en-IE/category/selection-900/",
+   "https://www.lifefitness.com/en-us/catalog/strength-training/selectorized/insignia-series",
+   "https://gym80.de/en/produkte/",
+   "https://gym80.de/?s=bein",
+   "https://www.lifefitness.com/ar-sa/catalog/strength-training/selectorized/insignia-series",
+   "https://www.uwo.ca/campusrec/orientation/equipment_guides/legs.html",
+   "https://www.fitnessboutique.fr/collections/musculation-poste-cuisses-mollets"
+  ]
+ },
+ {
+  "id": "seated_leg_curl",
+  "name_en": "Seated Leg Curl",
+  "aliases_en": [
+   "seated hamstring curl",
+   "seated leg curl machine",
+   "sitting leg curl"
+  ],
+  "name_de": "Beinbeuger sitzend",
+  "name_fr": "Leg curl assis",
+  "name_ar": "جهاز ثني الساقين مع الجلوس",
+  "category": "legs_and_glutes",
+  "resistance": "selectorized",
+  "primary_muscles": [
+   "hamstrings"
+  ],
+  "secondary_muscles": [
+   "calves"
+  ],
+  "main_exercises": [
+   "seated leg curl",
+   "single-leg seated curl"
+  ],
+  "setup": [
+   "Select the weight",
+   "Adjust the backrest so the knees line up with the pivot",
+   "Rest the lower calves on top of the roller with legs nearly straight",
+   "Lower the thigh pad firmly onto the thighs just above the knees"
+  ],
+  "form_cues": [
+   "Pull the heels down and back under the seat as far as you can",
+   "Return slowly until the legs are almost straight",
+   "Stay seated upright against the backrest; the thighs must not lift"
+  ],
+  "common_mistakes": [
+   "Thigh pad left loose so the legs rise",
+   "Letting the weight snap the knees straight",
+   "Hips sliding forward in the seat",
+   "Partial range with too much weight"
+  ],
+  "looks_like": "Looks like a leg extension but with a second pad that clamps over the thighs and an ankle roller that starts up in front and swings down under the seat; confused with the leg extension and with combined extension/curl machines.",
+  "camera_coaching": "good",
+  "camera_note": "Best from the side opposite the stack: knee and ankle are visible; the thigh pad and seat hide the hips.",
+  "example_models": [
+   "Technogym Selection 900 Leg Curl",
+   "Life Fitness Insignia Series Seated Leg Curl",
+   "gym80 Seated Leg Curl (3003)"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Leg_curl",
+   "https://www.technogym.com/en-IE/category/selection-900/",
+   "https://www.lifefitness.com/en-us/catalog/strength-training/selectorized/insignia-series",
+   "https://gym80.de/?s=beinbeuger",
+   "https://www.lifefitness.com/ar-sa/catalog/strength-training/selectorized/insignia-series",
+   "https://www.uwo.ca/campusrec/orientation/equipment_guides/legs.html",
+   "https://www.fitadium.com/conseils/leg-curl/"
+  ]
+ },
+ {
+  "id": "lying_leg_curl",
+  "name_en": "Lying Leg Curl",
+  "aliases_en": [
+   "prone leg curl",
+   "lying hamstring curl",
+   "leg curl bench"
+  ],
+  "name_de": "Beinbeuger liegend",
+  "name_fr": "Leg curl allongé (couché)",
+  "name_ar": "جهاز ثني الساقين",
+  "category": "legs_and_glutes",
+  "resistance": "selectorized",
+  "primary_muscles": [
+   "hamstrings"
+  ],
+  "secondary_muscles": [
+   "calves",
+   "glutes"
+  ],
+  "main_exercises": [
+   "lying leg curl",
+   "single-leg lying curl"
+  ],
+  "setup": [
+   "Select the weight",
+   "Adjust the roller so it sits just above the heels on the lower calf",
+   "Lie face down with the kneecaps just off the end of the bench and knees in line with the pivot",
+   "Grip the handles under or in front of the bench"
+  ],
+  "form_cues": [
+   "Curl the heels toward the glutes without the hips rising",
+   "Lower under control and stop just before the knees are fully straight",
+   "Keep the pelvis pressed into the bench and the neck neutral"
+  ],
+  "common_mistakes": [
+   "Hips popping up and the lower back arching",
+   "Swinging the weight up",
+   "Roller placed on the feet or too far up the calf",
+   "Craning the neck"
+  ],
+  "looks_like": "A bench, usually bent downward in the middle, that the user lies on face down, with a padded roller at the foot end on a lever arm; confused with a back-extension or prone row bench.",
+  "camera_coaching": "good",
+  "camera_note": "Best from the side: hip, knee and ankle line is clear; the face and chest are down on the bench and the stack may block one side.",
+  "example_models": [
+   "Technogym Selection 900 Prone Leg Curl",
+   "Matrix Ultra Prone Leg Curl (G7-S73)",
+   "gym80 Lying Leg Curl (3002)"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Leg_curl",
+   "https://www.technogym.com/en-IE/category/selection-900/",
+   "https://us.matrixfitness.com/eng/strength/catalog?series=ultra",
+   "https://gym80.de/?s=beinbeuger",
+   "https://www.lifefitness.com/ar-sa/catalog/strength-training/selectorized/insignia-series",
+   "https://www.uwo.ca/campusrec/orientation/equipment_guides/legs.html",
+   "https://www.fitadium.com/conseils/leg-curl/"
+  ]
+ },
+ {
+  "id": "standing_leg_curl",
+  "name_en": "Standing Leg Curl",
+  "aliases_en": [
+   "standing hamstring curl",
+   "single-leg standing curl",
+   "unilateral leg curl"
+  ],
+  "name_de": "Beinbeuger stehend",
+  "name_fr": "Leg curl debout",
+  "name_ar": "",
+  "category": "legs_and_glutes",
+  "resistance": "plate_loaded",
+  "primary_muscles": [
+   "hamstrings"
+  ],
+  "secondary_muscles": [
+   "calves",
+   "glutes"
+  ],
+  "main_exercises": [
+   "standing single-leg curl"
+  ],
+  "setup": [
+   "Load a plate or select the weight",
+   "Set the chest or thigh pad height and the heel roller for your leg length",
+   "Stand on the support leg, front of the working thigh against the pad, roller behind the lower calf",
+   "Hold the handles and lean the trunk onto the support pad"
+  ],
+  "form_cues": [
+   "Curl one heel toward the glute while the thigh stays against the pad",
+   "Lower slowly to a nearly straight leg",
+   "Keep the hips square and still",
+   "Finish all reps, then switch legs"
+  ],
+  "common_mistakes": [
+   "Swinging the thigh backward to help",
+   "Twisting the pelvis",
+   "Dropping the weight on the way down",
+   "Standing knee locked or bouncing"
+  ],
+  "looks_like": "A narrow upright unit with a forward-leaning chest or thigh pad, handles and a single short lever with a heel roller near the floor, worked one leg at a time; confused with the kneeling leg curl and with standing glute kickback machines.",
+  "camera_coaching": "good",
+  "camera_note": "Best from the side of the working leg: hip, knee and ankle are visible; the support pad covers the front of the trunk.",
+  "example_models": [
+   "Technogym Pure Strength Standing Leg Curl",
+   "gym80 Standing Leg Curl (3013)",
+   "gym80 Pure Kraft Beinbeuger stehend (4373)"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Leg_curl",
+   "https://www.technogym.com/en-IE/category/pure-strength/",
+   "https://gym80.de/en/produkte/",
+   "https://gym80.de/?s=beinbeuger"
+  ]
+ },
+ {
+  "id": "kneeling_leg_curl",
+  "name_en": "Kneeling Leg Curl",
+  "aliases_en": [
+   "iso-lateral kneeling leg curl",
+   "single-leg kneeling curl",
+   "kneeling hamstring curl"
+  ],
+  "name_de": "",
+  "name_fr": "",
+  "name_ar": "",
+  "category": "legs_and_glutes",
+  "resistance": "plate_loaded",
+  "primary_muscles": [
+   "hamstrings"
+  ],
+  "secondary_muscles": [
+   "calves",
+   "glutes"
+  ],
+  "main_exercises": [
+   "kneeling single-leg curl"
+  ],
+  "setup": [
+   "Load a plate on the lever",
+   "Kneel with the support knee on the knee pad and forearms or chest on the front pad",
+   "Hook the heel of the working leg under the roller with that thigh against the thigh pad",
+   "Brace the trunk before the first rep"
+  ],
+  "form_cues": [
+   "Curl the heel up toward the glute through the full range",
+   "Lower slowly until the leg is almost straight",
+   "Keep the hips level and the back flat"
+  ],
+  "common_mistakes": [
+   "Hip of the working leg lifting or rotating",
+   "Arching the lower back",
+   "Jerking the weight",
+   "Roller too high on the calf"
+  ],
+  "looks_like": "A low bench-like frame with a knee pad for one leg, an elbow or chest pad in front and one or two short plate-loaded levers with heel rollers at the back, the user bent forward in a half-kneeling position; confused with the standing leg curl and the kneeling glute kick machine.",
+  "camera_coaching": "good",
+  "camera_note": "Best from the side of the working leg: knee and ankle are clear; the far leg and the front of the trunk are hidden by pads.",
+  "example_models": [
+   "Hammer Strength Iso-Lateral Kneeling Leg Curl",
+   "Life Fitness Plate Loaded Kneeling Leg Curl",
+   "Panatta Kneeling Leg Curling"
+  ],
+  "sources": [
+   "https://www.lifefitness.com/en-us/catalog/strength-training/plate-loaded",
+   "https://www.healthclubmanagement.co.uk/health-club-management-products/Phil-Heath-7x-Mr-Olympia-shares-machine-only-leg-workout-routine/353018",
+   "https://en.wikipedia.org/wiki/Leg_curl"
+  ]
+ },
+ {
+  "id": "leg_extension_leg_curl_combo",
+  "name_en": "Leg Extension / Leg Curl Combo",
+  "aliases_en": [
+   "dual leg extension leg curl",
+   "seated leg curl / extension",
+   "leg ext/curl combination machine"
+  ],
+  "name_de": "Beinbeuger und Beinstrecker Combo",
+  "name_fr": "Leg extension / leg curl",
+  "name_ar": "جهاز تمديد الساقين / ثني الساقين",
+  "category": "legs_and_glutes",
+  "resistance": "selectorized",
+  "primary_muscles": [
+   "quadriceps",
+   "hamstrings"
+  ],
+  "secondary_muscles": [
+   "calves"
+  ],
+  "main_exercises": [
+   "leg extension",
+   "seated leg curl"
+  ],
+  "setup": [
+   "Select the weight",
+   "Use the arm selector to set the lever at the bottom for extensions or at the top for curls",
+   "Adjust the backrest so the knees line up with the pivot and set the shin roller",
+   "For curls, lower the thigh hold-down pad onto the thighs"
+  ],
+  "form_cues": [
+   "For extensions, straighten the knees and lower slowly",
+   "For curls, pull the heels under the seat and return slowly",
+   "Stay seated against the backrest in both movements"
+  ],
+  "common_mistakes": [
+   "Lever left in the wrong start position for the chosen exercise",
+   "Thigh pad not used during curls",
+   "Swinging the load",
+   "Knees off the pivot line"
+  ],
+  "looks_like": "A single seat that has both a shin roller on a lever with a multi-position start selector and a fold-down thigh pad; confused with a dedicated leg extension or seated leg curl.",
+  "camera_coaching": "good",
+  "camera_note": "Best from the side opposite the stack: knee and ankle visible, hips hidden by seat and thigh pad.",
+  "example_models": [
+   "Life Fitness Axiom Series Leg Extension / Leg Curl",
+   "Life Fitness Axiom Series Seated Leg Curl / Extension",
+   "gym80 Beinbeuger und Beinstrecker Combo (5013)"
+  ],
+  "sources": [
+   "https://www.lifefitness.com/ar-sa/catalog/strength-training/selectorized/axiom-series",
+   "https://gym80.de/?s=beinbeuger",
+   "https://www.fitnessboutique.fr/collections/musculation-poste-cuisses-mollets",
+   "https://en.wikipedia.org/wiki/Leg_curl"
+  ]
+ },
+ {
+  "id": "hip_abductor",
+  "name_en": "Hip Abductor Machine",
+  "aliases_en": [
+   "hip abduction machine",
+   "outer thigh machine",
+   "seated abductor",
+   "abductor"
+  ],
+  "name_de": "Abduktionsmaschine",
+  "name_fr": "Machine à abducteurs",
+  "name_ar": "",
+  "category": "legs_and_glutes",
+  "resistance": "selectorized",
+  "primary_muscles": [
+   "gluteus medius",
+   "gluteus minimus"
+  ],
+  "secondary_muscles": [
+   "tensor fasciae latae",
+   "gluteus maximus"
+  ],
+  "main_exercises": [
+   "seated hip abduction",
+   "forward-leaning hip abduction"
+  ],
+  "setup": [
+   "Select the weight",
+   "Use the lever to bring the pads together so the start position is narrow",
+   "Sit with the back against the pad and feet on the footrests",
+   "Pads rest on the outside of the knees or lower thighs"
+  ],
+  "form_cues": [
+   "Push the knees apart from the hips and hold the open position for a moment",
+   "Close slowly without the plates touching down",
+   "Keep the pelvis and trunk still"
+  ],
+  "common_mistakes": [
+   "Throwing the legs apart and letting them snap back",
+   "Too much weight and a tiny range",
+   "Rocking the trunk or lifting the hips",
+   "Pads placed on the inside of the knees (that makes it an adductor exercise)"
+  ],
+  "looks_like": "A seat with two leg supports that swing apart, pads on the OUTSIDE of the knees; nearly identical to the hip adductor, where the pads are on the inside of the knees and the legs start wide.",
+  "camera_coaching": "partial",
+  "camera_note": "Best from straight in front: the opening of the knees is clear, but hip joints and pelvis are hidden by the seat and pads.",
+  "example_models": [
+   "Matrix Ultra Hip Abductor (G7-S75)",
+   "Hammer Strength Select Hip Abduction",
+   "gym80 Abduktionsmaschine (3028)"
+  ],
+  "sources": [
+   "https://www.fitadium.com/conseils/abducteurs-assis-machine/",
+   "https://us.matrixfitness.com/eng/strength/catalog?series=ultra",
+   "https://www.lifefitness.com/en-us/catalog/strength-training/selectorized/hammer-strength-select",
+   "https://gym80.de/?s=abduktion",
+   "https://uwo.ca/campusrec/orientation/equipment_guides/hips_and_glutes.html"
+  ]
+ },
+ {
+  "id": "hip_adductor",
+  "name_en": "Hip Adductor Machine",
+  "aliases_en": [
+   "hip adduction machine",
+   "inner thigh machine",
+   "seated adductor",
+   "adductor"
+  ],
+  "name_de": "Adduktionsmaschine",
+  "name_fr": "Machine à adducteurs",
+  "name_ar": "جهاز تقوية عضلة الفخذ بالتقريب",
+  "category": "legs_and_glutes",
+  "resistance": "selectorized",
+  "primary_muscles": [
+   "adductors"
+  ],
+  "secondary_muscles": [
+   "gracilis",
+   "pectineus"
+  ],
+  "main_exercises": [
+   "seated hip adduction"
+  ],
+  "setup": [
+   "Select the weight",
+   "Use the range lever to open the pads only as wide as is comfortable for your hips",
+   "Sit back in the seat with feet on the footrests and pads against the inside of the knees",
+   "Hold the handles"
+  ],
+  "form_cues": [
+   "Squeeze the knees together and pause when the pads meet",
+   "Let the legs open slowly to the start width",
+   "Keep the back against the pad and the pelvis still"
+  ],
+  "common_mistakes": [
+   "Start position set wider than your flexibility allows",
+   "Letting the weight pull the legs open fast",
+   "Leaning forward and rounding the back",
+   "Bouncing the pads together"
+  ],
+  "looks_like": "A seat with two leg supports that start wide apart and close, pads on the INSIDE of the knees; easily confused with the hip abductor, where pads are on the outside and the legs start together.",
+  "camera_coaching": "partial",
+  "camera_note": "Best from straight in front: knee spacing is clear, hip joints and pelvis are hidden by the seat and leg supports.",
+  "example_models": [
+   "Technogym Selection 900 Adductor",
+   "Matrix Ultra Hip Adductor (G7-S74)",
+   "gym80 Adduktionsmaschine (3029)"
+  ],
+  "sources": [
+   "https://www.technogym.com/en-IE/category/selection-900/",
+   "https://us.matrixfitness.com/eng/strength/catalog?series=ultra",
+   "https://www.lifefitness.com/en-us/catalog/strength-training/selectorized/insignia-series",
+   "https://gym80.de/?s=adduktion",
+   "https://www.lifefitness.com/ar-sa/catalog/strength-training/selectorized/insignia-series",
+   "https://www.fitadium.com/conseils/abducteurs-assis-machine/"
+  ]
+ },
+ {
+  "id": "hip_abductor_adductor_combo",
+  "name_en": "Hip Abductor / Adductor Combo",
+  "aliases_en": [
+   "hip abduction/adduction machine",
+   "inner/outer thigh machine",
+   "dual abductor adductor"
+  ],
+  "name_de": "Abduktion und Adduktion Combo",
+  "name_fr": "Machine abducteurs / adducteurs",
+  "name_ar": "",
+  "category": "legs_and_glutes",
+  "resistance": "selectorized",
+  "primary_muscles": [
+   "gluteus medius",
+   "adductors"
+  ],
+  "secondary_muscles": [
+   "gluteus minimus",
+   "tensor fasciae latae"
+  ],
+  "main_exercises": [
+   "seated hip abduction",
+   "seated hip adduction"
+  ],
+  "setup": [
+   "Select the weight",
+   "Rotate or flip the knee pads to the outside (abduction) or inside (adduction) of the knees",
+   "Set the start width with the range lever: narrow for abduction, wide for adduction",
+   "Sit back with feet on the footrests"
+  ],
+  "form_cues": [
+   "Move only at the hips, slowly in both directions",
+   "Pause at the end of each rep",
+   "Keep the trunk against the backrest"
+  ],
+  "common_mistakes": [
+   "Pads left on the wrong side for the intended exercise",
+   "Wrong start width",
+   "Using momentum",
+   "Lifting the hips off the seat"
+  ],
+  "looks_like": "Looks like an abductor or adductor machine but the knee pads can swivel to either side of the knee and the range selector covers both directions; confused with the two single-purpose machines.",
+  "camera_coaching": "partial",
+  "camera_note": "Best from the front: knee travel is visible, hips and pelvis are hidden by seat and pads.",
+  "example_models": [
+   "Life Fitness Insignia Series Hip Abduction / Adduction",
+   "Life Fitness Axiom Series Hip Abductor / Adductor",
+   "gym80 Abduktion und Adduktion Combo (5011)"
+  ],
+  "sources": [
+   "https://www.lifefitness.com/en-us/catalog/strength-training/selectorized/insignia-series",
+   "https://www.lifefitness.com/ar-sa/catalog/strength-training/selectorized/axiom-series",
+   "https://gym80.de/?s=abduktion",
+   "https://uwo.ca/campusrec/orientation/equipment_guides/hips_and_glutes.html",
+   "https://www.fitnessboutique.fr/collections/musculation-poste-cuisses-mollets",
+   "https://www.lifefitness.com/fr-fr/catalog/strength-training/machines-a-charges-guidees/insignia-series"
+  ]
+ },
+ {
+  "id": "standing_hip_abductor",
+  "name_en": "Standing Hip Abductor",
+  "aliases_en": [
+   "standing abduction machine",
+   "standing abductor",
+   "sit/stand hip abductor",
+   "3D abductor"
+  ],
+  "name_de": "Stehende Abduktion",
+  "name_fr": "Machine à abduction debout",
+  "name_ar": "",
+  "category": "legs_and_glutes",
+  "resistance": "plate_loaded",
+  "primary_muscles": [
+   "gluteus medius",
+   "gluteus minimus"
+  ],
+  "secondary_muscles": [
+   "gluteus maximus",
+   "tensor fasciae latae"
+  ],
+  "main_exercises": [
+   "standing hip abduction",
+   "hinged (leaning forward) hip abduction"
+  ],
+  "setup": [
+   "Load plates or select the weight",
+   "Set the start width of the leg pads",
+   "Stand on the footplates with the pads against the outside of the thighs or knees",
+   "Hold the front handles and lean the trunk forward slightly with knees soft"
+  ],
+  "form_cues": [
+   "Push both legs outward from the hips and pause",
+   "Return slowly without the load resting",
+   "Keep the trunk angle and knee bend constant"
+  ],
+  "common_mistakes": [
+   "Bouncing up and down with the knees",
+   "Rocking the trunk to start each rep",
+   "Very short range with heavy plates",
+   "Feet turning out to cheat"
+  ],
+  "looks_like": "An upright frame with two swinging leg arms carrying side pads, separate foot plates and a handle bar in front, used standing or half-seated on a small perch; confused with the seated abductor and with a squat machine.",
+  "camera_coaching": "good",
+  "camera_note": "Best from directly behind or in front: the legs opening are fully visible; the side pads cover the outer thighs.",
+  "example_models": [
+   "Technogym Pure Strength Standing Abductor",
+   "gym80 Pure Kraft Standing Abduction (4374)",
+   "Life Fitness Insignia Series Sit / Stand Hip Abductor"
+  ],
+  "sources": [
+   "https://gym80.de/en/product/4374/",
+   "https://www.technogym.com/en-IE/category/pure-strength/",
+   "https://www.lifefitness.com/en-us/catalog/strength-training/selectorized/insignia-series",
+   "https://gym80.de/?s=abduktion",
+   "https://www.fitadium.com/conseils/abducteurs-assis-machine/",
+   "https://www.precor.com/strength/glutebuilder/plate-loaded"
+  ]
+ },
+ {
+  "id": "glute_kickback_standing",
+  "name_en": "Standing Glute Kickback Machine",
+  "aliases_en": [
+   "glute machine",
+   "rear kick",
+   "glute press",
+   "glute kickback",
+   "pendulum kickback",
+   "standing hip extension machine"
+  ],
+  "name_de": "Gluteusmaschine",
+  "name_fr": "",
+  "name_ar": "جهاز تقوية عضلة الردف",
+  "category": "legs_and_glutes",
+  "resistance": "selectorized",
+  "primary_muscles": [
+   "gluteus maximus"
+  ],
+  "secondary_muscles": [
+   "hamstrings",
+   "quadriceps"
+  ],
+  "main_exercises": [
+   "standing glute kickback",
+   "single-leg rear press"
+  ],
+  "setup": [
+   "Select the weight or load plates",
+   "Adjust the chest or pelvis pad height so the hips sit at the pad edge",
+   "Stand on the support platform, lean the trunk onto the pad and hold the handles",
+   "Place the sole of the working foot on the kick plate behind you"
+  ],
+  "form_cues": [
+   "Press the foot back and up until the hip is fully extended",
+   "Return slowly, bringing the knee forward under the body",
+   "Keep the lower back flat and the hips square to the pad"
+  ],
+  "common_mistakes": [
+   "Arching the lower back to push the leg higher",
+   "Rotating the pelvis open",
+   "Kicking fast and letting the weight drop",
+   "Standing leg locked or shifting"
+  ],
+  "looks_like": "An upright unit with a forward-tilted chest or hip pad, front handles, a small standing platform and a foot plate on a lever behind the user that is pushed back one leg at a time; confused with the standing leg curl (heel roller instead of foot plate) and the multi-hip.",
+  "camera_coaching": "good",
+  "camera_note": "Best from the side of the working leg: hip, knee and ankle are visible; the chest pad hides the front of the trunk.",
+  "example_models": [
+   "Technogym Pure Strength Rear Kick",
+   "Technogym Selection 900 Glute Press",
+   "gym80 Gluteus Kick Radial (3005)"
+  ],
+  "sources": [
+   "https://www.technogym.com/en-IE/product/pure-strength-rear-kick_MG40.html",
+   "https://www.technogym.com/en-IE/product/selection-900-glute-press_MN4P.html",
+   "https://gym80.de/en/product/3005/",
+   "https://gym80.de/?s=gluteus",
+   "https://www.lifefitness.com/en-us/catalog/strength-training/selectorized/insignia-series",
+   "https://www.lifefitness.com/ar-sa/catalog/strength-training/selectorized/insignia-series",
+   "https://us.matrixfitness.com/eng/strength/catalog?series=ultra",
+   "https://www.precor.com/strength/glutebuilder/plate-loaded"
+  ]
+ },
+ {
+  "id": "glute_kickback_kneeling",
+  "name_en": "Kneeling Glute Kickback Machine",
+  "aliases_en": [
+   "kneeling glute kick",
+   "butt blaster",
+   "kneeling glute isolator",
+   "donkey kick machine"
+  ],
+  "name_de": "Gluteus Kick kniend",
+  "name_fr": "",
+  "name_ar": "",
+  "category": "legs_and_glutes",
+  "resistance": "selectorized",
+  "primary_muscles": [
+   "gluteus maximus"
+  ],
+  "secondary_muscles": [
+   "hamstrings"
+  ],
+  "main_exercises": [
+   "kneeling glute kickback (donkey kick)"
+  ],
+  "setup": [
+   "Select the weight or load plates",
+   "Kneel on the knee pad with forearms on the front pads, on all fours",
+   "Place the sole of the working foot against the foot plate behind and above you",
+   "Brace the trunk"
+  ],
+  "form_cues": [
+   "Push the foot back and up until the thigh is in line with the trunk",
+   "Lower slowly until the knee is back under the hip",
+   "Keep the back flat and the hips level"
+  ],
+  "common_mistakes": [
+   "Lower back sagging or arching at the top",
+   "Hips twisting toward the working side",
+   "Using a short, bouncy range",
+   "Foot slipping off the plate"
+  ],
+  "looks_like": "A low frame with a knee pad and forearm pads on which the user is on all fours, and a foot plate on a lever above the hips; confused with the kneeling leg curl, which has a heel roller instead of a foot plate.",
+  "camera_coaching": "good",
+  "camera_note": "Best from the side of the working leg: hip and knee are clear; the far side and the forearms are behind pads.",
+  "example_models": [
+   "gym80 Kneeling Glutes Kick (3004)",
+   "Precor Glutebuilder Kneeling Glute Isolator"
+  ],
+  "sources": [
+   "https://gym80.de/en/produkte/",
+   "https://gym80.de/?s=gluteus",
+   "https://www.precor.com/strength/glutebuilder/plate-loaded"
+  ]
+ },
+ {
+  "id": "hip_thrust_machine",
+  "name_en": "Hip Thrust Machine",
+  "aliases_en": [
+   "glute drive",
+   "glute bridge machine",
+   "hip thruster",
+   "glute trainer",
+   "booty builder"
+  ],
+  "name_de": "Hip-Thrust-Maschine",
+  "name_fr": "Machine à hip thrust",
+  "name_ar": "",
+  "category": "legs_and_glutes",
+  "resistance": "plate_loaded",
+  "primary_muscles": [
+   "gluteus maximus"
+  ],
+  "secondary_muscles": [
+   "hamstrings",
+   "quadriceps",
+   "core"
+  ],
+  "main_exercises": [
+   "machine hip thrust",
+   "single-leg hip thrust",
+   "glute bridge hold"
+  ],
+  "setup": [
+   "Load plates or select the weight",
+   "Sit on the low seat with the shoulder blades against the back pad",
+   "Fasten the padded belt or lower the pelvic pad across the hip crease",
+   "Feet flat on the platform about hip to shoulder width so the shins are vertical at the top",
+   "Release the lock lever"
+  ],
+  "form_cues": [
+   "Drive the hips up until the trunk and thighs form a straight line",
+   "Chin tucked and ribs down so the lower back does not arch",
+   "Push through the heels and pause at the top",
+   "Lower under control"
+  ],
+  "common_mistakes": [
+   "Arching the lower back at the top instead of extending the hips",
+   "Knees dropping inward",
+   "Feet too far away (hamstrings take over) or too close (quads take over)",
+   "Belt or pad sitting on the stomach"
+  ],
+  "looks_like": "A low machine with an angled or pivoting back pad near the floor, a foot platform, and a padded belt or pad that goes across the hips and is linked to plate horns or a stack; confused with a low leg press or an abdominal bench.",
+  "camera_coaching": "partial",
+  "camera_note": "Best from the side at hip height: shoulder-hip-knee line is visible, but the belt, hip pad, plates and frame often cover the pelvis.",
+  "example_models": [
+   "Hammer Strength Plate Loaded Glute Drive",
+   "Technogym Selection 900 Hip Thrust",
+   "Matrix Ultra Hip Thrust (G7-S79)"
+  ],
+  "sources": [
+   "https://www.lifefitness.com/en-us/catalog/strength-training/plate-loaded/hammer-strength-plate-loaded-glute-drive",
+   "https://www.technogym.com/en-IE/product/selection-900-hip-thrust_MN2P.html",
+   "https://us.matrixfitness.com/eng/strength/catalog?series=ultra",
+   "https://www.precor.com/strength/glutebuilder/plate-loaded",
+   "https://www.fitbook.de/fitness/hip-thrust",
+   "https://www.fitnessboutique.fr/collections/musculation-poste-cuisses-mollets",
+   "https://www.technogym.com/en-IE/category/pure-strength/"
+  ]
+ },
+ {
+  "id": "standing_calf_raise",
+  "name_en": "Standing Calf Raise Machine",
+  "aliases_en": [
+   "standing calf",
+   "calf raise machine",
+   "standing calf machine"
+  ],
+  "name_de": "Wadenmaschine stehend",
+  "name_fr": "Machine à mollets debout",
+  "name_ar": "",
+  "category": "legs_and_glutes",
+  "resistance": "selectorized",
+  "primary_muscles": [
+   "gastrocnemius"
+  ],
+  "secondary_muscles": [
+   "soleus"
+  ],
+  "main_exercises": [
+   "standing calf raise",
+   "single-leg standing calf raise"
+  ],
+  "setup": [
+   "Select the weight or load plates",
+   "Set the shoulder pad height so you must bend the knees slightly to get under",
+   "Put the balls of the feet on the edge of the step, heels hanging off",
+   "Stand up straight to lift the load"
+  ],
+  "form_cues": [
+   "Rise as high as possible onto the toes and pause",
+   "Lower the heels below the step for a full stretch",
+   "Keep the knees straight but not jammed and the body tall",
+   "Move slowly, no bouncing"
+  ],
+  "common_mistakes": [
+   "Bouncing at the bottom",
+   "Bending and straightening the knees to help",
+   "Tiny range of motion",
+   "Rolling onto the outside of the feet"
+  ],
+  "looks_like": "An upright frame with two padded shoulder yokes on a lever or carriage and only a narrow foot step at the bottom; confused with V-squat or squat machines, which have a large foot platform.",
+  "camera_coaching": "good",
+  "camera_note": "Best from the side or behind at ankle height: heel and ankle travel is clear; shoulder pads cover the neck and shoulders.",
+  "example_models": [
+   "Technogym Selection 900 Standing Calf",
+   "Hammer Strength Select Standing Calf",
+   "gym80 Standing Calf Raise Machine (3018)"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Calf_raises",
+   "https://www.technogym.com/en-IE/category/selection-900/",
+   "https://www.lifefitness.com/en-us/catalog/strength-training/selectorized/hammer-strength-select",
+   "https://gym80.de/en/produkte/",
+   "https://gym80.de/?s=wade",
+   "https://www.fitnessboutique.fr/collections/musculation-poste-cuisses-mollets"
+  ]
+ },
+ {
+  "id": "seated_calf_raise",
+  "name_en": "Seated Calf Raise Machine",
+  "aliases_en": [
+   "seated calf",
+   "seated calf machine",
+   "soleus machine"
+  ],
+  "name_de": "Wadenmaschine sitzend",
+  "name_fr": "Machine à mollets assis",
+  "name_ar": "",
+  "category": "legs_and_glutes",
+  "resistance": "plate_loaded",
+  "primary_muscles": [
+   "soleus"
+  ],
+  "secondary_muscles": [
+   "gastrocnemius"
+  ],
+  "main_exercises": [
+   "seated calf raise"
+  ],
+  "setup": [
+   "Load plates on the lever",
+   "Sit and put the balls of the feet on the foot bar",
+   "Adjust the knee pads so they sit snugly on the lower thighs just above the knees",
+   "Raise the heels a little and move the safety lever aside"
+  ],
+  "form_cues": [
+   "Lift the heels as high as possible and hold briefly",
+   "Lower the heels slowly below the bar",
+   "Keep the trunk upright; do not pull on the handles"
+  ],
+  "common_mistakes": [
+   "Bouncing the weight",
+   "Pads resting on the kneecaps",
+   "Short range",
+   "Pulling the pads up with the arms"
+  ],
+  "looks_like": "A small low seat with a pair of pads that come down on top of the knees, a foot bar underneath and a plate-loaded lever in front; confused with a preacher curl bench or a seated tibialis machine.",
+  "camera_coaching": "good",
+  "camera_note": "Best from the side at shin height: ankle and heel are clear; the knee pads and lever hide the thighs.",
+  "example_models": [
+   "Hammer Strength Plate Loaded Seated Calf Raise",
+   "Technogym Pure Strength Seated Calf",
+   "gym80 Pure Kraft Wadenmaschine sitzend (4026)"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Calf_raises",
+   "https://www.lifefitness.com/en-us/catalog/strength-training/plate-loaded",
+   "https://www.technogym.com/en-IE/category/pure-strength/",
+   "https://gym80.de/?s=wade",
+   "https://www.uwo.ca/campusrec/orientation/equipment_guides/legs.html",
+   "https://www.fitnessboutique.fr/collections/musculation-poste-cuisses-mollets",
+   "https://www.healthclubmanagement.co.uk/health-club-management-products/Phil-Heath-7x-Mr-Olympia-shares-machine-only-leg-workout-routine/353018"
+  ]
+ },
+ {
+  "id": "calf_press",
+  "name_en": "Seated Calf Press",
+  "aliases_en": [
+   "horizontal calf",
+   "calf extension machine",
+   "calf press machine",
+   "rotary calf",
+   "horizontal calf raise"
+  ],
+  "name_de": "Wadenpresse sitzend",
+  "name_fr": "",
+  "name_ar": "",
+  "category": "legs_and_glutes",
+  "resistance": "selectorized",
+  "primary_muscles": [
+   "gastrocnemius"
+  ],
+  "secondary_muscles": [
+   "soleus"
+  ],
+  "main_exercises": [
+   "seated calf press / calf extension"
+  ],
+  "setup": [
+   "Select the weight",
+   "Adjust the seat or backrest distance so the legs are almost straight with ankles flexed",
+   "Place the balls of the feet on the foot pedal, heels free",
+   "Hold the handles and sit back firmly"
+  ],
+  "form_cues": [
+   "Push the pedal away by pointing the toes",
+   "Let the toes come back toward you for a full stretch",
+   "Knees stay nearly straight and still"
+  ],
+  "common_mistakes": [
+   "Bending the knees and turning it into a leg press",
+   "Seat too close so the range is short",
+   "Fast bouncing reps"
+  ],
+  "looks_like": "A seat with a backrest facing a small pivoting foot pedal or narrow foot bar, with a weight stack; looks like a miniature seated leg press and is easily confused with one.",
+  "camera_coaching": "good",
+  "camera_note": "Best from the side: ankle and knee are visible; hips are behind the seat frame.",
+  "example_models": [
+   "Hammer Strength Select Horizontal Calf",
+   "Life Fitness Insignia Series Calf Extension",
+   "Matrix Ultra Calf Extension (G7-S77)"
+  ],
+  "sources": [
+   "https://www.lifefitness.com/en-us/catalog/strength-training/selectorized/hammer-strength-select",
+   "https://www.lifefitness.com/en-us/catalog/strength-training/selectorized/insignia-series",
+   "https://us.matrixfitness.com/eng/strength/catalog?series=ultra",
+   "https://gym80.de/?s=wade",
+   "https://www.uwo.ca/campusrec/orientation/equipment_guides/legs.html"
+  ]
+ },
+ {
+  "id": "donkey_calf_raise",
+  "name_en": "Donkey Calf Raise Machine",
+  "aliases_en": [
+   "donkey calf",
+   "donkey calf machine"
+  ],
+  "name_de": "Donkey Calf Raise",
+  "name_fr": "",
+  "name_ar": "",
+  "category": "legs_and_glutes",
+  "resistance": "plate_loaded",
+  "primary_muscles": [
+   "gastrocnemius"
+  ],
+  "secondary_muscles": [
+   "soleus"
+  ],
+  "main_exercises": [
+   "donkey calf raise"
+  ],
+  "setup": [
+   "Load plates or select the weight",
+   "Set the height of the hip/lower-back pad",
+   "Stand with the balls of the feet on the step, bend forward at the hips and rest forearms on the front pad",
+   "Slide the hips under the pad so it sits on the lower back and pelvis"
+  ],
+  "form_cues": [
+   "Rise onto the toes as high as possible",
+   "Lower the heels below the step slowly",
+   "Keep the legs straight and the trunk bent forward and still"
+  ],
+  "common_mistakes": [
+   "Bending the knees to push",
+   "Pad sitting on the middle of the back",
+   "Bouncing with a short range"
+  ],
+  "looks_like": "A frame where the user is bent forward about 90 degrees with forearms on a front pad, a lever-mounted pad resting on the hips or lower back and a foot step below; confused with a reverse hyper or a standing leg curl.",
+  "camera_coaching": "good",
+  "camera_note": "Best from the side: ankle, knee and hip are visible; the hip pad covers the lower back.",
+  "example_models": [
+   "gym80 Pure Kraft Donkey Calf (4380)",
+   "gym80 Donkey Calf Raise (3094)",
+   "Panatta Donkey Calf"
+  ],
+  "sources": [
+   "https://gym80.de/en/product/4380/",
+   "https://gym80.de/?s=donkey",
+   "https://www.healthclubmanagement.co.uk/health-club-management-products/Phil-Heath-7x-Mr-Olympia-shares-machine-only-leg-workout-routine/353018"
+  ]
+ },
+ {
+  "id": "tibialis_machine",
+  "name_en": "Tibialis Machine",
+  "aliases_en": [
+   "tibia dorsi-flexion machine",
+   "tib raise machine",
+   "shin machine",
+   "seated tibialis machine"
+  ],
+  "name_de": "Tibialismaschine",
+  "name_fr": "",
+  "name_ar": "",
+  "category": "legs_and_glutes",
+  "resistance": "plate_loaded",
+  "primary_muscles": [
+   "tibialis anterior"
+  ],
+  "secondary_muscles": [
+   "toe extensors"
+  ],
+  "main_exercises": [
+   "seated tibialis raise (ankle dorsiflexion)"
+  ],
+  "setup": [
+   "Load a small plate",
+   "Adjust the seat height so the knees are bent about 90 degrees",
+   "Place heels on the footrest and slide the tops of the feet under the padded bar",
+   "Sit upright"
+  ],
+  "form_cues": [
+   "Pull the toes up toward the shins as far as possible",
+   "Lower slowly to a pointed-toe position",
+   "Only the ankles move; heels stay planted"
+  ],
+  "common_mistakes": [
+   "Lifting the knees or leaning back to help",
+   "Too much weight for a full range",
+   "Quick, jerky reps"
+  ],
+  "looks_like": "A small low seat with a padded bar that goes over the top of the feet on a short plate-loaded lever; looks like a seated calf raise turned upside down and is confused with it.",
+  "camera_coaching": "good",
+  "camera_note": "Best from the side at foot height: ankle movement is clear; the foot pad covers the toes.",
+  "example_models": [
+   "Hammer Strength Plate Loaded Tibia Dorsi-Flexion",
+   "gym80 Pure Kraft Seated Tibialis Machine (4348)"
+  ],
+  "sources": [
+   "https://gym80.de/en/product/4348/",
+   "https://gym80.de/?s=tibia",
+   "https://www.lifefitness.com/en-us/catalog/strength-training/plate-loaded"
+  ]
+ },
+ {
+  "id": "sissy_squat_bench",
+  "name_en": "Sissy Squat Bench",
+  "aliases_en": [
+   "sissy squat machine",
+   "sissy squat stand",
+   "sissy squat station"
+  ],
+  "name_de": "Sissy Squat",
+  "name_fr": "Sissy squat",
+  "name_ar": "",
+  "category": "legs_and_glutes",
+  "resistance": "bodyweight",
+  "primary_muscles": [
+   "quadriceps"
+  ],
+  "secondary_muscles": [
+   "core",
+   "hip flexors"
+  ],
+  "main_exercises": [
+   "sissy squat",
+   "weighted sissy squat (plate held on chest)"
+  ],
+  "setup": [
+   "Adjust the calf pad height so it sits behind the upper calves",
+   "Adjust the foot roller so it locks over the front of the ankles or insteps",
+   "Stand tall on the foot plate with feet hooked under the roller",
+   "Cross the arms or hold a plate to the chest"
+  ],
+  "form_cues": [
+   "Sit back and down while the calf pad holds the shins upright",
+   "Keep hips, trunk and head in one line",
+   "Go only as deep as you can control, then drive up with the thighs"
+  ],
+  "common_mistakes": [
+   "Folding at the hips like a normal squat",
+   "Dropping fast into the bottom",
+   "Calf pad set too low or too high",
+   "Adding load before the bodyweight version is controlled"
+  ],
+  "looks_like": "A small floor-level stand with a foot plate, a padded roller that hooks over the feet and a pad behind the calves, with no weight stack; confused with a Roman chair / sit-up foot anchor or a Nordic curl bench.",
+  "camera_coaching": "good",
+  "camera_note": "Best from the side: the whole body is free and visible; only the ankles are partly behind the foot roller.",
+  "example_models": [
+   "gym80 Sissy Squat (4347)",
+   "gym80 Sissy Squat Special (4381)"
+  ],
+  "sources": [
+   "https://gym80.de/en/product/4347/",
+   "https://gym80.de/?s=squat",
+   "https://en.wikipedia.org/wiki/Sissy_squat"
+  ]
+ },
+ {
+  "id": "multi_hip",
+  "name_en": "Multi-Hip Machine",
+  "aliases_en": [
+   "total hip machine",
+   "4-way hip",
+   "hip and glute machine",
+   "rotary hip",
+   "standing multi hip"
+  ],
+  "name_de": "Kickmaschine",
+  "name_fr": "",
+  "name_ar": "",
+  "category": "legs_and_glutes",
+  "resistance": "selectorized",
+  "primary_muscles": [
+   "gluteus maximus",
+   "gluteus medius",
+   "adductors",
+   "hip flexors"
+  ],
+  "secondary_muscles": [
+   "hamstrings",
+   "core"
+  ],
+  "main_exercises": [
+   "standing hip extension",
+   "standing hip flexion",
+   "standing hip abduction",
+   "standing hip adduction"
+  ],
+  "setup": [
+   "Select the weight",
+   "Raise or lower the standing platform until your hip joint is level with the machine's pivot",
+   "Set the start angle of the lever arm for the chosen direction",
+   "Stand side-on or facing the machine, hold the handles and put the roller pad against the thigh just above the knee"
+  ],
+  "form_cues": [
+   "Swing the working leg slowly through the chosen direction with the knee almost straight",
+   "Keep the trunk upright and the pelvis still",
+   "Control the return; do not let the pad drive the leg back"
+  ],
+  "common_mistakes": [
+   "Leaning the trunk to gain range",
+   "Hip not level with the pivot",
+   "Swinging with momentum",
+   "Locking the standing knee"
+  ],
+  "looks_like": "A weight-stack tower with one roller pad on a rotating arm at hip height, an adjustable step platform and handrails on both sides; confused with the standing glute kickback machine and the standing leg curl.",
+  "camera_coaching": "partial",
+  "camera_note": "Best from the side for extension/flexion and from the front for abduction/adduction; the tower and handrails hide one side of the body.",
+  "example_models": [
+   "gym80 Total Hip Machine (3006)",
+   "Hammer Strength Select Hip and Glute"
+  ],
+  "sources": [
+   "https://gym80.de/en/product/3006/",
+   "https://gym80.de/produkte/?filter_muskelgruppe=beine",
+   "https://www.lifefitness.com/en-us/catalog/strength-training/selectorized/hammer-strength-select",
+   "https://uwo.ca/campusrec/orientation/equipment_guides/hips_and_glutes.html",
+   "https://www.fitnessboutique.fr/collections/musculation-poste-cuisses-mollets"
+  ]
+ },
+ {
+  "id": "nordic_curl_machine",
+  "name_en": "Assisted Nordic Curl Machine",
+  "aliases_en": [
+   "nordic ham curl machine",
+   "assisted nordic ham",
+   "nordic bench",
+   "nordic hamstring curl station"
+  ],
+  "name_de": "",
+  "name_fr": "",
+  "name_ar": "",
+  "category": "legs_and_glutes",
+  "resistance": "plate_loaded",
+  "primary_muscles": [
+   "hamstrings"
+  ],
+  "secondary_muscles": [
+   "glutes",
+   "calves",
+   "lower back"
+  ],
+  "main_exercises": [
+   "assisted Nordic hamstring curl",
+   "eccentric-only Nordic lowering"
+  ],
+  "setup": [
+   "Load plates on the counterbalance arm (more weight = more help)",
+   "Kneel on the knee pads and hook the ankles under the rear rollers",
+   "Adjust the chest pad so it meets the upper chest",
+   "Start tall with hips extended"
+  ],
+  "form_cues": [
+   "Lower the body forward slowly from the knees with hips, trunk and head in one line",
+   "Use the hamstrings to pull back up",
+   "Keep the hips from bending"
+  ],
+  "common_mistakes": [
+   "Breaking at the hips and sticking the backside out",
+   "Dropping the last part of the range",
+   "Too little assistance so the rep is uncontrolled"
+  ],
+  "looks_like": "A low kneeling bench with ankle hold-down rollers at the back, knee pads and a pivoting chest pad on a counterweighted arm; confused with a glute-ham developer or a sissy squat bench.",
+  "camera_coaching": "good",
+  "camera_note": "Best from the side: the knee-hip-shoulder line is clear; the chest pad arm crosses the upper body.",
+  "example_models": [
+   "Hammer Strength Plate Loaded Assisted Nordic Ham"
+  ],
+  "sources": [
+   "https://www.lifefitness.com/en-us/catalog/strength-training/plate-loaded/plate-loaded-assisted-nordic-ham",
+   "https://www.lifefitness.com/en-us/catalog/strength-training/plate-loaded"
+  ]
+ },
+ {
+  "id": "deadlift_machine",
+  "name_en": "Deadlift Machine",
+  "aliases_en": [
+   "plate-loaded deadlift",
+   "lever deadlift",
+   "deadlift / shrug machine",
+   "deadlift / Bulgarian squat machine"
+  ],
+  "name_de": "",
+  "name_fr": "",
+  "name_ar": "",
+  "category": "legs_and_glutes",
+  "resistance": "plate_loaded",
+  "primary_muscles": [
+   "glutes",
+   "hamstrings",
+   "lower back"
+  ],
+  "secondary_muscles": [
+   "quadriceps",
+   "upper back",
+   "forearms"
+  ],
+  "main_exercises": [
+   "machine deadlift",
+   "Romanian deadlift",
+   "shrug",
+   "Bulgarian split squat"
+  ],
+  "setup": [
+   "Load plates evenly on both lever arms",
+   "Stand on the platform between the handles with feet hip width",
+   "Hinge at the hips and grip the handles beside the legs",
+   "Set the back flat and brace before lifting"
+  ],
+  "form_cues": [
+   "Push the floor away and stand up with hips and shoulders rising together",
+   "Keep the spine neutral and arms straight",
+   "Lower by pushing the hips back"
+  ],
+  "common_mistakes": [
+   "Rounding the back",
+   "Jerking the handles off the stops",
+   "Leaning back at the top",
+   "Squatting the weight instead of hinging"
+  ],
+  "looks_like": "A platform with two plate-loaded lever arms ending in handles at about knee height on either side of the user, no shoulder pads; confused with a belt squat or a shrug machine.",
+  "camera_coaching": "good",
+  "camera_note": "Best from the side: back, hip and knee angles are open to view; the lever arms and plates may cover the hands and shins.",
+  "example_models": [
+   "Technogym Pure Strength Deadlift",
+   "Precor Glutebuilder Deadlift / Bulgarian Squat Pro"
+  ],
+  "sources": [
+   "https://www.technogym.com/en-IE/category/pure-strength/",
+   "https://www.precor.com/strength/glutebuilder/plate-loaded"
+  ]
+ },
+ {
+  "id": "glute_ham_developer",
+  "name_en": "Glute-Ham Developer (GHD)",
+  "aliases_en": [
+   "glute ham raise bench",
+   "GHR",
+   "GHD bench",
+   "glute-ham raise"
+  ],
+  "name_de": "",
+  "name_fr": "",
+  "name_ar": "",
+  "category": "legs_and_glutes",
+  "resistance": "bodyweight",
+  "primary_muscles": [
+   "hamstrings",
+   "glutes"
+  ],
+  "secondary_muscles": [
+   "lower back",
+   "calves"
+  ],
+  "main_exercises": [
+   "glute-ham raise",
+   "back extension",
+   "hip extension",
+   "GHD sit-up"
+  ],
+  "setup": [
+   "Slide the foot plate so the thighs or hips (depending on the exercise) rest on the rounded pad",
+   "Lock the ankles between the rear rollers with feet flat on the plate",
+   "Start with the body in a straight line"
+  ],
+  "form_cues": [
+   "For the glute-ham raise, bend the knees to pull the body upright with hips kept extended",
+   "For extensions, hinge at the hips with a flat back",
+   "Move slowly and stop at a straight body line"
+  ],
+  "common_mistakes": [
+   "Over-arching the lower back at the top",
+   "Pad set at the wrong place for the exercise",
+   "Swinging up with momentum"
+  ],
+  "looks_like": "A tall frame with one or two large half-round pads, and behind them a vertical foot plate with ankle rollers; confused with a 45-degree back extension bench or a reverse hyper.",
+  "camera_coaching": "good",
+  "camera_note": "Best from the side: shoulder, hip and knee are visible; the pad hides the front of the thighs and the foot plate hides the feet.",
+  "example_models": [
+   "Hammer Strength Glute Ham / Reverse Hyper"
+  ],
+  "sources": [
+   "https://uwo.ca/campusrec/orientation/equipment_guides/hips_and_glutes.html",
+   "https://www.lifefitness.com/en-us/catalog/strength-training/plate-loaded"
+  ]
+ },
+ {
+  "id": "reverse_hyper",
+  "name_en": "Reverse Hyperextension Machine",
+  "aliases_en": [
+   "reverse hyper",
+   "reverse hyperextension"
+  ],
+  "name_de": "",
+  "name_fr": "",
+  "name_ar": "",
+  "category": "legs_and_glutes",
+  "resistance": "plate_loaded",
+  "primary_muscles": [
+   "glutes",
+   "hamstrings"
+  ],
+  "secondary_muscles": [
+   "lower back"
+  ],
+  "main_exercises": [
+   "reverse hyperextension"
+  ],
+  "setup": [
+   "Load plates on the pendulum arm",
+   "Lie face down on the high pad with the hips at its rear edge and legs hanging",
+   "Hook the ankles into the strap or behind the roller",
+   "Grip the front handles"
+  ],
+  "form_cues": [
+   "Lift the legs back until they are level with the trunk by squeezing the glutes",
+   "Let the pendulum come forward under control",
+   "Keep the chest down on the pad"
+  ],
+  "common_mistakes": [
+   "Swinging the pendulum for momentum",
+   "Lifting the legs far above the trunk and over-arching the back",
+   "Hips positioned too far onto the pad"
+  ],
+  "looks_like": "A tall table-like pad with handles in front and a plate-loaded pendulum with an ankle strap or roller swinging underneath; confused with a glute-ham developer or donkey calf machine.",
+  "camera_coaching": "partial",
+  "camera_note": "Best from the side: leg swing and hip angle are visible, but the trunk is flat on the table and the frame legs cross the view.",
+  "example_models": [
+   "Hammer Strength Glute Ham / Reverse Hyper"
+  ],
+  "sources": [
+   "https://www.lifefitness.com/en-us/catalog/strength-training/plate-loaded"
+  ]
+ }
+]

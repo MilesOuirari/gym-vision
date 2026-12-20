@@ -1,0 +1,2275 @@
+[
+ {
+  "id": "cable_crossover",
+  "name_en": "Cable crossover",
+  "aliases_en": [
+   "cable crossover machine",
+   "crossover station",
+   "cable cross",
+   "adjustable cable crossover",
+   "cable fly station"
+  ],
+  "name_de": "Kabelzug Crossover",
+  "name_fr": "Poulie vis-à-vis",
+  "name_ar": "جهاز الكروس أوفر (كيبل كروس)",
+  "category": "cables_racks_benches",
+  "resistance": "cable",
+  "primary_muscles": [
+   "chest",
+   "shoulders",
+   "triceps",
+   "biceps"
+  ],
+  "secondary_muscles": [
+   "core",
+   "upper back",
+   "lats",
+   "glutes"
+  ],
+  "main_exercises": [
+   "Cable crossover (standing cable fly)",
+   "Low-to-high cable fly",
+   "Triceps pushdown",
+   "Cable biceps curl",
+   "Face pull"
+  ],
+  "setup": [
+   "Slide both pulley carriages to the same height: high for downward flies, low for upward flies or curls.",
+   "Clip a single handle to each cable and put the pin in the same light plate on both weight stacks.",
+   "Take one handle, then the other, and step to the middle of the frame, one small step in front of the pulley line.",
+   "Stand in a split stance with a slight forward lean before the first repetition."
+  ],
+  "form_cues": [
+   "Keep a soft, fixed bend in the elbows and move the arms in a wide arc from the shoulders.",
+   "Bring the hands together in front of the body without letting the shoulders roll forward.",
+   "Return slowly until you feel a chest stretch, with the plates not quite touching down.",
+   "Keep the ribs down and the trunk still; only the arms move."
+  ],
+  "common_mistakes": [
+   "Turning the fly into a press by bending and straightening the elbows.",
+   "Too much weight, so the torso rocks or the cables pull the shoulders backwards.",
+   "Standing level with the pulleys instead of slightly in front, which shortens the movement.",
+   "Pulleys set at different heights or stacks pinned at different weights."
+  ],
+  "looks_like": "Two tall weight-stack towers about three metres apart joined by an overhead beam (often with a pull-up bar), each with a pulley that slides up and down; most easily confused with a functional trainer, which has the two columns close together in one compact frame.",
+  "camera_coaching": "good",
+  "camera_note": "Film from the front, or front-quarter, standing in the open middle of the frame; the user is fully visible and only the hands may leave the picture at full stretch.",
+  "example_models": [
+   "Technogym Cable Crossover (Cable Stations line)",
+   "Life Fitness Signature Series Adjustable Cable Crossover",
+   "gym80 4012 Kabelzug Crossover verstellbar"
+  ],
+  "sources": [
+   "https://www.technogym.com/en-INT/product/cable-crossover_MQ0C.html",
+   "https://www.technogym.com/de-DE/product/cable-crossover_MQ0C.html",
+   "https://www.technogym.com/fr-FR/category/poulies-vis-a-vis/",
+   "https://www.technogym.com/ar-AE/category/cable-stations/",
+   "https://www.lifefitness.com/en-us/catalog/strength-training/cable-machines-functional-trainers/adjustable-cable-crossover",
+   "https://gym80.de/produkt/4012/",
+   "https://gym80.de/produkt/4004/",
+   "https://www.roguefitness.com/rogue-cc-1-cable-crossover",
+   "https://en.wikipedia.org/wiki/Cable_machine",
+   "https://de.wikipedia.org/wiki/Kabelzug_(Trainingsger%C3%A4t)",
+   "https://adawliahjo.com/product-category/%D9%85%D8%B3%D8%AA%D9%84%D8%B2%D9%85%D8%A7%D8%AA-%D8%A8%D9%86%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%AC%D8%B3%D8%A7%D9%85/%D9%83%D9%8A%D8%A8%D9%84-%D9%83%D8%B1%D9%88%D8%B3-%D9%88%D8%B3%D9%85%D9%8A%D8%AB/",
+   "https://wger.de/api/v2/exerciseinfo/?format=json&limit=60&equipment=12"
+  ]
+ },
+ {
+  "id": "functional_trainer",
+  "name_en": "Functional trainer (dual adjustable pulley)",
+  "aliases_en": [
+   "dual adjustable pulley",
+   "DAP",
+   "functional trainer",
+   "dual cable machine",
+   "dual pulley station",
+   "FTS"
+  ],
+  "name_de": "Dual verstellbarer Seilzug",
+  "name_fr": "Double poulie réglable",
+  "name_ar": "جهاز البكرات المزدوجة",
+  "category": "cables_racks_benches",
+  "resistance": "cable",
+  "primary_muscles": [
+   "chest",
+   "back",
+   "shoulders",
+   "arms"
+  ],
+  "secondary_muscles": [
+   "core",
+   "glutes",
+   "legs"
+  ],
+  "main_exercises": [
+   "Standing cable chest press",
+   "Single-arm cable row",
+   "Cable woodchop",
+   "Pallof press",
+   "Cable lateral raise"
+  ],
+  "setup": [
+   "Unlock each pulley arm or carriage and set it to the height the exercise needs (chest height for presses, low for curls, high for pulldowns).",
+   "Clip on the handles or other attachment and pin each of the two weight stacks.",
+   "Step away from the machine until the plates lift slightly, so the cable is already under tension.",
+   "Set your stance (feet hip-width or split) before starting."
+  ],
+  "form_cues": [
+   "Brace the trunk so the hips and shoulders stay square unless the exercise is a rotation.",
+   "Move the handle along the line of the cable, not across it.",
+   "Control the return so the stack is lowered, not dropped."
+  ],
+  "common_mistakes": [
+   "Standing so close that the plates rest at the start and tension is lost.",
+   "Leaning the body weight into the cable instead of using the working muscles.",
+   "Forgetting to lock the pulley carriage, so it slides during the set."
+  ],
+  "looks_like": "A compact frame with two weight stacks side by side or at the back, two height-adjustable pulleys about a shoulder-width to an arm-span apart and usually a multi-grip pull-up bar across the top; confused with the wider cable crossover and with a single cable column.",
+  "camera_coaching": "good",
+  "camera_note": "Film from the side or front-quarter with the user standing outside the frame; the machine sits behind the user, so little is hidden except the far arm in side view.",
+  "example_models": [
+   "Life Fitness Signature Series Dual Adjustable Pulley",
+   "Technogym Dual Adjustable Pulley Fitness",
+   "Precor Resolute Dual Adjustable Pulley"
+  ],
+  "sources": [
+   "https://www.lifefitness.com/en-us/catalog/strength-training/cable-machines-functional-trainers/life-fitness-dual-adjustable-pulley",
+   "https://www.lifefitness.com/fr-fr/catalog/strength-training/cable-machines-functional-trainers",
+   "https://www.technogym.com/en-INT/product/dual-adjustable-pulley-fitness_MB44.html",
+   "https://www.technogym.com/ar-AE/product/dual-adjustable-pulley-fitness_MB44.html",
+   "https://www.precor.com/strength/cable-stations",
+   "https://www.precor.com/fr-FR/strength/cable-stations",
+   "https://gym80.de/produkt/4034/",
+   "https://www.roguefitness.com/strength-equipment/functional-trainers",
+   "https://wger.de/api/v2/exerciseinfo/?format=json&limit=60&equipment=12"
+  ]
+ },
+ {
+  "id": "adjustable_cable_column",
+  "name_en": "Single adjustable cable column",
+  "aliases_en": [
+   "adjustable pulley",
+   "single cable station",
+   "cable tower",
+   "cable column",
+   "high-low pulley",
+   "adjustable hi-lo pulley"
+  ],
+  "name_de": "Kabelturm (verstellbarer Kabelzug)",
+  "name_fr": "Poulie réglable",
+  "name_ar": "جهاز كيبل",
+  "category": "cables_racks_benches",
+  "resistance": "cable",
+  "primary_muscles": [
+   "triceps",
+   "biceps",
+   "shoulders",
+   "back"
+  ],
+  "secondary_muscles": [
+   "core",
+   "glutes",
+   "chest"
+  ],
+  "main_exercises": [
+   "Triceps pushdown",
+   "Cable biceps curl",
+   "Face pull",
+   "Single-arm cable lateral raise",
+   "Cable glute kickback"
+  ],
+  "setup": [
+   "Pull the pop-pin and slide the pulley to the right height: top for pushdowns, bottom for curls, face height for face pulls.",
+   "Clip on the attachment that fits the exercise (rope, straight bar, single handle or ankle strap).",
+   "Put the selector pin in a light plate and stand facing, or side-on to, the column.",
+   "Take one step back so the plates are lifted before the first repetition."
+  ],
+  "form_cues": [
+   "Keep the upper arm still on pushdowns and curls so only the elbow moves.",
+   "Stand tall with the trunk braced; do not swing toward or away from the column.",
+   "Use the full range and stop just before the plates touch down."
+  ],
+  "common_mistakes": [
+   "Using body swing or leaning over the bar to move a weight that is too heavy.",
+   "Elbows drifting forward and back so the shoulders take over.",
+   "Pulley left at the wrong height from the previous user."
+  ],
+  "looks_like": "One upright column with a single weight stack and one pulley that slides up and down a numbered rail (or fixed pulleys at top and bottom); confused with a lat pulldown / low row station, which has a seat and thigh pads, and with half of a cable crossover.",
+  "camera_coaching": "good",
+  "camera_note": "Film from the side so shoulder, elbow, hip and knee are in profile; the column itself hides nothing when the user stands a step away from it.",
+  "example_models": [
+   "Technogym Adjustable Pulley",
+   "Matrix Magnum Adjustable Pulley MG-923",
+   "Rogue CT-1 Cable Tower"
+  ],
+  "sources": [
+   "https://www.technogym.com/en-INT/product/adjustable-pulley_MQ0B.html",
+   "https://www.technogym.com/en-INT/product/high-low-pulley_MQ0A.html",
+   "https://www.technogym.com/de-DE/category/cable-stations/",
+   "https://www.technogym.com/fr-FR/product/cable-tower_MQ0F.html",
+   "https://us.matrixfitness.com/eng/strength/catalog?series=magnum&page=2",
+   "https://www.roguefitness.com/rogue-ct-1-cable-tower",
+   "https://gym80.de/produkt/4134/",
+   "https://adawliahjo.com/product-category/%D9%85%D8%B3%D8%AA%D9%84%D8%B2%D9%85%D8%A7%D8%AA-%D8%A8%D9%86%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%AC%D8%B3%D8%A7%D9%85/%D9%83%D9%8A%D8%A8%D9%84-%D9%83%D8%B1%D9%88%D8%B3-%D9%88%D8%B3%D9%85%D9%8A%D8%AB/",
+   "https://wger.de/api/v2/exerciseinfo/?format=json&limit=60&equipment=12"
+  ]
+ },
+ {
+  "id": "cable_multi_station_tower",
+  "name_en": "Multi-station cable tower (multi-jungle)",
+  "aliases_en": [
+   "multi-jungle",
+   "cable jungle",
+   "multi-station",
+   "4-stack / 5-stack / 8-stack",
+   "cable station",
+   "jungle gym (cable)"
+  ],
+  "name_de": "Stationenturm (Multistation)",
+  "name_fr": "Station multifonctions",
+  "name_ar": "محطة الكابلات",
+  "category": "cables_racks_benches",
+  "resistance": "cable",
+  "primary_muscles": [
+   "lats",
+   "upper back",
+   "triceps",
+   "chest"
+  ],
+  "secondary_muscles": [
+   "biceps",
+   "shoulders",
+   "core"
+  ],
+  "main_exercises": [
+   "Lat pulldown",
+   "Seated low row",
+   "Triceps pushdown",
+   "Cable crossover",
+   "Cable biceps curl"
+  ],
+  "setup": [
+   "Find the station you need: pulldown seat, low-row bench, pushdown pulley or adjustable pulley.",
+   "Each station has its own weight stack, so set the pin on the stack that belongs to your cable.",
+   "On the pulldown seat, adjust the thigh pads so the legs are held down; on adjustable pulleys, set the height.",
+   "Clip on the right attachment and check the cable is not shared with someone already training."
+  ],
+  "form_cues": [
+   "Pulldown and row: chest up, pull the elbows down and back, not the hands.",
+   "Pushdown: elbows stay at the sides.",
+   "Lower the weight under control on every station; other people are training on the same frame."
+  ],
+  "common_mistakes": [
+   "Pinning the wrong weight stack and wondering why the load feels wrong.",
+   "Leaning far back and yanking pulldowns or rows.",
+   "Letting the stack slam, which shakes the whole frame."
+  ],
+  "looks_like": "A large frame with four to eight weight stacks joined in a line, a cross or back-to-back, combining pulldown and low-row seats, pushdown stations and adjustable pulleys, often bridged by a crossover beam; confused with a row of separate cable machines or with a cable crossover that has extra stations bolted on.",
+  "camera_coaching": "partial",
+  "camera_note": "Film from the open side of the station in use; neighbouring stacks, uprights and other users block most other angles, and the seat and thigh pads hide the hips on the pulldown.",
+  "example_models": [
+   "Technogym Cable Station 4",
+   "gym80 4044 5-Stationenturm",
+   "Precor Resolute Multi-Stations"
+  ],
+  "sources": [
+   "https://www.technogym.com/en-INT/product/cable-station-4_MQ0D.html",
+   "https://www.technogym.com/ar-AE/product/cable-station-4_MQ0D.html",
+   "https://www.technogym.com/en-INT/product/cable-tower_MQ0F.html",
+   "https://www.technogym.com/en-INT/category/cable-machines/",
+   "https://gym80.de/produkt/4032/",
+   "https://gym80.de/produkt/4044/",
+   "https://www.precor.com/strength/cable-stations",
+   "https://www.precor.com/de-DE/strength/cable-stations",
+   "https://www.precor.com/fr-FR/strength/cable-stations"
+  ]
+ },
+ {
+  "id": "multi_gym",
+  "name_en": "Multi-gym (single-stack multi-exercise station)",
+  "aliases_en": [
+   "multigym",
+   "home gym",
+   "compact multi-station",
+   "all-in-one gym",
+   "multi-exercise station"
+  ],
+  "name_de": "Kraftstation",
+  "name_fr": "Station de musculation",
+  "name_ar": "جهاز مالتي جيم (هوم جيم)",
+  "category": "cables_racks_benches",
+  "resistance": "selectorized",
+  "primary_muscles": [
+   "chest",
+   "lats",
+   "shoulders",
+   "quadriceps"
+  ],
+  "secondary_muscles": [
+   "biceps",
+   "triceps",
+   "hamstrings",
+   "core"
+  ],
+  "main_exercises": [
+   "Seated chest press",
+   "Lat pulldown",
+   "Seated low row",
+   "Leg extension",
+   "Pec fly"
+  ],
+  "setup": [
+   "Sit down and set the seat height so the press handles are level with the middle of the chest.",
+   "Choose the weight with the selector pin; all exercises usually share the same stack.",
+   "Move any swing-away arm, leg pad or pulley into position for the exercise you want.",
+   "For cable exercises, clip the attachment to the high or low pulley."
+  ],
+  "form_cues": [
+   "Keep the back against the pad and the feet flat during presses.",
+   "Move smoothly through the full range without locking the joints hard.",
+   "Change position fully between exercises instead of twisting to reach a handle."
+  ],
+  "common_mistakes": [
+   "Seat at the wrong height, so presses are pushed from the shoulders.",
+   "Using the same weight for every exercise.",
+   "Letting the plates crash between repetitions."
+  ],
+  "looks_like": "One compact machine with a single shrouded weight stack, a padded seat with back rest, press arms, an overhead pulldown bar and a leg-extension roller at the front; confused with a single-purpose selectorized chest press or with a functional trainer.",
+  "camera_coaching": "partial",
+  "camera_note": "Film from the side opposite the weight stack; the seat, back pad and press arms hide the hips, lower back and part of the near arm.",
+  "example_models": [
+   "Technogym Unica",
+   "Life Fitness G7 Home Gym"
+  ],
+  "sources": [
+   "https://www.technogym.com/en-INT/product/unica_M310.html",
+   "https://www.technogym.com/de-DE/product/unica_M310.html",
+   "https://www.technogym.com/fr-FR/product/unica_M310.html",
+   "https://www.technogym.com/ar-AE/product/unica_M310.html",
+   "https://www.lifefitness.com/en-us/catalog/strength-training/cable-machines-functional-trainers/g7-home-gym",
+   "https://www.gorillasports.de/collections/kraftstation",
+   "https://www.gorillasports.fr/collections/stations-de-musculation",
+   "https://adawliahjo.com/product-category/%D9%85%D8%B3%D8%AA%D9%84%D8%B2%D9%85%D8%A7%D8%AA-%D8%A8%D9%86%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%AC%D8%B3%D8%A7%D9%85/%D8%A3%D8%AC%D9%87%D8%B2%D8%A9-%D9%87%D9%88%D9%85-%D8%AC%D9%8A%D9%85/"
+  ]
+ },
+ {
+  "id": "cable_attachments",
+  "name_en": "Cable attachments (rope, straight bar, V-handle, ankle strap)",
+  "aliases_en": [
+   "cable handles",
+   "triceps rope",
+   "lat bar",
+   "straight bar",
+   "V-bar",
+   "close-grip row handle",
+   "D-handle",
+   "stirrup handle",
+   "ankle cuff",
+   "EZ curl bar attachment"
+  ],
+  "name_de": "Kabelzug-Griffe (Trizepsseil, Latzugstange, Rudergriff)",
+  "name_fr": "Poignées de tirage (corde triceps, barre de tirage)",
+  "name_ar": "",
+  "category": "cables_racks_benches",
+  "resistance": "cable",
+  "primary_muscles": [
+   "triceps",
+   "biceps",
+   "lats",
+   "glutes"
+  ],
+  "secondary_muscles": [
+   "forearms",
+   "rear shoulders",
+   "upper back",
+   "core"
+  ],
+  "main_exercises": [
+   "Rope triceps pushdown",
+   "Rope face pull",
+   "Straight-bar cable curl",
+   "V-handle seated row",
+   "Ankle-strap cable kickback"
+  ],
+  "setup": [
+   "Pick the attachment for the exercise: rope for pushdowns and face pulls, straight or EZ bar for curls and pushdowns, V-handle for close rows, single handle for one-arm work, ankle strap for leg work.",
+   "Open the snap hook (carabiner) at the end of the cable, hook it through the attachment ring and check that it has closed fully.",
+   "For the ankle strap, wrap it tightly above the ankle bone with the ring pointing toward the pulley.",
+   "Pick a lighter weight than usual the first time with a new attachment, and hang it back on the rack afterwards."
+  ],
+  "form_cues": [
+   "Hold a rope just above the end stoppers and spread the two ends apart at the finish.",
+   "Keep the wrists straight and in line with the forearms on bars and handles.",
+   "With the ankle strap, hold the frame for balance and move the leg from the hip without arching the back."
+  ],
+  "common_mistakes": [
+   "Snap hook not fully closed, so the attachment comes loose under load.",
+   "Bending the wrists back hard on a straight bar.",
+   "Ankle strap fastened loosely so it slides and twists.",
+   "Leaving the long lat bar on a low pulley where the next person trips over it."
+  ],
+  "looks_like": "Small loose pieces hanging on a peg rack beside the cable machines: a thick two-ended rope with rubber stoppers, short and long metal bars with a centre swivel, a V- or triangle-shaped double handle, stirrup handles on straps and padded cuffs with a metal ring; confused with each other and with free-weight bars.",
+  "camera_coaching": "good",
+  "camera_note": "They hide nothing themselves; film the exercise from the side so the wrist and elbow line is visible, and note that the hands cover the attachment during use.",
+  "example_models": [
+   "Rogue Tricep Rope Attachment",
+   "Rogue Stainless Straight Lat Bar",
+   "Rogue Ankle Cuff Cable Attachment"
+  ],
+  "sources": [
+   "https://www.roguefitness.com/rogue-rigs-racks/accessories/cable-pulley-accessories",
+   "https://www.roguefitness.com/tricep-rope-attachment",
+   "https://www.gorillasports.de/collections/griffe",
+   "https://www.gorillasports.fr/collections/poignee-de-tirage-musculation",
+   "https://wger.de/api/v2/exerciseinfo/?format=json&limit=60&equipment=12",
+   "https://gym80.de/produkte/"
+  ]
+ },
+ {
+  "id": "smith_machine",
+  "name_en": "Smith machine",
+  "aliases_en": [
+   "Smith",
+   "guided barbell",
+   "multipower",
+   "Smith press",
+   "counterbalanced Smith machine"
+  ],
+  "name_de": "Multipresse",
+  "name_fr": "Smith machine",
+  "name_ar": "جهاز سميث",
+  "category": "cables_racks_benches",
+  "resistance": "plate_loaded",
+  "primary_muscles": [
+   "quadriceps",
+   "glutes",
+   "chest",
+   "shoulders"
+  ],
+  "secondary_muscles": [
+   "hamstrings",
+   "triceps",
+   "calves",
+   "core"
+  ],
+  "main_exercises": [
+   "Smith machine squat",
+   "Smith machine bench press",
+   "Smith machine shoulder press",
+   "Smith machine split squat or lunge",
+   "Smith machine hip thrust"
+  ],
+  "setup": [
+   "Set the safety stoppers just below the lowest point of your movement.",
+   "Rotate the bar to unhook it and park it on the hooks at the starting height (shoulder height for squats, arm's reach for presses).",
+   "Load the same plates on both sides and put a bench in the middle if the exercise needs one.",
+   "Get into position under the bar, lift slightly and roll the wrists to unhook.",
+   "At the end, roll the wrists the other way to hook the bar before letting go."
+  ],
+  "form_cues": [
+   "Place the feet or bench so the fixed bar path travels over the mid-foot in squats and over the lower chest in presses.",
+   "Keep the whole foot on the floor and the knees in line with the toes.",
+   "Lower under control to the same depth every repetition.",
+   "Keep the wrists straight under the bar."
+  ],
+  "common_mistakes": [
+   "Feet too far forward or back, so the hips or knees take an awkward load.",
+   "Safety stoppers left at the bottom, giving no protection.",
+   "Bar not hooked fully at the end, so it slides down.",
+   "Bouncing the bar off the chest or the stoppers."
+  ],
+  "looks_like": "A barbell fixed between two vertical or slightly slanted steel guide rails inside a tall frame, with a row of hooks or slots along each upright and plate horns on the bar ends; most easily confused with a power rack, where the bar is completely free and rests on J-hooks.",
+  "camera_coaching": "partial",
+  "camera_note": "Film from the side at about 45 degrees to the front; the uprights and guide rods cross the body in a pure side view, and the bar and plates hide the shoulders and hands.",
+  "example_models": [
+   "Hammer Strength Smith Machine",
+   "Technogym Multipower",
+   "Precor Vitality Smith Machine"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Smith_machine",
+   "https://ar.wikipedia.org/wiki/%D8%AC%D9%87%D8%A7%D8%B2_%D8%B3%D9%85%D9%8A%D8%AB",
+   "https://www.lifefitness.com/en-us/catalog/strength-training/benches/smith-machine",
+   "https://www.lifefitness.com/ar-sa/catalog/strength-training/benches/life-fitness-smith-machine",
+   "https://www.technogym.com/en-INT/product/multipower_MB82.html",
+   "https://www.technogym.com/fr-FR/product/multipower_MB82.html",
+   "https://www.precor.com/strength/benches-and-racks/vitality",
+   "https://gym80.de/produkt/5201/",
+   "https://gym80.de/produkt/4036/",
+   "https://www.gorillasports.de/collections/multipresse",
+   "https://www.gorillasports.fr/collections/smith-machines",
+   "https://wger.de/api/v2/exerciseinfo/?format=json&limit=60&equipment=9"
+  ]
+ },
+ {
+  "id": "multi_axis_smith_machine",
+  "name_en": "3D Smith machine (multi-axis Smith)",
+  "aliases_en": [
+   "3D Smith",
+   "dual-axis Smith machine",
+   "Jones machine",
+   "Max Rack",
+   "3D motion rack"
+  ],
+  "name_de": "",
+  "name_fr": "",
+  "name_ar": "",
+  "category": "cables_racks_benches",
+  "resistance": "plate_loaded",
+  "primary_muscles": [
+   "quadriceps",
+   "glutes",
+   "chest",
+   "shoulders"
+  ],
+  "secondary_muscles": [
+   "hamstrings",
+   "triceps",
+   "core",
+   "upper back"
+  ],
+  "main_exercises": [
+   "Squat",
+   "Bench press",
+   "Lunge",
+   "Shoulder press",
+   "Bent-over row"
+  ],
+  "setup": [
+   "Decide whether you want the forward-backward travel free or locked; with it locked the machine behaves like a normal Smith machine.",
+   "Set the safety catches just below your lowest bar position.",
+   "Load both sides evenly and set the bar hooks to the starting height.",
+   "Unhook the bar by rotating it, then check that it glides both up and down and forward and back before the first repetition."
+  ],
+  "form_cues": [
+   "You must steer the bar forward and back yourself, so keep it over the mid-foot in squats.",
+   "Move slowly at first; the sliding carriage has its own momentum.",
+   "Keep the trunk braced as you would with a free barbell."
+  ],
+  "common_mistakes": [
+   "Expecting the machine to hold the bar path like a normal Smith machine and letting the bar drift.",
+   "Leaving the horizontal lock in the wrong position for the exercise.",
+   "Skipping the safety catches because the bar can be hooked."
+  ],
+  "looks_like": "A Smith-style bar on vertical guide rods, but the whole bar carriage also rides on horizontal rails along the top and bottom of a deep cage, so the bar can travel forward and back as well as up and down; confused with an ordinary Smith machine and with a power rack.",
+  "camera_coaching": "partial",
+  "camera_note": "Film from the front-quarter; the deep cage, the moving carriage and its rails cross the body in a side view more than on a normal Smith machine.",
+  "example_models": [
+   "gym80 4040 Basic Max Rack",
+   "BodyCraft Jones Machine Club Series",
+   "BodyCraft Jones Light Commercial 3D Smith Machine"
+  ],
+  "sources": [
+   "https://gym80.de/produkt/4040/",
+   "https://gymtechfitness.com/equipment/bodycraft-jones-machine-club-series",
+   "https://www.fitshop.co.uk/bodycraft-jones-light-commercial-3d-smith-machine-sebr6211",
+   "https://en.wikipedia.org/wiki/Smith_machine"
+  ]
+ },
+ {
+  "id": "power_rack",
+  "name_en": "Power rack",
+  "aliases_en": [
+   "power cage",
+   "squat cage",
+   "full rack",
+   "cage",
+   "squat rack"
+  ],
+  "name_de": "Power Rack",
+  "name_fr": "Cage à squat (power rack)",
+  "name_ar": "قفص تمارين القوة (باور راك)",
+  "category": "cables_racks_benches",
+  "resistance": "free_weight",
+  "primary_muscles": [
+   "quadriceps",
+   "glutes",
+   "chest",
+   "back"
+  ],
+  "secondary_muscles": [
+   "hamstrings",
+   "shoulders",
+   "triceps",
+   "core"
+  ],
+  "main_exercises": [
+   "Back squat",
+   "Bench press (with a bench inside)",
+   "Overhead press",
+   "Rack pull",
+   "Pull-up on the top bar"
+  ],
+  "setup": [
+   "Set both J-hooks at the same hole: just below shoulder height for squats, at arm's reach for bench press.",
+   "Set both safety bars or straps at the same height, just under the lowest point the bar will reach.",
+   "Load plates evenly and fit collars.",
+   "Stand centred under the bar, lift it off, take one or two short steps back and train between the four posts."
+  ],
+  "form_cues": [
+   "Walk the bar out and back in with small, deliberate steps.",
+   "Keep the bar over the middle of the foot through the squat.",
+   "Re-rack by walking forward until the bar touches both uprights, then lowering it onto the hooks."
+  ],
+  "common_mistakes": [
+   "Hooks set too high, so you have to rise on tiptoe to lift the bar out.",
+   "Safeties set too low or at uneven heights.",
+   "Lifting outside the cage where the safeties cannot catch the bar.",
+   "Loading or unloading one side completely first, so the bar tips."
+  ],
+  "looks_like": "A cage of four (sometimes six) tall steel posts with rows of numbered holes, joined at the top, with a pair of J-hooks and long horizontal safety bars between front and back posts; confused with a half rack (two main posts, open front) and with a Smith machine (bar on rails).",
+  "camera_coaching": "partial",
+  "camera_note": "Film from the front-quarter or directly from the side through the gap between the posts; the uprights, safety bars and plates hide the hips and knees at some angles.",
+  "example_models": [
+   "Hammer Strength HD Elite iD Power Rack",
+   "Technogym Olympic Power Rack",
+   "Rogue R-4 Power Rack"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Power_rack",
+   "https://www.lifefitness.com/en-us/catalog/strength-training/racks-rigs-platforms/hd-elite-id-power-rack",
+   "https://www.technogym.com/en-INT/product/olympic-power-rack_PG11.html",
+   "https://www.technogym.com/de-DE/category/racks/",
+   "https://www.technogym.com/ar-AE/category/racks/",
+   "https://www.precor.com/strength/benches-and-racks/discovery",
+   "https://www.precor.com/de-DE/strength/benches-and-racks/discovery",
+   "https://www.precor.com/fr-FR/strength/benches-and-racks/discovery",
+   "https://www.roguefitness.com/rogue-r-4-power-rack",
+   "https://gym80.de/produkt/80a00005/",
+   "https://www.gorillasports.de/collections/power-rack",
+   "https://www.gorillasports.fr/collections/power-racks"
+  ]
+ },
+ {
+  "id": "half_rack",
+  "name_en": "Half rack",
+  "aliases_en": [
+   "half cage",
+   "open rack",
+   "Olympic half rack"
+  ],
+  "name_de": "Half Rack",
+  "name_fr": "Demi-rack",
+  "name_ar": "",
+  "category": "cables_racks_benches",
+  "resistance": "free_weight",
+  "primary_muscles": [
+   "quadriceps",
+   "glutes",
+   "chest",
+   "shoulders"
+  ],
+  "secondary_muscles": [
+   "hamstrings",
+   "back",
+   "triceps",
+   "core"
+  ],
+  "main_exercises": [
+   "Back squat",
+   "Front squat",
+   "Overhead press",
+   "Bench press (with a bench)",
+   "Pull-up"
+  ],
+  "setup": [
+   "Set the J-hooks on the two front uprights just below shoulder height (or arm's reach for bench press).",
+   "Fit the spotter arms that stick out to the front and set them just below your lowest bar position.",
+   "Load plates from the storage pegs at the back, evenly on both sides, and add collars.",
+   "Lift the bar out and step back only as far as the spotter arms reach."
+  ],
+  "form_cues": [
+   "Stay over the spotter arms for the whole set.",
+   "Keep the bar over the mid-foot and the trunk braced.",
+   "Walk the bar back into the uprights before lowering it to the hooks."
+  ],
+  "common_mistakes": [
+   "Stepping back beyond the spotter arms.",
+   "Spotter arms missing or set too low.",
+   "Uneven hook heights left by the previous user."
+  ],
+  "looks_like": "Two main uprights with J-hooks and forward-pointing spotter arms, braced by a shorter rear pair of posts that carry plate storage, usually with a pull-up bar on top and often a platform in front; confused with a power rack (you stand inside four posts) and a squat stand (no rear storage frame).",
+  "camera_coaching": "good",
+  "camera_note": "Film from the side or front-quarter; the lifter stands in front of the frame in the open, and only the plates hide the shoulders and hands in side view.",
+  "example_models": [
+   "Hammer Strength HD Elite iD Half Rack",
+   "Technogym Olympic Half Rack",
+   "Rogue Monster Lite Half Rack"
+  ],
+  "sources": [
+   "https://www.lifefitness.com/en-us/catalog/strength-training/racks-rigs-platforms/hd-elite-id-half-rack",
+   "https://www.lifefitness.com/fr-fr/catalog/strength-training/racks-rigs-platforms",
+   "https://www.technogym.com/en-INT/product/olympic-half-rack_PG10.html",
+   "https://www.roguefitness.com/monster-lite-half-rack",
+   "https://gym80.de/produkt/5221/",
+   "https://www.precor.com/strength/benches-and-racks/discovery",
+   "https://www.precor.com/fr-FR/strength/benches-and-racks/discovery",
+   "https://www.gorillasports.de/collections/half-rack",
+   "https://www.gorillasports.fr/collections/demi-racks"
+  ]
+ },
+ {
+  "id": "squat_stand",
+  "name_en": "Squat stand",
+  "aliases_en": [
+   "squat stands",
+   "squat rack",
+   "barbell stand",
+   "independent squat stands"
+  ],
+  "name_de": "Kniebeugenständer (Squat Rack)",
+  "name_fr": "Rack à squat",
+  "name_ar": "",
+  "category": "cables_racks_benches",
+  "resistance": "free_weight",
+  "primary_muscles": [
+   "quadriceps",
+   "glutes",
+   "shoulders"
+  ],
+  "secondary_muscles": [
+   "hamstrings",
+   "core",
+   "upper back",
+   "triceps"
+  ],
+  "main_exercises": [
+   "Back squat",
+   "Front squat",
+   "Overhead press",
+   "Bench press (with a bench)",
+   "Lunge from the rack"
+  ],
+  "setup": [
+   "Set both J-hooks at the same height, just below the shoulders for squats.",
+   "If the stand has spotter arms, fit them just below your lowest bar position; without them, use a weight you can control or ask for a spotter.",
+   "Load both sides evenly and fit collars.",
+   "Lift the bar out, take two short steps back and set your feet."
+  ],
+  "form_cues": [
+   "Keep the bar level and over the mid-foot.",
+   "Brace before each repetition and keep the chest up.",
+   "Walk forward until the bar touches both uprights before racking."
+  ],
+  "common_mistakes": [
+   "Trying a maximal lift with no safeties and no spotter.",
+   "Missing one hook when re-racking because you lowered the bar before touching the uprights.",
+   "Removing all plates from one side so the bar tips off the stand."
+  ],
+  "looks_like": "Just two uprights with J-hooks on a low base, either joined by a floor crossbar or as two separate posts, sometimes with a pull-up bar joining the tops; confused with a half rack (which has rear posts and storage) and with the fixed angled Olympic squat rack.",
+  "camera_coaching": "good",
+  "camera_note": "Film from the side or front-quarter; almost nothing blocks the lifter once they step back from the two posts.",
+  "example_models": [
+   "Hammer Strength HD Athletic NX Squat Stand",
+   "Rogue SML-2 Monster Lite Squat Stand",
+   "Rogue S-2 Squat Stand 2.0"
+  ],
+  "sources": [
+   "https://www.lifefitness.com/en-us/catalog/strength-training/racks-rigs-platforms/hd-athletic-nx-squat-stand",
+   "https://www.roguefitness.com/rogue-rigs-racks/squat-stands",
+   "https://www.roguefitness.com/rogue-sml-2c-squat-stand",
+   "https://de.wikipedia.org/wiki/Kniebeugenst%C3%A4nder",
+   "https://www.gorillasports.de/collections/squat-rack",
+   "https://www.gorillasports.fr/collections/racks-a-squat",
+   "https://www.technogym.com/fr-FR/category/racks-musculation/"
+  ]
+ },
+ {
+  "id": "olympic_squat_rack",
+  "name_en": "Olympic squat rack (fixed squat rack)",
+  "aliases_en": [
+   "squat rack",
+   "fixed squat rack",
+   "angled squat rack",
+   "multi-position squat rack"
+  ],
+  "name_de": "Olympia-Kniebeugeständer (Squat Rack)",
+  "name_fr": "Rack à squat olympique",
+  "name_ar": "حامل أوزان أوليمبي لتمرين القرفصاء",
+  "category": "cables_racks_benches",
+  "resistance": "free_weight",
+  "primary_muscles": [
+   "quadriceps",
+   "glutes"
+  ],
+  "secondary_muscles": [
+   "hamstrings",
+   "core",
+   "lower back",
+   "shoulders"
+  ],
+  "main_exercises": [
+   "Back squat",
+   "Front squat",
+   "Standing overhead press",
+   "Barbell shrug",
+   "Barbell lunge"
+  ],
+  "setup": [
+   "Choose the pair of fixed bar catches just below your shoulder height and place the bar there.",
+   "Check where the lower safety catches or rails are; they are fixed, so adjust your stance and depth to them.",
+   "Load plates from the storage horns on the frame, evenly, and fit collars.",
+   "Lift the bar out and step back only one short step so you stay over the safety catches."
+  ],
+  "form_cues": [
+   "Use the same catch height on both sides.",
+   "Keep the bar over the mid-foot and the knees tracking over the toes.",
+   "Step forward until the bar meets the uprights, then lower it onto the catches."
+  ],
+  "common_mistakes": [
+   "Starting from a catch that is too high or too low.",
+   "Walking far back out of reach of the safety catches.",
+   "Using the rack for curls while others wait to squat."
+  ],
+  "looks_like": "A heavy fixed frame with two backward-leaning uprights carrying a ladder of welded bar catches at several heights, long lower safety catches, plate storage horns and no moving parts; confused with a half rack (adjustable hooks, vertical posts) and a squat stand.",
+  "camera_coaching": "good",
+  "camera_note": "Film from the side or front-quarter; the lifter stands in the open in front of the uprights, and the plates hide the shoulders and hands in side view.",
+  "example_models": [
+   "Life Fitness Olympic Squat Rack",
+   "Precor Discovery Olympic Squat Rack",
+   "Matrix Magnum Squat Rack MG-A81"
+  ],
+  "sources": [
+   "https://www.lifefitness.com/en-us/catalog/strength-training/benches/life-fitness-olympic-squat-rack",
+   "https://www.lifefitness.com/fr-fr/catalog/strength-training/benches",
+   "https://www.lifefitness.com/ar-sa/catalog/strength-training/benches/life-fitness-olympic-squat-rack",
+   "https://www.precor.com/strength/benches-and-racks/discovery",
+   "https://www.precor.com/de-DE/strength/benches-and-racks/discovery",
+   "https://www.precor.com/fr-FR/strength/benches-and-racks/discovery",
+   "https://us.matrixfitness.com/eng/strength/catalog?series=magnum&page=2",
+   "https://www.technogym.com/en-INT/product/squat-rack_PA08.html",
+   "https://gym80.de/produkt/4094/"
+  ]
+ },
+ {
+  "id": "combo_rack",
+  "name_en": "Combo rack (powerlifting squat and bench rack)",
+  "aliases_en": [
+   "competition combo rack",
+   "squat/bench combo rack",
+   "powerlifting rack",
+   "competition bench"
+  ],
+  "name_de": "",
+  "name_fr": "",
+  "name_ar": "",
+  "category": "cables_racks_benches",
+  "resistance": "free_weight",
+  "primary_muscles": [
+   "quadriceps",
+   "glutes",
+   "chest"
+  ],
+  "secondary_muscles": [
+   "triceps",
+   "shoulders",
+   "hamstrings",
+   "core"
+  ],
+  "main_exercises": [
+   "Competition back squat",
+   "Competition bench press",
+   "Paused bench press"
+  ],
+  "setup": [
+   "For squats, remove or fold away the bench and raise both uprights with the lever jacks to just below shoulder height.",
+   "For bench press, lock the bench in place, lower the uprights to arm's reach and set the side safety arms.",
+   "Set the upright width (in or out) to suit your grip, the same on both sides.",
+   "Load evenly, fit collars and use spotters for heavy attempts, because the rack has no cage."
+  ],
+  "form_cues": [
+   "Bench: shoulder blades pulled together, feet planted, bar lowered to the lower chest and pressed back up over the shoulders.",
+   "Squat: one or two short steps back, bar over mid-foot.",
+   "Wait until the bar is still before starting and before racking."
+  ],
+  "common_mistakes": [
+   "Uprights at different heights after adjusting.",
+   "Heavy bench attempts with no safety arms and no spotter.",
+   "Forgetting to lock the height pins after using the lever jack."
+  ],
+  "looks_like": "A low, wide free-standing rack with two short telescoping uprights that are raised by long lever handles, a removable or built-in competition bench between them and short safety arms; confused with an Olympic flat bench station (lower fixed uprights) and a squat stand.",
+  "camera_coaching": "partial",
+  "camera_note": "For squats film from the side (open view); for bench press film from the side at bench height, where the upright and plates hide the shoulder and wrist.",
+  "example_models": [
+   "Rogue Combo Rack",
+   "Eleiko IPF Competition Combo Bench"
+  ],
+  "sources": [
+   "https://www.roguefitness.com/rogue-combo-rack",
+   "https://eleiko.com/en-us/equipment/benches",
+   "https://www.roguefitness.com/strength-equipment/strength-training/benches"
+  ]
+ },
+ {
+  "id": "olympic_flat_bench",
+  "name_en": "Olympic flat bench press station",
+  "aliases_en": [
+   "Olympic flat bench",
+   "bench press",
+   "bench press station",
+   "flat bench press",
+   "Olympic bench"
+  ],
+  "name_de": "Drückbank (Olympia-Flachbank)",
+  "name_fr": "Banc olympique plat (banc de développé couché)",
+  "name_ar": "مقعد أوليمبي مسطح",
+  "category": "cables_racks_benches",
+  "resistance": "free_weight",
+  "primary_muscles": [
+   "chest"
+  ],
+  "secondary_muscles": [
+   "front shoulders",
+   "triceps"
+  ],
+  "main_exercises": [
+   "Barbell bench press",
+   "Close-grip bench press",
+   "Paused bench press"
+  ],
+  "setup": [
+   "Lie down so your eyes are directly under the bar.",
+   "Plant both feet flat, pull the shoulder blades together and down, and keep head, upper back and hips on the pad.",
+   "Grip the bar slightly wider than shoulder width, the same distance from the centre on both sides.",
+   "Load evenly, fit collars, and for heavy sets ask a spotter to stand on the platform behind your head.",
+   "Straighten the arms to lift the bar off and bring it over the shoulders before lowering."
+  ],
+  "form_cues": [
+   "Lower the bar under control to the lower chest with the forearms vertical.",
+   "Keep the elbows at roughly 45 to 70 degrees from the body, not flared straight out.",
+   "Press up and slightly back toward the rack until the arms are straight.",
+   "Keep hips and shoulders on the bench and feet on the floor throughout."
+  ],
+  "common_mistakes": [
+   "Bouncing the bar off the chest.",
+   "Lifting the hips off the bench to finish the repetition.",
+   "Uneven grip, so the bar tilts.",
+   "Training heavy alone with collars on and no spotter."
+  ],
+  "looks_like": "A flat padded bench welded to two uprights with bar catches at two or three heights, plate storage horns at the sides and often a spotter step behind the head end; confused with the incline and decline versions (the pad angle is the difference) and with a plain flat bench that has no uprights.",
+  "camera_coaching": "partial",
+  "camera_note": "Film from the side at bench height to see the bar path, elbow and wrist; the uprights, plates and storage horns hide the shoulder and the far arm, and the pad hides the back.",
+  "example_models": [
+   "Hammer Strength Olympic Flat Bench",
+   "Technogym Pure Strength Olympic Flat Bench",
+   "Precor Discovery Olympic Flat Bench"
+  ],
+  "sources": [
+   "https://www.lifefitness.com/en-us/catalog/strength-training/benches/olympic-flat-bench",
+   "https://www.lifefitness.com/fr-fr/catalog/strength-training/benches",
+   "https://www.lifefitness.com/ar-sa/catalog/strength-training/benches/life-fitness-olympic-flat-bench",
+   "https://www.technogym.com/en-INT/product/olympic-flat-bench_PG07.html",
+   "https://www.technogym.com/de-DE/product/olympic-flat-bench_PG07.html",
+   "https://www.precor.com/strength/benches-and-racks/discovery",
+   "https://www.precor.com/de-DE/strength/benches-and-racks/discovery",
+   "https://www.precor.com/fr-FR/strength/benches-and-racks/discovery",
+   "https://gym80.de/produkt/4097/",
+   "https://www.gorillasports.fr/collections/banc-developpe-couche",
+   "https://wger.de/api/v2/exerciseinfo/?format=json&limit=60&equipment=8"
+  ]
+ },
+ {
+  "id": "olympic_incline_bench",
+  "name_en": "Olympic incline bench press station",
+  "aliases_en": [
+   "Olympic incline bench",
+   "incline bench press",
+   "incline press station"
+  ],
+  "name_de": "Olympia-Schrägbank",
+  "name_fr": "Banc olympique incliné",
+  "name_ar": "",
+  "category": "cables_racks_benches",
+  "resistance": "free_weight",
+  "primary_muscles": [
+   "upper chest",
+   "front shoulders"
+  ],
+  "secondary_muscles": [
+   "triceps"
+  ],
+  "main_exercises": [
+   "Incline barbell bench press",
+   "Close-grip incline press"
+  ],
+  "setup": [
+   "Adjust the seat height so the racked bar is above your eyes and you can lift it off with almost straight arms.",
+   "Sit back with head, shoulders and hips on the pad and feet flat on the floor or foot plates.",
+   "Grip slightly wider than the shoulders, evenly on both sides.",
+   "Load evenly with collars; a spotter stands on the raised step behind the bench."
+  ],
+  "form_cues": [
+   "Lower the bar to the upper chest, just below the collarbones.",
+   "Keep the forearms vertical under the bar and the shoulder blades pulled back.",
+   "Press straight up until the arms are extended without shrugging the shoulders."
+  ],
+  "common_mistakes": [
+   "Seat too low or too high, so lifting the bar out strains the shoulders.",
+   "Sliding the hips forward and arching to turn it into a flat press.",
+   "Lowering the bar toward the stomach instead of the upper chest.",
+   "Bouncing at the bottom."
+  ],
+  "looks_like": "A bench with a fixed backrest tilted about 30 to 45 degrees and a small seat, attached to tall uprights with bar catches, plate storage and a spotter platform behind; confused with the Olympic shoulder press bench (backrest nearly vertical) and with an adjustable bench placed in a rack.",
+  "camera_coaching": "partial",
+  "camera_note": "Film from the side; elbow, wrist and bar path are visible, but the backrest hides the spine and the uprights and plates hide the shoulder.",
+  "example_models": [
+   "Hammer Strength Olympic Incline Bench",
+   "Technogym Pure Strength Olympic Incline Bench",
+   "Precor Discovery Olympic Incline Bench"
+  ],
+  "sources": [
+   "https://www.lifefitness.com/en-us/catalog/strength-training/benches/olympic-incline-bench",
+   "https://www.lifefitness.com/fr-fr/catalog/strength-training/benches",
+   "https://www.technogym.com/en-INT/product/olympic-incline-bench_PG01.html",
+   "https://www.precor.com/strength/benches-and-racks/discovery",
+   "https://www.precor.com/de-DE/strength/benches-and-racks/discovery",
+   "https://www.precor.com/fr-FR/strength/benches-and-racks/discovery",
+   "https://gym80.de/produkt/4096/",
+   "https://wger.de/api/v2/exerciseinfo/?format=json&limit=60&equipment=9"
+  ]
+ },
+ {
+  "id": "olympic_decline_bench",
+  "name_en": "Olympic decline bench press station",
+  "aliases_en": [
+   "Olympic decline bench",
+   "decline bench press",
+   "decline press station"
+  ],
+  "name_de": "Olympia-Negativbank",
+  "name_fr": "Banc olympique décliné",
+  "name_ar": "",
+  "category": "cables_racks_benches",
+  "resistance": "free_weight",
+  "primary_muscles": [
+   "lower chest"
+  ],
+  "secondary_muscles": [
+   "triceps",
+   "front shoulders"
+  ],
+  "main_exercises": [
+   "Decline barbell bench press",
+   "Decline close-grip press"
+  ],
+  "setup": [
+   "Adjust the leg rollers so they hold your shins or ankles firmly.",
+   "Hook the legs in first, then lie back with the head at the low end, eyes under the bar.",
+   "Grip slightly wider than the shoulders and pull the shoulder blades together.",
+   "Load evenly with collars and use a spotter; the bar is harder to rack from the head-down position."
+  ],
+  "form_cues": [
+   "Lower the bar to the lower chest, at the bottom of the breastbone.",
+   "Keep the forearms vertical and the elbows slightly tucked.",
+   "Press up in a straight line and keep the legs hooked the whole time."
+  ],
+  "common_mistakes": [
+   "Lowering the bar toward the neck.",
+   "Unhooking the legs or sitting up before the bar is racked.",
+   "Lifting the head off the pad."
+  ],
+  "looks_like": "A bench that slopes head-down by about 10 to 20 degrees, with padded leg rollers at the high end and uprights with bar catches at the low (head) end; confused with the flat Olympic bench and with an adjustable sit-up bench, which has leg rollers but no bar uprights.",
+  "camera_coaching": "partial",
+  "camera_note": "Film from the side at bench height; the uprights and plates hide the shoulder and the leg rollers hide the lower legs.",
+  "example_models": [
+   "Hammer Strength Olympic Decline Bench",
+   "Technogym Pure Strength Olympic Decline Bench",
+   "Precor Discovery Olympic Decline Bench"
+  ],
+  "sources": [
+   "https://www.lifefitness.com/en-us/catalog/strength-training/benches/olympic-decline-bench",
+   "https://www.lifefitness.com/fr-fr/catalog/strength-training/benches",
+   "https://www.technogym.com/en-INT/product/olympic-decline-bench_PG23.html",
+   "https://www.precor.com/strength/benches-and-racks/discovery",
+   "https://www.precor.com/de-DE/strength/benches-and-racks/discovery",
+   "https://www.precor.com/fr-FR/strength/benches-and-racks/discovery",
+   "https://de.wikipedia.org/wiki/Hantelbank",
+   "https://wger.de/api/v2/exerciseinfo/?format=json&limit=60&equipment=8"
+  ]
+ },
+ {
+  "id": "olympic_shoulder_press_bench",
+  "name_en": "Olympic shoulder press bench (military bench)",
+  "aliases_en": [
+   "Olympic military bench",
+   "military press bench",
+   "seated shoulder press station",
+   "seated barbell press bench"
+  ],
+  "name_de": "Olympia-Schulterpresse (Bank)",
+  "name_fr": "Banc olympique militaire",
+  "name_ar": "مقعد أوليمبي عسكري",
+  "category": "cables_racks_benches",
+  "resistance": "free_weight",
+  "primary_muscles": [
+   "shoulders"
+  ],
+  "secondary_muscles": [
+   "triceps",
+   "upper chest",
+   "upper back"
+  ],
+  "main_exercises": [
+   "Seated barbell shoulder press",
+   "Seated behind-the-neck press (advanced)"
+  ],
+  "setup": [
+   "Set the seat height so the racked bar is just above head height and within easy reach.",
+   "Sit with the hips and upper back against the pad and feet flat on the floor or foot rests.",
+   "Grip the bar a little wider than the shoulders with wrists stacked over elbows.",
+   "Load evenly with collars; a spotter can stand on the step behind the seat."
+  ],
+  "form_cues": [
+   "Lower the bar in front of the face to about chin or collarbone height.",
+   "Press straight up until the arms are extended, moving the head slightly back out of the bar's path.",
+   "Keep the ribs down and the lower back in contact with the pad."
+  ],
+  "common_mistakes": [
+   "Arching hard away from the backrest to press more weight.",
+   "Only doing the top half of the movement.",
+   "Elbows flared far behind the bar.",
+   "Racking carelessly behind the head and missing a catch."
+  ],
+  "looks_like": "A seat with a nearly vertical backrest and tall uprights with bar catches just behind or above the head, plus a spotter step at the back; confused with the Olympic incline bench (more reclined) and with a selectorized shoulder press machine (which has a weight stack and lever arms).",
+  "camera_coaching": "partial",
+  "camera_note": "Film from the front or front-quarter to see both elbows and wrists; the backrest hides the spine and the uprights can hide the shoulders from the side.",
+  "example_models": [
+   "Hammer Strength Olympic Military Bench",
+   "Technogym Pure Strength Olympic Military Bench",
+   "Precor Discovery Olympic Shoulder Press Bench"
+  ],
+  "sources": [
+   "https://www.lifefitness.com/en-us/catalog/strength-training/benches/olympic-military-bench",
+   "https://www.lifefitness.com/fr-fr/catalog/strength-training/benches",
+   "https://www.lifefitness.com/ar-sa/catalog/strength-training/benches/life-fitness-olympic-military-bench",
+   "https://www.technogym.com/en-INT/product/olympic-military-bench_PG08.html",
+   "https://www.precor.com/strength/benches-and-racks/discovery",
+   "https://www.precor.com/de-DE/strength/benches-and-racks/discovery"
+  ]
+ },
+ {
+  "id": "adjustable_bench",
+  "name_en": "Adjustable bench",
+  "aliases_en": [
+   "multi-adjustable bench",
+   "FID bench (flat/incline/decline)",
+   "incline bench",
+   "adjustable dumbbell bench",
+   "adjustable weight bench"
+  ],
+  "name_de": "Verstellbare Hantelbank (Universalbank)",
+  "name_fr": "Banc réglable",
+  "name_ar": "مقعد قابل للتعديل (بنش متحرك)",
+  "category": "cables_racks_benches",
+  "resistance": "free_weight",
+  "primary_muscles": [
+   "chest",
+   "shoulders",
+   "back",
+   "arms"
+  ],
+  "secondary_muscles": [
+   "triceps",
+   "core"
+  ],
+  "main_exercises": [
+   "Incline dumbbell press",
+   "Seated dumbbell shoulder press",
+   "Incline dumbbell curl",
+   "Chest-supported dumbbell row",
+   "Dumbbell fly"
+  ],
+  "setup": [
+   "Lift the backrest and drop its support into the notch for the angle you want (flat, about 30 to 45 degrees for incline work, near upright for shoulder press).",
+   "Raise the seat one or two notches for incline work so you do not slide down.",
+   "Check that both pins or ladder catches are fully engaged before sitting.",
+   "Roll the bench by its wheels and handle to the dumbbell area or into a rack."
+  ],
+  "form_cues": [
+   "Keep head, upper back and hips on the pad with the feet flat on the floor.",
+   "Pull the shoulder blades back and down before pressing.",
+   "Lower the dumbbells under control to a comfortable stretch and press them up over the shoulders."
+  ],
+  "common_mistakes": [
+   "Backrest catch not fully seated, so the pad drops under load.",
+   "Leaving the seat flat on a steep incline and sliding forward.",
+   "Arching so much that the incline press turns into a flat press.",
+   "Dropping the dumbbells from the top position."
+  ],
+  "looks_like": "A free-standing padded bench with a separate seat and long backrest that tilt on a notched ladder or pop-pin arc, usually with wheels at one end and a handle at the other, and no bar uprights; confused with a fixed flat bench and with the fixed upright utility bench.",
+  "camera_coaching": "good",
+  "camera_note": "Film from the side; arms, legs and head are clear, and only the back and hips are hidden where they touch the pad.",
+  "example_models": [
+   "Hammer Strength Multi-Adjustable Bench",
+   "Technogym Pure Strength Adjustable Bench",
+   "Rogue AB-3 Adjustable Bench"
+  ],
+  "sources": [
+   "https://www.lifefitness.com/en-us/catalog/strength-training/benches/multi-adjustable-bench",
+   "https://www.technogym.com/en-INT/product/adjustable-bench_PG04.html",
+   "https://www.technogym.com/de-DE/product/adjustable-bench_PG04.html",
+   "https://www.technogym.com/fr-FR/product/adjustable-bench_PG04.html",
+   "https://www.technogym.com/ar-AE/category/benches/",
+   "https://www.roguefitness.com/rogue-ab-3-adjustable-bench",
+   "https://gym80.de/produkt/4010/",
+   "https://www.precor.com/de-DE/strength/benches-and-racks/discovery",
+   "https://www.precor.com/fr-FR/strength/benches-and-racks/discovery",
+   "https://adawliahjo.com/product-category/%D9%85%D8%B3%D8%AA%D9%84%D8%B2%D9%85%D8%A7%D8%AA-%D8%A8%D9%86%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%AC%D8%B3%D8%A7%D9%85/%D8%A8%D9%86%D8%B4/",
+   "https://en.wikipedia.org/wiki/Utility_bench",
+   "https://wger.de/api/v2/exerciseinfo/?format=json&limit=60&equipment=9"
+  ]
+ },
+ {
+  "id": "flat_bench",
+  "name_en": "Flat bench",
+  "aliases_en": [
+   "flat utility bench",
+   "flat weight bench",
+   "dumbbell bench",
+   "horizontal bench"
+  ],
+  "name_de": "Flachbank",
+  "name_fr": "Banc plat",
+  "name_ar": "مقعد مسطح (بنش مستقيم)",
+  "category": "cables_racks_benches",
+  "resistance": "free_weight",
+  "primary_muscles": [
+   "chest",
+   "lats",
+   "triceps",
+   "glutes"
+  ],
+  "secondary_muscles": [
+   "shoulders",
+   "biceps",
+   "core"
+  ],
+  "main_exercises": [
+   "Dumbbell bench press",
+   "Single-arm dumbbell row",
+   "Dumbbell pullover",
+   "Bench dip",
+   "Bulgarian split squat"
+  ],
+  "setup": [
+   "Place the bench on level floor with space on both sides for the dumbbells.",
+   "For presses, sit on the end with the dumbbells on your thighs and rock back, using the knees to bring them over the chest.",
+   "For rows, put one knee and the same-side hand on the bench with the back flat.",
+   "Inside a rack, centre the bench under the bar before loading."
+  ],
+  "form_cues": [
+   "Lying: head, shoulders and hips on the pad, feet flat on the floor.",
+   "Keep the wrists stacked over the elbows when pressing.",
+   "Rowing: keep the back flat and pull the elbow toward the hip."
+  ],
+  "common_mistakes": [
+   "Feet in the air or on the bench when pressing heavy, which makes you unstable.",
+   "Twisting the trunk to heave the dumbbell on rows.",
+   "Sitting up with heavy dumbbells still at arm's length instead of bringing them to the thighs first."
+  ],
+  "looks_like": "A single long flat pad on a low steel frame, about knee height, with no moving parts and no uprights; confused with an adjustable bench left in the flat position and with the Olympic flat bench, which has bar uprights.",
+  "camera_coaching": "good",
+  "camera_note": "Film from the side at bench height; only the back and hips are hidden where they touch the pad.",
+  "example_models": [
+   "Hammer Strength Flat Bench",
+   "Technogym Pure Strength Flat Bench",
+   "Rogue Flat Utility Bench 2.0"
+  ],
+  "sources": [
+   "https://www.lifefitness.com/en-us/catalog/strength-training/benches/flat-bench",
+   "https://www.technogym.com/en-INT/product/flat-bench_PG14.html",
+   "https://www.technogym.com/fr-FR/product/flat-bench_PG14.html",
+   "https://www.technogym.com/ar-AE/category/benches/",
+   "https://www.roguefitness.com/rogue-flat-utility-bench-2-0",
+   "https://gym80.de/produkt/4005/",
+   "https://www.gorillasports.de/collections/flachbank",
+   "https://www.gorillasports.fr/collections/banc-plat",
+   "https://de.wikipedia.org/wiki/Hantelbank",
+   "https://adawliahjo.com/product-category/%D9%85%D8%B3%D8%AA%D9%84%D8%B2%D9%85%D8%A7%D8%AA-%D8%A8%D9%86%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%AC%D8%B3%D8%A7%D9%85/%D8%A8%D9%86%D8%B4/",
+   "https://wger.de/api/v2/exerciseinfo/?format=json&limit=60&equipment=8"
+  ]
+ },
+ {
+  "id": "utility_bench",
+  "name_en": "Utility bench (upright seat)",
+  "aliases_en": [
+   "utility bench",
+   "75-degree utility bench",
+   "seated utility bench",
+   "shoulder press bench",
+   "vertical bench",
+   "multi-purpose bench"
+  ],
+  "name_de": "",
+  "name_fr": "Banc utilitaire (banc droit)",
+  "name_ar": "",
+  "category": "cables_racks_benches",
+  "resistance": "free_weight",
+  "primary_muscles": [
+   "shoulders",
+   "biceps",
+   "triceps"
+  ],
+  "secondary_muscles": [
+   "upper chest",
+   "upper back",
+   "forearms"
+  ],
+  "main_exercises": [
+   "Seated dumbbell shoulder press",
+   "Seated dumbbell curl",
+   "Seated overhead triceps extension",
+   "Seated lateral raise"
+  ],
+  "setup": [
+   "Sit with the hips right back against the fixed backrest.",
+   "Put the feet flat on the floor or on the foot rests if the bench has them.",
+   "Bring the dumbbells to your thighs and kick them up to shoulder height one at a time."
+  ],
+  "form_cues": [
+   "Keep the lower back and shoulder blades against the pad.",
+   "Press straight up with the wrists over the elbows.",
+   "Lower until the hands are about level with the ears."
+  ],
+  "common_mistakes": [
+   "Sliding the hips forward so the press becomes an incline chest press.",
+   "Arching the lower back away from the pad.",
+   "Using the legs to bounce the weights up."
+  ],
+  "looks_like": "A short seat with a tall fixed backrest set nearly upright (about 75 to 90 degrees), sometimes with foot pegs, and no uprights or adjustment; confused with an adjustable bench set upright and with the Olympic shoulder press bench, which adds bar uprights.",
+  "camera_coaching": "partial",
+  "camera_note": "Film from the front or front-quarter to see both arms; the tall backrest hides the spine and shoulder blades from the side and rear.",
+  "example_models": [
+   "Hammer Strength Utility Bench-75 Degree",
+   "Matrix Magnum Utility Bench MG-A87",
+   "Technogym Vertical Bench"
+  ],
+  "sources": [
+   "https://www.lifefitness.com/en-us/catalog/strength-training/benches/utility-bench-75-degree",
+   "https://www.lifefitness.com/fr-fr/catalog/strength-training/benches",
+   "https://us.matrixfitness.com/eng/strength/catalog?series=magnum&page=2",
+   "https://www.technogym.com/en-INT/product/vertical-bench_PA02.html",
+   "https://www.precor.com/strength/benches-and-racks/discovery",
+   "https://www.precor.com/fr-FR/strength/benches-and-racks/discovery",
+   "https://en.wikipedia.org/wiki/Utility_bench"
+  ]
+ },
+ {
+  "id": "preacher_curl_bench",
+  "name_en": "Preacher curl bench",
+  "aliases_en": [
+   "Scott bench",
+   "preacher bench",
+   "arm curl bench",
+   "seated arm curl",
+   "Scott curl bench",
+   "standing preacher curl"
+  ],
+  "name_de": "Curlbank (Scott Curl)",
+  "name_fr": "Pupitre à biceps",
+  "name_ar": "",
+  "category": "cables_racks_benches",
+  "resistance": "free_weight",
+  "primary_muscles": [
+   "biceps"
+  ],
+  "secondary_muscles": [
+   "brachialis",
+   "forearms"
+  ],
+  "main_exercises": [
+   "EZ-bar preacher curl",
+   "Dumbbell preacher curl",
+   "Reverse-grip preacher curl",
+   "Single-arm preacher curl"
+  ],
+  "setup": [
+   "Adjust the seat so the top edge of the sloping pad sits in your armpits with the chest against the pad.",
+   "Load an EZ bar or straight bar on the cradle in front of the pad.",
+   "Lean over, take the bar with palms up at shoulder width, and sit back with the upper arms flat on the pad.",
+   "Return the bar to the cradle after the last repetition, not to the floor."
+  ],
+  "form_cues": [
+   "Keep the whole upper arm pressed into the pad.",
+   "Lower slowly until the arms are almost straight, without locking the elbows hard.",
+   "Curl up until the forearms are just short of vertical and keep the wrists straight."
+  ],
+  "common_mistakes": [
+   "Lifting the elbows or the body off the pad to swing the weight.",
+   "Dropping fast into a fully locked elbow at the bottom.",
+   "Seat too low, so the shoulders hunch over the pad.",
+   "Cutting the range to the top half only."
+  ],
+  "looks_like": "A small seat facing a sloping armrest pad (flat or slightly curved, angled about 45 degrees) with a bar cradle on the far side; a standing version has the pad at chest height and no seat. Confused with the selectorized biceps curl machine, which has a weight stack and a pivoting lever arm instead of a loose bar.",
+  "camera_coaching": "partial",
+  "camera_note": "Film from the side; elbow and wrist angles are clear, but the armrest pad hides the chest, the upper arms and part of the shoulder.",
+  "example_models": [
+   "Technogym Pure Strength Scott Bench",
+   "Matrix Magnum Preacher Curl MG-A62",
+   "Precor Discovery Preacher Curl Bench"
+  ],
+  "sources": [
+   "https://www.technogym.com/en-INT/product/scott-bench_PG06.html",
+   "https://www.technogym.com/ar-AE/product/scott-bench_PG06.html",
+   "https://us.matrixfitness.com/eng/strength/catalog?series=magnum&page=2",
+   "https://www.precor.com/strength/benches-and-racks/discovery",
+   "https://www.precor.com/de-DE/strength/benches-and-racks/discovery",
+   "https://www.precor.com/fr-FR/strength/benches-and-racks/discovery",
+   "https://www.lifefitness.com/en-us/catalog/strength-training/benches/life-fitness-arm-curl-bench",
+   "https://gym80.de/produkt/4093/",
+   "https://gym80.de/produkt/4019/",
+   "https://www.gorillasports.de/collections/curlbank",
+   "https://www.gorillasports.fr/collections/banc-biceps"
+  ]
+ },
+ {
+  "id": "adjustable_decline_ab_bench",
+  "name_en": "Adjustable decline / abdominal bench",
+  "aliases_en": [
+   "sit-up bench",
+   "ab bench",
+   "decline bench",
+   "adjustable decline bench",
+   "ab crunch bench",
+   "abdominal board"
+  ],
+  "name_de": "Bauchmuskelbank (Negativbank)",
+  "name_fr": "Banc à abdominaux",
+  "name_ar": "مقعد تمارين البطن",
+  "category": "cables_racks_benches",
+  "resistance": "bodyweight",
+  "primary_muscles": [
+   "abdominals"
+  ],
+  "secondary_muscles": [
+   "hip flexors",
+   "obliques",
+   "chest (for decline dumbbell presses)"
+  ],
+  "main_exercises": [
+   "Decline sit-up",
+   "Decline crunch",
+   "Decline oblique twist",
+   "Decline dumbbell press",
+   "Reverse crunch holding the top handle"
+  ],
+  "setup": [
+   "Set the slope with the pin or ladder: start nearly flat and steepen it as you get stronger.",
+   "Sit at the high end and hook the feet or shins under the lower rollers with the knees over the upper rollers.",
+   "Lie back under control with the hands across the chest or beside the head.",
+   "For decline presses, have someone pass you the dumbbells once your legs are hooked in."
+  ],
+  "form_cues": [
+   "Curl the trunk up one segment at a time rather than hinging with a stiff back.",
+   "Keep the chin slightly tucked and do not pull on the neck.",
+   "Lower slowly without dropping onto the pad."
+  ],
+  "common_mistakes": [
+   "Yanking the head forward with the hands.",
+   "Using arm swing and momentum to get up.",
+   "Setting the slope too steep, so the hip flexors and lower back take over."
+  ],
+  "looks_like": "A long narrow pad that slopes down to the head end with one or two pairs of foam rollers at the high end to hook the legs, and a pin or ladder to change the angle; confused with the Olympic decline bench (which has bar uprights) and with a back extension bench.",
+  "camera_coaching": "good",
+  "camera_note": "Film from the side; the trunk curl, hips and knees are in clear profile, and only the feet are hidden by the rollers.",
+  "example_models": [
+   "Technogym Adjustable Decline/Ab Crunch",
+   "Matrix Magnum Adjustable Ab Bench MG-A77",
+   "Life Fitness Abdominal Bench"
+  ],
+  "sources": [
+   "https://www.technogym.com/en-INT/product/adjustable-declineab-crunch_PG03.html",
+   "https://www.technogym.com/en-INT/product/crunch-bench_PA03.html",
+   "https://www.technogym.com/de-DE/product/crunch-bench_PA03.html",
+   "https://www.technogym.com/fr-FR/product/crunch-bench_PA03.html",
+   "https://www.technogym.com/ar-AE/product/crunch-bench_PA03.html",
+   "https://us.matrixfitness.com/eng/strength/catalog?series=magnum&page=2",
+   "https://www.lifefitness.com/en-us/catalog/strength-training/benches/life-fitness-abdominal-bench",
+   "https://gym80.de/produkt/4027/",
+   "https://gym80.de/produkt/4107/",
+   "https://www.gorillasports.de/collections/bauchtrainer",
+   "https://www.gorillasports.fr/collections/machine-abdos",
+   "https://wger.de/api/v2/exerciseinfo/?format=json&limit=60&equipment=9"
+  ]
+ },
+ {
+  "id": "back_extension_bench",
+  "name_en": "Back extension bench (45-degree hyperextension / Roman chair)",
+  "aliases_en": [
+   "hyperextension bench",
+   "Roman chair",
+   "back extension",
+   "lower back bench",
+   "45-degree back extension"
+  ],
+  "name_de": "Rückenstrecker (Hyperextension)",
+  "name_fr": "Banc lombaire",
+  "name_ar": "بنش روماني",
+  "category": "cables_racks_benches",
+  "resistance": "bodyweight",
+  "primary_muscles": [
+   "lower back (spinal erectors)",
+   "glutes",
+   "hamstrings"
+  ],
+  "secondary_muscles": [
+   "upper back",
+   "obliques"
+  ],
+  "main_exercises": [
+   "Back extension",
+   "Glute-focused back extension (rounded upper back)",
+   "Side bend on the pad",
+   "Weighted back extension holding a plate"
+  ],
+  "setup": [
+   "Adjust the hip pad so its top edge sits just below the hip crease, leaving you free to fold at the hips.",
+   "Step onto the foot plate and lock the heels or calves under the rear rollers.",
+   "Cross the arms over the chest, or hold a plate to the chest once bodyweight is easy."
+  ],
+  "form_cues": [
+   "Hinge at the hips with a long, neutral spine on the way down.",
+   "Come up by squeezing the glutes until the body forms a straight line, and stop there.",
+   "Move slowly and without swinging."
+  ],
+  "common_mistakes": [
+   "Pad too high, so it blocks the hips and the lower back has to round.",
+   "Leaning back past a straight line at the top.",
+   "Jerking up with momentum or craning the neck."
+  ],
+  "looks_like": "A sloping frame (usually 45 degrees, sometimes horizontal) with a pair of thigh or hip pads at the top, a foot plate with ankle rollers at the bottom and small handles at the front; confused with a glute-ham developer (larger, with a domed pad and a vertical foot plate) and with a sit-up bench.",
+  "camera_coaching": "good",
+  "camera_note": "Film from the side; the hip hinge and spine line are clearly visible, and only the front of the hips and the ankles are covered by pads.",
+  "example_models": [
+   "Technogym Pure Strength Lower Back Bench",
+   "Life Fitness Back Extension",
+   "Matrix Magnum Back Extension Bench MG-A52"
+  ],
+  "sources": [
+   "https://www.technogym.com/en-INT/product/lower-back-bench_PG05.html",
+   "https://www.lifefitness.com/en-us/catalog/strength-training/benches/life-fitness-back-extension",
+   "https://us.matrixfitness.com/eng/strength/catalog?series=magnum&page=2",
+   "https://de.matrixfitness.com/deu/strength/catalog?series=magnum",
+   "https://www.precor.com/strength/benches-and-racks/discovery",
+   "https://www.precor.com/de-DE/strength/benches-and-racks/discovery",
+   "https://www.gorillasports.de/collections/ruckenstrecker",
+   "https://www.gorillasports.fr/collections/machine-dos",
+   "https://adawliahjo.com/product/%D8%A8%D9%86%D8%B4-%D8%B1%D9%88%D9%85%D8%A7%D9%86%D9%8A/",
+   "https://en.wikipedia.org/wiki/Roman_chair",
+   "https://en.wikipedia.org/wiki/Hyperextension_(exercise)"
+  ]
+ },
+ {
+  "id": "glute_ham_developer",
+  "name_en": "Glute-ham developer (GHD)",
+  "aliases_en": [
+   "GHD",
+   "glute ham bench",
+   "glute-ham raise bench",
+   "GHR"
+  ],
+  "name_de": "GHD-Bank",
+  "name_fr": "Banc GHD",
+  "name_ar": "",
+  "category": "cables_racks_benches",
+  "resistance": "bodyweight",
+  "primary_muscles": [
+   "hamstrings",
+   "glutes",
+   "lower back"
+  ],
+  "secondary_muscles": [
+   "calves",
+   "abdominals",
+   "hip flexors"
+  ],
+  "main_exercises": [
+   "Glute-ham raise",
+   "GHD back extension",
+   "GHD hip extension",
+   "GHD sit-up"
+  ],
+  "setup": [
+   "Slide the foot plate so that, with feet locked between the rollers, the knees sit just behind or on the lower edge of the big pad for glute-ham raises, or the hips are clear of the pad for back extensions.",
+   "Lock the adjustment pin and check that the foot assembly does not move.",
+   "Climb on facing down for raises and extensions, or facing up for sit-ups, pressing the soles against the vertical plate.",
+   "Begin with a reduced range and use the handles to get on and off."
+  ],
+  "form_cues": [
+   "Glute-ham raise: keep knees, hips and shoulders in one line and pull yourself up by bending the knees.",
+   "Back extension: hinge only at the hips with a neutral spine.",
+   "Push the feet into the plate and lower slowly."
+  ],
+  "common_mistakes": [
+   "Foot plate too close or too far, which puts the pad on the wrong part of the thighs.",
+   "Breaking at the hips during a glute-ham raise.",
+   "Over-arching the lower back at the top or throwing the body in sit-ups."
+  ],
+  "looks_like": "A long heavy frame with one or two large domed pads at one end and, at the other, a vertical foot plate with two pairs of ankle rollers on a sliding carriage; confused with the smaller 45-degree back extension bench.",
+  "camera_coaching": "good",
+  "camera_note": "Film from the side; the body line from knee to shoulder is clear, with the thighs partly covered by the pad and the feet by the rollers.",
+  "example_models": [
+   "Rogue Abram GHD 2.0",
+   "Hammer Strength Fixed Pad Glute/Ham",
+   "Matrix Magnum Glute Ham Bench MG-A96"
+  ],
+  "sources": [
+   "https://www.roguefitness.com/rogue-abram-glute-ham-developer-2-0",
+   "https://www.roguefitness.com/strength-equipment/strength-training/ghds",
+   "https://www.lifefitness.com/en-us/catalog/strength-training/benches/hammer-strength-fixed-pad-glute-ham",
+   "https://us.matrixfitness.com/eng/strength/catalog?series=magnum&page=2",
+   "https://www.precor.com/strength/benches-and-racks/discovery",
+   "https://www.precor.com/de-DE/strength/benches-and-racks/discovery",
+   "https://www.precor.com/fr-FR/strength/benches-and-racks/discovery"
+  ]
+ },
+ {
+  "id": "hip_thrust_bench",
+  "name_en": "Hip thrust bench (glute bridge bench)",
+  "aliases_en": [
+   "hip thruster bench",
+   "glute bridge bench",
+   "hip thrust platform"
+  ],
+  "name_de": "",
+  "name_fr": "",
+  "name_ar": "",
+  "category": "cables_racks_benches",
+  "resistance": "free_weight",
+  "primary_muscles": [
+   "glutes"
+  ],
+  "secondary_muscles": [
+   "hamstrings",
+   "quadriceps",
+   "core"
+  ],
+  "main_exercises": [
+   "Barbell hip thrust",
+   "Single-leg hip thrust",
+   "Banded hip thrust"
+  ],
+  "setup": [
+   "Sit on the floor or foot plate with the upper back against the edge of the low pad, just below the shoulder blades.",
+   "Roll a loaded barbell over the legs to the hip crease and use a bar pad.",
+   "Place the feet flat about hip-width apart so the shins are vertical at the top of the movement.",
+   "If the bench has band pegs or a belt, attach them before starting."
+  ],
+  "form_cues": [
+   "Drive through the heels and lift the hips until the trunk and thighs form a straight line.",
+   "Keep the chin tucked and the ribs down so the lower back does not arch.",
+   "Pause at the top, then lower under control."
+  ],
+  "common_mistakes": [
+   "Arching the lower back at the top instead of finishing with the glutes.",
+   "Feet too far away or too close, moving the work to hamstrings or thighs.",
+   "Bench sliding because it is not braced or bolted."
+  ],
+  "looks_like": "A low, short padded bench about knee height, often with a foot plate, band pegs and plate storage attached, or bolted to a rack; confused with an ordinary flat bench (taller and longer) and with a plate-loaded hip thrust machine that has a belt and lever arm.",
+  "camera_coaching": "partial",
+  "camera_note": "Film from the side at hip height; hip and knee angles are visible, but the barbell and plates cover the pelvis and the pad hides the upper back.",
+  "example_models": [
+   "Precor Discovery Glute Bridge Bench",
+   "Rogue Monster Lite Hip Thruster Bench"
+  ],
+  "sources": [
+   "https://www.precor.com/strength/benches-and-racks/discovery",
+   "https://www.roguefitness.com/strength-equipment/strength-training/benches",
+   "https://wger.de/api/v2/exerciseinfo/?format=json&limit=60&equipment=8"
+  ]
+ },
+ {
+  "id": "landmine_attachment",
+  "name_en": "Landmine attachment",
+  "aliases_en": [
+   "landmine",
+   "barbell pivot",
+   "T-bar row pivot",
+   "post landmine",
+   "rack-mounted landmine",
+   "core trainer"
+  ],
+  "name_de": "Landmine",
+  "name_fr": "Landmine",
+  "name_ar": "",
+  "category": "cables_racks_benches",
+  "resistance": "free_weight",
+  "primary_muscles": [
+   "shoulders",
+   "upper back",
+   "lats",
+   "core"
+  ],
+  "secondary_muscles": [
+   "glutes",
+   "quadriceps",
+   "chest",
+   "obliques"
+  ],
+  "main_exercises": [
+   "Landmine press",
+   "Landmine (T-bar) row",
+   "Landmine rotation",
+   "Landmine squat",
+   "Landmine single-leg deadlift"
+  ],
+  "setup": [
+   "Slide one end of an Olympic barbell fully into the pivoting sleeve.",
+   "Load plates on the free end only and fit a collar.",
+   "For rows, hook a V-handle under the bar just behind the plates; for presses, hold the end of the bar sleeve.",
+   "Make sure the area the bar swings through is clear of people."
+  ],
+  "form_cues": [
+   "Brace the trunk; the bar moves in an arc, so lean slightly into it when pressing.",
+   "Rows: flat back, hips hinged, pull the handle toward the lower ribs.",
+   "Rotations: turn through the hips and upper back with the arms long, not by twisting the lower back."
+  ],
+  "common_mistakes": [
+   "Bar not fully seated in the sleeve, so it slips out.",
+   "Rounding the back and jerking the weight on rows.",
+   "Using large plates that hit the chest and shorten the row.",
+   "Wedging the bar into a wall corner, which damages the wall and bar, instead of using the sleeve."
+  ],
+  "looks_like": "A short steel tube on a swivel joint, fixed at floor level to a rack upright, a small base plate or a post that drops into a weight plate, with one end of a barbell pushed into it so the bar angles up from the floor; confused with a plate-loaded T-bar row machine, which has its own platform, chest pad and fixed lever.",
+  "camera_coaching": "good",
+  "camera_note": "Film from the side; the whole body is in the open and only the plates may briefly cover the hands and chest.",
+  "example_models": [
+   "Rogue Landmines",
+   "Rogue Monster Landmine 2.0",
+   "Powertec Power Rack Barbell Landmine Attachment"
+  ],
+  "sources": [
+   "https://www.roguefitness.com/landmines",
+   "https://www.roguefitness.com/strength-equipment/strength-training/upper-body",
+   "https://www.powertec.com/",
+   "https://www.gorillasports.de/collections/t-bar-row",
+   "https://www.gorillasports.fr/collections/t-bar-row"
+  ]
+ },
+ {
+  "id": "lifting_platform",
+  "name_en": "Lifting platform",
+  "aliases_en": [
+   "weightlifting platform",
+   "Olympic lifting platform",
+   "deadlift platform",
+   "Oly platform",
+   "power platform"
+  ],
+  "name_de": "Gewichthebeplattform",
+  "name_fr": "Plate-forme d'haltérophilie",
+  "name_ar": "منصة رفع الأوزان",
+  "category": "cables_racks_benches",
+  "resistance": "free_weight",
+  "primary_muscles": [
+   "glutes",
+   "hamstrings",
+   "quadriceps",
+   "back"
+  ],
+  "secondary_muscles": [
+   "traps",
+   "shoulders",
+   "forearms",
+   "core"
+  ],
+  "main_exercises": [
+   "Deadlift",
+   "Clean and jerk",
+   "Snatch",
+   "Power clean",
+   "Barbell row"
+  ],
+  "setup": [
+   "Place the barbell so the plates sit on the rubber side strips and you stand on the firm centre panel.",
+   "Load bumper plates evenly and fit collars.",
+   "Clear loose plates, bottles and people from the platform before lifting.",
+   "Stand with the mid-foot under the bar."
+  ],
+  "form_cues": [
+   "Keep the bar close to the body and the back flat from the floor.",
+   "Push the floor away with the whole foot.",
+   "Lower or drop the bar only onto the rubber strips and stay behind it when it bounces."
+  ],
+  "common_mistakes": [
+   "Rounding the lower back at the start of the pull.",
+   "Dropping iron (non-bumper) plates.",
+   "Standing half on the rubber and half on the centre panel.",
+   "Leaving plates lying on the platform as trip hazards."
+  ],
+  "looks_like": "A flat rectangle on the floor, roughly 2.5 by 2 to 3 metres, with a wooden or firm centre panel and black rubber landing strips on each side inside a low steel frame, often placed in front of a rack; confused with ordinary rubber gym flooring or a marked-out floor area.",
+  "camera_coaching": "good",
+  "camera_note": "Film from the side, or about 45 degrees to the front, with the whole lifter and bar in frame; nothing is hidden except the far side of the body.",
+  "example_models": [
+   "Rogue OLY Platform",
+   "Hammer Strength Impact Suppression Platform",
+   "gym80 5225 Gewichthebeplattform"
+  ],
+  "sources": [
+   "https://www.roguefitness.com/rogue-oly-platform",
+   "https://www.roguefitness.com/strength-equipment/strength-training/platforms",
+   "https://www.lifefitness.com/en-us/catalog/strength-training/racks-rigs-platforms/impact-suppression-platform",
+   "https://www.lifefitness.com/fr-fr/catalog/strength-training/racks-rigs-platforms",
+   "https://gym80.de/produkt/5225/",
+   "https://eleiko.com/en-us/equipment/platforms",
+   "https://www.technogym.com/ar-AE/category/racks/"
+  ]
+ },
+ {
+  "id": "pull_up_bar",
+  "name_en": "Pull-up bar (wall- or ceiling-mounted)",
+  "aliases_en": [
+   "chin-up bar",
+   "pull-up station",
+   "wall-mounted pull-up bar",
+   "multi-grip pull-up bar",
+   "pull-up system"
+  ],
+  "name_de": "Klimmzugstange",
+  "name_fr": "Barre de traction",
+  "name_ar": "عقلة",
+  "category": "cables_racks_benches",
+  "resistance": "bodyweight",
+  "primary_muscles": [
+   "lats",
+   "biceps"
+  ],
+  "secondary_muscles": [
+   "upper back",
+   "rear shoulders",
+   "forearms",
+   "abdominals"
+  ],
+  "main_exercises": [
+   "Pull-up",
+   "Chin-up",
+   "Hanging leg raise",
+   "Dead hang",
+   "Toes-to-bar"
+  ],
+  "setup": [
+   "Use a step or box if you cannot reach the bar without jumping.",
+   "Grip overhand slightly wider than the shoulders for pull-ups, or underhand at shoulder width for chin-ups.",
+   "Hang with straight arms, then pull the shoulders down away from the ears before bending the elbows.",
+   "Loop a resistance band over the bar and under a knee or foot if you need assistance."
+  ],
+  "form_cues": [
+   "Pull the elbows down toward the ribs until the chin clears the bar.",
+   "Keep the body still with legs together and the trunk lightly braced.",
+   "Lower all the way to straight arms under control."
+  ],
+  "common_mistakes": [
+   "Half repetitions that never reach straight arms or chin height.",
+   "Swinging and kicking to get up.",
+   "Shrugging the shoulders up to the ears at the bottom.",
+   "Dropping from the top position."
+  ],
+  "looks_like": "A horizontal steel bar well above head height, fixed to a wall or ceiling with brackets, or forming the top crossbar of a rack or rig, sometimes with extra angled and neutral grips; confused with the assisted pull-up/dip machine, which has a weight stack and a knee pad.",
+  "camera_coaching": "good",
+  "camera_note": "Film from behind or from the side with the camera raised or stepped back so the hands and bar stay in frame; on a wall-mounted bar the back view is the only full view.",
+  "example_models": [
+   "Rogue P-4 Pull-up System",
+   "Rogue Jammer Pull-up Bar",
+   "gym80 80A00131 Gerade Klimmzugstange für Racks"
+  ],
+  "sources": [
+   "https://www.roguefitness.com/p4-pullup-system",
+   "https://www.roguefitness.com/bodyweight-gymnastics/rpg-pullup-system/wall-mounted",
+   "https://gym80.de/produkte/",
+   "https://www.gorillasports.de/collections/klimmzugstange",
+   "https://www.gorillasports.fr/collections/barre-de-traction",
+   "https://en.wikipedia.org/wiki/Pull-up",
+   "https://jo.opensooq.com/ar/search/282035412",
+   "https://wger.de/api/v2/exerciseinfo/?format=json&limit=60&equipment=6"
+  ]
+ },
+ {
+  "id": "dip_station",
+  "name_en": "Dip station (dip bars)",
+  "aliases_en": [
+   "dip bars",
+   "parallel bars",
+   "dip stand",
+   "dip attachment",
+   "dip horns"
+  ],
+  "name_de": "Dip-Station (Dip Barren)",
+  "name_fr": "Barres à dips (barres parallèles)",
+  "name_ar": "متوازي",
+  "category": "cables_racks_benches",
+  "resistance": "bodyweight",
+  "primary_muscles": [
+   "triceps",
+   "lower chest"
+  ],
+  "secondary_muscles": [
+   "front shoulders",
+   "abdominals"
+  ],
+  "main_exercises": [
+   "Triceps dip (upright)",
+   "Chest dip (leaning forward)",
+   "Support hold",
+   "Leg raise in support",
+   "Weighted dip with a belt"
+  ],
+  "setup": [
+   "If the handles are adjustable, set them a little wider than the shoulders; on a rack attachment, pin it at about hip to lower-chest height.",
+   "Step up on the foot pegs and take a firm grip with the palms facing in.",
+   "Push up to straight arms, shoulders pressed down, then take the feet off the steps."
+  ],
+  "form_cues": [
+   "Lower until the upper arms are about parallel to the floor, no deeper than the shoulders allow comfortably.",
+   "Keep the elbows pointing back and the shoulders away from the ears.",
+   "Press up to straight arms without swinging the legs."
+  ],
+  "common_mistakes": [
+   "Dropping very deep with the shoulders rolling forward.",
+   "Shrugging and sinking between the shoulders.",
+   "Short, bouncing repetitions.",
+   "Flaring the elbows wide."
+  ],
+  "looks_like": "Two parallel or slightly angled handles at about waist to chest height, either on their own floor-standing frame with step pegs or as a Y- or U-shaped attachment hung on a rack upright; confused with the power tower (which adds a back pad, arm pads and a pull-up bar) and the assisted dip machine.",
+  "camera_coaching": "good",
+  "camera_note": "Film from the side to see elbow depth and trunk lean; the handles and the near arm hide only a small part of the trunk.",
+  "example_models": [
+   "gym80 80A00101 Dipstation",
+   "gym80 4021 Basic Barren"
+  ],
+  "sources": [
+   "https://gym80.de/produkt/80a00101/",
+   "https://gym80.de/produkt/4021/",
+   "https://www.gorillasports.de/collections/dip-barren",
+   "https://www.gorillasports.fr/collections/barres-a-dips",
+   "https://en.wikipedia.org/wiki/Dip_(exercise)",
+   "https://en.wikipedia.org/wiki/Dip_bar"
+  ]
+ },
+ {
+  "id": "power_tower",
+  "name_en": "Power tower (dip / chin / vertical knee raise station)",
+  "aliases_en": [
+   "VKR",
+   "vertical knee raise",
+   "captain's chair",
+   "knee raise station",
+   "chin/dip/leg raise station",
+   "dip/leg raise"
+  ],
+  "name_de": "Power Tower (Klimmzug- und Dip-Station, Beinhebegerät)",
+  "name_fr": "Station de traction et dips (power tower)",
+  "name_ar": "",
+  "category": "cables_racks_benches",
+  "resistance": "bodyweight",
+  "primary_muscles": [
+   "abdominals",
+   "hip flexors",
+   "triceps",
+   "lats"
+  ],
+  "secondary_muscles": [
+   "obliques",
+   "chest",
+   "biceps",
+   "shoulders"
+  ],
+  "main_exercises": [
+   "Vertical knee raise",
+   "Hanging or supported straight-leg raise",
+   "Dip",
+   "Pull-up",
+   "Chin-up"
+  ],
+  "setup": [
+   "Step onto the foot pegs and turn so your back is against the back pad.",
+   "Rest the forearms on the arm pads, grip the upright handles and press the shoulders down.",
+   "Take the feet off the pegs and let the legs hang straight.",
+   "For dips or pull-ups, face the tower and use the dip handles or the top bar instead."
+  ],
+  "form_cues": [
+   "Raise the knees to hip height or higher by curling the pelvis up, not just by lifting the legs.",
+   "Keep the lower back against the pad and the shoulders pressed down.",
+   "Lower the legs slowly without swinging."
+  ],
+  "common_mistakes": [
+   "Swinging the legs for momentum.",
+   "Sinking into the shoulders so they rise to the ears.",
+   "Arching the lower back off the pad on the way down."
+  ],
+  "looks_like": "A tall free-standing tower with a vertical back pad, two padded forearm rests with upright grips at elbow height, dip handles facing forward, step pegs and often a pull-up bar on top; confused with the selectorized assisted chin/dip machine (which has a weight stack and a kneeling pad) and with a plain dip station.",
+  "camera_coaching": "partial",
+  "camera_note": "Film from the front-quarter; the back pad hides the spine and the arm pads hide the forearms and elbows, while hips and knees stay visible.",
+  "example_models": [
+   "Life Fitness Dip/Leg Raise",
+   "Matrix Magnum VKR w/Chin MG-A63C",
+   "Precor Discovery Vertical Knee-Up"
+  ],
+  "sources": [
+   "https://www.lifefitness.com/en-us/catalog/strength-training/benches/life-fitness-dip-leg-raise",
+   "https://us.matrixfitness.com/eng/strength/catalog?series=magnum&page=2",
+   "https://www.precor.com/strength/benches-and-racks/discovery",
+   "https://gym80.de/produkt/4031/",
+   "https://gym80.de/produkt/4046/",
+   "https://www.gorillasports.de/collections/klimmzug-dipstation",
+   "https://www.gorillasports.fr/collections/station-de-traction",
+   "https://www.gorillasports.fr/products/power-tower",
+   "https://en.wikipedia.org/wiki/Power_tower_(exercise)",
+   "https://wger.de/api/v2/exerciseinfo/?format=json&limit=60&equipment=6"
+  ]
+ },
+ {
+  "id": "functional_training_rig",
+  "name_en": "Functional training rig",
+  "aliases_en": [
+   "rig",
+   "pull-up rig",
+   "cross-training rig",
+   "monkey bar rig",
+   "functional training frame",
+   "functional bridge",
+   "wall-mounted rig"
+  ],
+  "name_de": "Rig (Functional-Training-Rig)",
+  "name_fr": "Rig de musculation",
+  "name_ar": "ريغ",
+  "category": "cables_racks_benches",
+  "resistance": "bodyweight",
+  "primary_muscles": [
+   "lats",
+   "biceps",
+   "quadriceps",
+   "glutes"
+  ],
+  "secondary_muscles": [
+   "core",
+   "shoulders",
+   "grip and forearms",
+   "chest"
+  ],
+  "main_exercises": [
+   "Pull-up",
+   "Squat from the J-hooks",
+   "Suspension-trainer row",
+   "Monkey-bar traverse",
+   "Hanging knee raise"
+  ],
+  "setup": [
+   "Choose a free bay and check which accessories are fitted there (pull-up bar height, J-hooks, suspension straps, dip attachment, landmine).",
+   "For barbell work, pin the J-hooks and spotter arms at the right holes on the uprights.",
+   "For hanging work, pick a bar you can reach from a box or a small jump.",
+   "Keep the neighbouring bay in mind and leave space for people swinging or walking through."
+  ],
+  "form_cues": [
+   "Treat each station like the stand-alone equipment it copies: rack rules for barbell lifts, full range for pull-ups.",
+   "Grip the bar with the thumbs wrapped around it when swinging or kipping.",
+   "Step down from the bars instead of dropping from full height."
+  ],
+  "common_mistakes": [
+   "Squatting from J-hooks with no spotter arms fitted.",
+   "Jumping for a bar that is too high and landing badly.",
+   "Using an accessory that has not been pinned or tightened properly."
+  ],
+  "looks_like": "A long frame of many tall uprights joined by overhead pull-up bars at different heights, standing free or bolted to a wall, with several bays that may carry monkey bars, J-hooks, storage, targets and anchor points; confused with a row of power racks and with the single power rack.",
+  "camera_coaching": "partial",
+  "camera_note": "Film from in front of the bay in use, slightly to one side; the many uprights, hanging accessories and other users block side views.",
+  "example_models": [
+   "Technogym Wall Low Rig One Bay - Deep",
+   "Rogue Monster Lite Rig 2.0",
+   "gym80 80A00020 Performance Crossrig 2"
+  ],
+  "sources": [
+   "https://www.technogym.com/en-INT/product/wall-low-rig-one-baydeep_MR010-SLS.html",
+   "https://www.technogym.com/de-DE/product/wall-low-rig-one-baydeep_MR010-SLS.html",
+   "https://www.technogym.com/fr-FR/product/wall-low-rig-one-baydeep_MR010-SLS.html",
+   "https://www.technogym.com/ar-AE/product/wall-low-rig-one-baydeep_MR010-SLS.html",
+   "https://www.roguefitness.com/rogue-rigs-racks/rigs",
+   "https://www.roguefitness.com/monster-lite-rig-2-0",
+   "https://gym80.de/produkt/80a00020/",
+   "https://www.precor.com/strength/functional-training",
+   "https://www.lifefitness.com/en-us/catalog/strength-training/cable-machines-functional-trainers/synrgy"
+  ]
+ },
+ {
+  "id": "wall_bars",
+  "name_en": "Wall bars (stall bars)",
+  "aliases_en": [
+   "stall bars",
+   "Swedish ladder",
+   "Swedish wall",
+   "gymnastic wall bars"
+  ],
+  "name_de": "Sprossenwand",
+  "name_fr": "Espalier",
+  "name_ar": "",
+  "category": "cables_racks_benches",
+  "resistance": "bodyweight",
+  "primary_muscles": [
+   "abdominals",
+   "hip flexors",
+   "lats"
+  ],
+  "secondary_muscles": [
+   "shoulders",
+   "hamstrings (stretching)",
+   "grip and forearms"
+  ],
+  "main_exercises": [
+   "Hanging leg raise",
+   "Dead hang",
+   "Hamstring and shoulder stretches",
+   "Supported squat holding a rung",
+   "Decline push-up with feet on a rung"
+  ],
+  "setup": [
+   "Check that the ladder is firmly fixed to the wall and the rungs do not turn.",
+   "For hanging work, climb a few rungs, turn your back to the wall and grip the top or protruding rung.",
+   "For stretches, pick a rung at hip or shoulder height and hold it with both hands."
+  ],
+  "form_cues": [
+   "Hanging leg raises: keep the back against the bars and lift the legs without swinging.",
+   "Keep the shoulders pulled down while hanging.",
+   "Ease into stretches gradually and keep breathing."
+  ],
+  "common_mistakes": [
+   "Swinging away from the wall during leg raises.",
+   "Jumping down from a high rung.",
+   "Hanging passively with the shoulders pushed up to the ears."
+  ],
+  "looks_like": "A wall-mounted wooden or steel ladder, about 2.3 to 2.5 metres tall and under a metre wide, with a dozen or so closely spaced round rungs and often a top rung that sticks out; confused with a storage rack for mats or with a climbing frame.",
+  "camera_coaching": "partial",
+  "camera_note": "Film from the side or front-quarter; because the user is against the wall, only the front or one side is ever visible and the back is hidden.",
+  "example_models": [
+   "Gorilla Sports Sprossenwand aus Holz"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Wall_bars",
+   "https://www.gorillasports.de/collections/sprossenwand",
+   "https://www.gorillasports.fr/collections/espaliers",
+   "https://www.gorillasports.de/",
+   "https://www.gorillasports.fr/"
+  ]
+ },
+ {
+  "id": "rack_lever_arms",
+  "name_en": "Rack-mounted lever arms (jammer arms)",
+  "aliases_en": [
+   "jammer arms",
+   "lever arm kit",
+   "rack lever arms",
+   "plate-loaded rack arms"
+  ],
+  "name_de": "",
+  "name_fr": "",
+  "name_ar": "",
+  "category": "cables_racks_benches",
+  "resistance": "plate_loaded",
+  "primary_muscles": [
+   "chest",
+   "shoulders",
+   "back",
+   "quadriceps"
+  ],
+  "secondary_muscles": [
+   "triceps",
+   "glutes",
+   "core",
+   "biceps"
+  ],
+  "main_exercises": [
+   "Standing or seated lever press",
+   "Lever arm row",
+   "Lever arm shoulder press",
+   "Jammer (explosive push) press",
+   "Lever arm squat"
+  ],
+  "setup": [
+   "Pin each arm's bracket at the same hole on the two rack uprights: low for presses from a bench, chest height for standing presses, high for pulls.",
+   "Check that both pins are fully through, then load the plate horns on the arms evenly.",
+   "Set the handle position if it is adjustable and place a bench if needed.",
+   "Rest the arms on the safeties or stoppers between sets."
+  ],
+  "form_cues": [
+   "Push or pull along the arc of the arm, with wrists straight and elbows behind the handles.",
+   "Keep the trunk braced; for explosive presses, drive from the legs through to the arms.",
+   "Control the arms on the way back down."
+  ],
+  "common_mistakes": [
+   "Arms pinned at different heights.",
+   "Bracket pin not fully inserted.",
+   "Letting the loaded arms drop onto the stops.",
+   "Standing too close, so the arc jams the shoulders."
+  ],
+  "looks_like": "Two long steel arms hinged on brackets pinned to the uprights of a power rack, each with a handle and a plate horn near the far end, swinging up and down independently; confused with a stand-alone plate-loaded press machine (own frame and seat) and with spotter arms (fixed, no hinge).",
+  "camera_coaching": "partial",
+  "camera_note": "Film from the side; the arms, plates and rack uprights cross in front of the shoulders and trunk, while the legs stay visible.",
+  "example_models": [
+   "Rogue Monster LT-1 50 CAL Trolley 2.0 & Lever Arm Kit"
+  ],
+  "sources": [
+   "https://www.roguefitness.com/monster-lt-1-50-cal-trolley-2-0-and-lever-arm-kit",
+   "https://www.roguefitness.com/rogue-rigs-racks/accessories/monster-accessories"
+  ]
+ },
+ {
+  "id": "plate_loaded_lever_gym",
+  "name_en": "Plate-loaded lever gym (leverage multi-station)",
+  "aliases_en": [
+   "leverage gym",
+   "lever gym",
+   "plate-loaded multi-gym",
+   "leverage multi-station",
+   "workbench multi-system"
+  ],
+  "name_de": "",
+  "name_fr": "",
+  "name_ar": "",
+  "category": "cables_racks_benches",
+  "resistance": "plate_loaded",
+  "primary_muscles": [
+   "chest",
+   "back",
+   "shoulders",
+   "quadriceps"
+  ],
+  "secondary_muscles": [
+   "triceps",
+   "biceps",
+   "glutes",
+   "hamstrings"
+  ],
+  "main_exercises": [
+   "Lever chest press",
+   "Lever shoulder press",
+   "Lever lat pulldown",
+   "Lever low row",
+   "Lever squat"
+  ],
+  "setup": [
+   "Load plates on the lever arm horns for the station you will use.",
+   "Adjust the bench angle and its position on the frame: flat or incline for presses, upright for shoulder press and pulldown.",
+   "Set the starting height of the press arm with its selector pin.",
+   "Sit or lie so the handles line up with the mid-chest for presses or are within reach overhead for pulls."
+  ],
+  "form_cues": [
+   "Follow the fixed arc of the lever smoothly through the full range.",
+   "Keep the back on the pad and the feet planted.",
+   "Lower until the arm rests lightly on its stop before taking the hands off."
+  ],
+  "common_mistakes": [
+   "Bench placed too far forward or back, so the handles do not line up with the chest.",
+   "Loading one side only on independent arms.",
+   "Letting the loaded lever drop."
+  ],
+  "looks_like": "An open steel frame with a movable adjustable bench in the middle, plate-loaded press arms that swing down from above or in from the sides, and a high and low pulling lever, with no weight stack and no cables on the basic version; confused with a cable multi-gym (weight stack) and with single plate-loaded machines.",
+  "camera_coaching": "partial",
+  "camera_note": "Film from the side; the bench, lever arms and plates hide the trunk and shoulders at several points of the movement.",
+  "example_models": [
+   "Powertec Workbench Levergym",
+   "Powertec Workbench Multisystem"
+  ],
+  "sources": [
+   "https://www.powertec.com/products/workbench-levergym",
+   "https://www.powertec.com/"
+  ]
+ }
+]

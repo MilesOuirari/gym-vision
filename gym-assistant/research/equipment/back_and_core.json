@@ -1,0 +1,1759 @@
+[
+  {
+    "id": "lat_pulldown",
+    "name_en": "Lat pulldown machine",
+    "aliases_en": [
+      "Lat pulldown",
+      "Lat pull-down",
+      "Lat machine",
+      "Cable pulldown",
+      "Front pulldown",
+      "Lateral pulldown"
+    ],
+    "name_de": "Latzug",
+    "name_fr": "Tirage vertical (poulie haute)",
+    "name_ar": "جهاز السحب العالي",
+    "category": "back_and_core",
+    "resistance": "selectorized",
+    "primary_muscles": [
+      "Latissimus dorsi"
+    ],
+    "secondary_muscles": [
+      "Biceps",
+      "Rhomboids",
+      "Lower and middle trapezius",
+      "Rear deltoids",
+      "Teres major",
+      "Forearms"
+    ],
+    "main_exercises": [
+      "Wide-grip lat pulldown",
+      "Close-grip or neutral-grip pulldown",
+      "Underhand (reverse-grip) pulldown",
+      "Single-arm pulldown",
+      "Straight-arm pulldown"
+    ],
+    "setup": [
+      "Set the thigh roller so it pins your thighs down while your feet stay flat on the floor",
+      "Choose the load with the pin in the weight stack",
+      "Stand up, take the bar a little wider than your shoulders, then sit down with arms long",
+      "Lift the chest and lean the torso back only a few degrees before the first pull"
+    ],
+    "form_cues": [
+      "Start each rep by drawing the shoulder blades down, then drive the elbows toward the ribs",
+      "Bring the bar to the upper chest, in front of the face",
+      "Let the bar rise under control until the arms are nearly straight",
+      "Keep the torso angle the same from start to finish"
+    ],
+    "common_mistakes": [
+      "Rocking the upper body back to heave the weight down",
+      "Pulling the bar behind the neck",
+      "Shrugging the shoulders up toward the ears",
+      "Cutting the range short at the top or letting the stack crash"
+    ],
+    "looks_like": "A tall tower with a weight stack and a long bar hanging from an overhead pulley above a small seat with padded thigh rollers; most easily confused with the lat pulldown/low row combo (which adds a low pulley and footplate) and the fixed-arm pulldown machine (rigid arms instead of a hanging bar).",
+    "camera_coaching": "partial",
+    "camera_note": "Best seen from the side or a rear three-quarter angle where elbow path and torso lean are clear; the thigh pads hide the hips and the tower usually blocks a straight front view.",
+    "example_models": [
+      "Technogym Selection 900 Lat Machine",
+      "Matrix Aura Lat Pulldown (G3-S30)",
+      "Life Fitness Axiom Series Lat Pulldown"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Pull-down_(exercise)",
+      "https://www.technogym.com/en-CH/category/selection-900/",
+      "https://www.technogym.com/fr-BE/product/selection-700-lat-machine_MNLC.html",
+      "https://us.matrixfitness.com/eng/strength/catalog?series=aura",
+      "https://www.lifefitness.com/en-us/catalog/strength-training/selectorized/axiom-series",
+      "https://www.uwo.ca/campusrec/orientation/equipment_guides/backlats.html",
+      "https://www.basic-fit.com/de-de/blog/fitness-machines-101",
+      "https://www.basic-fit.com/fr-be/zones-dentrainement/musculation-assistee",
+      "https://mawdoo3.com/أسماء_الأجهزة_الرياضية",
+      "https://wger.de/api/v2/exerciseinfo/?format=json&limit=1000&offset=0"
+    ]
+  },
+  {
+    "id": "fixed_arm_pulldown",
+    "name_en": "Fixed-arm pulldown machine",
+    "aliases_en": [
+      "Diverging lat pulldown",
+      "Vertical traction",
+      "Lever pulldown",
+      "Pulldown machine",
+      "Dual-axis pulldown",
+      "Machine lat pulldown"
+    ],
+    "name_de": "Rückenzugmaschine",
+    "name_fr": "Machine de tirage vertical",
+    "name_ar": "جهاز السحب لأسفل الثابت",
+    "category": "back_and_core",
+    "resistance": "selectorized",
+    "primary_muscles": [
+      "Latissimus dorsi"
+    ],
+    "secondary_muscles": [
+      "Biceps",
+      "Rhomboids",
+      "Lower trapezius",
+      "Rear deltoids",
+      "Teres major"
+    ],
+    "main_exercises": [
+      "Machine pulldown (both arms)",
+      "Single-arm machine pulldown",
+      "Alternating-arm pulldown"
+    ],
+    "setup": [
+      "Adjust the seat height so you can reach the overhead handles with arms almost straight",
+      "Set the thigh pad (if fitted) firmly over the thighs",
+      "Pick the weight with the pin",
+      "Sit tall against the pad, reach up and grip both handles evenly"
+    ],
+    "form_cues": [
+      "Pull the elbows down and slightly out to the sides of the ribs",
+      "Keep the chest lifted and the hips on the seat",
+      "Pause briefly at the bottom, then let the arms travel back up slowly",
+      "Work both arms at the same speed even though they move independently"
+    ],
+    "common_mistakes": [
+      "Seat set too low so the shoulders are yanked upward at the top",
+      "Lifting off the seat to use body weight",
+      "Letting one arm lead and the other lag",
+      "Only doing the bottom half of the movement"
+    ],
+    "looks_like": "A seated weight-stack machine with two rigid pivoting arms and handles overhead that swing down and outward, usually with a back or chest pad; confused with the cable lat pulldown (hanging bar) and with a machine shoulder press, where the same overhead handles are pushed up instead of pulled down.",
+    "camera_coaching": "partial",
+    "camera_note": "A rear or rear three-quarter view shows both elbows and shoulder height; the machine arms, pads and frame cover much of the torso from the front and side.",
+    "example_models": [
+      "Technogym Selection 900 Vertical Traction",
+      "Life Fitness Insignia Series Pulldown",
+      "Matrix Ultra Diverging Lat Pulldown (G7-S33)"
+    ],
+    "sources": [
+      "https://www.technogym.com/fr-FR/product/selection-900-vertical-traction_MNGP.html",
+      "https://www.technogym.com/en-CH/category/selection-900/",
+      "https://www.lifefitness.com/en-us/catalog/strength-training/selectorized/insignia-series-pulldown",
+      "https://www.lifefitness.com/ar-sa/catalog/strength-training/selectorized/insignia-series",
+      "https://us.matrixfitness.com/eng/strength/catalog?series=ultra",
+      "https://gym80.de/produkt/3020/",
+      "https://gym80.de/en/all-products/",
+      "https://www.fitnessboutique.fr/blogs/conseils-materiel/quel-type-de-poste-isole-choisir-html"
+    ]
+  },
+  {
+    "id": "plate_loaded_lat_pulldown",
+    "name_en": "Plate-loaded lat pulldown",
+    "aliases_en": [
+      "Iso-lateral front lat pulldown",
+      "Iso-lateral wide pulldown",
+      "Lever front pulldown",
+      "Hammer pulldown",
+      "Plate-loaded pulldown"
+    ],
+    "name_de": "Rückenzugmaschine Dual (Plate Loaded)",
+    "name_fr": "",
+    "name_ar": "",
+    "category": "back_and_core",
+    "resistance": "plate_loaded",
+    "primary_muscles": [
+      "Latissimus dorsi"
+    ],
+    "secondary_muscles": [
+      "Biceps",
+      "Rhomboids",
+      "Lower trapezius",
+      "Rear deltoids",
+      "Forearms"
+    ],
+    "main_exercises": [
+      "Lever front pulldown",
+      "Single-arm lever pulldown",
+      "Wide-grip lever pulldown"
+    ],
+    "setup": [
+      "Load equal plates on both arms",
+      "Set the seat so the handles are just reachable with straight arms",
+      "Lock the thigh pads down over the thighs",
+      "Reach up one hand at a time and take the handles"
+    ],
+    "form_cues": [
+      "Sit upright and pull the handles down toward the shoulders along the arc of the machine",
+      "Squeeze the shoulder blades down and together at the bottom",
+      "Lower each arm back up with control until the lats are stretched"
+    ],
+    "common_mistakes": [
+      "Standing up or bouncing off the seat to start the rep",
+      "Loading the two sides unevenly",
+      "Letting the arms snap back up",
+      "Turning the pull into a biceps curl by bending the wrists and leading with the hands"
+    ],
+    "looks_like": "A steel frame with a seat, thigh pads and two long independent lever arms that pivot from above and carry weight plates on horns; confused with the plate-loaded high row (chest pad, pull is more toward you than downward) and with a plate-loaded shoulder press.",
+    "camera_coaching": "partial",
+    "camera_note": "View from behind or rear three-quarter to compare left and right arms; the lever arms and plates cross in front of the body from the side.",
+    "example_models": [
+      "Hammer Strength Plate Loaded Iso-Lateral Front Lat Pulldown",
+      "Hammer Strength Iso-Lateral Wide Pulldown",
+      "gym80 Pure Kraft 4311 Rückenzugmaschine Dual"
+    ],
+    "sources": [
+      "https://www.lifefitness.com/en-us/catalog/strength-training/plate-loaded/plate-loaded-iso-lateral-front-lat-pulldown",
+      "https://www.lifefitness.com/en-us/catalog/strength-training/plate-loaded",
+      "https://gym80.de/produkt/4311/",
+      "https://gym80.de/produktserien/plate-loaded/"
+    ]
+  },
+  {
+    "id": "lat_pulldown_low_row_combo",
+    "name_en": "Lat pulldown / low row combo",
+    "aliases_en": [
+      "Dual lat pulldown and row",
+      "Lat/row machine",
+      "Pulldown and seated row station",
+      "Lat pulldown/low row"
+    ],
+    "name_de": "",
+    "name_fr": "",
+    "name_ar": "",
+    "category": "back_and_core",
+    "resistance": "selectorized",
+    "primary_muscles": [
+      "Latissimus dorsi",
+      "Rhomboids",
+      "Middle trapezius"
+    ],
+    "secondary_muscles": [
+      "Biceps",
+      "Rear deltoids",
+      "Lower trapezius",
+      "Forearms",
+      "Spinal erectors"
+    ],
+    "main_exercises": [
+      "Lat pulldown",
+      "Seated cable row",
+      "Straight-arm pulldown",
+      "Cable curl from the low pulley"
+    ],
+    "setup": [
+      "Decide which exercise you are doing: high bar for pulldowns, low handle for rows",
+      "For pulldowns, set the thigh roller over your thighs; for rows, sit facing the stack with feet on the footplate",
+      "Set the load with the pin",
+      "Take the bar or handle and get into position before the weight leaves the stack"
+    ],
+    "form_cues": [
+      "Pulldown: elbows travel down to the ribs and the bar comes to the upper chest",
+      "Row: sit tall, pull the handle to the lower ribs and squeeze the shoulder blades",
+      "Control the return on both exercises"
+    ],
+    "common_mistakes": [
+      "Swinging the torso to move the weight",
+      "Rounding the lower back when reaching forward on the row",
+      "Using the wrong pulley for the attachment so the cable rubs or the range is cut short"
+    ],
+    "looks_like": "One tower and weight stack with both a high pulley and bar over a seat with thigh rollers and a low pulley with a footplate at the base; confused with the single-purpose lat pulldown, which has no low pulley or footplate.",
+    "camera_coaching": "partial",
+    "camera_note": "Side view works for both exercises; thigh rollers hide the hips during pulldowns and the tower blocks the front.",
+    "example_models": [
+      "Life Fitness Axiom Series Lat Pulldown/Low Row",
+      "Matrix Magnum Lat Pulldown / Low Row (MG-946)"
+    ],
+    "sources": [
+      "https://www.lifefitness.com/en-us/catalog/strength-training/selectorized/axiom-series",
+      "https://us.matrixfitness.com/eng/strength/catalog?series=magnum",
+      "https://www.lifefitness.com/ar-sa/catalog/strength-training/selectorized/axiom-series"
+    ]
+  },
+  {
+    "id": "seated_row_machine",
+    "name_en": "Seated row machine",
+    "aliases_en": [
+      "Seated row",
+      "Machine row",
+      "Lever seated row",
+      "Diverging seated row",
+      "Chest-supported machine row",
+      "Horizontal row"
+    ],
+    "name_de": "Rudermaschine",
+    "name_fr": "Rowing assis (machine)",
+    "name_ar": "جهاز التجديف أثناء الجلوس",
+    "category": "back_and_core",
+    "resistance": "selectorized",
+    "primary_muscles": [
+      "Latissimus dorsi",
+      "Rhomboids",
+      "Middle trapezius"
+    ],
+    "secondary_muscles": [
+      "Rear deltoids",
+      "Biceps",
+      "Forearms",
+      "Lower trapezius"
+    ],
+    "main_exercises": [
+      "Seated machine row",
+      "Single-arm machine row",
+      "Wide-grip (overhand) row",
+      "Neutral-grip row"
+    ],
+    "setup": [
+      "Set the seat so the handles line up with your lower chest and your feet rest flat",
+      "Move the chest pad so you can only just reach the handles with straight arms",
+      "Pick the weight with the pin",
+      "Press the chest lightly into the pad and grip the handles"
+    ],
+    "form_cues": [
+      "Lead with the elbows and pull the handles toward the ribs",
+      "Squeeze the shoulder blades together at the end of the pull",
+      "Keep the chest on the pad and the neck long",
+      "Straighten the arms fully but slowly on the way back"
+    ],
+    "common_mistakes": [
+      "Leaning back off the chest pad to gain momentum",
+      "Shrugging the shoulders toward the ears",
+      "Stopping short so the shoulder blades never move",
+      "Letting the weight stack slam between reps"
+    ],
+    "looks_like": "A seat facing an upright chest pad with two handles on pivoting arms in front and a weight stack to the side or front; confused with the chest press (same seat, but you face away from the pad and push) and with the rear-delt/pec-fly machine.",
+    "camera_coaching": "partial",
+    "camera_note": "Side view shows elbow travel and whether the torso leaves the pad; the chest pad and machine arms hide the front of the trunk.",
+    "example_models": [
+      "Life Fitness Insignia Series Row",
+      "Matrix Ultra Diverging Seated Row (G7-S34)",
+      "gym80 Sygnum 3040 Rudermaschine"
+    ],
+    "sources": [
+      "https://www.lifefitness.com/en-us/catalog/strength-training/selectorized/insignia-series-row",
+      "https://www.lifefitness.com/ar-sa/catalog/strength-training/selectorized/axiom-series",
+      "https://us.matrixfitness.com/eng/strength/catalog?series=ultra",
+      "https://gym80.de/produkt/3040/",
+      "https://gym80.de/produktserien/weight-stack/",
+      "https://www.uwo.ca/campusrec/orientation/equipment_guides/backlats.html",
+      "https://www.basic-fit.com/de-de/blog/fitness-machines-101",
+      "https://www.fitnessboutique.fr/blogs/conseils-materiel/quel-type-de-poste-isole-choisir-html",
+      "https://wger.de/api/v2/exerciseinfo/?format=json&limit=1000&offset=0"
+    ]
+  },
+  {
+    "id": "seated_cable_row",
+    "name_en": "Seated cable row station",
+    "aliases_en": [
+      "Low row",
+      "Long pull",
+      "Seated low row",
+      "Cable row",
+      "Pulley row",
+      "Long pulley"
+    ],
+    "name_de": "Ruderstation (Ruderzug)",
+    "name_fr": "Tirage à la poulie basse (rowing assis)",
+    "name_ar": "",
+    "category": "back_and_core",
+    "resistance": "selectorized",
+    "primary_muscles": [
+      "Latissimus dorsi",
+      "Rhomboids",
+      "Middle trapezius"
+    ],
+    "secondary_muscles": [
+      "Rear deltoids",
+      "Biceps",
+      "Forearms",
+      "Spinal erectors"
+    ],
+    "main_exercises": [
+      "Seated cable row with V-handle",
+      "Wide-grip cable row",
+      "Single-arm cable row",
+      "Underhand cable row"
+    ],
+    "setup": [
+      "Clip on the handle you want and set the weight with the pin",
+      "Sit on the bench facing the stack with feet on the footplate and knees slightly bent",
+      "Reach forward from the hips, take the handle and sit up tall so the weight lifts off the stack"
+    ],
+    "form_cues": [
+      "Hold the torso upright and still; only the arms and shoulder blades move",
+      "Pull the handle to the lower ribs or navel with elbows close to the sides",
+      "Let the shoulder blades spread on the return without rounding the lower back"
+    ],
+    "common_mistakes": [
+      "Rocking forward and back like a rowing ergometer",
+      "Rounding the lower back at the front of each rep",
+      "Locking the knees straight",
+      "Pulling with the arms only and never squeezing the shoulder blades"
+    ],
+    "looks_like": "A long low bench with an angled footplate in front of a low pulley and weight stack, with no chest pad; confused with the chest-supported seated row machine and, by name, with the cardio rowing ergometer.",
+    "camera_coaching": "good",
+    "camera_note": "A side view shows hips, spine angle, shoulders and elbows with almost nothing in the way; only the far arm is hidden.",
+    "example_models": [
+      "Matrix Magnum Low Row (MG-926)",
+      "gym80 Sygnum Stations 4016 Ruderstation"
+    ],
+    "sources": [
+      "https://us.matrixfitness.com/eng/strength/catalog?series=magnum",
+      "https://gym80.de/produkt/4016/",
+      "https://gym80.de/produktserien/weight-stack/",
+      "https://wger.de/api/v2/exerciseinfo/?format=json&limit=1000&offset=0",
+      "https://www.fitnessboutique.fr/collections/musculation-dos-et-lombaires"
+    ]
+  },
+  {
+    "id": "upper_back_row_machine",
+    "name_en": "Upper back machine (rear-delt row)",
+    "aliases_en": [
+      "Upper back",
+      "Rear-deltoid row",
+      "High-elbow row machine",
+      "Upper back row"
+    ],
+    "name_de": "",
+    "name_fr": "",
+    "name_ar": "",
+    "category": "back_and_core",
+    "resistance": "selectorized",
+    "primary_muscles": [
+      "Rear deltoids",
+      "Rhomboids",
+      "Middle trapezius"
+    ],
+    "secondary_muscles": [
+      "Biceps",
+      "Latissimus dorsi",
+      "Rotator cuff"
+    ],
+    "main_exercises": [
+      "Wide high-elbow machine row",
+      "Single-arm upper back row"
+    ],
+    "setup": [
+      "Set the seat so the handles are at about shoulder height with feet flat",
+      "Adjust the chest pad so the arms are straight when you hold the handles",
+      "Select a light to moderate weight with the pin"
+    ],
+    "form_cues": [
+      "Pull with the elbows wide and level with the shoulders",
+      "Keep the chest against the pad and squeeze the shoulder blades back",
+      "Return slowly until the arms are straight"
+    ],
+    "common_mistakes": [
+      "Dropping the elbows so it becomes an ordinary lat row",
+      "Shrugging the shoulders up",
+      "Pushing the chest off the pad to jerk the weight"
+    ],
+    "looks_like": "Very similar to a seated row machine (seat, chest pad, weight stack) but the handles sit higher and wider so the elbows flare out; confused with the seated row and the reverse-fly (rear delt) machine.",
+    "camera_coaching": "partial",
+    "camera_note": "A rear or rear three-quarter view shows elbow height and shoulder-blade squeeze; the chest pad hides the front of the body.",
+    "example_models": [
+      "Technogym Selection 900 Upper Back"
+    ],
+    "sources": [
+      "https://www.technogym.com/en-SG/product/tgsg_MN1P.html",
+      "https://www.uwo.ca/campusrec/orientation/equipment_guides/backlats.html"
+    ]
+  },
+  {
+    "id": "plate_loaded_seated_row",
+    "name_en": "Plate-loaded seated row",
+    "aliases_en": [
+      "Iso-lateral row",
+      "Hammer row",
+      "Lever row",
+      "Plate-loaded row",
+      "Power row"
+    ],
+    "name_de": "Rudermaschine sitzend Dual (Plate Loaded)",
+    "name_fr": "",
+    "name_ar": "",
+    "category": "back_and_core",
+    "resistance": "plate_loaded",
+    "primary_muscles": [
+      "Latissimus dorsi",
+      "Rhomboids",
+      "Middle trapezius"
+    ],
+    "secondary_muscles": [
+      "Rear deltoids",
+      "Biceps",
+      "Forearms"
+    ],
+    "main_exercises": [
+      "Iso-lateral seated row",
+      "Single-arm lever row",
+      "Alternating row"
+    ],
+    "setup": [
+      "Slide equal plates onto both weight horns",
+      "Set the seat so the handles are level with the lower chest",
+      "Adjust the chest pad so you can just reach the handles with straight arms",
+      "Brace the feet on the floor or foot pegs"
+    ],
+    "form_cues": [
+      "Keep the chest on the pad and pull the elbows straight back past the torso",
+      "Finish each rep by pinching the shoulder blades together",
+      "Lower the arms forward under control until the upper back is stretched"
+    ],
+    "common_mistakes": [
+      "Twisting the torso during single-arm reps",
+      "Pulling the chest off the pad",
+      "Loading so heavy that the range shrinks to a few centimetres"
+    ],
+    "looks_like": "A bare steel frame with a seat, an upright chest pad and two independent lever arms that carry plates and pull horizontally toward you; confused with the plate-loaded low row and high row, which differ mainly in the height the handles start from.",
+    "camera_coaching": "partial",
+    "camera_note": "Side view shows the elbow path and chest contact; plates, lever arms and the chest pad block part of the trunk and the far arm.",
+    "example_models": [
+      "Hammer Strength Plate Loaded Iso-Lateral Row",
+      "gym80 Pure Kraft 4322 Rudermaschine sitzend Dual",
+      "Life Fitness Plate Loaded Row"
+    ],
+    "sources": [
+      "https://www.lifefitness.com/en-us/catalog/strength-training/plate-loaded",
+      "https://www.lifefitness.com/en-us/catalog/strength-training/plate-loaded/plate-loaded-iso-lateral-high-row",
+      "https://gym80.de/produkt/4322/",
+      "https://gym80.de/produktserien/plate-loaded/",
+      "https://www.uwo.ca/campusrec/orientation/equipment_guides/backlats.html"
+    ]
+  },
+  {
+    "id": "plate_loaded_low_row",
+    "name_en": "Plate-loaded low row",
+    "aliases_en": [
+      "Iso-lateral low row",
+      "Low row machine",
+      "Hammer low row",
+      "Low-lateral row"
+    ],
+    "name_de": "Low Row (Plate Loaded)",
+    "name_fr": "",
+    "name_ar": "",
+    "category": "back_and_core",
+    "resistance": "plate_loaded",
+    "primary_muscles": [
+      "Latissimus dorsi",
+      "Rhomboids",
+      "Middle and lower trapezius"
+    ],
+    "secondary_muscles": [
+      "Biceps",
+      "Rear deltoids",
+      "Forearms"
+    ],
+    "main_exercises": [
+      "Iso-lateral low row",
+      "Single-arm low row"
+    ],
+    "setup": [
+      "Load plates evenly on both arms",
+      "Set the seat so the handles start around hip height",
+      "Lean the chest flat against the pad and reach down and forward for the handles",
+      "For single-arm work, hold the fixed stabilising handle with the free hand"
+    ],
+    "form_cues": [
+      "Pull the handles up and back toward the lower ribs or hips with elbows close to the body",
+      "Keep the chest glued to the pad",
+      "Lower until the arms are long and the lats are stretched"
+    ],
+    "common_mistakes": [
+      "Shrugging and pulling with the upper traps",
+      "Peeling the chest off the pad",
+      "Flaring the elbows wide, which turns it into an upper-back row"
+    ],
+    "looks_like": "A plate-loaded frame with a seat and chest pad where the handles sit low in front of the seat and travel upward and back; confused with the plate-loaded seated row (handles at chest height) and high row (handles overhead).",
+    "camera_coaching": "partial",
+    "camera_note": "Side view shows the low-to-high pulling line and chest contact; the pad, lever arms and plates hide the trunk and the far arm.",
+    "example_models": [
+      "Hammer Strength Plate Loaded Iso-Lateral Low Row",
+      "Technogym Pure Strength Low Row",
+      "Precor Discovery Plate Loaded Low Row (DPL0308)"
+    ],
+    "sources": [
+      "https://www.lifefitness.com/en-us/catalog/strength-training/plate-loaded/plate-loaded-iso-lateral-low-row",
+      "https://www.technogym.com/en-US/product/pure-strength-low-row_MG25.html",
+      "https://www.precor.com/en-US/products/DPL0308",
+      "https://gym80.de/produkt/4319/",
+      "https://www.uwo.ca/campusrec/orientation/equipment_guides/backlats.html"
+    ]
+  },
+  {
+    "id": "plate_loaded_high_row",
+    "name_en": "Plate-loaded high row",
+    "aliases_en": [
+      "Iso-lateral high row",
+      "High row machine",
+      "Hammer high row",
+      "High-lateral row",
+      "D.Y. row"
+    ],
+    "name_de": "High Row (Plate Loaded)",
+    "name_fr": "",
+    "name_ar": "",
+    "category": "back_and_core",
+    "resistance": "plate_loaded",
+    "primary_muscles": [
+      "Latissimus dorsi",
+      "Rhomboids",
+      "Trapezius"
+    ],
+    "secondary_muscles": [
+      "Rear deltoids",
+      "Biceps",
+      "Forearms"
+    ],
+    "main_exercises": [
+      "Iso-lateral high row",
+      "Single-arm high row",
+      "Underhand high row (D.Y.-style)"
+    ],
+    "setup": [
+      "Load plates evenly",
+      "Set the seat so you can reach the high handles with straight arms",
+      "Adjust the thigh or knee pad so it holds you down",
+      "Press the chest into the pad and take an overhand grip"
+    ],
+    "form_cues": [
+      "Pull from high in front down and back toward the chest, leading with the elbows",
+      "Stay seated with the chest on the pad",
+      "Let the arms reach fully up and forward on the return"
+    ],
+    "common_mistakes": [
+      "Rising off the seat as the handles come down",
+      "Leaning far back to finish the rep",
+      "Bouncing out of the stretched position"
+    ],
+    "looks_like": "A plate-loaded frame where you sit facing a chest pad, thighs under a pad, and pull two lever arms from above and in front diagonally down to the chest; confused with the plate-loaded lat pulldown (pull is more vertical, no chest pad) and the seated row.",
+    "camera_coaching": "partial",
+    "camera_note": "Side view shows the diagonal pull and whether the hips leave the seat; chest and thigh pads plus the lever arms cover the trunk.",
+    "example_models": [
+      "Hammer Strength Plate Loaded Iso-Lateral High Row",
+      "gym80 Pure Kraft 4340 High Row Dual",
+      "Hammer Strength Plate Loaded Iso-Lateral D.Y. Row"
+    ],
+    "sources": [
+      "https://www.lifefitness.com/en-us/catalog/strength-training/plate-loaded/plate-loaded-iso-lateral-high-row",
+      "https://www.lifefitness.com/en-us/catalog/strength-training/plate-loaded/plate-loaded-iso-lateral-d-y-row",
+      "https://gym80.de/produkt/4340/",
+      "https://gym80.de/produktserien/plate-loaded/",
+      "https://www.uwo.ca/campusrec/orientation/equipment_guides/backlats.html"
+    ]
+  },
+  {
+    "id": "chest_supported_t_bar_row",
+    "name_en": "Chest-supported T-bar row",
+    "aliases_en": [
+      "Incline lever row",
+      "Supported T-bar row",
+      "Lying T-bar row",
+      "Iso-lateral T-bar row",
+      "Incline row machine"
+    ],
+    "name_de": "T-Bar-Rudermaschine (mit Brustpolster)",
+    "name_fr": "Rowing à la T-bar (appui poitrine)",
+    "name_ar": "جهاز سحب T-Bar",
+    "category": "back_and_core",
+    "resistance": "plate_loaded",
+    "primary_muscles": [
+      "Latissimus dorsi",
+      "Rhomboids",
+      "Middle trapezius"
+    ],
+    "secondary_muscles": [
+      "Rear deltoids",
+      "Biceps",
+      "Forearms",
+      "Spinal erectors"
+    ],
+    "main_exercises": [
+      "Chest-supported T-bar row",
+      "Wide-grip T-bar row",
+      "Neutral-grip T-bar row"
+    ],
+    "setup": [
+      "Load plates on the bar's weight horn",
+      "Stand on the angled footplate and lean the chest onto the inclined pad",
+      "Check that the top of the pad sits below the collarbones so you can breathe",
+      "Grip the handles and lift the bar off its rest"
+    ],
+    "form_cues": [
+      "Keep the chest on the pad for the whole set",
+      "Pull the handles toward the lower chest and squeeze the shoulder blades",
+      "Lower until the arms are straight without letting the plates touch down"
+    ],
+    "common_mistakes": [
+      "Lifting the chest off the pad to throw the weight up",
+      "Pulling only halfway",
+      "Craning the neck up to look in the mirror"
+    ],
+    "looks_like": "An inclined chest pad over a slanted footplate with a pivoting bar or two lever arms underneath that carry plates near the handles; confused with the standing T-bar row platform (no chest pad) and with a preacher curl bench.",
+    "camera_coaching": "partial",
+    "camera_note": "Side view shows elbow travel and chest contact; the pad covers the front of the torso and the bar and plates hide the hands.",
+    "example_models": [
+      "Hammer Strength Plate-Loaded Iso-Lateral T-Bar Row",
+      "gym80 Pure Kraft 4018 Rudermaschine T-Bar"
+    ],
+    "sources": [
+      "https://www.lifefitness.com/en-us/catalog/strength-training/plate-loaded/iso-lateral-t-bar-row",
+      "https://gym80.de/produkt/4018/",
+      "https://gym80.de/produktserien/plate-loaded/",
+      "https://www.lifefitness.com/ar-sa/catalog/strength-training/plate-loaded",
+      "https://wger.de/api/v2/exerciseinfo/?format=json&limit=1000&offset=0"
+    ]
+  },
+  {
+    "id": "standing_t_bar_row",
+    "name_en": "Standing T-bar row (platform)",
+    "aliases_en": [
+      "T-bar row",
+      "T-bar row platform",
+      "Landmine row station",
+      "Unsupported T-bar row"
+    ],
+    "name_de": "Bodenhantel (T-Bar Rudern stehend)",
+    "name_fr": "Rowing à la T-bar (debout)",
+    "name_ar": "",
+    "category": "back_and_core",
+    "resistance": "plate_loaded",
+    "primary_muscles": [
+      "Latissimus dorsi",
+      "Rhomboids",
+      "Middle trapezius"
+    ],
+    "secondary_muscles": [
+      "Spinal erectors",
+      "Rear deltoids",
+      "Biceps",
+      "Forearms",
+      "Glutes",
+      "Hamstrings"
+    ],
+    "main_exercises": [
+      "Standing T-bar row",
+      "Wide-grip T-bar row",
+      "Underhand T-bar row"
+    ],
+    "setup": [
+      "Load plates on the horn at the free end of the bar",
+      "Stand on the foot platforms with the bar between your legs",
+      "Push the hips back, keep the back flat and take the handles",
+      "Stand the bar up slightly so the plates clear the floor"
+    ],
+    "form_cues": [
+      "Hold a flat back and a fixed hip angle through the whole set",
+      "Row the handles toward the lower chest or upper stomach",
+      "Keep the knees soft and the weight over mid-foot"
+    ],
+    "common_mistakes": [
+      "Rounding the lower back",
+      "Standing up a little on every rep to cheat the bar up",
+      "Using plates so large they hit the chest and shorten the range",
+      "Jerking the bar off the floor"
+    ],
+    "looks_like": "A low platform with two raised foot plates and a bar hinged at one end, handles and a plate horn at the other, and no seat or chest pad; confused with the chest-supported T-bar row and with a plain landmine attachment.",
+    "camera_coaching": "good",
+    "camera_note": "Side view shows back angle, hips, knees and elbows clearly; the plates can cover the hands at the top of the pull.",
+    "example_models": [
+      "Hammer Strength Plate-Loaded T-Bar Row",
+      "gym80 Pure Kraft 4318 Bodenhantel Multi-Grip"
+    ],
+    "sources": [
+      "https://www.lifefitness.com/en-us/catalog/strength-training/plate-loaded/hammer-strength-plate-loaded-t-bar-row",
+      "https://gym80.de/produkt/4318/",
+      "https://gym80.de/produktserien/plate-loaded/",
+      "https://wger.de/api/v2/exerciseinfo/?format=json&limit=1000&offset=0"
+    ]
+  },
+  {
+    "id": "pullover_machine",
+    "name_en": "Pullover machine",
+    "aliases_en": [
+      "Lat pullover",
+      "Machine pullover",
+      "Lever pullover",
+      "Nautilus pullover"
+    ],
+    "name_de": "Überzugmaschine",
+    "name_fr": "",
+    "name_ar": "",
+    "category": "back_and_core",
+    "resistance": "selectorized",
+    "primary_muscles": [
+      "Latissimus dorsi"
+    ],
+    "secondary_muscles": [
+      "Teres major",
+      "Triceps (long head)",
+      "Rear deltoids",
+      "Chest",
+      "Abdominals"
+    ],
+    "main_exercises": [
+      "Seated machine pullover"
+    ],
+    "setup": [
+      "Set the seat height so the shoulders line up with the machine's pivot",
+      "Fasten the seat belt if there is one",
+      "Use the foot lever or entry aid to bring the arm bar forward, then place the elbows on the pads or hold the bar",
+      "Choose a moderate weight (pin or plates) before you start"
+    ],
+    "form_cues": [
+      "Drive with the elbows or upper arms in an arc from above the head down to the waist",
+      "Keep the back against the pad and the ribs down",
+      "Let the bar travel back overhead only as far as the shoulders allow"
+    ],
+    "common_mistakes": [
+      "Bending and straightening the elbows so the triceps do the work",
+      "Arching the lower back at the top of the stretch",
+      "Going so far back that the shoulders are forced beyond a comfortable range",
+      "Releasing the bar without using the foot lever"
+    ],
+    "looks_like": "A reclined seat, often with a belt, and a large U-shaped bar or pair of elbow pads that swings in a wide arc from behind the head to the lap; confused with an abdominal crunch machine and a fixed-arm pulldown machine.",
+    "camera_coaching": "partial",
+    "camera_note": "Side view shows the full arc of the upper arms and the lower-back arch; the arm bar, pads and seat hide the shoulders and trunk.",
+    "example_models": [
+      "gym80 Sygnum 3012N Überzugmaschine",
+      "Hammer Strength Plate Loaded Pullover",
+      "gym80 Pure Kraft 4350N Überzugmaschine"
+    ],
+    "sources": [
+      "https://gym80.de/produkt/3012n/",
+      "https://gym80.de/en/product/3012n/",
+      "https://www.lifefitness.com/en-us/catalog/strength-training/plate-loaded/plate-loaded-pullover",
+      "https://gym80.de/produktserien/weight-stack/",
+      "https://www.lifefitness.com/en-us/catalog/strength-training/plate-loaded"
+    ]
+  },
+  {
+    "id": "assisted_pull_up_dip",
+    "name_en": "Assisted pull-up / dip machine",
+    "aliases_en": [
+      "Assisted chin-up machine",
+      "Assist dip chin",
+      "Chin/dip assist",
+      "Counterweight pull-up machine",
+      "Gravitron",
+      "Assisted pull-up"
+    ],
+    "name_de": "Klimmzugmaschine (Klimmzug-Barrenmaschine)",
+    "name_fr": "",
+    "name_ar": "",
+    "category": "back_and_core",
+    "resistance": "selectorized",
+    "primary_muscles": [
+      "Latissimus dorsi",
+      "Triceps (dips)",
+      "Chest (dips)"
+    ],
+    "secondary_muscles": [
+      "Biceps",
+      "Rhomboids",
+      "Lower trapezius",
+      "Front deltoids",
+      "Forearms"
+    ],
+    "main_exercises": [
+      "Assisted pull-up",
+      "Assisted chin-up",
+      "Assisted neutral-grip pull-up",
+      "Assisted dip"
+    ],
+    "setup": [
+      "Set the pin: here the weight helps you, so more weight makes the exercise easier",
+      "Climb the steps and take the overhead grips (or the dip handles)",
+      "Place one knee, then the other, on the pad, or stand on the platform",
+      "Lower yourself until the arms are almost straight to begin"
+    ],
+    "form_cues": [
+      "Pull the shoulders down first, then bring the chin to handle height",
+      "Keep the body upright and the core tight; do not swing",
+      "Lower slowly until the arms are nearly straight",
+      "For dips, lean forward slightly and stop when the upper arms are about level with the floor"
+    ],
+    "common_mistakes": [
+      "Choosing so much assistance that there is no effort",
+      "Dropping quickly into the bottom position",
+      "Shrugging the shoulders to the ears",
+      "Stepping off while the pad is still loaded so it shoots upward"
+    ],
+    "looks_like": "A tall frame with pull-up grips at the top, dip handles at mid height, side steps and a padded knee platform or foot bar on a lever linked to a weight stack; confused with a bodyweight power tower or captain's chair, which have no moving pad or weight stack.",
+    "camera_coaching": "good",
+    "camera_note": "Seen from behind or the side most of the body is visible; the knee pad hides the lower legs and the stack and frame block the front.",
+    "example_models": [
+      "Life Fitness Insignia Series Assist Dip Chin",
+      "Matrix Aura Dip / Chin Assist (G3-S60)",
+      "gym80 Sygnum 3017 Klimmzug-Barrenmaschine"
+    ],
+    "sources": [
+      "https://www.lifefitness.com/en-us/catalog/strength-training/selectorized/insignia-series-assist-dip-chin",
+      "https://us.matrixfitness.com/eng/strength/catalog?series=aura",
+      "https://gym80.de/produkt/3017/",
+      "https://gym80.de/en/all-products/",
+      "https://www.fitbook.de/fitness/klimmzug-maschine-ausfuehrung",
+      "https://wger.de/api/v2/exerciseinfo/?format=json&limit=1000&offset=0"
+    ]
+  },
+  {
+    "id": "back_extension_machine",
+    "name_en": "Seated back extension machine",
+    "aliases_en": [
+      "Back extension",
+      "Lower back machine",
+      "Lower back",
+      "Lumbar extension machine",
+      "Low back machine"
+    ],
+    "name_de": "Rückenstrecker (Maschine)",
+    "name_fr": "Extension dorsale (machine)",
+    "name_ar": "جهاز تمديد الظهر",
+    "category": "back_and_core",
+    "resistance": "selectorized",
+    "primary_muscles": [
+      "Spinal erectors (lower back)"
+    ],
+    "secondary_muscles": [
+      "Glutes",
+      "Hamstrings"
+    ],
+    "main_exercises": [
+      "Seated back extension"
+    ],
+    "setup": [
+      "Set the foot platform so the knees are slightly bent and the feet press firmly",
+      "Adjust the roller or back pad so it rests across the shoulder blades",
+      "Set the start position (range-of-motion) lever so you begin leaning slightly forward",
+      "Choose a light weight with the pin and hold the side handles"
+    ],
+    "form_cues": [
+      "Push the upper back into the pad and lean back smoothly until the body is in a straight line",
+      "Move at an even, slow pace in both directions",
+      "Keep the hips pressed into the seat"
+    ],
+    "common_mistakes": [
+      "Throwing the body backwards with momentum",
+      "Leaning far past straight into a deep arch",
+      "Pushing with the legs instead of extending the trunk",
+      "Using a heavy stack and a tiny range"
+    ],
+    "looks_like": "A seat with a footplate in front and a padded roller or back pad on a pivoting arm behind the upper back, with a weight stack at the side; confused with the abdominal crunch machine (pad is in front of the chest) and the dual abdominal/back machine.",
+    "camera_coaching": "partial",
+    "camera_note": "Side view shows trunk angle against the hips; the back pad, seat and stack shroud hide the spine and pelvis themselves.",
+    "example_models": [
+      "Technogym Selection 900 Lower Back",
+      "Life Fitness Insignia Series Back Extension",
+      "Matrix Ultra Back Extension (G7-S52)"
+    ],
+    "sources": [
+      "https://www.lifefitness.com/en-us/catalog/strength-training/selectorized/insignia-series-back-extension",
+      "https://www.lifefitness.com/ar-sa/catalog/strength-training/selectorized/insignia-series",
+      "https://www.lifefitness.com/fr-fr/catalog/strength-training/selectorized/axiom-series",
+      "https://www.technogym.com/en-CH/category/selection-900/",
+      "https://us.matrixfitness.com/eng/strength/catalog?series=ultra",
+      "https://gym80.de/produkt/3007/",
+      "https://gym80.de/en/all-products/",
+      "https://www.uwo.ca/campusrec/orientation/equipment_guides/backlats.html"
+    ]
+  },
+  {
+    "id": "hyperextension_45",
+    "name_en": "45-degree hyperextension bench",
+    "aliases_en": [
+      "45° back extension",
+      "Hyperextension bench",
+      "Back extension bench",
+      "Roman chair (45 degree)",
+      "Hyper bench"
+    ],
+    "name_de": "45-Grad-Rückenstrecker (Hyperextension)",
+    "name_fr": "Banc à lombaires 45°",
+    "name_ar": "",
+    "category": "back_and_core",
+    "resistance": "bodyweight",
+    "primary_muscles": [
+      "Spinal erectors (lower back)",
+      "Glutes",
+      "Hamstrings"
+    ],
+    "secondary_muscles": [
+      "Obliques (side bends)",
+      "Upper back when holding a plate"
+    ],
+    "main_exercises": [
+      "45-degree back extension",
+      "Glute-focused hip extension",
+      "Side bend (oblique raise)",
+      "Weighted back extension holding a plate"
+    ],
+    "setup": [
+      "Adjust the thigh pad so its top edge sits just below the hip crease, leaving the hips free to bend",
+      "Step onto the footplate and hook the heels under the rollers",
+      "Cross the arms over the chest or hold a plate to the chest"
+    ],
+    "form_cues": [
+      "Hinge at the hips and lower the torso with a flat back",
+      "Come up until the body is one straight line from head to heels and stop there",
+      "Squeeze the glutes at the top and keep the movement slow"
+    ],
+    "common_mistakes": [
+      "Arching past straight at the top",
+      "Pad set too high so the hips cannot fold and the lower back rounds instead",
+      "Swinging up fast with momentum",
+      "Pulling on the neck with the hands"
+    ],
+    "looks_like": "A slanted frame with an angled footplate and ankle rollers at the bottom and a pair of thigh pads at the top, body held at roughly 45 degrees; confused with the horizontal Roman chair and the glute-ham developer.",
+    "camera_coaching": "good",
+    "camera_note": "A side view shows ankle, knee, hip, spine and head in one line; only the fronts of the thighs are hidden by the pads.",
+    "example_models": [
+      "gym80 Basic 4119 45-Grad Rückenstrecker",
+      "Hammer Strength Back Extension (BW-BE)",
+      "Matrix Magnum Back Extension Bench (MG-A52)"
+    ],
+    "sources": [
+      "https://gym80.de/produkt/4119/",
+      "https://gym80.de/produktserien/accessories-and-essentials/page/4/",
+      "https://www.lifefitness.com/en-us/catalog/strength-training/benches/hammer-strength-back-extension",
+      "https://us.matrixfitness.com/eng/strength/catalog?series=magnum",
+      "https://en.wikipedia.org/wiki/Hyperextension_(exercise)",
+      "https://www.fitnessboutique.fr/collections/musculation-dos-et-lombaires",
+      "https://www.uni-regensburg.de/fileadmin/user_upload/universitaet/einrichtungen/Sportzentrum/PDF/URAlive/Abs_Geraet___Hyper_Extension_Geraet.pdf",
+      "https://www.tu-braunschweig.de/fileadmin/Redaktionsgruppen/Einrichtungen/Sportzentrum/trainingsplan_2019.pdf"
+    ]
+  },
+  {
+    "id": "roman_chair_horizontal",
+    "name_en": "Roman chair (horizontal back extension bench)",
+    "aliases_en": [
+      "Roman chair",
+      "Horizontal hyperextension bench",
+      "Flat back extension bench",
+      "90-degree back extension"
+    ],
+    "name_de": "Hyperextension-Gerät (Roman Chair)",
+    "name_fr": "Banc à lombaires horizontal",
+    "name_ar": "",
+    "category": "back_and_core",
+    "resistance": "bodyweight",
+    "primary_muscles": [
+      "Spinal erectors (lower back)",
+      "Glutes",
+      "Hamstrings"
+    ],
+    "secondary_muscles": [
+      "Abdominals and hip flexors (Roman chair sit-ups)",
+      "Obliques"
+    ],
+    "main_exercises": [
+      "Horizontal back extension",
+      "Roman chair sit-up",
+      "Side bend",
+      "Isometric back-extension hold"
+    ],
+    "setup": [
+      "Set the pad-to-roller distance so the hip crease is just beyond the front edge of the pad",
+      "Lock the ankles or calves under the rear rollers",
+      "Lie face down for back extensions or sit facing up for Roman chair sit-ups",
+      "Start with body weight only, arms crossed on the chest"
+    ],
+    "form_cues": [
+      "Lower the torso by folding at the hips, then lift until the body is level with the floor",
+      "Stop at a straight line; do not crank above horizontal",
+      "Keep the chin tucked and the movement slow"
+    ],
+    "common_mistakes": [
+      "Hyperextending above horizontal",
+      "Bouncing out of the bottom",
+      "Hips resting on the pad so the lower back does all the bending",
+      "Adding weight before the bodyweight version is controlled"
+    ],
+    "looks_like": "A waist-high frame with a flat hip or thigh pad at the front and a foot roller at the back, so the body lies horizontally; confused with the 45-degree hyperextension bench and the glute-ham developer (which has a rounded pad and a vertical foot plate).",
+    "camera_coaching": "good",
+    "camera_note": "Side view shows the whole body line from heels to head; the hips and upper thighs are partly covered by the pad.",
+    "example_models": [
+      "gym80 Basic 4028 Roman Chair",
+      "gym80 Basic 4165 Roman Chair verstellbar"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Roman_chair",
+      "https://en.wikipedia.org/wiki/Hyperextension_(exercise)",
+      "https://gym80.de/produkt/4028/",
+      "https://gym80.de/produkt/4165/",
+      "https://gym80.de/produktserien/accessories-and-essentials/page/3/",
+      "https://www.fitnessboutique.fr/collections/musculation-dos-et-lombaires",
+      "https://www.uni-regensburg.de/fileadmin/user_upload/universitaet/einrichtungen/Sportzentrum/PDF/URAlive/Abs_Geraet___Hyper_Extension_Geraet.pdf"
+    ]
+  },
+  {
+    "id": "reverse_hyper",
+    "name_en": "Reverse hyperextension machine",
+    "aliases_en": [
+      "Reverse hyper",
+      "Reverse hyper table",
+      "Pendulum reverse hyper",
+      "Reverse back extension"
+    ],
+    "name_de": "Reverse Hyper (umgekehrte Hyperextension)",
+    "name_fr": "Hyperextension inversée (reverse hyper)",
+    "name_ar": "",
+    "category": "back_and_core",
+    "resistance": "plate_loaded",
+    "primary_muscles": [
+      "Glutes",
+      "Spinal erectors (lower back)",
+      "Hamstrings"
+    ],
+    "secondary_muscles": [
+      "Core stabilisers",
+      "Forearms (grip)"
+    ],
+    "main_exercises": [
+      "Reverse hyperextension (both legs)",
+      "Single-leg reverse hyper"
+    ],
+    "setup": [
+      "Load a light plate on the pendulum arm",
+      "Loop the strap around the ankles or hook the feet behind the roller",
+      "Lie face down on the high pad with the hips right at its edge and hold the front handles",
+      "Let the legs hang straight down to start"
+    ],
+    "form_cues": [
+      "Lift the legs by squeezing the glutes until they are level with the torso",
+      "Control the downswing so the pendulum does not pull you under the table",
+      "Keep the chest flat on the pad and the grip firm"
+    ],
+    "common_mistakes": [
+      "Kicking the legs far above body height and arching hard",
+      "Letting the weight swing freely like a pendulum",
+      "Lying too far onto the pad so the hips cannot bend",
+      "Loading heavy before learning the timing"
+    ],
+    "looks_like": "A high padded table with front handles and a swinging pendulum arm underneath that holds plates and an ankle strap or roller; confused with the glute-ham developer and often built as a combined glute-ham/reverse-hyper unit.",
+    "camera_coaching": "good",
+    "camera_note": "Side view shows hip angle, leg height and lower-back arch; the table hides the front of the trunk and the far leg.",
+    "example_models": [
+      "Hammer Strength Plate Loaded Glute Ham / Reverse Hyper"
+    ],
+    "sources": [
+      "https://www.lifefitness.com/en-us/catalog/strength-training/plate-loaded/glute-ham-reverse-hyper-combo",
+      "https://en.wikipedia.org/wiki/Hyperextension_(exercise)",
+      "https://www.lifefitness.com/en-us/catalog/strength-training/plate-loaded",
+      "https://wger.de/api/v2/exerciseinfo/?format=json&limit=1000&offset=0"
+    ]
+  },
+  {
+    "id": "glute_ham_developer",
+    "name_en": "Glute-ham developer (GHD)",
+    "aliases_en": [
+      "GHD",
+      "Glute ham bench",
+      "Glute-ham raise bench",
+      "GHR",
+      "Glute/ham"
+    ],
+    "name_de": "Glute Ham Developer (GHD)",
+    "name_fr": "Banc GHD",
+    "name_ar": "",
+    "category": "back_and_core",
+    "resistance": "bodyweight",
+    "primary_muscles": [
+      "Hamstrings",
+      "Glutes",
+      "Spinal erectors (lower back)"
+    ],
+    "secondary_muscles": [
+      "Calves",
+      "Abdominals and hip flexors (GHD sit-ups)",
+      "Obliques"
+    ],
+    "main_exercises": [
+      "Glute-ham raise",
+      "GHD back extension",
+      "GHD hip extension",
+      "GHD sit-up"
+    ],
+    "setup": [
+      "Slide the footplate so that, with feet locked between the rollers, your knees sit just behind or on the lower part of the round pad",
+      "Check the footplate pin is fully locked",
+      "Climb on from the step, press the soles flat against the plate and hook the ankles under the rollers",
+      "Begin with the torso upright or horizontal depending on the exercise"
+    ],
+    "form_cues": [
+      "Glute-ham raise: keep hips straight and pull the body up by bending the knees with the hamstrings",
+      "Back or hip extension: fold at the hips and return to a straight line, no higher",
+      "Keep the toes pressed into the plate throughout",
+      "Lower under control, using the hands to catch yourself if needed"
+    ],
+    "common_mistakes": [
+      "Breaking at the hips and turning the raise into a back extension",
+      "Footplate too close so the knees slide off the pad",
+      "Dropping back fast and arching hard on GHD sit-ups",
+      "Trying full bodyweight raises before building up with assistance"
+    ],
+    "looks_like": "A long frame with one or two large half-round pads at the front and an upright footplate with two pairs of ankle rollers at the back, often with a step and band pegs; confused with the horizontal Roman chair and the 45-degree hyperextension bench.",
+    "camera_coaching": "good",
+    "camera_note": "Side view shows knee, hip and trunk angles well; the round pad hides the thighs or hips and the rollers cover the ankles.",
+    "example_models": [
+      "gym80 4434 Glute Ham Developer",
+      "Matrix Magnum Glute Ham Bench (MG-A96)",
+      "Hammer Strength Fixed Pad Glute/Ham"
+    ],
+    "sources": [
+      "https://gym80.de/produkt/4434/",
+      "https://gym80.de/produktserien/functional-performance/page/1/",
+      "https://us.matrixfitness.com/eng/strength/catalog?series=magnum",
+      "https://www.lifefitness.com/en-us/catalog/strength-training/benches/hammer-strength-fixed-pad-glute-ham",
+      "https://www.lifefitness.com/en-us/catalog/strength-training/plate-loaded/glute-ham-reverse-hyper-combo",
+      "https://www.roguefitness.com/fr/rogue-abram-ghd-eu",
+      "https://www.fitnessboutique.fr/products/sveltus-banc-ghd-prod-sve7810"
+    ]
+  },
+  {
+    "id": "ab_crunch_machine",
+    "name_en": "Abdominal crunch machine",
+    "aliases_en": [
+      "Ab crunch machine",
+      "Seated crunch",
+      "Abdominal machine",
+      "Ab machine",
+      "Total abdominal"
+    ],
+    "name_de": "Bauchmuskelmaschine",
+    "name_fr": "Machine à abdominaux",
+    "name_ar": "جهاز تقوية عضلات البطن",
+    "category": "back_and_core",
+    "resistance": "selectorized",
+    "primary_muscles": [
+      "Rectus abdominis"
+    ],
+    "secondary_muscles": [
+      "Obliques",
+      "Hip flexors"
+    ],
+    "main_exercises": [
+      "Seated machine crunch",
+      "Lying machine crunch (bench-style models)"
+    ],
+    "setup": [
+      "Adjust the seat so the machine's pivot is level with your mid-abdomen",
+      "Set the chest pad around upper-chest height, or take the handles beside the head",
+      "Hook the feet behind the foot rollers or place them on the footplate",
+      "Start with a light weight on the pin"
+    ],
+    "form_cues": [
+      "Curl the ribs toward the pelvis by rounding the spine, breathing out as you crunch",
+      "Let the hands and arms only hold on; the stomach does the pulling",
+      "Return slowly and stop before the plates touch"
+    ],
+    "common_mistakes": [
+      "Pulling the handles down with the arms",
+      "Bending only at the hips with a straight back",
+      "Jerking the weight and letting it drop",
+      "Tucking the chin hard and straining the neck"
+    ],
+    "looks_like": "A compact seated machine with a chest pad or over-shoulder handles in front of the torso, foot rollers or a footplate below and a weight stack; confused with the seated back extension machine (pad behind the back) and the pullover machine.",
+    "camera_coaching": "partial",
+    "camera_note": "Side view shows whether the spine curls or the hips just fold; the chest pad, handles and frame hide the abdomen and arms.",
+    "example_models": [
+      "Technogym Selection 900 Abdominal Crunch",
+      "Matrix Ultra Abdominal Crunch (G7-S51)",
+      "gym80 Sygnum 3037 Bauchmuskelmaschine"
+    ],
+    "sources": [
+      "https://www.lifefitness.com/en-us/catalog/strength-training/selectorized/insignia-series-abdominal",
+      "https://www.lifefitness.com/ar-sa/catalog/strength-training/selectorized/axiom-series",
+      "https://www.technogym.com/en-CH/category/selection-900/",
+      "https://us.matrixfitness.com/eng/strength/catalog?series=ultra",
+      "https://gym80.de/produkt/3037/",
+      "https://gym80.de/produkt/3124/",
+      "https://www.basic-fit.com/de-de/blog/fitness-machines-101",
+      "https://www.basic-fit.com/fr-be/zones-dentrainement/musculation-assistee",
+      "https://www.uwo.ca/campusrec/orientation/equipment_guides/abs.html",
+      "https://e3arabi.com/%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D8%A9/%D9%85%D8%A7-%D9%87%D9%8A-%D8%A3%D9%87%D9%85-%D8%A3%D8%AC%D9%87%D8%B2%D8%A9-%D8%AA%D9%85%D8%A7%D8%B1%D9%8A%D9%86-%D8%A7%D9%84%D8%A8%D8%B7%D9%86%D8%9F/",
+      "https://www.fitbook.de/fitness/fitnessstudio-geraete-equipment"
+    ]
+  },
+  {
+    "id": "plate_loaded_ab_crunch",
+    "name_en": "Plate-loaded abdominal / oblique crunch",
+    "aliases_en": [
+      "Plate-loaded ab crunch",
+      "Abdominal oblique crunch",
+      "Hammer ab crunch",
+      "Lever crunch"
+    ],
+    "name_de": "Bauchmuskelmaschine Crunch (Plate Loaded)",
+    "name_fr": "",
+    "name_ar": "",
+    "category": "back_and_core",
+    "resistance": "plate_loaded",
+    "primary_muscles": [
+      "Rectus abdominis",
+      "Obliques"
+    ],
+    "secondary_muscles": [
+      "Hip flexors",
+      "Deep core stabilisers"
+    ],
+    "main_exercises": [
+      "Plate-loaded seated crunch",
+      "Oblique crunch with the seat turned"
+    ],
+    "setup": [
+      "Load a small plate on each rod",
+      "Adjust the seat height so the shoulder handles rest on top of the shoulders",
+      "Swivel and lock the seat straight ahead, or turned to one side for obliques",
+      "Anchor the feet and hold the handles lightly"
+    ],
+    "form_cues": [
+      "Curl the chest down toward the hips, shortening the front of the trunk",
+      "Hold the squeeze for a moment at the bottom",
+      "Rise slowly until the stomach is stretched but the lower back is not arched"
+    ],
+    "common_mistakes": [
+      "Hauling on the handles with the arms",
+      "Too much weight, so the hips and legs take over",
+      "Rushing the return",
+      "Forgetting to repeat the turned-seat set on the other side"
+    ],
+    "looks_like": "An open steel frame with a swivelling seat, large over-the-shoulder handles and plate horns on a lever arm; confused with a plate-loaded shoulder press or pullover because of the handles above the shoulders.",
+    "camera_coaching": "partial",
+    "camera_note": "Side view shows the trunk curl; the over-shoulder handles and lever arm cover the shoulders and upper chest.",
+    "example_models": [
+      "Hammer Strength Plate Loaded Abdominal / Oblique Crunch",
+      "gym80 Pure Kraft 4343 Bauchmuskelmaschine Crunch"
+    ],
+    "sources": [
+      "https://www.lifefitness.com/en-us/catalog/strength-training/plate-loaded/plate-loaded-abdominal-oblique-crunch",
+      "https://gym80.de/produkt/4343/",
+      "https://gym80.de/produktserien/plate-loaded/",
+      "https://www.lifefitness.com/en-us/catalog/strength-training/plate-loaded"
+    ]
+  },
+  {
+    "id": "ab_back_combo",
+    "name_en": "Abdominal / back extension dual machine",
+    "aliases_en": [
+      "Ab/back machine",
+      "Abdominal back extension",
+      "Dual abdominal and lower back",
+      "Ab and back combo"
+    ],
+    "name_de": "Bauch und Rücken Combo",
+    "name_fr": "Poste abdo-lombaires",
+    "name_ar": "جهاز عضلات البطن / جهاز تمديد الظهر",
+    "category": "back_and_core",
+    "resistance": "selectorized",
+    "primary_muscles": [
+      "Rectus abdominis",
+      "Spinal erectors (lower back)"
+    ],
+    "secondary_muscles": [
+      "Obliques",
+      "Glutes",
+      "Hip flexors"
+    ],
+    "main_exercises": [
+      "Seated abdominal crunch",
+      "Seated back extension"
+    ],
+    "setup": [
+      "Choose the exercise and move the roller pad: in front of the chest for crunches, behind the upper back for extensions",
+      "Set the range-of-motion lever for the matching start position",
+      "Adjust the footrest for your height",
+      "Pick the weight with the pin and hold the side grips"
+    ],
+    "form_cues": [
+      "Crunch: round forward against the front pad using the stomach",
+      "Extension: press back into the rear pad until the trunk is straight",
+      "Keep the hips on the seat and the tempo slow in both directions"
+    ],
+    "common_mistakes": [
+      "Leaving the pad or start lever set for the other exercise",
+      "Using the same weight for both moves when the back is usually stronger",
+      "Swinging through the range",
+      "Over-arching at the end of the extension"
+    ],
+    "looks_like": "A single seat with one padded roller arm that can be repositioned in front of or behind the torso, plus a footrest and weight stack; confused with the single-purpose crunch machine and seated back extension machine.",
+    "camera_coaching": "partial",
+    "camera_note": "Side view shows the trunk moving against the hips; the roller pad, seat and stack hide the midsection.",
+    "example_models": [
+      "Life Fitness Axiom Series Abdominal / Back Extension",
+      "gym80 5012 Bauch und Rücken Combo"
+    ],
+    "sources": [
+      "https://www.lifefitness.com/en-us/catalog/strength-training/selectorized/axiom-series",
+      "https://www.lifefitness.com/ar-sa/catalog/strength-training/selectorized/axiom-series",
+      "https://www.lifefitness.com/fr-fr/catalog/strength-training/selectorized/axiom-series",
+      "https://gym80.de/produkt/5012/",
+      "https://gym80.de/produktserien/weight-stack/",
+      "https://www.fitnessboutique.fr/collections/musculation-dos-et-lombaires"
+    ]
+  },
+  {
+    "id": "rotary_torso",
+    "name_en": "Rotary torso machine",
+    "aliases_en": [
+      "Torso rotation",
+      "Seated twist machine",
+      "Twister",
+      "Oblique twist",
+      "Rotary torso"
+    ],
+    "name_de": "Rotationsmaschine",
+    "name_fr": "Rotation du torse (machine)",
+    "name_ar": "جهاز تدوير الجذع",
+    "category": "back_and_core",
+    "resistance": "selectorized",
+    "primary_muscles": [
+      "Obliques"
+    ],
+    "secondary_muscles": [
+      "Rectus abdominis",
+      "Deep spinal rotators",
+      "Lower back stabilisers"
+    ],
+    "main_exercises": [
+      "Seated torso rotation",
+      "Kneeling torso rotation (kneeling models)"
+    ],
+    "setup": [
+      "Pick a light weight with the pin",
+      "Use the start-angle selector to set how far you begin turned to one side",
+      "Sit or kneel and clamp the legs against the knee pads",
+      "Hold the chest pad or handles so the upper body is fixed"
+    ],
+    "form_cues": [
+      "Rotate slowly through the waist to the other side and return under control",
+      "Stay tall; do not lean or bend sideways",
+      "Do the same number of reps in each direction"
+    ],
+    "common_mistakes": [
+      "Whipping round with momentum",
+      "Starting angle set too far, forcing the spine to twist beyond comfort",
+      "Pushing with the arms or legs rather than turning the trunk",
+      "Loading heavy on a small rotation muscle group"
+    ],
+    "looks_like": "A seat or kneeling pad on a turntable with knee pads, a fixed chest pad or handles and a numbered start-angle dial on top of a weight-stack frame; confused with the hip adductor/abductor machine because of the leg pads.",
+    "camera_coaching": "poor",
+    "camera_note": "Rotation happens around a vertical axis and is hard to judge from one camera; a front view helps a little, but pads and the frame hide the hips and trunk.",
+    "example_models": [
+      "Technogym Selection 900 Rotary Torso",
+      "Matrix Ultra Rotary Torso (G7-S55)",
+      "Life Fitness Insignia Series Torso Rotation"
+    ],
+    "sources": [
+      "https://www.lifefitness.com/en-us/catalog/strength-training/selectorized/insignia-series-torso-rotation",
+      "https://www.lifefitness.com/ar-sa/catalog/strength-training/selectorized/insignia-series",
+      "https://www.lifefitness.com/fr-fr/catalog/strength-training/selectorized/insignia-series",
+      "https://www.technogym.com/en-CH/category/selection-900/",
+      "https://us.matrixfitness.com/eng/strength/catalog?series=ultra",
+      "https://gym80.de/produkt/3225/",
+      "https://www.uwo.ca/campusrec/orientation/equipment_guides/abs.html",
+      "https://wger.de/api/v2/exerciseinfo/?format=json&limit=1000&offset=0"
+    ]
+  },
+  {
+    "id": "captains_chair",
+    "name_en": "Captain's chair (vertical knee raise station)",
+    "aliases_en": [
+      "Vertical knee raise",
+      "VKR",
+      "Knee raise station",
+      "Leg raise station",
+      "Dip/leg raise",
+      "Power tower"
+    ],
+    "name_de": "Beinhebegerät",
+    "name_fr": "Chaise romaine",
+    "name_ar": "",
+    "category": "back_and_core",
+    "resistance": "bodyweight",
+    "primary_muscles": [
+      "Rectus abdominis",
+      "Hip flexors"
+    ],
+    "secondary_muscles": [
+      "Obliques",
+      "Shoulders and triceps (support)",
+      "Chest and triceps (dips)"
+    ],
+    "main_exercises": [
+      "Vertical knee raise",
+      "Straight-leg raise",
+      "Twisting (oblique) knee raise",
+      "Dip",
+      "Pull-up or chin-up (models with a bar)"
+    ],
+    "setup": [
+      "Step up on the foot pegs and place the back against the back pad",
+      "Rest the forearms on the arm pads and grip the handles",
+      "Press the shoulders down, take the feet off the pegs and let the legs hang"
+    ],
+    "form_cues": [
+      "Lift the knees toward the chest and curl the pelvis up at the top",
+      "Lower the legs slowly without swinging",
+      "Keep the lower back in contact with the pad and the shoulders away from the ears"
+    ],
+    "common_mistakes": [
+      "Swinging the legs for momentum",
+      "Only lifting the thighs with the hip flexors and never tilting the pelvis",
+      "Sinking into the shoulders",
+      "Arching the lower back off the pad when lowering"
+    ],
+    "looks_like": "A tall frame with a vertical back pad, two padded forearm rests with upright grips, foot pegs and usually dip handles and sometimes a pull-up bar, with no seat; confused with the assisted pull-up/dip machine, which adds a moving knee pad and weight stack.",
+    "camera_coaching": "good",
+    "camera_note": "A front three-quarter or side view shows shoulders, hips, knees and ankles in the open; the back pad hides the spine and the arm pads cover the forearms.",
+    "example_models": [
+      "Life Fitness Dip/Leg Raise",
+      "Matrix Magnum VKR w/Chin (MG-A63C)",
+      "gym80 Basic 4046 Beinhebegerät"
+    ],
+    "sources": [
+      "https://www.lifefitness.com/en-us/catalog/strength-training/benches/life-fitness-dip-leg-raise",
+      "https://us.matrixfitness.com/eng/strength/catalog?series=magnum",
+      "https://gym80.de/produkt/4046/",
+      "https://gym80.de/produktserien/accessories-and-essentials/page/3/",
+      "https://en.wikipedia.org/wiki/Power_tower_(exercise)",
+      "https://www.uwo.ca/campusrec/orientation/equipment_guides/abs.html",
+      "https://support.decathlon.fr/chaise-romaine-training-station-900-2023-notice-reparation",
+      "https://www.tu-braunschweig.de/fileadmin/Redaktionsgruppen/Einrichtungen/Sportzentrum/trainingsplan_2019.pdf",
+      "https://wger.de/api/v2/exerciseinfo/?format=json&limit=1000&offset=0"
+    ]
+  },
+  {
+    "id": "decline_sit_up_bench",
+    "name_en": "Decline sit-up bench",
+    "aliases_en": [
+      "Ab bench",
+      "Abdominal bench",
+      "Adjustable decline bench",
+      "Sit-up bench",
+      "Crunch bench",
+      "Adjustable ab bench"
+    ],
+    "name_de": "Bauchbank",
+    "name_fr": "Banc abdominal (banc à abdos)",
+    "name_ar": "مقعد تمارين البطن",
+    "category": "back_and_core",
+    "resistance": "bodyweight",
+    "primary_muscles": [
+      "Rectus abdominis"
+    ],
+    "secondary_muscles": [
+      "Hip flexors",
+      "Obliques"
+    ],
+    "main_exercises": [
+      "Decline sit-up",
+      "Decline crunch",
+      "Twisting sit-up",
+      "Decline leg raise",
+      "Weighted sit-up holding a plate"
+    ],
+    "setup": [
+      "Set the bench angle: the steeper the decline, the harder the exercise",
+      "Sit down, hook the feet under the front roller with the second roller behind the knees",
+      "Cross the arms on the chest or place the fingertips beside the head",
+      "Lie back under control to the start position"
+    ],
+    "form_cues": [
+      "Roll up one vertebra at a time with the chin slightly tucked, breathing out",
+      "Lower slowly and keep tension in the stomach instead of resting at the bottom",
+      "Keep the feet relaxed rather than hauling on the rollers"
+    ],
+    "common_mistakes": [
+      "Throwing the arms or torso to swing up",
+      "Pulling the head forward with the hands",
+      "Coming up with a stiff arched back so the hip flexors do the work",
+      "Starting at too steep an angle"
+    ],
+    "looks_like": "A long padded board sloping head-down, or a short curved ab pad, with one or two pairs of foot and knee rollers at the high end; confused with a decline press bench (which has bar uprights) and the hyperextension bench.",
+    "camera_coaching": "good",
+    "camera_note": "Side view shows the spine curling and the hip angle clearly; the rollers cover the shins and feet.",
+    "example_models": [
+      "Matrix Magnum Adjustable Ab Bench (MG-A77)",
+      "Life Fitness Abdominal Bench",
+      "gym80 Basic 4027 Bauchmuskelbank"
+    ],
+    "sources": [
+      "https://us.matrixfitness.com/eng/strength/catalog?series=magnum",
+      "https://www.lifefitness.com/en-us/catalog/strength-training/benches/life-fitness-abdominal-bench",
+      "https://www.lifefitness.com/ar-sa/catalog/strength-training/selectorized/axiom-series",
+      "https://www.lifefitness.com/fr-fr/catalog/strength-training/selectorized/axiom-series",
+      "https://gym80.de/produkt/4027/",
+      "https://gym80.de/produktserien/accessories-and-essentials/page/3/",
+      "https://www.uni-regensburg.de/fileadmin/user_upload/universitaet/einrichtungen/Sportzentrum/PDF/URAlive/Abs_Geraet___Hyper_Extension_Geraet.pdf",
+      "https://www.fitbook.de/fitness/fitnessstudio-geraete-equipment",
+      "https://www.tu-braunschweig.de/fileadmin/Redaktionsgruppen/Einrichtungen/Sportzentrum/trainingsplan_2019.pdf"
+    ]
+  },
+  {
+    "id": "ab_coaster",
+    "name_en": "Ab coaster (kneeling ab glider)",
+    "aliases_en": [
+      "Ab Coaster",
+      "Ab glider",
+      "Ab swing",
+      "Kneeling knee-raise machine"
+    ],
+    "name_de": "Bauchmuskelmaschine Ab Swing",
+    "name_fr": "",
+    "name_ar": "",
+    "category": "back_and_core",
+    "resistance": "plate_loaded",
+    "primary_muscles": [
+      "Rectus abdominis"
+    ],
+    "secondary_muscles": [
+      "Obliques",
+      "Hip flexors"
+    ],
+    "main_exercises": [
+      "Kneeling knee tuck (straight)",
+      "Oblique knee tuck with the knee pad turned"
+    ],
+    "setup": [
+      "Get on from the side, not from behind the carriage",
+      "Kneel on the knee pad and rest the forearms on the arm pads, holding the handles",
+      "Release the carriage lock if there is one",
+      "Add small plates to the posts only once bodyweight reps are easy"
+    ],
+    "form_cues": [
+      "Pull the knees up toward the chest by curling the pelvis under",
+      "Keep the upper body still while the knee pad glides or swings",
+      "Lower with control to the start",
+      "Turn the knee pad to one side to shift work to the obliques"
+    ],
+    "common_mistakes": [
+      "Rocking the shoulders and upper body to create swing",
+      "Letting the carriage fall back fast",
+      "Short, quick reps at the bottom of the track",
+      "Pulling with the arms"
+    ],
+    "looks_like": "A kneeling pad that rides up a pair of curved rails (or swings on a pendulum arm) toward fixed forearm pads and handles, with small plate posts on the carriage; confused with a kneeling leg-curl or glute machine.",
+    "camera_coaching": "partial",
+    "camera_note": "Side view shows the knees travelling toward the chest and whether the torso rocks; the arm pads, rails and carriage hide the forearms and shins.",
+    "example_models": [
+      "The Abs Company Ab Coaster CS3000",
+      "gym80 Pure Kraft 4317 Bauchmuskelmaschine Ab Swing"
+    ],
+    "sources": [
+      "https://www.exercise.com/exercises/ab-coaster",
+      "https://powersystems.com/products/ab-coaster-cs3000",
+      "https://gym80.de/produkt/4317/",
+      "https://gym80.de/produktserien/plate-loaded/"
+    ]
+  },
+  {
+    "id": "deadlift_machine",
+    "name_en": "Lever deadlift machine",
+    "aliases_en": [
+      "Deadlift machine",
+      "Plate-loaded deadlift",
+      "Machine deadlift",
+      "Deadlift/shrug machine"
+    ],
+    "name_de": "Deadlift-Maschine",
+    "name_fr": "",
+    "name_ar": "",
+    "category": "back_and_core",
+    "resistance": "plate_loaded",
+    "primary_muscles": [
+      "Glutes",
+      "Hamstrings",
+      "Spinal erectors (lower back)"
+    ],
+    "secondary_muscles": [
+      "Quadriceps",
+      "Trapezius",
+      "Latissimus dorsi",
+      "Forearms"
+    ],
+    "main_exercises": [
+      "Machine deadlift",
+      "Machine Romanian deadlift",
+      "Machine shrug",
+      "Single-arm row or split-stance pulls on dual-arm models"
+    ],
+    "setup": [
+      "Load equal plates on both lever arms",
+      "Stand between the arms on the platform with feet about hip width",
+      "Push the hips back, bend the knees and grip the handles with a flat back",
+      "Take the slack out of the arms before lifting"
+    ],
+    "form_cues": [
+      "Drive through the whole foot and stand up by extending hips and knees together",
+      "Keep the back flat and the handles close to the body",
+      "Finish tall without leaning back, then lower by sending the hips back"
+    ],
+    "common_mistakes": [
+      "Rounding the back at the bottom",
+      "Leaning back or shrugging at the top",
+      "Dropping the levers instead of lowering them",
+      "Letting the knees cave inward"
+    ],
+    "looks_like": "A low platform flanked by two long lever arms with handles at about knee height and plate horns at the ends, with no seat or pads; confused with a standing shrug machine, a trap-bar station and a standing calf or squat lever machine.",
+    "camera_coaching": "good",
+    "camera_note": "Side view shows back angle, hips, knees and ankles; the near lever arm and its plates can cover the hands and part of the legs.",
+    "example_models": [
+      "gym80 Pure Kraft 4332 Deadlift Drehgriffe Dual",
+      "gym80 Pure Kraft 4333 Deadlift Doppelgriffe Dual",
+      "gym80 4401 FTM Deadlift Maschine"
+    ],
+    "sources": [
+      "https://gym80.de/produkt/4332/",
+      "https://gym80.de/produkt/4401/",
+      "https://gym80.de/produktserien/plate-loaded/"
+    ]
+  },
+  {
+    "id": "shrug_machine",
+    "name_en": "Shrug machine",
+    "aliases_en": [
+      "Seated/standing shrug",
+      "Plate-loaded shrug",
+      "Trap machine",
+      "Machine shrug"
+    ],
+    "name_de": "",
+    "name_fr": "",
+    "name_ar": "",
+    "category": "back_and_core",
+    "resistance": "plate_loaded",
+    "primary_muscles": [
+      "Upper trapezius"
+    ],
+    "secondary_muscles": [
+      "Levator scapulae",
+      "Rhomboids",
+      "Forearms"
+    ],
+    "main_exercises": [
+      "Standing machine shrug",
+      "Seated machine shrug"
+    ],
+    "setup": [
+      "Load plates evenly on both rods",
+      "Sit on the seat or stand between the side handles",
+      "Grip the handles at your sides with straight arms and a tall chest",
+      "Lift the handles off the rests before the first rep"
+    ],
+    "form_cues": [
+      "Raise the shoulders straight up toward the ears and pause",
+      "Keep the arms straight; they only hook onto the handles",
+      "Lower fully until the traps are stretched"
+    ],
+    "common_mistakes": [
+      "Rolling the shoulders in circles",
+      "Bending the elbows to help",
+      "Pushing the head forward",
+      "Bouncing tiny reps with too much weight"
+    ],
+    "looks_like": "A frame with a small seat and two handles at hip height on short lever arms loaded with plates beside the user; confused with a lever deadlift machine and a seated dip machine.",
+    "camera_coaching": "partial",
+    "camera_note": "A front or rear view shows both shoulders rising evenly, but the movement is only a few centimetres and the handles and plates hide the hands.",
+    "example_models": [
+      "Hammer Strength Plate Loaded Seated / Standing Shrug"
+    ],
+    "sources": [
+      "https://www.lifefitness.com/en-us/catalog/strength-training/plate-loaded/plate-loaded-seated-standing-shrug",
+      "https://www.lifefitness.com/en-us/catalog/strength-training/plate-loaded"
+    ]
+  }
+]

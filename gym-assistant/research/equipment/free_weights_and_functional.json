@@ -1,0 +1,3521 @@
+[
+ {
+  "id": "dumbbell",
+  "name_en": "Dumbbell",
+  "aliases_en": [
+   "dumbbells",
+   "free weights",
+   "hex dumbbell",
+   "hand weights"
+  ],
+  "name_de": "Kurzhantel",
+  "name_fr": "Haltère",
+  "name_ar": "دمبل",
+  "category": "free_weights_and_functional",
+  "resistance": "free_weight",
+  "primary_muscles": [
+   "chest",
+   "shoulders",
+   "biceps",
+   "triceps",
+   "upper back"
+  ],
+  "secondary_muscles": [
+   "forearms",
+   "core",
+   "glutes",
+   "quadriceps"
+  ],
+  "main_exercises": [
+   "Dumbbell bench press",
+   "Biceps curl",
+   "Lateral raise",
+   "Single-arm bent-over row",
+   "Goblet squat"
+  ],
+  "setup": [
+   "Pick a pair you can control for every planned rep and check the heads are tight on the handles.",
+   "Lift them from the rack with a flat back and bent knees rather than reaching with straight legs.",
+   "Take your start position (standing, seated or lying on a bench) with wrists stacked over the handles.",
+   "Brace your midsection before the first rep."
+  ],
+  "form_cues": [
+   "Keep wrists straight so the knuckles point where the weight is travelling.",
+   "Move both sides at the same speed through the full range.",
+   "Lower under control instead of letting the weights fall.",
+   "Keep ribs down and avoid leaning back to finish a rep."
+  ],
+  "common_mistakes": [
+   "Swinging the torso to throw the weights up.",
+   "Cutting the range short because the load is too heavy.",
+   "Letting the elbows or shoulders roll forward at the bottom.",
+   "Dropping the dumbbells from height at the end of a set."
+  ],
+  "looks_like": "A short handle with a fixed weight head on each end (often six-sided rubber or round urethane), held in one hand; most easily confused with a kettlebell or a short fixed barbell.",
+  "camera_coaching": "good",
+  "camera_note": "Side-on or a front three-quarter view shows elbows, shoulders and hips clearly; on a bench the far arm and the lower back are partly hidden.",
+  "example_models": [
+   "Life Fitness Rubber Hex Dumbbells",
+   "Rogue Urethane Dumbbells",
+   "Life Fitness 12-Side Urethane Dumbbells"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Dumbbell",
+   "https://www.lifefitness.com/en-us/catalog/accessories/dumbbells-fixed-barbells",
+   "https://www.roguefitness.com/conditioning",
+   "https://wger.de/api/v2/exerciseinfo/?format=json&equipment=3&limit=60",
+   "https://www.gorillasports.de/",
+   "https://www.gorillasports.fr/",
+   "https://www.delta-fitness.com/ar-sa/collections/functional"
+  ]
+ },
+ {
+  "id": "adjustable_dumbbell",
+  "name_en": "Adjustable Dumbbell",
+  "aliases_en": [
+   "selectorized dumbbell",
+   "loadable dumbbell",
+   "PowerBlock",
+   "dial dumbbell"
+  ],
+  "name_de": "",
+  "name_fr": "",
+  "name_ar": "دمبل قابل للتعديل",
+  "category": "free_weights_and_functional",
+  "resistance": "free_weight",
+  "primary_muscles": [
+   "chest",
+   "shoulders",
+   "biceps",
+   "triceps",
+   "upper back"
+  ],
+  "secondary_muscles": [
+   "forearms",
+   "core"
+  ],
+  "main_exercises": [
+   "Dumbbell press",
+   "Biceps curl",
+   "Shoulder press",
+   "Bent-over row"
+  ],
+  "setup": [
+   "Seat the dumbbell fully in its cradle before changing the load.",
+   "Move the pin, dial or selector to the weight you want on both ends, or slide plates on and lock the collars.",
+   "Lift straight up out of the cradle and check that no plate is loose.",
+   "Return it to the cradle the same way round when the set is done."
+  ],
+  "form_cues": [
+   "Confirm both ends carry the same load before lifting.",
+   "Keep the movement smooth; these are bulkier than fixed dumbbells so give them more room near the body.",
+   "Hold wrists neutral and control the lowering phase."
+  ],
+  "common_mistakes": [
+   "Changing the weight with the handle half out of the cradle so plates jam or drop.",
+   "Forgetting to lock a collar or pin.",
+   "Dropping it, which can damage the selector mechanism."
+  ],
+  "looks_like": "A dumbbell that sits in a tray or stand and carries a stack of nested plates, with a pin, dial or sliding selector, or a short bar loaded with small plates and collars; can be mistaken for an ordinary fixed dumbbell.",
+  "camera_coaching": "good",
+  "camera_note": "Same as a normal dumbbell: side or front three-quarter view; the boxy weight block can hide the wrist.",
+  "example_models": [
+   "Life Fitness Pro 100 Adjustable Dumbbells",
+   "PowerBlock Elite EXP Series",
+   "Rogue Loadable Dumbbells"
+  ],
+  "sources": [
+   "https://www.lifefitness.com/en-us/catalog/accessories/dumbbells-fixed-barbells",
+   "https://www.roguefitness.com/conditioning",
+   "https://www.delta-fitness.com/ar-sa/collections/functional"
+  ]
+ },
+ {
+  "id": "dumbbell_rack",
+  "name_en": "Dumbbell Rack",
+  "aliases_en": [
+   "dumbbell storage rack",
+   "dumbbell stand",
+   "weight rack"
+  ],
+  "name_de": "Kurzhantelständer",
+  "name_fr": "Rack de rangement pour haltères",
+  "name_ar": "",
+  "category": "free_weights_and_functional",
+  "resistance": "other",
+  "primary_muscles": [],
+  "secondary_muscles": [],
+  "main_exercises": [
+   "Picking up and returning dumbbells (storage, not an exercise station)"
+  ],
+  "setup": [
+   "Find the pair you need; weights are normally ordered light to heavy and labelled on the head.",
+   "Stand close, bend the knees and lift one dumbbell at a time with a straight back.",
+   "Step well away from the rack before you start exercising so others can reach it.",
+   "Put each dumbbell back in its own numbered slot when finished."
+  ],
+  "form_cues": [
+   "Lift from the rack with the legs, keeping the weight close to the body.",
+   "Keep fingers on the handle only, clear of the saddle, when setting a dumbbell down.",
+   "Return weights in order so pairs stay together."
+  ],
+  "common_mistakes": [
+   "Exercising right in front of the rack and blocking it.",
+   "Leaving dumbbells on the floor or in the wrong slot.",
+   "Trapping fingers between the head and the cradle when re-racking."
+  ],
+  "looks_like": "A long two- or three-tier steel shelf holding rows of dumbbell pairs, usually in front of a mirror; can be confused with a kettlebell shelf or a fixed-barbell rack.",
+  "camera_coaching": "poor",
+  "camera_note": "It is storage rather than an exercise; the rack itself hides the legs of anyone standing at it.",
+  "example_models": [],
+  "sources": [
+   "https://www.gorillasports.de/",
+   "https://www.gorillasports.fr/",
+   "https://www.roguefitness.com/eu/de/conditioning",
+   "https://www.lifefitness.com/en-us/catalog/accessories"
+  ]
+ },
+ {
+  "id": "olympic_barbell",
+  "name_en": "Olympic Barbell",
+  "aliases_en": [
+   "barbell",
+   "Olympic bar",
+   "weightlifting bar",
+   "power bar",
+   "20 kg bar"
+  ],
+  "name_de": "Langhantel",
+  "name_fr": "Barre olympique",
+  "name_ar": "بار الأوزان",
+  "category": "free_weights_and_functional",
+  "resistance": "free_weight",
+  "primary_muscles": [
+   "quadriceps",
+   "glutes",
+   "hamstrings",
+   "chest",
+   "back"
+  ],
+  "secondary_muscles": [
+   "shoulders",
+   "triceps",
+   "core",
+   "forearms"
+  ],
+  "main_exercises": [
+   "Back squat",
+   "Deadlift",
+   "Bench press",
+   "Overhead press",
+   "Bent-over row"
+  ],
+  "setup": [
+   "Set the bar on rack hooks or the floor and know its empty weight (commonly 20 kg, or 15 kg for the thinner women's bar).",
+   "Slide equal plates onto both sleeves, largest first, and fasten a collar on each side.",
+   "Grip evenly using the knurl rings as a guide so your hands are the same distance from the centre.",
+   "Set feet and brace before unracking or breaking the bar from the floor."
+  ],
+  "form_cues": [
+   "Keep the bar travelling in a near-vertical line over the middle of the foot.",
+   "Hold a neutral spine and a tight midsection throughout.",
+   "Grip hard and keep wrists stacked over elbows when pressing.",
+   "Finish each rep under control before starting the next."
+  ],
+  "common_mistakes": [
+   "Loading the two sides unevenly or leaving collars off.",
+   "Rounding the lower back when pulling from the floor.",
+   "Bouncing the bar off the chest or the floor.",
+   "Letting the bar drift away from the body."
+  ],
+  "looks_like": "A straight steel bar roughly 2.2 m long with rough-textured grip sections and thick rotating sleeves at both ends for plates; most easily confused with a shorter fixed-weight barbell or an EZ curl bar.",
+  "camera_coaching": "good",
+  "camera_note": "Side-on gives the best view of bar path, hips, knees and back; large plates hide the feet and ankles, and a rack upright can block the view from the front.",
+  "example_models": [
+   "Rogue Ohio Bar",
+   "Life Fitness Men's Olympic Weightlifting Bars",
+   "Eleiko Performance Bar"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Barbell",
+   "https://www.roguefitness.com/weightlifting-bars-plates/barbells",
+   "https://www.lifefitness.com/en-us/catalog/accessories/barbells-plates",
+   "https://eleiko.com/equipment/bars/weightlifting",
+   "https://wger.de/api/v2/exerciseinfo/?format=json&equipment=1&limit=60",
+   "https://www.gorillasports.fr/",
+   "https://www.delta-fitness.com/ar-sa/collections/functional"
+  ]
+ },
+ {
+  "id": "ez_curl_bar",
+  "name_en": "EZ Curl Bar",
+  "aliases_en": [
+   "curl bar",
+   "EZ bar",
+   "SZ-bar",
+   "cambered bar"
+  ],
+  "name_de": "SZ-Curlstange",
+  "name_fr": "Barre EZ",
+  "name_ar": "",
+  "category": "free_weights_and_functional",
+  "resistance": "free_weight",
+  "primary_muscles": [
+   "biceps",
+   "triceps"
+  ],
+  "secondary_muscles": [
+   "forearms",
+   "front shoulders"
+  ],
+  "main_exercises": [
+   "EZ-bar biceps curl",
+   "Skull crusher (lying triceps extension)",
+   "Preacher curl",
+   "Reverse curl",
+   "Upright row"
+  ],
+  "setup": [
+   "Load equal plates on both ends and secure them with collars.",
+   "Pick the inner or outer angled bends so your wrists sit in a comfortable half-turned position.",
+   "Stand tall (or set up on the preacher pad or bench) with elbows close to your sides.",
+   "Start with arms nearly straight and shoulders set back."
+  ],
+  "form_cues": [
+   "Keep the upper arms still; only the forearms move.",
+   "Lower all the way until the elbows are almost straight.",
+   "Keep wrists in line with the forearms rather than curled back."
+  ],
+  "common_mistakes": [
+   "Rocking the hips and back to swing the bar up.",
+   "Elbows drifting forward or flaring out.",
+   "Half reps at the top only.",
+   "Gripping the bends unevenly so the bar tilts."
+  ],
+  "looks_like": "A short bar with a W-shaped zig-zag in the middle of the shaft and plate sleeves at the ends; easily confused with a short straight bar or a fixed-weight curl barbell.",
+  "camera_coaching": "good",
+  "camera_note": "Side view shows elbow travel and torso swing best; from the front the bar and plates can cover the wrists.",
+  "example_models": [
+   "Rogue Curl Bar",
+   "Eleiko Curl Bar 50 mm 12 kg"
+  ],
+  "sources": [
+   "https://www.roguefitness.com/weightlifting-bars-plates/barbells",
+   "https://eleiko.com/equipment/bars/specialty",
+   "https://wger.de/api/v2/exerciseinfo/?format=json&equipment=2&limit=60",
+   "https://wger.de/api/v2/equipment/?format=json",
+   "https://www.gorillasports.de/",
+   "https://www.gorillasports.fr/"
+  ]
+ },
+ {
+  "id": "trap_bar",
+  "name_en": "Trap Bar (Hex Bar)",
+  "aliases_en": [
+   "hex bar",
+   "hexagonal bar",
+   "open trap bar",
+   "deadlift bar frame"
+  ],
+  "name_de": "Hex Bar",
+  "name_fr": "Trap bar",
+  "name_ar": "بار سداسي",
+  "category": "free_weights_and_functional",
+  "resistance": "free_weight",
+  "primary_muscles": [
+   "quadriceps",
+   "glutes",
+   "hamstrings",
+   "trapezius"
+  ],
+  "secondary_muscles": [
+   "lower back",
+   "forearms",
+   "core"
+  ],
+  "main_exercises": [
+   "Trap-bar deadlift",
+   "Shrug",
+   "Farmer's carry",
+   "Trap-bar jump"
+  ],
+  "setup": [
+   "Load equal plates on the two side sleeves and add collars.",
+   "Step inside the frame with feet about hip width and shins midway along it.",
+   "Choose the high or low handles, hinge down and grip the centre of each handle.",
+   "Lift the chest, pull the slack out of the bar and brace."
+  ],
+  "form_cues": [
+   "Push the floor away and stand up with hips and shoulders rising together.",
+   "Keep arms long and the handles level front to back.",
+   "Finish tall without leaning back, then lower along the same path."
+  ],
+  "common_mistakes": [
+   "Gripping off-centre so the frame tips forward or back.",
+   "Rounding the back or letting the hips shoot up first.",
+   "Bending the elbows to yank the weight.",
+   "Stepping out carelessly and catching a foot on the frame."
+  ],
+  "looks_like": "A hexagonal or diamond-shaped steel frame the lifter stands inside, with two side handles and a plate sleeve sticking out each side (some are open at the front); not to be confused with a straight barbell or a safety squat bar.",
+  "camera_coaching": "good",
+  "camera_note": "Side-on shows hip, knee and back angles well; the frame and plates hide the feet and shins, and the handles hide the hands.",
+  "example_models": [
+   "Rogue TB-2 Trap Bar",
+   "Rogue TB-3 Open Trap Bar",
+   "Eleiko Öppen Deadlift Bar"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Trap_bar",
+   "https://www.roguefitness.com/weightlifting-bars-plates/barbells",
+   "https://eleiko.com/equipment/bars/specialty",
+   "https://1441fitnessksa.com/ar/products/6-ft-olympic-hex-bar"
+  ]
+ },
+ {
+  "id": "safety_squat_bar",
+  "name_en": "Safety Squat Bar",
+  "aliases_en": [
+   "SSB",
+   "yoke bar",
+   "padded squat bar"
+  ],
+  "name_de": "",
+  "name_fr": "",
+  "name_ar": "",
+  "category": "free_weights_and_functional",
+  "resistance": "free_weight",
+  "primary_muscles": [
+   "quadriceps",
+   "glutes"
+  ],
+  "secondary_muscles": [
+   "upper back",
+   "core",
+   "hamstrings"
+  ],
+  "main_exercises": [
+   "Safety-bar squat",
+   "Good morning",
+   "Lunge / split squat"
+  ],
+  "setup": [
+   "Set the bar in a rack at upper-chest height and load equal plates with collars.",
+   "Duck under so the neck pad sits across the upper back and the shoulder pads rest in front of the shoulders.",
+   "Hold the forward handles lightly, stand up to unrack and step back.",
+   "Set feet around shoulder width and brace."
+  ],
+  "form_cues": [
+   "Keep the chest up and resist the bar's tendency to tip you forward.",
+   "Sit down between the hips with knees tracking over the toes.",
+   "Keep the handles steady rather than pulling them down hard."
+  ],
+  "common_mistakes": [
+   "Letting the upper back round as the bar pulls forward.",
+   "Lifting the handles so the bar rolls on the neck.",
+   "Cutting depth short.",
+   "Walking back too far from the rack hooks."
+  ],
+  "looks_like": "A barbell with a thick padded collar and two padded arms that hook over the shoulders, short handles pointing forward and sleeves angled down and ahead of the shaft; can be mistaken for a normal barbell with a pad wrapped on it.",
+  "camera_coaching": "partial",
+  "camera_note": "Side view shows depth and torso lean; the pads, handles and rack uprights hide the shoulders, hands and upper back.",
+  "example_models": [
+   "Rogue SB-1 Safety Squat Bar",
+   "Kabuki Transformer Bar"
+  ],
+  "sources": [
+   "https://www.roguefitness.com/weightlifting-bars-plates/barbells"
+  ]
+ },
+ {
+  "id": "fixed_barbell",
+  "name_en": "Fixed-Weight Barbell",
+  "aliases_en": [
+   "fixed barbell",
+   "pre-loaded barbell",
+   "fixed curl bar",
+   "barbell set on a rack"
+  ],
+  "name_de": "",
+  "name_fr": "",
+  "name_ar": "",
+  "category": "free_weights_and_functional",
+  "resistance": "free_weight",
+  "primary_muscles": [
+   "biceps",
+   "shoulders",
+   "triceps",
+   "upper back"
+  ],
+  "secondary_muscles": [
+   "forearms",
+   "core",
+   "legs"
+  ],
+  "main_exercises": [
+   "Barbell curl",
+   "Overhead press",
+   "Upright row",
+   "Bent-over row",
+   "Front squat or lunge"
+  ],
+  "setup": [
+   "Choose the bar by the weight printed on its end caps; no plates or collars are needed.",
+   "Lift it from the rack with both hands, knees bent and back flat.",
+   "Take an even grip a little wider than the hips and step clear of the rack.",
+   "Return it to the matching cradle afterwards."
+  ],
+  "form_cues": [
+   "Grip the same distance from each end so the bar stays level.",
+   "Keep elbows near the ribs for curls and under the bar for presses.",
+   "Brace the trunk and avoid leaning back."
+  ],
+  "common_mistakes": [
+   "Swinging the body to move a bar that is too heavy.",
+   "Uneven hand spacing.",
+   "Leaving bars on the floor instead of re-racking in order."
+  ],
+  "looks_like": "A short bar (straight or EZ-shaped) with permanent round or many-sided weight heads at both ends, stored in sets on an A-frame or horizontal rack; easily confused with a plate-loaded barbell or a large dumbbell.",
+  "camera_coaching": "good",
+  "camera_note": "Side or front three-quarter view shows elbows, shoulders and trunk well; little is hidden because the bar is short.",
+  "example_models": [
+   "Life Fitness 12 Sided Fixed Urethane Barbells",
+   "Life Fitness 4-Sided Urethane Fixed Barbells"
+  ],
+  "sources": [
+   "https://www.lifefitness.com/en-us/catalog/accessories/dumbbells-fixed-barbells",
+   "https://www.lifefitness.com/en-us/catalog/accessories"
+  ]
+ },
+ {
+  "id": "studio_barbell_set",
+  "name_en": "Studio Barbell Set",
+  "aliases_en": [
+   "group-exercise barbell",
+   "pump set",
+   "aerobic barbell",
+   "body pump bar"
+  ],
+  "name_de": "",
+  "name_fr": "",
+  "name_ar": "",
+  "category": "free_weights_and_functional",
+  "resistance": "free_weight",
+  "primary_muscles": [
+   "quadriceps",
+   "glutes",
+   "shoulders",
+   "chest",
+   "back"
+  ],
+  "secondary_muscles": [
+   "biceps",
+   "triceps",
+   "core"
+  ],
+  "main_exercises": [
+   "High-rep squat",
+   "Clean and press",
+   "Bent-over row",
+   "Lunge",
+   "Chest press on a step"
+  ],
+  "setup": [
+   "Take a light bar, a few pairs of small plates and two clips from the studio rack.",
+   "Slide matching plates on each end and snap the clips on.",
+   "Start lighter than you would in the weights area because sets are long.",
+   "Strip the bar and put everything back after class."
+  ],
+  "form_cues": [
+   "Keep a neutral spine and soft knees during standing work.",
+   "Move at a steady, controlled rhythm.",
+   "Change plates between tracks rather than straining with one load for everything."
+  ],
+  "common_mistakes": [
+   "Loading too heavy for high repetitions and losing technique.",
+   "Rounding the back when lifting the bar from the floor.",
+   "Leaving clips off so plates slide."
+  ],
+  "looks_like": "A thin, light bar (often padded) with small colourful plastic- or rubber-coated plates and quick clips, usually kept on a mobile rack in a class studio; can be confused with an Olympic barbell, which is thicker and longer.",
+  "camera_coaching": "good",
+  "camera_note": "Side view is best; small plates hide very little, but a crowded class can block the camera.",
+  "example_models": [
+   "Life Fitness Studio Barbell Pack"
+  ],
+  "sources": [
+   "https://www.lifefitness.com/en-us/catalog/accessories/dumbbells-fixed-barbells",
+   "https://1441fitnessksa.com/ar/products/6-ft-olympic-hex-bar"
+  ]
+ },
+ {
+  "id": "weight_plate",
+  "name_en": "Weight Plate",
+  "aliases_en": [
+   "plates",
+   "Olympic plate",
+   "iron plate",
+   "grip plate",
+   "disc"
+  ],
+  "name_de": "Hantelscheibe",
+  "name_fr": "Disque de musculation",
+  "name_ar": "أقراص الأوزان",
+  "category": "free_weights_and_functional",
+  "resistance": "free_weight",
+  "primary_muscles": [
+   "shoulders",
+   "core",
+   "chest"
+  ],
+  "secondary_muscles": [
+   "arms",
+   "legs",
+   "back"
+  ],
+  "main_exercises": [
+   "Loading barbells and plate-loaded machines",
+   "Plate front raise",
+   "Plate halo",
+   "Overhead plate lunge",
+   "Plate pinch carry"
+  ],
+  "setup": [
+   "Read the weight marked on the plate and take matching plates for both sides.",
+   "Carry one at a time against the body, using the grip holes if it has them.",
+   "Slide it fully onto the sleeve, heaviest plates on the inside, and add a collar.",
+   "Return plates to the tree or rack peg with the same weight when finished."
+  ],
+  "form_cues": [
+   "Lift plates from the floor with bent knees and a straight back.",
+   "Load and unload both sides alternately so the bar does not tip.",
+   "When exercising with a plate, hold it at the edges with straight wrists and move slowly."
+  ],
+  "common_mistakes": [
+   "Loading mismatched plates on the two sides.",
+   "Stripping one side completely so the bar flips off the rack.",
+   "Leaving plates leaning against equipment where they can roll or fall.",
+   "Trapping fingers between plates."
+  ],
+  "looks_like": "A flat disc of iron, rubber or urethane with a centre hole (about 50 mm on Olympic plates) and often hand slots, stored on pegs or trees; smaller-diameter metal or grip plates are easily confused with full-size rubber bumper plates.",
+  "camera_coaching": "good",
+  "camera_note": "For plate exercises a front or side view shows the arms and trunk; a large plate held in front can hide the hands and chest.",
+  "example_models": [
+   "Life Fitness Round Urethane Olympic Plates",
+   "Life Fitness 12-Side Urethane Olympic Plates",
+   "Eleiko Powerlifting plates"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Weight_plate",
+   "https://www.lifefitness.com/en-us/catalog/accessories/barbells-plates",
+   "https://eleiko.com/en-us/equipment",
+   "https://www.gorillasports.de/",
+   "https://www.gorillasports.fr/",
+   "https://www.technogym.com/ar-SA/product/skilltools-kit_A0001029-KGKNR.html",
+   "https://www.delta-fitness.com/ar-sa/collections/battle-rope"
+  ]
+ },
+ {
+  "id": "bumper_plate",
+  "name_en": "Bumper Plate",
+  "aliases_en": [
+   "bumpers",
+   "rubber Olympic plate",
+   "competition plate"
+  ],
+  "name_de": "Bumper Plate",
+  "name_fr": "Disque bumper",
+  "name_ar": "",
+  "category": "free_weights_and_functional",
+  "resistance": "free_weight",
+  "primary_muscles": [
+   "glutes",
+   "quadriceps",
+   "hamstrings",
+   "back"
+  ],
+  "secondary_muscles": [
+   "shoulders",
+   "core"
+  ],
+  "main_exercises": [
+   "Loading the bar for clean and jerk, snatch and deadlift",
+   "Lifts that are dropped onto a platform",
+   "Plate ground-to-overhead",
+   "Plate carry"
+  ],
+  "setup": [
+   "Use them on a lifting platform or rubber floor made for dropped bars.",
+   "Put the same colour and weight on each sleeve; every bumper has the same diameter so the bar sits at standard height.",
+   "Fit collars tightly because the plates bounce on landing.",
+   "Roll or carry them back to storage; do not throw them."
+  ],
+  "form_cues": [
+   "Keep hands on the bar until it passes the hips when lowering or dropping from overhead.",
+   "Drop the bar level so both sides land together.",
+   "Step back from the bounce and stop the bar with your hands before the next rep."
+  ],
+  "common_mistakes": [
+   "Dropping an empty bar, or a bar with only small thin plates, which damages them.",
+   "Using them on bare concrete or tiles.",
+   "Letting a dropped bar bounce towards other people.",
+   "Mixing bumpers with iron plates so the iron takes the impact."
+  ],
+  "looks_like": "A thick solid-rubber disc with a steel hub, always full diameter (about 45 cm) whatever its weight and often colour-coded; easily confused with thinner rubber-coated iron plates.",
+  "camera_coaching": "partial",
+  "camera_note": "A raised side view shows bar path and hips; the full-size plates hide the feet, ankles and lower shins from the side.",
+  "example_models": [
+   "Rogue Echo Bumper Plates V2",
+   "Hammer Strength Premium Rubber Bumpers",
+   "Eleiko Bumper plates"
+  ],
+  "sources": [
+   "https://www.roguefitness.com/conditioning",
+   "https://www.lifefitness.com/en-us/catalog/accessories/barbells-plates",
+   "https://eleiko.com/en-us/equipment",
+   "https://en.wikipedia.org/wiki/Weight_plate"
+  ]
+ },
+ {
+  "id": "barbell_collar",
+  "name_en": "Barbell Collar",
+  "aliases_en": [
+   "collars",
+   "clips",
+   "spring clips",
+   "lock-jaw collars",
+   "bar clamps"
+  ],
+  "name_de": "Verschluss",
+  "name_fr": "Collier de serrage",
+  "name_ar": "",
+  "category": "free_weights_and_functional",
+  "resistance": "other",
+  "primary_muscles": [],
+  "secondary_muscles": [],
+  "main_exercises": [
+   "Securing plates on a barbell or plate-loaded handle (safety part, not an exercise)"
+  ],
+  "setup": [
+   "Load the plates and push them tight against the inner shoulder of the sleeve.",
+   "Squeeze a spring clip open, or open the lever of a clamp collar, and slide it up against the plates.",
+   "Release or close it and tug the plates to confirm they cannot move.",
+   "Repeat on the other side before lifting."
+  ],
+  "form_cues": [
+   "Fit a collar on both sides every time.",
+   "Re-check the collars after each set, especially when the bar is dropped.",
+   "Push the collar flush against the plate, leaving no gap."
+  ],
+  "common_mistakes": [
+   "Lifting with no collars so plates slide and the bar tips.",
+   "Collar left loose with a gap to the plates.",
+   "Using collars made for a different sleeve diameter."
+  ],
+  "looks_like": "A small ring that clamps onto the bar sleeve outside the plates: either a coiled steel spring with two handles or a plastic or metal clamp with a lever; often overlooked or mistaken for part of the bar.",
+  "camera_coaching": "poor",
+  "camera_note": "Too small to judge from a few metres; a close view of the bar end is needed to see whether it is fitted.",
+  "example_models": [
+   "Life Fitness Lock-Jaw Pro 2 Collars",
+   "Life Fitness Spring Collars"
+  ],
+  "sources": [
+   "https://www.lifefitness.com/en-us/catalog/accessories/barbells-plates",
+   "https://www.roguefitness.com/eu/de/conditioning",
+   "https://www.roguefitness.com/eu/fr/conditioning",
+   "https://www.gorillasports.de/"
+  ]
+ },
+ {
+  "id": "kettlebell",
+  "name_en": "Kettlebell",
+  "aliases_en": [
+   "KB",
+   "girya",
+   "competition kettlebell"
+  ],
+  "name_de": "Kettlebell",
+  "name_fr": "Kettlebell",
+  "name_ar": "كيتل بيل",
+  "category": "free_weights_and_functional",
+  "resistance": "free_weight",
+  "primary_muscles": [
+   "glutes",
+   "hamstrings",
+   "shoulders",
+   "core"
+  ],
+  "secondary_muscles": [
+   "quadriceps",
+   "back",
+   "forearms"
+  ],
+  "main_exercises": [
+   "Kettlebell swing",
+   "Goblet squat",
+   "Turkish get-up",
+   "Clean and press",
+   "Kettlebell deadlift"
+  ],
+  "setup": [
+   "Choose a weight you can hinge and swing without rounding your back.",
+   "Place it on the floor about a foot in front of your toes with feet a little wider than the hips.",
+   "Hinge at the hips, grip the handle with both hands and tilt the bell towards you.",
+   "Hike it back between the legs to begin, or stand it up to the chest for goblet work."
+  ],
+  "form_cues": [
+   "Drive the swing with a sharp hip extension; the arms only guide the bell.",
+   "Keep the back flat and the shins nearly vertical in the hinge.",
+   "Stand tall at the top with glutes and abs tight, bell no higher than you can control.",
+   "Keep the wrist straight when the bell rests on the forearm."
+  ],
+  "common_mistakes": [
+   "Squatting the swing and lifting with the shoulders.",
+   "Rounding the lower back at the bottom.",
+   "Leaning back at the top of the swing.",
+   "Letting the bell flip over and bang the forearm."
+  ],
+  "looks_like": "A ball-shaped iron or steel weight with a flat base and a thick loop handle on top, like a cannonball with a handle; most easily confused with a dumbbell or a small medicine ball with grips.",
+  "camera_coaching": "good",
+  "camera_note": "Side-on shows the hip hinge, back and arm path clearly; during swings the bell briefly hides the hands and the area between the knees.",
+  "example_models": [
+   "Rogue Kettlebells",
+   "Hammer Strength Competition Kettlebells",
+   "Life Fitness Cast Iron Kettlebells"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Kettlebell",
+   "https://www.roguefitness.com/conditioning",
+   "https://www.lifefitness.com/en-us/catalog/accessories/functional-training-accessories",
+   "https://eleiko.com/en-us/equipment",
+   "https://wger.de/api/v2/exerciseinfo/?format=json&equipment=10&limit=60",
+   "https://www.delta-fitness.com/ar-sa/collections/battle-rope"
+  ]
+ },
+ {
+  "id": "medicine_ball",
+  "name_en": "Medicine Ball",
+  "aliases_en": [
+   "med ball",
+   "weighted ball",
+   "fitness ball"
+  ],
+  "name_de": "Medizinball",
+  "name_fr": "Médecine-ball",
+  "name_ar": "كرة طبية",
+  "category": "free_weights_and_functional",
+  "resistance": "free_weight",
+  "primary_muscles": [
+   "core",
+   "shoulders",
+   "chest"
+  ],
+  "secondary_muscles": [
+   "hips",
+   "legs",
+   "arms"
+  ],
+  "main_exercises": [
+   "Medicine-ball chest pass",
+   "Rotational throw against a wall",
+   "Russian twist",
+   "Overhead throw",
+   "Squat holding the ball"
+  ],
+  "setup": [
+   "Pick a ball light enough to move fast (weights are printed on the shell).",
+   "Check the space around you and, for throws, that the wall or partner is ready.",
+   "Hold it with both hands spread on the sides, elbows relaxed.",
+   "Stand in an athletic stance with knees soft."
+  ],
+  "form_cues": [
+   "Generate throws from the legs and hips and let the arms follow.",
+   "Keep the trunk braced when catching.",
+   "Rotate through the hips and upper back, not only the lower back."
+  ],
+  "common_mistakes": [
+   "Throwing with the arms only.",
+   "Choosing a ball so heavy the movement slows down.",
+   "Rounding the back when picking the ball up.",
+   "Catching with stiff, locked elbows."
+  ],
+  "looks_like": "A firm weighted ball roughly the size of a basketball, rubber or leather-look, sometimes with moulded grips; easily confused with the softer, larger wall ball and with a slam ball.",
+  "camera_coaching": "good",
+  "camera_note": "A front three-quarter or side view shows the whole body; the ball hides the hands and part of the chest when held close.",
+  "example_models": [
+   "Rogue Rubber Medicine Ball",
+   "Life Fitness Medicine Balls",
+   "Technogym Medicine Ball"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Medicine_ball",
+   "https://www.roguefitness.com/conditioning",
+   "https://www.lifefitness.com/en-us/catalog/accessories/mobility-stability-band-training-accessories",
+   "https://www.technogym.com/en-ZA/product/skilltools-kit_A0001029-KGKNR.html",
+   "https://wger.de/api/v2/exerciseinfo/?format=json&equipment=5&limit=60",
+   "https://www.delta-fitness.com/ar-sa/collections/battle-rope"
+  ]
+ },
+ {
+  "id": "slam_ball",
+  "name_en": "Slam Ball",
+  "aliases_en": [
+   "dead ball",
+   "no-bounce ball",
+   "slamball"
+  ],
+  "name_de": "Slam Ball",
+  "name_fr": "Slam ball",
+  "name_ar": "كرة سلام",
+  "category": "free_weights_and_functional",
+  "resistance": "free_weight",
+  "primary_muscles": [
+   "core",
+   "shoulders",
+   "lats"
+  ],
+  "secondary_muscles": [
+   "glutes",
+   "quadriceps",
+   "triceps"
+  ],
+  "main_exercises": [
+   "Overhead ball slam",
+   "Rotational side slam",
+   "Ball-over-shoulder",
+   "Squat to press with the ball"
+  ],
+  "setup": [
+   "Use a clear patch of rubber flooring away from mirrors and people.",
+   "Stand with feet shoulder width and the ball on the floor between them.",
+   "Squat down with a flat back and pick it up with both hands.",
+   "Reach it overhead with arms long and body stretched tall."
+  ],
+  "form_cues": [
+   "Throw the ball down just in front of the feet using the whole trunk.",
+   "Bend hips and knees as you follow the ball down.",
+   "Pick it up by squatting, not by stooping over with straight legs."
+  ],
+  "common_mistakes": [
+   "Rounding the spine on every pick-up.",
+   "Slamming onto the toes or too far in front.",
+   "Using a bouncy medicine ball that rebounds into the face.",
+   "Arching the lower back hard when reaching overhead."
+  ],
+  "looks_like": "A dense rubber ball with a slightly soft, textured shell, usually sand-filled so it lands dead without bouncing; easily confused with a medicine ball or a wall ball.",
+  "camera_coaching": "good",
+  "camera_note": "Side view captures the overhead reach, trunk fold and squat pick-up; nothing significant is hidden.",
+  "example_models": [
+   "Rogue Echo Slam Balls",
+   "TRX Slam Ball",
+   "Hammer Strength Slam Balls"
+  ],
+  "sources": [
+   "https://www.roguefitness.com/conditioning",
+   "https://www.trxtraining.com/collections/all",
+   "https://www.lifefitness.com/en-us/catalog/accessories/functional-training-accessories",
+   "https://www.technogym.com/en-ZA/product/skilltools-kit_A0001029-KGKNR.html",
+   "https://www.roguefitness.com/eu/de/conditioning",
+   "https://www.roguefitness.com/eu/fr/conditioning",
+   "https://www.delta-fitness.com/ar-sa/collections/functional"
+  ]
+ },
+ {
+  "id": "wall_ball",
+  "name_en": "Wall Ball",
+  "aliases_en": [
+   "soft medicine ball",
+   "wallball",
+   "Dynamax-style ball"
+  ],
+  "name_de": "Wall Ball",
+  "name_fr": "Wall ball",
+  "name_ar": "",
+  "category": "free_weights_and_functional",
+  "resistance": "free_weight",
+  "primary_muscles": [
+   "quadriceps",
+   "glutes",
+   "shoulders"
+  ],
+  "secondary_muscles": [
+   "core",
+   "triceps",
+   "calves"
+  ],
+  "main_exercises": [
+   "Wall-ball shot (squat and throw to a target)",
+   "Wall-ball sit-up throw",
+   "Partner chest pass",
+   "Front squat holding the ball"
+  ],
+  "setup": [
+   "Stand about an arm's length from a solid wall or a rig target.",
+   "Hold the ball at chest height with hands underneath and slightly behind it, elbows down.",
+   "Set feet shoulder width with toes turned slightly out.",
+   "Pick out the target line above you before the first throw."
+  ],
+  "form_cues": [
+   "Squat to full depth with the chest up and the ball close to the chin.",
+   "Drive up hard and let the leg drive carry into the throw.",
+   "Catch with arms reaching up and sink straight into the next squat."
+  ],
+  "common_mistakes": [
+   "Standing too close or too far so the ball does not come back to the hands.",
+   "Dropping the elbows and chest at the bottom.",
+   "Throwing with the arms only.",
+   "Heels lifting off the floor."
+  ],
+  "looks_like": "A large, soft, stitched ball about 35 cm across with a padded vinyl or leather-look shell, much bigger than its weight suggests; easily confused with a hard rubber medicine ball or a slam ball.",
+  "camera_coaching": "good",
+  "camera_note": "Side-on shows squat depth and the throw; the big ball hides the hands, chin and upper chest at the bottom of each rep.",
+  "example_models": [
+   "Life Fitness Wall Balls",
+   "Rogue Medicine Balls"
+  ],
+  "sources": [
+   "https://www.lifefitness.com/en-us/catalog/accessories/mobility-stability-band-training-accessories",
+   "https://www.roguefitness.com/conditioning",
+   "https://www.trxtraining.com/collections/all",
+   "https://1441fitnessksa.com/ar/collections/crossfit",
+   "https://wger.de/api/v2/exerciseinfo/?format=json&equipment=5&limit=60"
+  ]
+ },
+ {
+  "id": "sandbag",
+  "name_en": "Training Sandbag",
+  "aliases_en": [
+   "sandbag",
+   "power bag",
+   "strongman sandbag",
+   "weighted bag"
+  ],
+  "name_de": "Sandsack",
+  "name_fr": "Sac de sable",
+  "name_ar": "كيس رمل",
+  "category": "free_weights_and_functional",
+  "resistance": "free_weight",
+  "primary_muscles": [
+   "glutes",
+   "quadriceps",
+   "back",
+   "core"
+  ],
+  "secondary_muscles": [
+   "shoulders",
+   "biceps",
+   "forearms"
+  ],
+  "main_exercises": [
+   "Sandbag clean",
+   "Bear-hug squat",
+   "Sandbag-over-shoulder",
+   "Sandbag carry",
+   "Sandbag lunge"
+  ],
+  "setup": [
+   "Check that the bag and its inner filler bags are closed and choose a manageable weight.",
+   "Stand over the bag with feet either side of it.",
+   "Hinge down with a flat back and grab the handles or scoop your hands under the bag.",
+   "Lap it onto the thighs first if you are lifting it to the chest or shoulder."
+  ],
+  "form_cues": [
+   "Keep the bag tight to the body at all times.",
+   "Lift with the legs and hips and keep the chest tall.",
+   "Brace hard, because the filling shifts as you move."
+  ],
+  "common_mistakes": [
+   "Rounding the back to yank the bag off the floor with the arms.",
+   "Holding the bag away from the body.",
+   "Twisting under load when shouldering.",
+   "Using a leaking or over-filled bag."
+  ],
+  "looks_like": "A soft cylinder or duffel of heavy fabric filled with sand, often with several strap handles (strongman versions are round with no handles); easily confused with a punching bag lying on the floor or a core bag.",
+  "camera_coaching": "partial",
+  "camera_note": "A front three-quarter view works best; a bag hugged to the chest hides the arms, the trunk and sometimes the hips.",
+  "example_models": [
+   "Rogue Sandbag 2.0",
+   "Rogue Strongman Sandbags",
+   "Technogym Sandbag"
+  ],
+  "sources": [
+   "https://www.roguefitness.com/conditioning",
+   "https://www.technogym.com/en-ZA/product/skilltools-kit_A0001029-KGKNR.html",
+   "https://www.roguefitness.com/eu/de/conditioning",
+   "https://www.roguefitness.com/eu/fr/conditioning",
+   "https://www.delta-fitness.com/ar-sa/collections/functional"
+  ]
+ },
+ {
+  "id": "bulgarian_bag",
+  "name_en": "Bulgarian Bag / Core Bag",
+  "aliases_en": [
+   "core bag",
+   "crescent bag",
+   "power bag with handles"
+  ],
+  "name_de": "",
+  "name_fr": "",
+  "name_ar": "كيس بلغاري",
+  "category": "free_weights_and_functional",
+  "resistance": "free_weight",
+  "primary_muscles": [
+   "core",
+   "shoulders",
+   "glutes"
+  ],
+  "secondary_muscles": [
+   "grip",
+   "back",
+   "legs"
+  ],
+  "main_exercises": [
+   "Bag spin (halo around the head)",
+   "Swing",
+   "Bag squat or lunge on the shoulders",
+   "Clean and press",
+   "Rotational throw-down"
+  ],
+  "setup": [
+   "Pick a light bag first; the swinging load feels heavier than its number.",
+   "Hold the two main handles (the tapered ends) with the bag hanging in front of the hips.",
+   "Stand with feet shoulder width and knees slightly bent.",
+   "Make sure there is clear space all around and above you."
+  ],
+  "form_cues": [
+   "Keep the trunk braced and let the hips power swings and spins.",
+   "Keep elbows close and the bag passing near the head during spins.",
+   "Keep a firm grip without letting the shoulders hunch."
+  ],
+  "common_mistakes": [
+   "Arching the lower back as the bag swings behind.",
+   "Letting go or losing grip at the top of a swing.",
+   "Spinning with locked knees and a loose midsection."
+  ],
+  "looks_like": "A crescent or sausage-shaped padded bag with handles at the ends and straps along the body, carried on the shoulders or swung; easily confused with a sandbag or a short punching bag.",
+  "camera_coaching": "partial",
+  "camera_note": "Front three-quarter view; the bag resting on the shoulders or circling the head hides the neck, shoulders and upper back.",
+  "example_models": [
+   "Life Fitness Core Bags",
+   "Hammer Strength Slam Bags"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Bulgarian_bag",
+   "https://www.lifefitness.com/en-us/catalog/accessories/functional-training-accessories",
+   "https://www.delta-fitness.com/ar-sa/collections/free-weight-accessories"
+  ]
+ },
+ {
+  "id": "battle_ropes",
+  "name_en": "Battle Ropes",
+  "aliases_en": [
+   "battling ropes",
+   "heavy ropes",
+   "conditioning rope",
+   "power rope"
+  ],
+  "name_de": "Battle Rope",
+  "name_fr": "Corde ondulatoire",
+  "name_ar": "حبل المعركة",
+  "category": "free_weights_and_functional",
+  "resistance": "other",
+  "primary_muscles": [
+   "shoulders",
+   "core",
+   "forearms"
+  ],
+  "secondary_muscles": [
+   "back",
+   "arms",
+   "legs",
+   "heart and lungs"
+  ],
+  "main_exercises": [
+   "Alternating waves",
+   "Double waves",
+   "Rope slams",
+   "Side-to-side snakes",
+   "Jumping-jack waves"
+  ],
+  "setup": [
+   "Check the rope is looped through a solid floor or rig anchor so the two halves are equal.",
+   "Walk back until the rope is almost straight but still has some slack.",
+   "Hold one end in each hand, thumbs towards you or on top.",
+   "Sit into a quarter squat with chest up and feet shoulder width."
+  ],
+  "form_cues": [
+   "Keep hips low and the trunk still while the arms move fast.",
+   "Make waves that travel the whole way to the anchor.",
+   "Stay relaxed in the neck and breathe in rhythm."
+  ],
+  "common_mistakes": [
+   "Standing upright with locked knees.",
+   "Standing too far away so the rope is tight and no wave forms.",
+   "Rounding the shoulders and back as fatigue sets in.",
+   "Tiny arm flicks that die out halfway along the rope."
+  ],
+  "looks_like": "A very thick rope 9-15 m long anchored at its midpoint with taped or rubber-capped ends, lying on the floor in a long U; can be confused with a climbing rope, which hangs vertically.",
+  "camera_coaching": "good",
+  "camera_note": "A front three-quarter or side view of the user shows knees, hips and arms; fast-moving hands blur, and from behind the body hides the arms.",
+  "example_models": [
+   "Rogue Battle Rope",
+   "Life Fitness Battle Ropes"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Battling_ropes",
+   "https://www.roguefitness.com/bodyweight-gymnastics",
+   "https://www.lifefitness.com/en-us/catalog/accessories/speed-conditioning-accessories",
+   "https://www.trxtraining.com/collections/all",
+   "https://www.gorillasports.de/",
+   "https://www.gorillasports.fr/",
+   "https://www.delta-fitness.com/ar-sa/collections/battle-rope"
+  ]
+ },
+ {
+  "id": "push_pull_sled",
+  "name_en": "Push / Pull Sled",
+  "aliases_en": [
+   "prowler",
+   "weight sled",
+   "drag sled",
+   "dog sled",
+   "power sled"
+  ],
+  "name_de": "Schlitten",
+  "name_fr": "Traîneau de résistance",
+  "name_ar": "",
+  "category": "free_weights_and_functional",
+  "resistance": "plate_loaded",
+  "primary_muscles": [
+   "quadriceps",
+   "glutes",
+   "calves"
+  ],
+  "secondary_muscles": [
+   "hamstrings",
+   "core",
+   "shoulders",
+   "heart and lungs"
+  ],
+  "main_exercises": [
+   "Sled push",
+   "Backward sled drag",
+   "Harness sled pull",
+   "Hand-over-hand rope pull"
+  ],
+  "setup": [
+   "Put the sled at the start of the turf lane and load plates on the centre post or posts.",
+   "Check the lane is clear to the far end.",
+   "For a push, grip the upright poles high or low; for a drag, clip the strap or harness to the front.",
+   "Lean in with arms set and one foot back, ready to drive."
+  ],
+  "form_cues": [
+   "Keep a straight line from head through hips to the back heel.",
+   "Take powerful steps pushing the ground behind you.",
+   "Keep arms locked or firmly bent so force goes into the sled, not into bending the elbows."
+  ],
+  "common_mistakes": [
+   "Hips sagging or piking so the back rounds.",
+   "Short choppy steps on the toes with no drive.",
+   "Loading so much that the sled stalls after a few metres.",
+   "Looking down and veering off the lane."
+  ],
+  "looks_like": "A low steel frame on flat skis or runners with one or more vertical plate posts and two upright push poles, used on a strip of artificial turf; can be confused with a plate storage tree or a yoke.",
+  "camera_coaching": "partial",
+  "camera_note": "Side-on along the lane shows body angle and leg drive, but the user travels through the frame quickly and the poles and plates hide the hands and forearms.",
+  "example_models": [
+   "Rogue Dog Sled 1.2",
+   "Rogue Echo Dog Sled",
+   "Rogue Slice Sled"
+  ],
+  "sources": [
+   "https://www.roguefitness.com/conditioning",
+   "https://www.roguefitness.com/eu/de/conditioning",
+   "https://www.roguefitness.com/eu/fr/conditioning"
+  ]
+ },
+ {
+  "id": "training_tire",
+  "name_en": "Training Tyre (Flip Tyre)",
+  "aliases_en": [
+   "tire",
+   "tractor tyre",
+   "flip tire",
+   "tyre flip"
+  ],
+  "name_de": "",
+  "name_fr": "",
+  "name_ar": "",
+  "category": "free_weights_and_functional",
+  "resistance": "free_weight",
+  "primary_muscles": [
+   "glutes",
+   "quadriceps",
+   "hamstrings",
+   "back"
+  ],
+  "secondary_muscles": [
+   "chest",
+   "shoulders",
+   "arms",
+   "core"
+  ],
+  "main_exercises": [
+   "Tyre flip",
+   "Sledgehammer strikes on the tyre",
+   "Tyre drag",
+   "Jumps in and out of the tyre"
+  ],
+  "setup": [
+   "Lay the tyre flat with free space in front of it.",
+   "Squat close with chest against the tyre, feet behind the hips and hands under the edge, wider than the shoulders.",
+   "Keep arms straight and back flat before lifting.",
+   "Plan to push it over rather than curl it up."
+  ],
+  "form_cues": [
+   "Drive forward and up with the legs, chest staying on the tyre.",
+   "When it reaches hip height, step in, turn the hands over and push.",
+   "Keep the lower back neutral from start to finish."
+  ],
+  "common_mistakes": [
+   "Lifting like a rounded-back deadlift with hips high.",
+   "Trying to curl the tyre with the biceps.",
+   "Standing too far away from it.",
+   "Letting it fall back towards the shins."
+  ],
+  "looks_like": "A very large truck or tractor tyre, or a purpose-made foam or rubber copy with grip handles, lying flat on the floor; hard to confuse with anything else except a large round plyo block.",
+  "camera_coaching": "partial",
+  "camera_note": "A side view shows hips, knees and back; at the start the tyre hides the arms, chest and lower legs.",
+  "example_models": [
+   "Life Fitness Tires"
+  ],
+  "sources": [
+   "https://www.lifefitness.com/en-us/catalog/accessories/functional-training-accessories",
+   "https://www.delta-fitness.com/ar-sa/collections/battle-rope"
+  ]
+ },
+ {
+  "id": "plyo_box",
+  "name_en": "Plyometric Box",
+  "aliases_en": [
+   "plyo box",
+   "jump box",
+   "box jump box",
+   "soft plyo box"
+  ],
+  "name_de": "Sprungbox",
+  "name_fr": "Plyo box",
+  "name_ar": "صندوق القفز",
+  "category": "free_weights_and_functional",
+  "resistance": "bodyweight",
+  "primary_muscles": [
+   "quadriceps",
+   "glutes",
+   "calves"
+  ],
+  "secondary_muscles": [
+   "hamstrings",
+   "core"
+  ],
+  "main_exercises": [
+   "Box jump",
+   "Step-up",
+   "Box squat",
+   "Bulgarian split squat (rear foot on box)",
+   "Decline or incline push-up"
+  ],
+  "setup": [
+   "Turn the box to the side that gives the height you want (three-in-one boxes have three heights).",
+   "Place it on a non-slip floor and push it to check it does not rock.",
+   "Stand about half a step away, feet hip width.",
+   "Start with a low height or step-ups before jumping."
+  ],
+  "form_cues": [
+   "Swing the arms and land softly with the whole foot on the box.",
+   "Land with knees bent and tracking over the toes, then stand fully upright.",
+   "Step down one foot at a time instead of jumping back."
+  ],
+  "common_mistakes": [
+   "Landing with the heels hanging off the edge.",
+   "Knees collapsing inward on take-off or landing.",
+   "Choosing a box so high you land in a deep tuck.",
+   "Rebounding down backwards when tired and clipping the shins."
+  ],
+  "looks_like": "A plain cube or rectangular block of plywood, steel frame or firm foam with different edge lengths, often with heights printed on the faces; easily confused with a storage crate, a step platform or a jerk block.",
+  "camera_coaching": "good",
+  "camera_note": "Side view shows take-off, knee tracking and landing; the box hides nothing until the user stands on top, where the feet may be cropped.",
+  "example_models": [
+   "Rogue Flat Pack Games Box",
+   "Life Fitness 3-in-1 Soft Plyo Box",
+   "Technogym Multi-Sided Plyo Box"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Plyometrics",
+   "https://www.roguefitness.com/conditioning",
+   "https://www.lifefitness.com/en-us/catalog/accessories/speed-conditioning-accessories",
+   "https://www.technogym.com/en-ZA/product/skilltools-kit_A0001029-KGKNR.html",
+   "https://www.gorillasports.de/",
+   "https://www.gorillasports.fr/",
+   "https://www.delta-fitness.com/ar-sa/collections/battle-rope"
+  ]
+ },
+ {
+  "id": "suspension_trainer",
+  "name_en": "Suspension Trainer",
+  "aliases_en": [
+   "TRX",
+   "sling trainer",
+   "suspension straps",
+   "suspension training system"
+  ],
+  "name_de": "Schlingentrainer",
+  "name_fr": "Sangles de suspension",
+  "name_ar": "",
+  "category": "free_weights_and_functional",
+  "resistance": "bodyweight",
+  "primary_muscles": [
+   "back",
+   "chest",
+   "core"
+  ],
+  "secondary_muscles": [
+   "shoulders",
+   "arms",
+   "glutes",
+   "hamstrings"
+  ],
+  "main_exercises": [
+   "Suspended row",
+   "Suspended push-up or chest press",
+   "Pike or knee tuck (feet in cradles)",
+   "Assisted squat or pistol",
+   "Hamstring curl"
+  ],
+  "setup": [
+   "Confirm the strap is locked to a solid overhead anchor and pull hard on it once.",
+   "Adjust both straps to the same length for the exercise (short for rows, mid-calf for feet-in work).",
+   "Take a handle in each hand, or place the feet in the cradles.",
+   "Walk your feet towards the anchor to make it harder, away to make it easier."
+  ],
+  "form_cues": [
+   "Hold the body in one straight line from head to heels.",
+   "Keep constant tension on the straps; no slack at any point.",
+   "Move with control and keep shoulders down away from the ears."
+  ],
+  "common_mistakes": [
+   "Hips sagging or sticking up.",
+   "Straps going slack and then snapping tight.",
+   "Straps rubbing the arms during presses.",
+   "Starting from an angle that is too steep to control."
+  ],
+  "looks_like": "Two adjustable webbing straps, usually black and yellow, hanging from one overhead anchor and ending in handles with foot loops; can be confused with gymnastic rings or cable-machine handles.",
+  "camera_coaching": "good",
+  "camera_note": "Side-on shows the body line and joint angles well; the thin straps hide almost nothing, though the far arm is covered by the trunk.",
+  "example_models": [
+   "TRX PRO4 System",
+   "TRX HOME2 System",
+   "Technogym Sling Trainer"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Suspension_training",
+   "https://www.trxtraining.com/collections/all",
+   "https://www.technogym.com/en-ZA/product/skilltools-kit_A0001029-KGKNR.html",
+   "https://www.roguefitness.com/bodyweight-gymnastics",
+   "https://www.technogym.com/de-DE/product/skilltools-kit_A0001029-KGKNR.html"
+  ]
+ },
+ {
+  "id": "resistance_band",
+  "name_en": "Resistance Band (Power Band)",
+  "aliases_en": [
+   "power band",
+   "loop band",
+   "pull-up band",
+   "strength band",
+   "flat exercise band"
+  ],
+  "name_de": "Widerstandsband",
+  "name_fr": "Bande élastique",
+  "name_ar": "أشرطة المقاومة",
+  "category": "free_weights_and_functional",
+  "resistance": "other",
+  "primary_muscles": [
+   "shoulders",
+   "upper back",
+   "glutes"
+  ],
+  "secondary_muscles": [
+   "arms",
+   "chest",
+   "core",
+   "legs"
+  ],
+  "main_exercises": [
+   "Band pull-apart",
+   "Band-assisted pull-up",
+   "Banded face pull",
+   "Banded squat or deadlift",
+   "Seated band row"
+  ],
+  "setup": [
+   "Pick a band by colour or width; wider bands give more resistance.",
+   "Inspect it for nicks or tears and do not use a damaged one.",
+   "Anchor it to a rig post or under your feet so it cannot slip, or loop it over the pull-up bar.",
+   "Step away until there is light tension at the start of the movement."
+  ],
+  "form_cues": [
+   "Control the return instead of letting the band snap back.",
+   "Keep wrists straight and joints in line with the pull.",
+   "Hold good posture as tension rises towards the end of the range."
+  ],
+  "common_mistakes": [
+   "Anchoring on something sharp or unstable.",
+   "Letting go under tension.",
+   "Using so much stretch that the movement shortens and jerks.",
+   "Shrugging the shoulders during pulls."
+  ],
+  "looks_like": "A long, flat, continuous loop of latex about a metre long, in widths from a finger to a hand and colour-coded, or a flat strip cut from a roll; easily confused with the short mini band or with tubing that has handles.",
+  "camera_coaching": "good",
+  "camera_note": "Front or side view depending on the exercise; the thin band hides nothing but is itself hard to see from a distance.",
+  "example_models": [
+   "TRX Strength Bands",
+   "Rogue Monster Bands",
+   "Life Fitness Power Bands"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Resistance_band",
+   "https://www.trxtraining.com/collections/all",
+   "https://www.roguefitness.com/bodyweight-gymnastics",
+   "https://www.lifefitness.com/en-us/catalog/accessories/mobility-stability-band-training-accessories",
+   "https://wger.de/api/v2/exerciseinfo/?format=json&equipment=11&limit=60",
+   "https://www.gorillasports.de/",
+   "https://www.technogym.com/fr-FR/product/skilltools-kit_A0001029-KGKNR.html",
+   "https://www.technogym.com/ar-SA/product/skilltools-kit_A0001029-KGKNR.html"
+  ]
+ },
+ {
+  "id": "mini_band",
+  "name_en": "Mini Loop Band",
+  "aliases_en": [
+   "mini band",
+   "glute band",
+   "hip circle",
+   "booty band"
+  ],
+  "name_de": "",
+  "name_fr": "",
+  "name_ar": "",
+  "category": "free_weights_and_functional",
+  "resistance": "other",
+  "primary_muscles": [
+   "glutes",
+   "hip abductors"
+  ],
+  "secondary_muscles": [
+   "thighs",
+   "shoulders",
+   "core"
+  ],
+  "main_exercises": [
+   "Lateral band walk (monster walk)",
+   "Banded clamshell",
+   "Banded glute bridge",
+   "Banded squat",
+   "Standing hip abduction or kickback"
+  ],
+  "setup": [
+   "Choose a resistance by colour; start light.",
+   "Step both feet in and place the band flat above the knees, or around the ankles for more difficulty.",
+   "Set feet hip width so the band is already slightly stretched.",
+   "Bend the knees a little and tighten the midsection."
+  ],
+  "form_cues": [
+   "Press the knees outward against the band throughout.",
+   "Keep the pelvis level and toes pointing forward when stepping sideways.",
+   "Never let the band go slack between repetitions."
+  ],
+  "common_mistakes": [
+   "Knees caving inward.",
+   "Rocking the trunk side to side instead of moving from the hips.",
+   "Band rolled into a thin cord that digs in.",
+   "Steps so large the feet snap together."
+  ],
+  "looks_like": "A short, flat closed loop about 25-30 cm long, thin latex or wide fabric, worn around the thighs or ankles; easily confused with the long power band.",
+  "camera_coaching": "good",
+  "camera_note": "Front view shows knee and hip alignment best; nothing is hidden.",
+  "example_models": [
+   "Life Fitness Mini Power Bands",
+   "TRX Glute Bands",
+   "TRX Exercise Bands"
+  ],
+  "sources": [
+   "https://www.lifefitness.com/en-us/catalog/accessories/mobility-stability-band-training-accessories",
+   "https://www.trxtraining.com/collections/all",
+   "https://wger.de/api/v2/exerciseinfo/?format=json&equipment=11&limit=60"
+  ]
+ },
+ {
+  "id": "resistance_tube",
+  "name_en": "Resistance Tube with Handles",
+  "aliases_en": [
+   "tube band",
+   "exercise tubing",
+   "resistance cord",
+   "rip trainer cord"
+  ],
+  "name_de": "",
+  "name_fr": "",
+  "name_ar": "أنابيب المقاومة",
+  "category": "free_weights_and_functional",
+  "resistance": "other",
+  "primary_muscles": [
+   "shoulders",
+   "chest",
+   "back"
+  ],
+  "secondary_muscles": [
+   "biceps",
+   "triceps",
+   "core"
+  ],
+  "main_exercises": [
+   "Standing chest press",
+   "Seated or standing row",
+   "Biceps curl",
+   "Lateral raise",
+   "Rotational chop"
+  ],
+  "setup": [
+   "Check the tube and the handle joints for cracks.",
+   "Fix the middle to a door anchor or rig post at the right height, or stand on it with both feet.",
+   "Take a handle in each hand with wrists straight.",
+   "Step away until the tube is just taut at the start."
+  ],
+  "form_cues": [
+   "Move smoothly out and back at the same speed.",
+   "Keep shoulders down and trunk still.",
+   "Pull in line with the tube rather than across it."
+  ],
+  "common_mistakes": [
+   "Letting the handles snap back.",
+   "Anchor slipping off or set at the wrong height.",
+   "Standing too close so there is no resistance early in the movement.",
+   "Leaning the body to finish the rep."
+  ],
+  "looks_like": "A length of round rubber tubing with a plastic or foam handle at each end, sometimes with a door anchor; easily confused with a flat loop band or a skipping rope.",
+  "camera_coaching": "good",
+  "camera_note": "Side view for presses and rows, front view for raises and curls; the thin tube hides nothing.",
+  "example_models": [
+   "Life Fitness Resistance Tubes",
+   "TRX RIP Training Resistance Cord"
+  ],
+  "sources": [
+   "https://www.lifefitness.com/en-us/catalog/accessories/mobility-stability-band-training-accessories",
+   "https://www.trxtraining.com/collections/all",
+   "https://www.delta-fitness.com/ar-sa/collections/battle-rope",
+   "https://1441fitnessksa.com/ar/collections/crossfit"
+  ]
+ },
+ {
+  "id": "gymnastic_rings",
+  "name_en": "Gymnastic Rings",
+  "aliases_en": [
+   "rings",
+   "still rings",
+   "gym rings",
+   "Roman rings"
+  ],
+  "name_de": "Turnringe",
+  "name_fr": "Anneaux de gymnastique",
+  "name_ar": "حلق الجمباز",
+  "category": "free_weights_and_functional",
+  "resistance": "bodyweight",
+  "primary_muscles": [
+   "chest",
+   "triceps",
+   "lats",
+   "shoulders"
+  ],
+  "secondary_muscles": [
+   "biceps",
+   "core",
+   "forearms"
+  ],
+  "main_exercises": [
+   "Ring row",
+   "Ring dip",
+   "Ring pull-up",
+   "Ring push-up",
+   "Ring support hold"
+  ],
+  "setup": [
+   "Check both straps are threaded correctly through the buckles and hung from a solid beam or rig.",
+   "Set both rings to the same height: chest level for rows, hip level for supports and dips, overhead for pull-ups.",
+   "Pull down on each ring to test the buckle.",
+   "Grip with the thumbs wrapped around."
+  ],
+  "form_cues": [
+   "Keep the rings close to the body and stop them wobbling.",
+   "Hold the body tight in a straight or slightly hollow line.",
+   "Turn the hands slightly outward and lock the elbows at the top of a support."
+  ],
+  "common_mistakes": [
+   "Rings drifting wide away from the sides.",
+   "Kicking and swinging to get through reps.",
+   "Dropping fast into the bottom of a dip.",
+   "Straps set at unequal lengths."
+  ],
+  "looks_like": "Two wooden or plastic rings about 23 cm across hanging from long adjustable webbing straps; can be confused with suspension-trainer handles or cable-machine grips.",
+  "camera_coaching": "good",
+  "camera_note": "Front three-quarter view shows elbows, shoulders and body line; straps hide very little, but a rig frame behind can clutter the picture.",
+  "example_models": [
+   "Rogue Gymnastic Wood Rings",
+   "Rogue Echo Rings"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Rings_(gymnastics)",
+   "https://www.roguefitness.com/bodyweight-gymnastics",
+   "https://www.roguefitness.com/eu/de/conditioning",
+   "https://www.roguefitness.com/eu/fr/conditioning"
+  ]
+ },
+ {
+  "id": "pull_up_bar",
+  "name_en": "Pull-Up Bar",
+  "aliases_en": [
+   "chin-up bar",
+   "wall-mounted pull-up bar",
+   "high bar",
+   "multi-grip pull-up bar"
+  ],
+  "name_de": "Klimmzugstange",
+  "name_fr": "Barre de traction",
+  "name_ar": "عقلة",
+  "category": "free_weights_and_functional",
+  "resistance": "bodyweight",
+  "primary_muscles": [
+   "lats",
+   "biceps"
+  ],
+  "secondary_muscles": [
+   "upper back",
+   "rear shoulders",
+   "forearms",
+   "abdominals"
+  ],
+  "main_exercises": [
+   "Pull-up",
+   "Chin-up",
+   "Hanging leg or knee raise",
+   "Dead hang",
+   "Toes-to-bar"
+  ],
+  "setup": [
+   "Stand under the bar, or on a box if it is too high to reach safely.",
+   "Grip slightly wider than the shoulders for pull-ups, or shoulder width with palms towards you for chin-ups.",
+   "Hang with arms straight and feet off the floor.",
+   "Pull the shoulder blades down before bending the elbows."
+  ],
+  "form_cues": [
+   "Start every rep from a full hang and bring the chin over the bar.",
+   "Drive the elbows down towards the ribs.",
+   "Keep legs still and the trunk tight.",
+   "Lower slowly to straight arms."
+  ],
+  "common_mistakes": [
+   "Half reps that never reach a full hang.",
+   "Kicking or swinging for momentum.",
+   "Shoulders shrugged up by the ears.",
+   "Jumping down from height onto locked knees."
+  ],
+  "looks_like": "A straight horizontal steel bar fixed to a wall, ceiling or the top of a rack above head height, sometimes with angled or neutral grips; can be confused with a rack crossmember or a lat-pulldown bar.",
+  "camera_coaching": "good",
+  "camera_note": "Viewed from behind or behind at an angle the back, elbows and bar are all visible; hands and bar may be cropped at the top of the frame, and a rack can block the view.",
+  "example_models": [
+   "Rogue P-4 Pull-up System",
+   "Rogue Jammer Pull-up Bar",
+   "Rogue Crown Pull-up Bar"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Pull-up",
+   "https://www.roguefitness.com/bodyweight-gymnastics",
+   "https://wger.de/api/v2/exerciseinfo/?format=json&equipment=6&limit=60",
+   "https://www.gorillasports.de/",
+   "https://www.gorillasports.fr/",
+   "https://www.jumia.com.eg/ar/mlp-exercise-equipment/"
+  ]
+ },
+ {
+  "id": "parallettes",
+  "name_en": "Parallettes",
+  "aliases_en": [
+   "parallette bars",
+   "mini parallel bars",
+   "P-bars"
+  ],
+  "name_de": "Paralletten",
+  "name_fr": "Parallettes",
+  "name_ar": "",
+  "category": "free_weights_and_functional",
+  "resistance": "bodyweight",
+  "primary_muscles": [
+   "shoulders",
+   "triceps",
+   "abdominals"
+  ],
+  "secondary_muscles": [
+   "chest",
+   "hip flexors",
+   "forearms"
+  ],
+  "main_exercises": [
+   "L-sit",
+   "Parallette push-up",
+   "Tuck planche hold",
+   "Handstand push-up",
+   "Pass-through"
+  ],
+  "setup": [
+   "Place both bars parallel on a flat non-slip floor about shoulder width apart.",
+   "Press on them to check they do not rock or slide.",
+   "Grip the middle of each bar with wrists straight.",
+   "Lock the elbows and push the shoulders down before lifting the feet."
+  ],
+  "form_cues": [
+   "Push tall through the shoulders rather than sinking between them.",
+   "Keep wrists stacked directly over the bars.",
+   "Keep legs together and the trunk tight during holds."
+  ],
+  "common_mistakes": [
+   "Bars set too wide or pointing in different directions.",
+   "Bent elbows and shrugged shoulders in a hold.",
+   "Letting the wrists fold back.",
+   "Kicking into positions before having the strength to hold them."
+  ],
+  "looks_like": "A pair of short, low bars (wood or steel) each on two small feet, standing roughly 10-30 cm off the floor; easily confused with push-up handles (shorter) and dip bars (much taller).",
+  "camera_coaching": "good",
+  "camera_note": "Side view shows shoulder, hip and elbow angles; the low bars hide only the hands.",
+  "example_models": [
+   "Rogue Bolt Together Parallette Set",
+   "Rogue Formed Parallette Set"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Parallettes",
+   "https://www.roguefitness.com/bodyweight-gymnastics",
+   "https://www.roguefitness.com/eu/de/conditioning",
+   "https://www.roguefitness.com/eu/fr/conditioning"
+  ]
+ },
+ {
+  "id": "dip_bars",
+  "name_en": "Dip Bars",
+  "aliases_en": [
+   "dip station",
+   "parallel bars",
+   "dip stand",
+   "equalizer bars"
+  ],
+  "name_de": "Dip-Barren",
+  "name_fr": "Barre à dips",
+  "name_ar": "متوازي",
+  "category": "free_weights_and_functional",
+  "resistance": "bodyweight",
+  "primary_muscles": [
+   "chest",
+   "triceps",
+   "front shoulders"
+  ],
+  "secondary_muscles": [
+   "core",
+   "upper back"
+  ],
+  "main_exercises": [
+   "Parallel-bar dip",
+   "Straight-arm support hold",
+   "Knee or leg raise in support",
+   "Inverted row under the bars"
+  ],
+  "setup": [
+   "Check the bars are stable and, if adjustable, set slightly wider than the shoulders.",
+   "Grip the handles and jump or step up to straight arms.",
+   "Bring the shoulders down and back and cross or bend the legs behind you.",
+   "Lean slightly forward for more chest, stay upright for more triceps."
+  ],
+  "form_cues": [
+   "Lower until the upper arms are about level with the floor.",
+   "Keep elbows tracking back, not flaring wide.",
+   "Press to full lockout without shrugging."
+  ],
+  "common_mistakes": [
+   "Dropping too deep and straining the front of the shoulder.",
+   "Shoulders rolling forward and up at the bottom.",
+   "Swinging the legs for help.",
+   "Tiny partial reps at the top only."
+  ],
+  "looks_like": "Two parallel waist-high handles on a floor stand, wall bracket or rack attachment that the user supports themselves between; easily confused with parallettes (lower) or the handles of a power tower.",
+  "camera_coaching": "partial",
+  "camera_note": "A front three-quarter view shows elbow depth and shoulder position; from the side one bar and the frame cover the far arm and the hips.",
+  "example_models": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Dip_bar",
+   "https://www.gorillasports.de/",
+   "https://www.gorillasports.fr/"
+  ]
+ },
+ {
+  "id": "push_up_handles",
+  "name_en": "Push-Up Handles",
+  "aliases_en": [
+   "push-up bars",
+   "press-up stands",
+   "push-up grips"
+  ],
+  "name_de": "Liegestützgriffe",
+  "name_fr": "Poignées de pompes",
+  "name_ar": "",
+  "category": "free_weights_and_functional",
+  "resistance": "bodyweight",
+  "primary_muscles": [
+   "chest",
+   "triceps",
+   "front shoulders"
+  ],
+  "secondary_muscles": [
+   "core",
+   "forearms"
+  ],
+  "main_exercises": [
+   "Push-up on handles",
+   "Deep (deficit) push-up",
+   "L-sit",
+   "Plank on handles"
+  ],
+  "setup": [
+   "Set the two handles on a non-slip floor a little wider than the shoulders.",
+   "Angle them parallel or slightly turned out, whichever suits the wrists.",
+   "Grip the centres and step back into a straight plank.",
+   "Squeeze glutes and abs before the first rep."
+  ],
+  "form_cues": [
+   "Keep the body in one line from head to heels.",
+   "Keep elbows at about 45 degrees to the body.",
+   "Lower until the chest is level with the hands, then press fully."
+  ],
+  "common_mistakes": [
+   "Hips sagging or pushed up high.",
+   "Handles sliding on a smooth floor.",
+   "Elbows flared straight out to the sides.",
+   "Head craning forward to fake the depth."
+  ],
+  "looks_like": "Two small separate grips, each a short padded bar on a low base or rotating disc, a few centimetres high; easily confused with parallettes, which are longer and taller.",
+  "camera_coaching": "good",
+  "camera_note": "Side view at floor level shows the body line and elbow depth; only the hands are hidden.",
+  "example_models": [],
+  "sources": [
+   "https://www.gorillasports.de/",
+   "https://www.gorillasports.fr/"
+  ]
+ },
+ {
+  "id": "ab_wheel",
+  "name_en": "Ab Wheel",
+  "aliases_en": [
+   "ab roller",
+   "rollout wheel",
+   "exercise wheel",
+   "abdominal wheel"
+  ],
+  "name_de": "Bauchroller",
+  "name_fr": "Roue abdominale",
+  "name_ar": "عجلة تمارين البطن",
+  "category": "free_weights_and_functional",
+  "resistance": "bodyweight",
+  "primary_muscles": [
+   "abdominals"
+  ],
+  "secondary_muscles": [
+   "lats",
+   "shoulders",
+   "hip flexors",
+   "triceps"
+  ],
+  "main_exercises": [
+   "Kneeling ab-wheel rollout",
+   "Standing rollout",
+   "Rollout to the left and right (obliques)"
+  ],
+  "setup": [
+   "Kneel on a mat with the wheel on the floor under the shoulders.",
+   "Grip both handles with straight wrists and arms.",
+   "Tuck the pelvis slightly and tighten the abs and glutes.",
+   "Start with short rollouts and lengthen them gradually."
+  ],
+  "form_cues": [
+   "Hold a slightly rounded, braced trunk the whole way out and back.",
+   "Roll only as far as you can without the lower back dropping.",
+   "Pull back using the abs and lats while the arms stay straight."
+  ],
+  "common_mistakes": [
+   "Lower back sagging into an arch.",
+   "Bending at the hips and sitting back instead of using the abs.",
+   "Rolling too far too soon.",
+   "Bending the elbows on the way back."
+  ],
+  "looks_like": "A small wheel or pair of wheels with a straight handle sticking out of each side of the axle; can be confused with a short dumbbell or a push-up handle.",
+  "camera_coaching": "good",
+  "camera_note": "Strictly side-on at floor level shows the spine, hips and shoulder angle; the far arm is hidden and the wheel is small in frame.",
+  "example_models": [
+   "Rogue Ab Wheel"
+  ],
+  "sources": [
+   "https://www.roguefitness.com/conditioning",
+   "https://www.roguefitness.com/bodyweight-gymnastics",
+   "https://www.jumia.com.eg/ar/mlp-exercise-equipment/",
+   "https://www.decathlon.eg/ar/5063-exercise-fitness"
+  ]
+ },
+ {
+  "id": "ab_mat",
+  "name_en": "Abdominal Mat (Sit-Up Pad)",
+  "aliases_en": [
+   "AbMat",
+   "sit-up pad",
+   "lumbar pad"
+  ],
+  "name_de": "",
+  "name_fr": "",
+  "name_ar": "",
+  "category": "free_weights_and_functional",
+  "resistance": "bodyweight",
+  "primary_muscles": [
+   "abdominals"
+  ],
+  "secondary_muscles": [
+   "hip flexors"
+  ],
+  "main_exercises": [
+   "Butterfly sit-up",
+   "Crunch over the pad",
+   "Sit-up with straight legs"
+  ],
+  "setup": [
+   "Place the pad on the floor or a mat with the higher, thicker edge towards your hips.",
+   "Sit just in front of it and lie back so the curve fills the hollow of the lower back.",
+   "Set the feet (soles together with knees out, or flat on the floor).",
+   "Reach the arms overhead or cross them on the chest."
+  ],
+  "form_cues": [
+   "Go through the full range from shoulders on the floor to sitting upright.",
+   "Curl up segment by segment using the abs rather than throwing the arms.",
+   "Lower with control back over the pad."
+  ],
+  "common_mistakes": [
+   "Pad placed the wrong way round or too high up the back.",
+   "Pulling on the neck with the hands.",
+   "Bouncing off the floor for momentum."
+  ],
+  "looks_like": "A small wedge-shaped contoured cushion about the size of a seat pad, curved to fit under the lower back; easily confused with a balance pad or a yoga block.",
+  "camera_coaching": "good",
+  "camera_note": "Side view at floor level shows the trunk curl and hip angle; the pad hides only the lower back.",
+  "example_models": [
+   "The Original AbMat",
+   "Technogym Abdominal Mat",
+   "Rogue Wise Crack AbMat"
+  ],
+  "sources": [
+   "https://www.roguefitness.com/conditioning",
+   "https://www.roguefitness.com/bodyweight-gymnastics",
+   "https://www.technogym.com/en-ZA/product/skilltools-kit_A0001029-KGKNR.html"
+  ]
+ },
+ {
+  "id": "stability_ball",
+  "name_en": "Stability Ball",
+  "aliases_en": [
+   "Swiss ball",
+   "exercise ball",
+   "gym ball",
+   "physio ball",
+   "fitness ball"
+  ],
+  "name_de": "Gymnastikball",
+  "name_fr": "Swiss ball",
+  "name_ar": "كرة التوازن",
+  "category": "free_weights_and_functional",
+  "resistance": "bodyweight",
+  "primary_muscles": [
+   "abdominals",
+   "lower back",
+   "glutes"
+  ],
+  "secondary_muscles": [
+   "hamstrings",
+   "shoulders",
+   "hip stabilisers"
+  ],
+  "main_exercises": [
+   "Ball crunch",
+   "Hamstring curl (heels on ball)",
+   "Plank or stir-the-pot",
+   "Ball pike or knee tuck",
+   "Wall squat with the ball behind the back"
+  ],
+  "setup": [
+   "Pick a size that puts hips level with or slightly above the knees when you sit on it (commonly 55, 65 or 75 cm).",
+   "Check it is firmly inflated and the floor is clear and not slippery.",
+   "Sit or lie on the ball and walk the feet out to the start position.",
+   "Set feet wide for stability; bring them closer to make it harder."
+  ],
+  "form_cues": [
+   "Move slowly and keep the ball as still as possible.",
+   "Keep hips and ribs in line, without arching or sagging.",
+   "Keep feet planted, or hands planted when the feet are on the ball."
+  ],
+  "common_mistakes": [
+   "Bouncing or using momentum.",
+   "Using a soft, under-inflated ball.",
+   "Feet too close together too early, then rolling off.",
+   "Loading heavy weights while lying on a ball of unknown rating."
+  ],
+  "looks_like": "A large inflated plastic ball 45-85 cm across, one colour and slightly shiny; easily confused with a (much smaller and heavier) medicine ball or with the half-dome BOSU.",
+  "camera_coaching": "partial",
+  "camera_note": "Side view is best; the big ball hides the pelvis, lower back or thighs, whichever part is resting on it.",
+  "example_models": [
+   "Life Fitness Stability Ball",
+   "Hammer Strength Stability Ball",
+   "Technogym Wellness Ball"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Exercise_ball",
+   "https://www.lifefitness.com/en-us/catalog/accessories/mobility-stability-band-training-accessories",
+   "https://www.technogym.com/en-ZA/product/skilltools-kit_A0001029-KGKNR.html",
+   "https://wger.de/api/v2/equipment/?format=json",
+   "https://www.gorillasports.de/",
+   "https://www.delta-fitness.com/ar-sa/collections/battle-rope"
+  ]
+ },
+ {
+  "id": "balance_trainer_bosu",
+  "name_en": "BOSU Balance Trainer",
+  "aliases_en": [
+   "BOSU ball",
+   "balance dome",
+   "half ball",
+   "balance trainer"
+  ],
+  "name_de": "BOSU",
+  "name_fr": "BOSU",
+  "name_ar": "بوسو",
+  "category": "free_weights_and_functional",
+  "resistance": "bodyweight",
+  "primary_muscles": [
+   "core",
+   "glutes",
+   "quadriceps"
+  ],
+  "secondary_muscles": [
+   "calves",
+   "ankle stabilisers",
+   "shoulders"
+  ],
+  "main_exercises": [
+   "Squat on the dome",
+   "Single-leg balance",
+   "Push-up with the flat side up",
+   "Plank on the dome",
+   "Lunge onto the dome"
+  ],
+  "setup": [
+   "Put it on a flat, clear floor, dome up for most standing work.",
+   "Check the dome is firmly inflated.",
+   "Step on one foot at a time near the centre, next to a wall or rack if you are new to it.",
+   "For flat-side-up exercises, hold the recessed grips at the rim."
+  ],
+  "form_cues": [
+   "Keep knees soft and tracking over the toes.",
+   "Fix your eyes on a point ahead and keep the trunk tall.",
+   "Step off under control, one foot at a time."
+  ],
+  "common_mistakes": [
+   "Jumping on or off.",
+   "Locking the knees.",
+   "Standing on the flat platform side before having the balance for it.",
+   "Looking down at the feet."
+  ],
+  "looks_like": "An inflated half ball (often blue) fixed to a round flat rigid platform about 65 cm across; easily confused with a stability ball half-hidden on the floor or a round wobble board.",
+  "camera_coaching": "good",
+  "camera_note": "Front view shows knee and hip alignment, side view shows squat depth; the dome hides the soles and part of the feet.",
+  "example_models": [
+   "BOSU Pro Balance Trainer",
+   "BOSU NexGen Pro Balance Trainer",
+   "Technogym Balance Dome"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/BOSU",
+   "https://www.lifefitness.com/en-us/catalog/accessories/mobility-stability-band-training-accessories",
+   "https://www.roguefitness.com/bodyweight-gymnastics",
+   "https://www.technogym.com/en-ZA/product/skilltools-kit_A0001029-KGKNR.html"
+  ]
+ },
+ {
+  "id": "balance_pad",
+  "name_en": "Balance Pad",
+  "aliases_en": [
+   "foam balance pad",
+   "stability pad",
+   "Airex-style pad"
+  ],
+  "name_de": "Balance Pad",
+  "name_fr": "Tapis d'équilibre",
+  "name_ar": "",
+  "category": "free_weights_and_functional",
+  "resistance": "bodyweight",
+  "primary_muscles": [
+   "ankle stabilisers",
+   "calves",
+   "glutes"
+  ],
+  "secondary_muscles": [
+   "core",
+   "quadriceps"
+  ],
+  "main_exercises": [
+   "Single-leg stand",
+   "Squat on the pad",
+   "Rear-knee cushion for lunges",
+   "Kneeling balance"
+  ],
+  "setup": [
+   "Lay the pad flat on a non-slip floor.",
+   "Stand near a wall or rail the first time.",
+   "Step onto the centre with one foot, then the other, ideally barefoot or in flat shoes.",
+   "Stand tall with knees slightly bent."
+  ],
+  "form_cues": [
+   "Spread the weight over the whole foot.",
+   "Keep hips level and the trunk upright.",
+   "Make small corrections from the ankle rather than waving the arms."
+  ],
+  "common_mistakes": [
+   "Standing on the very edge so the pad folds.",
+   "Locking the knees.",
+   "Rushing to single-leg drills with eyes closed."
+  ],
+  "looks_like": "A thick, soft rectangular foam cushion about 40 x 50 cm and 6 cm deep; easily confused with a folded exercise mat, a kneeling pad or a sit-up pad.",
+  "camera_coaching": "good",
+  "camera_note": "Front view for knee and hip alignment; the foam hides the soles as the feet sink in.",
+  "example_models": [
+   "Technogym Balance Pad"
+  ],
+  "sources": [
+   "https://www.technogym.com/ar-SA/product/skilltools-kit_A0001029-KGKNR.html",
+   "https://www.gorillasports.de/",
+   "https://www.gorillasports.fr/"
+  ]
+ },
+ {
+  "id": "balance_board",
+  "name_en": "Balance Board",
+  "aliases_en": [
+   "wobble board",
+   "rocker board",
+   "balance disc"
+  ],
+  "name_de": "Balance Board",
+  "name_fr": "Planche d'équilibre",
+  "name_ar": "",
+  "category": "free_weights_and_functional",
+  "resistance": "bodyweight",
+  "primary_muscles": [
+   "ankle stabilisers",
+   "calves"
+  ],
+  "secondary_muscles": [
+   "quadriceps",
+   "glutes",
+   "core"
+  ],
+  "main_exercises": [
+   "Two-leg balance hold",
+   "Controlled tilts (front-back, side-side, circles)",
+   "Squat on the board",
+   "Single-leg balance"
+  ],
+  "setup": [
+   "Put the board on a firm floor or thin mat close to something you can hold.",
+   "Step on with feet evenly spaced either side of the centre.",
+   "Let go of the support once steady, knees slightly bent.",
+   "Try to keep the rim off the floor."
+  ],
+  "form_cues": [
+   "Keep the trunk still and correct from the ankles.",
+   "Look straight ahead.",
+   "Tilt slowly and deliberately rather than slamming the edges down."
+  ],
+  "common_mistakes": [
+   "Stiff straight knees.",
+   "Feet off-centre so the board flips.",
+   "Stepping off the high edge and twisting an ankle."
+  ],
+  "looks_like": "A flat round or rectangular board that sits on a dome, roller or rocker underneath so it tilts; easily confused with a BOSU turned flat-side up or a step platform.",
+  "camera_coaching": "good",
+  "camera_note": "Front view shows ankle, knee and hip alignment; the board hides nothing except the sole of the foot.",
+  "example_models": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Balance_board",
+   "https://www.gorillasports.de/",
+   "https://www.gorillasports.fr/",
+   "https://www.roguefitness.com/conditioning"
+  ]
+ },
+ {
+  "id": "step_platform",
+  "name_en": "Step Platform",
+  "aliases_en": [
+   "aerobic step",
+   "step bench",
+   "stepper board",
+   "step deck"
+  ],
+  "name_de": "Steppbrett",
+  "name_fr": "Step",
+  "name_ar": "منصة الأيروبكس",
+  "category": "free_weights_and_functional",
+  "resistance": "bodyweight",
+  "primary_muscles": [
+   "quadriceps",
+   "glutes",
+   "calves"
+  ],
+  "secondary_muscles": [
+   "hamstrings",
+   "core",
+   "heart and lungs"
+  ],
+  "main_exercises": [
+   "Basic step-up / step aerobics",
+   "Lateral step-over",
+   "Elevated or incline push-up",
+   "Triceps dip off the edge",
+   "Low bench for dumbbell work"
+  ],
+  "setup": [
+   "Set the platform on a flat floor and add or remove risers evenly at both ends to change the height.",
+   "Check every riser is clicked in and the platform does not rock.",
+   "Stand close, facing the long side.",
+   "Beginners should start on the lowest setting."
+  ],
+  "form_cues": [
+   "Place the whole foot on the platform, heel included.",
+   "Stand up tall on top without locking the knee hard.",
+   "Step down softly, close to the platform, toe then heel."
+  ],
+  "common_mistakes": [
+   "Heel hanging off the back edge.",
+   "Stepping down too far away or jumping down backwards.",
+   "A platform so high the knee bends well past a right angle.",
+   "Looking down the whole time and hunching."
+  ],
+  "looks_like": "A long, low rectangular plastic platform with a ribbed non-slip top, raised on stackable blocks at each end; easily confused with a plyo box (taller, cube-like) or a low flat bench.",
+  "camera_coaching": "good",
+  "camera_note": "Side view shows knee angle and foot placement; the platform hides the far foot only briefly.",
+  "example_models": [],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Step_aerobics",
+   "https://www.delta-fitness.com/ar-sa/collections/battle-rope",
+   "https://www.gorillasports.fr/"
+  ]
+ },
+ {
+  "id": "agility_ladder",
+  "name_en": "Agility Ladder",
+  "aliases_en": [
+   "speed ladder",
+   "coordination ladder",
+   "footwork ladder"
+  ],
+  "name_de": "Koordinationsleiter",
+  "name_fr": "Échelle de rythme",
+  "name_ar": "",
+  "category": "free_weights_and_functional",
+  "resistance": "bodyweight",
+  "primary_muscles": [
+   "calves",
+   "quadriceps",
+   "hip flexors"
+  ],
+  "secondary_muscles": [
+   "glutes",
+   "hamstrings",
+   "core",
+   "heart and lungs"
+  ],
+  "main_exercises": [
+   "One foot in each square",
+   "Two feet in each square",
+   "Lateral in-in-out-out shuffle",
+   "Icky shuffle",
+   "Single-leg hops"
+  ],
+  "setup": [
+   "Unroll the ladder flat on turf or a non-slip floor and straighten the rungs.",
+   "Leave a few metres of clear space past the far end.",
+   "Stand at one end on the balls of the feet with elbows bent.",
+   "Walk each pattern slowly once before adding speed."
+  ],
+  "form_cues": [
+   "Stay light on the balls of the feet with short ground contacts.",
+   "Pump the arms in time with the feet.",
+   "Keep the chest up and eyes a couple of squares ahead."
+  ],
+  "common_mistakes": [
+   "Stepping on the rungs so the ladder bunches up.",
+   "Staring straight down at the feet.",
+   "Going for speed before the pattern is clean.",
+   "Landing flat-footed and heavy."
+  ],
+  "looks_like": "A flat ladder of fabric side straps and plastic rungs, usually bright yellow or orange, laid on the floor to make a row of squares; easily confused with floor markings or a line of low hurdles.",
+  "camera_coaching": "partial",
+  "camera_note": "A front or diagonal view along the ladder shows knees and hips, but footwork is fast and the feet are small in frame as the user moves through.",
+  "example_models": [
+   "Technogym Speed Ladder",
+   "Life Fitness Speed Cones, Ladders & Hurdles"
+  ],
+  "sources": [
+   "https://www.technogym.com/en-ZA/product/skilltools-kit_A0001029-KGKNR.html",
+   "https://www.lifefitness.com/en-us/catalog/accessories/speed-conditioning-accessories",
+   "https://www.roguefitness.com/conditioning",
+   "https://1441fitnessksa.com/ar/collections/crossfit",
+   "https://www.roguefitness.com/eu/de/conditioning"
+  ]
+ },
+ {
+  "id": "cones_and_hurdles",
+  "name_en": "Training Cones and Mini Hurdles",
+  "aliases_en": [
+   "agility cones",
+   "marker cones",
+   "speed hurdles",
+   "mini hurdles"
+  ],
+  "name_de": "",
+  "name_fr": "",
+  "name_ar": "",
+  "category": "free_weights_and_functional",
+  "resistance": "bodyweight",
+  "primary_muscles": [
+   "quadriceps",
+   "calves",
+   "glutes"
+  ],
+  "secondary_muscles": [
+   "hip flexors",
+   "hamstrings",
+   "core",
+   "heart and lungs"
+  ],
+  "main_exercises": [
+   "Cone shuttle runs",
+   "T-drill or zig-zag cuts",
+   "Lateral hurdle hops",
+   "High-knee runs over hurdles"
+  ],
+  "setup": [
+   "Lay out the cones or hurdles in the pattern for the drill on turf or a non-slip floor.",
+   "Space them evenly, starting wide and low.",
+   "Clear the run-off area beyond the last marker.",
+   "Warm up with a slow run-through."
+  ],
+  "form_cues": [
+   "Bend the knees and drop the hips before changing direction.",
+   "Land softly on the balls of the feet over each hurdle.",
+   "Keep the trunk tall and the arms driving."
+  ],
+  "common_mistakes": [
+   "Cutting with straight, stiff legs.",
+   "Clipping hurdles because the knees are not lifted.",
+   "Markers placed too close together for the speed used."
+  ],
+  "looks_like": "Small bright plastic cones or flat discs and low arch-shaped hurdles (about 15-30 cm high) set out in lines on the floor; easily confused with safety cones or an agility ladder.",
+  "camera_coaching": "partial",
+  "camera_note": "A wide diagonal view of the whole course is needed; the user covers ground quickly, so joints are small in frame and often blurred.",
+  "example_models": [
+   "Technogym Cones",
+   "Life Fitness Speed Cones, Ladders & Hurdles"
+  ],
+  "sources": [
+   "https://www.technogym.com/en-ZA/product/skilltools-kit_A0001029-KGKNR.html",
+   "https://www.lifefitness.com/en-us/catalog/accessories/speed-conditioning-accessories",
+   "https://www.roguefitness.com/conditioning"
+  ]
+ },
+ {
+  "id": "skipping_rope",
+  "name_en": "Skipping Rope",
+  "aliases_en": [
+   "jump rope",
+   "speed rope",
+   "weighted rope",
+   "beaded rope"
+  ],
+  "name_de": "Springseil",
+  "name_fr": "Corde à sauter",
+  "name_ar": "حبل القفز",
+  "category": "free_weights_and_functional",
+  "resistance": "cardio",
+  "primary_muscles": [
+   "calves",
+   "heart and lungs"
+  ],
+  "secondary_muscles": [
+   "shoulders",
+   "forearms",
+   "quadriceps",
+   "core"
+  ],
+  "main_exercises": [
+   "Basic two-foot bounce",
+   "Alternate-foot (boxer) step",
+   "Double-under",
+   "High-knee skipping"
+  ],
+  "setup": [
+   "Stand on the middle of the rope with one foot; the handle tops should reach roughly the armpits. Shorten it if it is longer.",
+   "Find a clear space with enough ceiling height and a firm, slightly springy floor.",
+   "Hold a handle in each hand beside the hips with the rope behind the heels.",
+   "Swing the rope over the head to start."
+  ],
+  "form_cues": [
+   "Turn the rope from the wrists with elbows close to the sides.",
+   "Jump only a couple of centimetres, landing on the balls of the feet.",
+   "Keep the body tall and knees slightly soft."
+  ],
+  "common_mistakes": [
+   "Jumping too high or kicking the heels back.",
+   "Swinging the whole arm in big circles.",
+   "A rope that is too long or too short.",
+   "Landing flat-footed or on locked knees."
+  ],
+  "looks_like": "A thin cable, cord or beaded rope with a handle at each end, usually hanging on a hook when not in use; easily confused with a resistance tube with handles.",
+  "camera_coaching": "good",
+  "camera_note": "Front or side view shows posture and jump height; the rope itself is nearly invisible at speed and the wrists move very fast.",
+  "example_models": [
+   "Rogue SR-1 Bearing Speed Rope",
+   "Life Fitness Jump Rope",
+   "Technogym Jump Rope"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Skipping_rope",
+   "https://www.roguefitness.com/conditioning",
+   "https://www.lifefitness.com/en-us/catalog/accessories/speed-conditioning-accessories",
+   "https://www.technogym.com/en-ZA/product/skilltools-kit_A0001029-KGKNR.html",
+   "https://www.gorillasports.de/",
+   "https://www.gorillasports.fr/",
+   "https://www.delta-fitness.com/ar-sa/collections/battle-rope"
+  ]
+ },
+ {
+  "id": "foam_roller",
+  "name_en": "Foam Roller",
+  "aliases_en": [
+   "massage roller",
+   "fascia roller",
+   "self-massage roller"
+  ],
+  "name_de": "Faszienrolle",
+  "name_fr": "Rouleau de massage",
+  "name_ar": "رول فوم",
+  "category": "free_weights_and_functional",
+  "resistance": "other",
+  "primary_muscles": [
+   "quadriceps",
+   "calves",
+   "upper back",
+   "glutes"
+  ],
+  "secondary_muscles": [
+   "hamstrings",
+   "outer thigh",
+   "lats"
+  ],
+  "main_exercises": [
+   "Quadriceps roll",
+   "Calf roll",
+   "Upper-back (thoracic) roll",
+   "Glute roll",
+   "Lat roll"
+  ],
+  "setup": [
+   "Place the roller on a mat.",
+   "Sit or lie so the muscle you want to treat rests on top of it.",
+   "Support yourself with hands or the other leg so you control how much weight goes onto the roller.",
+   "Begin with light pressure."
+  ],
+  "form_cues": [
+   "Roll slowly, a few centimetres per second, along the muscle.",
+   "Pause and breathe on tender spots instead of rushing over them.",
+   "Stay on muscle and keep the midsection lightly braced."
+  ],
+  "common_mistakes": [
+   "Rolling quickly back and forth.",
+   "Rolling directly over joints or the lower back.",
+   "Holding the breath and tensing against the pressure.",
+   "Putting full body weight on straight away."
+  ],
+  "looks_like": "A firm foam cylinder about 15 cm thick and 30-90 cm long, smooth or with ridges and knobs; easily confused with a rolled-up exercise mat or a bolster.",
+  "camera_coaching": "partial",
+  "camera_note": "Side view at floor level; the body lies across the roller, so the far limbs and the contact point are hidden.",
+  "example_models": [
+   "Life Fitness Foam Roller",
+   "Technogym Foam Roller"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Foam_roller",
+   "https://www.lifefitness.com/en-us/catalog/accessories/mobility-stability-band-training-accessories",
+   "https://www.technogym.com/en-ZA/product/skilltools-kit_A0001029-KGKNR.html",
+   "https://www.gorillasports.de/",
+   "https://www.gorillasports.fr/",
+   "https://www.delta-fitness.com/ar-sa/collections/battle-rope"
+  ]
+ },
+ {
+  "id": "massage_ball",
+  "name_en": "Massage Ball",
+  "aliases_en": [
+   "mobility ball",
+   "lacrosse ball",
+   "trigger-point ball",
+   "peanut ball"
+  ],
+  "name_de": "",
+  "name_fr": "",
+  "name_ar": "",
+  "category": "free_weights_and_functional",
+  "resistance": "other",
+  "primary_muscles": [
+   "glutes",
+   "upper back",
+   "feet",
+   "chest"
+  ],
+  "secondary_muscles": [
+   "shoulders",
+   "calves",
+   "hips"
+  ],
+  "main_exercises": [
+   "Glute and hip release",
+   "Upper-back release against a wall",
+   "Foot (arch) roll",
+   "Chest and front-shoulder release against a wall"
+  ],
+  "setup": [
+   "Put the ball between the tight muscle and a wall or the floor.",
+   "Lean in gently until you feel firm but bearable pressure.",
+   "Use a wall rather than the floor if it feels too strong.",
+   "Keep the rest of the body relaxed."
+  ],
+  "form_cues": [
+   "Make small slow movements or hold still on a tight spot for 20-30 seconds.",
+   "Breathe slowly and let the muscle soften.",
+   "Keep the ball on muscle, away from bone and the spine itself."
+  ],
+  "common_mistakes": [
+   "Pressing on bones, joints or nerves that tingle.",
+   "Using far too much pressure.",
+   "Rolling fast without pausing."
+  ],
+  "looks_like": "A small, hard rubber ball about the size of a tennis ball, smooth or spiky, sometimes two joined in a peanut shape; easily confused with a tennis ball or a small weighted ball.",
+  "camera_coaching": "poor",
+  "camera_note": "The ball is hidden between the body and the wall or floor, so the camera cannot see where pressure is applied; only general posture is visible from the side.",
+  "example_models": [
+   "Technogym Mobility Ball"
+  ],
+  "sources": [
+   "https://www.technogym.com/en-ZA/product/skilltools-kit_A0001029-KGKNR.html",
+   "https://www.roguefitness.com/eu/de/conditioning",
+   "https://www.roguefitness.com/eu/fr/conditioning"
+  ]
+ },
+ {
+  "id": "exercise_mat",
+  "name_en": "Exercise Mat",
+  "aliases_en": [
+   "gym mat",
+   "fitness mat",
+   "yoga mat",
+   "stretching mat",
+   "floor mat"
+  ],
+  "name_de": "Gymnastikmatte",
+  "name_fr": "Tapis de sol",
+  "name_ar": "حصيرة التمارين",
+  "category": "free_weights_and_functional",
+  "resistance": "other",
+  "primary_muscles": [
+   "abdominals",
+   "lower back",
+   "hips"
+  ],
+  "secondary_muscles": [
+   "glutes",
+   "shoulders",
+   "hamstrings"
+  ],
+  "main_exercises": [
+   "Crunch",
+   "Plank",
+   "Glute bridge",
+   "Stretching",
+   "Leg raise"
+  ],
+  "setup": [
+   "Take a clean mat and lay it flat on clear floor, grippy side down.",
+   "Leave room around it for arms and legs.",
+   "Use a thicker mat for kneeling or lying work and a thin sticky one for standing balance.",
+   "Wipe it down and hang or roll it up afterwards."
+  ],
+  "form_cues": [
+   "Keep the spine neutral or gently pressed into the mat as the exercise requires.",
+   "Move slowly and breathe steadily.",
+   "Place hands under the shoulders and knees under the hips for all-fours positions."
+  ],
+  "common_mistakes": [
+   "Mat sliding on a dusty or wet floor.",
+   "Doing weighted standing lifts on a thick soft mat.",
+   "Pulling on the neck during abdominal work.",
+   "Leaving a sweaty mat unrolled on the floor."
+  ],
+  "looks_like": "A rectangular foam or rubber mat about 60 cm wide and up to 180 cm long, rolled up or hung by eyelets on a wall rack when stored; easily confused with interlocking floor tiles or a balance pad.",
+  "camera_coaching": "good",
+  "camera_note": "Side view at low height shows the spine, hips and shoulders in floor exercises; the far arm and leg are hidden behind the body.",
+  "example_models": [
+   "Life Fitness Core Mat",
+   "Technogym Stretching Mat",
+   "Rogue Individual Mat"
+  ],
+  "sources": [
+   "https://www.lifefitness.com/en-us/catalog/accessories/mobility-stability-band-training-accessories",
+   "https://www.technogym.com/en-ZA/product/skilltools-kit_A0001029-KGKNR.html",
+   "https://www.roguefitness.com/bodyweight-gymnastics",
+   "https://wger.de/api/v2/equipment/?format=json",
+   "https://wger.de/api/v2/exerciseinfo/?format=json&equipment=4&limit=60",
+   "https://en.wikipedia.org/wiki/Yoga_mat",
+   "https://www.delta-fitness.com/ar-sa/collections/battle-rope"
+  ]
+ },
+ {
+  "id": "heavy_punching_bag",
+  "name_en": "Heavy Punching Bag",
+  "aliases_en": [
+   "heavy bag",
+   "punch bag",
+   "boxing bag",
+   "hanging bag"
+  ],
+  "name_de": "Boxsack",
+  "name_fr": "Sac de frappe",
+  "name_ar": "كيس الملاكمة",
+  "category": "free_weights_and_functional",
+  "resistance": "other",
+  "primary_muscles": [
+   "shoulders",
+   "core",
+   "chest"
+  ],
+  "secondary_muscles": [
+   "triceps",
+   "lats",
+   "hips",
+   "calves",
+   "heart and lungs"
+  ],
+  "main_exercises": [
+   "Jab-cross combinations",
+   "Hooks and uppercuts",
+   "Body shots",
+   "Round kicks and knees (on long bags)",
+   "Timed bag rounds"
+  ],
+  "setup": [
+   "Wrap your hands and put on bag or boxing gloves.",
+   "Check the chain, swivel and mount, and steady the bag.",
+   "Stand in your fighting stance at arm's length, lead foot forward and hands up by the cheeks.",
+   "Start with light punches to find your range."
+  ],
+  "form_cues": [
+   "Turn the hips and pivot the back foot into each punch.",
+   "Hit with the first two knuckles and a straight wrist.",
+   "Bring the hand straight back to guard after every strike.",
+   "Keep moving around the bag instead of standing square to it."
+  ],
+  "common_mistakes": [
+   "Pushing the bag rather than snapping punches.",
+   "Dropping the other hand while punching.",
+   "Bent or loose wrist on impact.",
+   "Hitting with bare hands or reaching with locked elbows."
+  ],
+  "looks_like": "A long, heavy cylinder of leather or vinyl hanging from chains on a ceiling mount, wall bracket or stand; easily confused with a free-standing bag (which has a floor base) or a sandbag.",
+  "camera_coaching": "partial",
+  "camera_note": "A side or front three-quarter view of the user shows stance, hips and guard; the bag hides the striking hand at impact and whatever is behind it.",
+  "example_models": [
+   "Everlast Elite Heavy Punching Bag",
+   "Everlast 1910 Pro 100lb Leather Heavy Punching Bag",
+   "Life Fitness Heavy Bag"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Punching_bag",
+   "https://www.everlast.com/collections/heavy-bags",
+   "https://www.lifefitness.com/en-us/catalog/accessories/speed-conditioning-accessories",
+   "https://www.decathlon.eg/ar/content/53-boxing",
+   "https://www.decathlon.eg/ar/4930-punching-bags",
+   "https://www.delta-fitness.com/ar-sa/collections/battle-rope"
+  ]
+ },
+ {
+  "id": "freestanding_punching_bag",
+  "name_en": "Free-Standing Punching Bag",
+  "aliases_en": [
+   "standing bag",
+   "floor-standing bag",
+   "punch tower",
+   "training dummy"
+  ],
+  "name_de": "",
+  "name_fr": "",
+  "name_ar": "",
+  "category": "free_weights_and_functional",
+  "resistance": "other",
+  "primary_muscles": [
+   "shoulders",
+   "core"
+  ],
+  "secondary_muscles": [
+   "chest",
+   "triceps",
+   "legs",
+   "heart and lungs"
+  ],
+  "main_exercises": [
+   "Punch combinations",
+   "Kicks",
+   "Cardio-boxing rounds"
+  ],
+  "setup": [
+   "Make sure the base is filled with water or sand and sits flat.",
+   "Clear a circle around it so you can move.",
+   "Put on gloves and take your stance at arm's length.",
+   "Hit lightly first to feel how far it rocks back."
+  ],
+  "form_cues": [
+   "Time strikes as the bag returns to upright.",
+   "Rotate the hips and keep the wrists straight.",
+   "Keep the guard up between strikes."
+  ],
+  "common_mistakes": [
+   "Shoving the bag so it tips or walks across the floor.",
+   "Striking the hard base with a foot or shin.",
+   "Standing flat-footed and square."
+  ],
+  "looks_like": "An upright padded column, or a torso-shaped dummy, on a wide round floor base with no chain; easily confused with a hanging heavy bag or a padded pillar.",
+  "camera_coaching": "partial",
+  "camera_note": "Side or front three-quarter view of the user; the bag covers the striking limb at impact.",
+  "example_models": [
+   "Everlast Core Free Standing Heavy Bag"
+  ],
+  "sources": [
+   "https://www.everlast.com/collections/heavy-bags"
+  ]
+ },
+ {
+  "id": "speed_bag",
+  "name_en": "Speed Bag",
+  "aliases_en": [
+   "speed ball",
+   "speedball",
+   "punch ball"
+  ],
+  "name_de": "Boxbirne",
+  "name_fr": "",
+  "name_ar": "",
+  "category": "free_weights_and_functional",
+  "resistance": "other",
+  "primary_muscles": [
+   "shoulders"
+  ],
+  "secondary_muscles": [
+   "forearms",
+   "triceps",
+   "upper back"
+  ],
+  "main_exercises": [
+   "Basic triplet rhythm with one hand",
+   "Alternating hands",
+   "Timed speed-bag rounds"
+  ],
+  "setup": [
+   "Adjust the platform so the fattest part of the bag is level with your mouth or nose.",
+   "Stand square, close enough that the elbows stay bent.",
+   "Raise both fists near the bag with elbows up at shoulder level.",
+   "Start with slow single hits, letting the bag rebound three times between strikes."
+  ],
+  "form_cues": [
+   "Make small circles with the fists and hit with the side or front of the hand.",
+   "Keep elbows up and the movement compact.",
+   "Listen for an even rhythm before speeding up."
+  ],
+  "common_mistakes": [
+   "Hitting too hard so the bag flies out of control.",
+   "Platform set too high or too low.",
+   "Elbows dropping as the shoulders tire.",
+   "Chasing the bag with big swings."
+  ],
+  "looks_like": "A small teardrop-shaped inflated leather bag hanging from a swivel under a round horizontal board at head height; easily confused with a double-end bag, which is held by cords above and below.",
+  "camera_coaching": "partial",
+  "camera_note": "Side view shows elbow height and posture; the overhead board and the blur of bag and hands hide hand contact.",
+  "example_models": [
+   "Everlast Elite Speed Punching Bag",
+   "Everlast Elite Speed Bag Kit"
+  ],
+  "sources": [
+   "https://www.everlast.com/products/elite-speed-bag",
+   "https://www.everlast.com/collections/heavy-bags"
+  ]
+ },
+ {
+  "id": "double_end_bag",
+  "name_en": "Double-End Bag",
+  "aliases_en": [
+   "floor-to-ceiling ball",
+   "double-ended bag",
+   "reflex ball",
+   "crazy bag"
+  ],
+  "name_de": "Doppelendball",
+  "name_fr": "",
+  "name_ar": "كرة سرعة بطرفين",
+  "category": "free_weights_and_functional",
+  "resistance": "other",
+  "primary_muscles": [
+   "shoulders",
+   "core"
+  ],
+  "secondary_muscles": [
+   "forearms",
+   "chest",
+   "calves"
+  ],
+  "main_exercises": [
+   "Jab timing drills",
+   "Jab-cross with a slip",
+   "Counter-punch and head-movement rounds"
+  ],
+  "setup": [
+   "Check both elastic cords are attached (ceiling and floor) and the ball sits around chin height.",
+   "Tighten the cords for a faster rebound or loosen them for a slower one.",
+   "Put on gloves or wraps and stand at jab range in your stance.",
+   "Begin with single light jabs."
+  ],
+  "form_cues": [
+   "Punch straight through the centre so the ball comes straight back.",
+   "Keep the hands up and move the head after punching.",
+   "Stay on the balls of the feet and keep the rhythm relaxed."
+  ],
+  "common_mistakes": [
+   "Swinging hard so the ball whips sideways.",
+   "Standing still with the chin up.",
+   "Dropping the hands while waiting for the rebound."
+  ],
+  "looks_like": "A small round or peanut-shaped ball held in mid-air by one elastic cord to the ceiling and another to the floor; easily confused with a speed bag, which hangs from a board.",
+  "camera_coaching": "partial",
+  "camera_note": "Side or front three-quarter view shows stance and guard; the ball moves too fast to track and hand contact is blurred.",
+  "example_models": [],
+  "sources": [
+   "https://www.everlast.com/collections/heavy-bags",
+   "https://www.decathlon.eg/ar/4937-training-accessories",
+   "https://www.decathlon.eg/ar/4930-punching-bags"
+  ]
+ },
+ {
+  "id": "focus_mitts",
+  "name_en": "Focus Mitts",
+  "aliases_en": [
+   "punch mitts",
+   "boxing pads",
+   "focus pads",
+   "hand pads"
+  ],
+  "name_de": "Handpratzen",
+  "name_fr": "Pattes d'ours",
+  "name_ar": "",
+  "category": "free_weights_and_functional",
+  "resistance": "other",
+  "primary_muscles": [
+   "shoulders",
+   "core"
+  ],
+  "secondary_muscles": [
+   "chest",
+   "triceps",
+   "legs",
+   "heart and lungs"
+  ],
+  "main_exercises": [
+   "Coach-called punch combinations",
+   "Slip and counter drills",
+   "Accuracy and speed rounds"
+  ],
+  "setup": [
+   "The holder slides a hand into each mitt and tightens the wrist strap.",
+   "The striker wraps hands and wears gloves.",
+   "Stand facing each other at the striker's arm's length and agree the numbers for each punch.",
+   "The holder presents the mitt at head or body height with elbows slightly bent."
+  ],
+  "form_cues": [
+   "The holder meets each punch with a small firm push rather than reaching out.",
+   "The striker aims for the centre spot and snaps the hand back to guard.",
+   "Keep mitts close to the holder's own shoulders, not out wide.",
+   "Both keep balanced stances and move the feet."
+  ],
+  "common_mistakes": [
+   "Holding the mitts too far apart or too far from the body.",
+   "Holder's arm floppy, so the elbow or shoulder takes the shock.",
+   "Striker reaching and overextending.",
+   "Unclear calls that lead to accidental hits."
+  ],
+  "looks_like": "A pair of thick, flat or slightly curved oval pads worn like gloves on a coach's hands, often with a target dot in the middle; easily confused with boxing gloves or the larger forearm kick pads.",
+  "camera_coaching": "partial",
+  "camera_note": "Two people are in the frame and often overlap; a side view of the pair works best, but the holder regularly hides the striker's hands and hips.",
+  "example_models": [
+   "Everlast Elite Pro Leather Mantis Punch Mitts"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Focus_mitt",
+   "https://everlast.com/products/elite-pro-leather-mantis-mitts",
+   "https://www.everlast.com/collections/heavy-bags"
+  ]
+ },
+ {
+  "id": "kick_pad",
+  "name_en": "Kick Pad / Strike Shield",
+  "aliases_en": [
+   "Thai pads",
+   "kick shield",
+   "strike shield",
+   "body shield"
+  ],
+  "name_de": "",
+  "name_fr": "",
+  "name_ar": "",
+  "category": "free_weights_and_functional",
+  "resistance": "other",
+  "primary_muscles": [
+   "hips",
+   "glutes",
+   "quadriceps",
+   "core"
+  ],
+  "secondary_muscles": [
+   "shoulders",
+   "calves",
+   "heart and lungs"
+  ],
+  "main_exercises": [
+   "Round kicks",
+   "Knee strikes",
+   "Push (teep) kicks",
+   "Punch-and-kick combinations"
+  ],
+  "setup": [
+   "The holder straps the pad to the forearm, or grips the handles of a shield, and holds it tight against the body.",
+   "The holder takes a staggered, braced stance.",
+   "The striker stands at kicking distance and agrees the technique and side.",
+   "Begin at low power."
+  ],
+  "form_cues": [
+   "The striker turns the hip over and hits with the shin, not the foot.",
+   "The supporting foot pivots and the hands stay up.",
+   "The holder leans slightly into each strike with elbows tucked in."
+  ],
+  "common_mistakes": [
+   "Holder keeping the pad away from the body.",
+   "Kicking with the toes or instep.",
+   "Striker dropping the guard while kicking.",
+   "Holder standing with feet level and getting knocked back."
+  ],
+  "looks_like": "A thick rectangular pad strapped along a holder's forearm, or a larger curved shield with handles on the back; easily confused with focus mitts, which are small and worn on the hands.",
+  "camera_coaching": "partial",
+  "camera_note": "Side view of the pair shows the striker's hips and standing leg; the holder and the large pad often hide the strike itself.",
+  "example_models": [],
+  "sources": [
+   "https://www.decathlon.eg/ar/4937-training-accessories",
+   "https://www.everlast.com/collections/heavy-bags"
+  ]
+ },
+ {
+  "id": "boxing_gloves",
+  "name_en": "Boxing Gloves",
+  "aliases_en": [
+   "bag gloves",
+   "training gloves",
+   "sparring gloves"
+  ],
+  "name_de": "Boxhandschuhe",
+  "name_fr": "Gants de boxe",
+  "name_ar": "قفازات الملاكمة",
+  "category": "free_weights_and_functional",
+  "resistance": "other",
+  "primary_muscles": [
+   "shoulders",
+   "core"
+  ],
+  "secondary_muscles": [
+   "chest",
+   "triceps",
+   "forearms"
+  ],
+  "main_exercises": [
+   "Heavy-bag work",
+   "Mitt work",
+   "Sparring",
+   "Cardio-boxing classes"
+  ],
+  "setup": [
+   "Wrap the hands first to support the wrists and knuckles.",
+   "Slide the hand in fully so the fingers reach the end and make a fist.",
+   "Fasten the wrist strap snugly on both gloves.",
+   "Check the thumb sits in its own compartment."
+  ],
+  "form_cues": [
+   "Keep the fist closed and the wrist straight at impact.",
+   "Land with the front of the knuckles.",
+   "Bring the gloves back to the cheeks between punches."
+  ],
+  "common_mistakes": [
+   "Punching with a loose strap and an unsupported wrist.",
+   "Skipping hand wraps.",
+   "Slapping with the inside of the glove.",
+   "Sharing damp gloves without drying or cleaning them."
+  ],
+  "looks_like": "A pair of thick padded mitten-shaped gloves with a separate thumb and a wide wrist cuff closed by a strap or laces; easily confused with focus mitts or thin open-finger MMA gloves.",
+  "camera_coaching": "good",
+  "camera_note": "The gloves hide only the hands; a side or front three-quarter view shows the rest of the body clearly.",
+  "example_models": [
+   "Life Fitness Bag Gloves"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Boxing_glove",
+   "https://www.lifefitness.com/en-us/catalog/accessories/speed-conditioning-accessories",
+   "https://www.everlast.com/collections/heavy-bags",
+   "https://www.decathlon.eg/ar/content/53-boxing"
+  ]
+ },
+ {
+  "id": "weighted_vest",
+  "name_en": "Weighted Vest",
+  "aliases_en": [
+   "weight vest",
+   "plate carrier",
+   "loaded vest"
+  ],
+  "name_de": "Gewichtsweste",
+  "name_fr": "Gilet lesté",
+  "name_ar": "",
+  "category": "free_weights_and_functional",
+  "resistance": "free_weight",
+  "primary_muscles": [
+   "quadriceps",
+   "glutes",
+   "lats",
+   "chest"
+  ],
+  "secondary_muscles": [
+   "core",
+   "calves",
+   "shoulders"
+  ],
+  "main_exercises": [
+   "Weighted pull-up",
+   "Weighted push-up",
+   "Weighted dip",
+   "Walking, running or step-ups in the vest",
+   "Air squat or lunge in the vest"
+  ],
+  "setup": [
+   "Add or remove the plates or weight blocks to set the load; begin with roughly 5-10 % of body weight.",
+   "Put it on over the head or shoulders and centre it on the chest.",
+   "Tighten the side straps so it cannot bounce but you can still breathe deeply.",
+   "Do a few easy reps to check nothing shifts."
+  ],
+  "form_cues": [
+   "Keep normal posture and do not let the extra weight pull the shoulders forward.",
+   "Land softly when running or jumping.",
+   "Use the same technique as the unloaded exercise."
+  ],
+  "common_mistakes": [
+   "Going too heavy too soon.",
+   "Loose straps so the vest slams up and down.",
+   "Wearing it for high-impact jumps with poor landing control.",
+   "Losing full range because of the extra load."
+  ],
+  "looks_like": "A snug sleeveless vest or military-style plate carrier with pockets for flat plates or small weight bars, worn over the chest and back; easily confused with a hi-vis bib or a backpack.",
+  "camera_coaching": "partial",
+  "camera_note": "Side view is best; the vest covers the chest, shoulders and upper spine so trunk landmarks are harder to see.",
+  "example_models": [
+   "Rogue Echo Weight Vest",
+   "Rogue Plate Carrier"
+  ],
+  "sources": [
+   "https://www.roguefitness.com/conditioning",
+   "https://www.roguefitness.com/bodyweight-gymnastics",
+   "https://en.wikipedia.org/wiki/Weighted_clothing",
+   "https://www.gorillasports.de/",
+   "https://www.gorillasports.fr/",
+   "https://1441fitnessksa.com/ar/collections/crossfit"
+  ]
+ },
+ {
+  "id": "ankle_wrist_weights",
+  "name_en": "Ankle and Wrist Weights",
+  "aliases_en": [
+   "ankle weights",
+   "wrist weights",
+   "cuff weights",
+   "leg weights"
+  ],
+  "name_de": "Gewichtsmanschetten",
+  "name_fr": "Bandes lestées",
+  "name_ar": "أوزان الكاحل والمعصم",
+  "category": "free_weights_and_functional",
+  "resistance": "free_weight",
+  "primary_muscles": [
+   "glutes",
+   "hip flexors",
+   "hip abductors"
+  ],
+  "secondary_muscles": [
+   "shoulders",
+   "abdominals",
+   "hamstrings"
+  ],
+  "main_exercises": [
+   "Side-lying leg raise",
+   "Kneeling glute kickback",
+   "Lying leg raise",
+   "Standing hip abduction",
+   "Arm raises with wrist weights"
+  ],
+  "setup": [
+   "Choose a light pair (often 0.5-2 kg each).",
+   "Wrap one cuff just above each ankle bone or around each wrist.",
+   "Pull the strap through the buckle and fasten it firmly so the cuff cannot slide.",
+   "Check both sides carry the same weight."
+  ],
+  "form_cues": [
+   "Lift slowly and stop the movement with muscle at the top.",
+   "Keep the trunk still while the limb moves.",
+   "Lower with control."
+  ],
+  "common_mistakes": [
+   "Swinging the limb with momentum.",
+   "Cuffs loose and sliding onto the foot or hand.",
+   "Running or doing fast kicks in heavy cuffs.",
+   "Arching the lower back to lift the leg higher."
+  ],
+  "looks_like": "A pair of soft sand- or pellet-filled cuffs closed with a hook-and-loop strap, wrapped around the ankles or wrists; easily confused with cable-machine ankle straps or joint supports.",
+  "camera_coaching": "good",
+  "camera_note": "Side view for leg raises and kickbacks; the cuffs hide only the ankle or wrist joint itself.",
+  "example_models": [],
+  "sources": [
+   "https://www.gorillasports.de/",
+   "https://www.gorillasports.fr/",
+   "https://www.jumia.com.eg/ar/mlp-exercise-equipment/",
+   "https://1441fitnessksa.com/ar/collections/crossfit",
+   "https://en.wikipedia.org/wiki/Weighted_clothing"
+  ]
+ },
+ {
+  "id": "climbing_rope",
+  "name_en": "Climbing Rope",
+  "aliases_en": [
+   "gym climbing rope",
+   "rope climb"
+  ],
+  "name_de": "Kletterseil",
+  "name_fr": "Corde à grimper",
+  "name_ar": "حبل تسلق",
+  "category": "free_weights_and_functional",
+  "resistance": "bodyweight",
+  "primary_muscles": [
+   "lats",
+   "biceps",
+   "forearms"
+  ],
+  "secondary_muscles": [
+   "abdominals",
+   "shoulders",
+   "legs"
+  ],
+  "main_exercises": [
+   "Rope climb with a foot lock",
+   "Legless rope climb",
+   "Rope pull-up",
+   "Lying-to-standing rope pull"
+  ],
+  "setup": [
+   "Check the top anchor and put a crash mat underneath if one is provided.",
+   "Reach up and take the rope with both hands, one above the other.",
+   "Jump, pull the knees up and clamp the rope between the feet using a foot lock.",
+   "Decide before starting how high you will go, keeping enough strength to come down."
+  ],
+  "form_cues": [
+   "Stand up on the foot lock with the legs, then re-grip higher.",
+   "Keep the rope close to the body and the elbows bent.",
+   "Come down hand under hand with the feet braking."
+  ],
+  "common_mistakes": [
+   "Climbing with arms only until the grip fails at the top.",
+   "Sliding down fast and burning the hands or legs.",
+   "Jumping off from height.",
+   "No foot lock, so the legs hang useless."
+  ],
+  "looks_like": "A thick rope hanging vertically from a ceiling beam or rig to the floor, sometimes knotted; easily confused with battle ropes (which lie along the floor) or a cable-machine triceps rope.",
+  "camera_coaching": "partial",
+  "camera_note": "A view from a few metres back catches the whole climb, but the user goes high out of frame and the rope and legs overlap at the foot lock.",
+  "example_models": [
+   "Rogue Climbing Ropes"
+  ],
+  "sources": [
+   "https://www.roguefitness.com/bodyweight-gymnastics",
+   "https://www.roguefitness.com/eu/de/conditioning",
+   "https://www.roguefitness.com/eu/fr/conditioning",
+   "https://1441fitnessksa.com/ar/collections/crossfit"
+  ]
+ },
+ {
+  "id": "mace_and_clubs",
+  "name_en": "Steel Mace and Clubs",
+  "aliases_en": [
+   "macebell",
+   "gada",
+   "Indian clubs",
+   "clubbell",
+   "gym hammer"
+  ],
+  "name_de": "",
+  "name_fr": "",
+  "name_ar": "",
+  "category": "free_weights_and_functional",
+  "resistance": "free_weight",
+  "primary_muscles": [
+   "shoulders",
+   "forearms",
+   "core"
+  ],
+  "secondary_muscles": [
+   "upper back",
+   "lats",
+   "triceps"
+  ],
+  "main_exercises": [
+   "Mace 360 swing",
+   "Mace 10-to-2",
+   "Club mill or shield cast",
+   "Front or goblet squat holding the mace",
+   "Hammer strikes on a tyre"
+  ],
+  "setup": [
+   "Start with the lightest tool; the long lever makes it feel far heavier than its number.",
+   "Clear a wide space around and behind you.",
+   "Grip the handle near the end with stacked hands (mace) or one in each hand (clubs).",
+   "Hold it upright in front of the chest with elbows in before swinging."
+  ],
+  "form_cues": [
+   "Keep ribs down and trunk braced while the weight travels behind the head.",
+   "Let the weight swing close past the shoulders like a pendulum.",
+   "Keep a firm, even grip and a tall posture."
+  ],
+  "common_mistakes": [
+   "Arching the lower back as the weight goes behind.",
+   "Elbows flaring wide.",
+   "Loose grip so the tool slips.",
+   "Starting too heavy."
+  ],
+  "looks_like": "A long steel handle with a heavy ball on one end (mace), or bowling-pin or bat-shaped weighted clubs used in pairs; easily confused with a sledgehammer or a short barbell.",
+  "camera_coaching": "partial",
+  "camera_note": "Front three-quarter view; the tool passes behind the head and back where it and the hands are hidden.",
+  "example_models": [
+   "Rogue Mace"
+  ],
+  "sources": [
+   "https://www.roguefitness.com/conditioning",
+   "https://www.gorillasports.de/",
+   "https://www.gorillasports.fr/",
+   "https://en.wikipedia.org/wiki/Indian_club",
+   "https://en.wikipedia.org/wiki/Gada_(mace)"
+  ]
+ },
+ {
+  "id": "hand_gripper",
+  "name_en": "Hand Gripper",
+  "aliases_en": [
+   "grip trainer",
+   "hand grip strengthener",
+   "gripper"
+  ],
+  "name_de": "Handgripper",
+  "name_fr": "Hand gripper",
+  "name_ar": "مقبض اليد",
+  "category": "free_weights_and_functional",
+  "resistance": "other",
+  "primary_muscles": [
+   "forearm flexors"
+  ],
+  "secondary_muscles": [
+   "hand and finger muscles"
+  ],
+  "main_exercises": [
+   "Gripper close",
+   "Timed squeeze hold",
+   "Slow lowering (negative)"
+  ],
+  "setup": [
+   "Pick a resistance you can close for several reps.",
+   "Set one handle against the base of the thumb and palm.",
+   "Wrap the fingers around the other handle, little finger included.",
+   "Hold the wrist straight."
+  ],
+  "form_cues": [
+   "Squeeze until the handles touch, or as near as you can.",
+   "Pause for a second when closed.",
+   "Open slowly instead of letting it spring apart."
+  ],
+  "common_mistakes": [
+   "Tiny partial squeezes.",
+   "Bending the wrist to cheat.",
+   "Training only one hand.",
+   "A gripper so hard it barely moves."
+  ],
+  "looks_like": "A small V-shaped tool with two knurled metal or plastic handles joined by a coiled spring; hard to confuse with anything else, though it may look like pliers at a distance.",
+  "camera_coaching": "poor",
+  "camera_note": "Far too small to assess from a few metres; only a close-up of the hand shows whether the handles touch.",
+  "example_models": [
+   "Captains of Crush Grippers"
+  ],
+  "sources": [
+   "https://www.roguefitness.com/bodyweight-gymnastics",
+   "https://www.roguefitness.com/eu/de/conditioning",
+   "https://www.gorillasports.fr/",
+   "https://www.delta-fitness.com/ar-sa/collections/battle-rope",
+   "https://www.jumia.com.eg/ar/mlp-exercise-equipment/"
+  ]
+ },
+ {
+  "id": "wrist_roller",
+  "name_en": "Wrist Roller",
+  "aliases_en": [
+   "forearm roller",
+   "wrist curl roller"
+  ],
+  "name_de": "",
+  "name_fr": "",
+  "name_ar": "",
+  "category": "free_weights_and_functional",
+  "resistance": "free_weight",
+  "primary_muscles": [
+   "forearm flexors",
+   "forearm extensors"
+  ],
+  "secondary_muscles": [
+   "shoulders",
+   "grip"
+  ],
+  "main_exercises": [
+   "Wrist-roller wind-up (palms down)",
+   "Wind-up with palms up",
+   "Slow controlled unwind"
+  ],
+  "setup": [
+   "Clip a light plate to the end of the cord.",
+   "Hold the bar in both hands with arms out in front at shoulder height, or elbows bent at the sides if the shoulders tire first.",
+   "Let the cord hang fully unwound.",
+   "Stand tall with feet hip width."
+  ],
+  "form_cues": [
+   "Turn the bar hand over hand with full wrist movement until the weight reaches the top.",
+   "Lower it by unwinding under control.",
+   "Keep the bar level and the shoulders down."
+  ],
+  "common_mistakes": [
+   "Letting the weight spin back down freely.",
+   "Shrugging or leaning back as the shoulders tire.",
+   "Small quick flicks instead of full turns.",
+   "Too much weight."
+  ],
+  "looks_like": "A short thick handle with a cord or strap hanging from its middle and a small weight on the end (some versions mount on a rack); easily confused with a short cable-machine bar.",
+  "camera_coaching": "partial",
+  "camera_note": "A front view shows arm height and posture, but the wrist action itself is too small to judge from a distance.",
+  "example_models": [
+   "Rogue Wrist Roller"
+  ],
+  "sources": [
+   "https://www.roguefitness.com/bodyweight-gymnastics",
+   "https://en.wikipedia.org/wiki/Wrist_roller"
+  ]
+ },
+ {
+  "id": "farmers_walk_handles",
+  "name_en": "Farmer's Walk Handles",
+  "aliases_en": [
+   "farmers carry handles",
+   "farmer bars",
+   "loadable carry handles"
+  ],
+  "name_de": "",
+  "name_fr": "",
+  "name_ar": "",
+  "category": "free_weights_and_functional",
+  "resistance": "free_weight",
+  "primary_muscles": [
+   "forearms",
+   "trapezius",
+   "core"
+  ],
+  "secondary_muscles": [
+   "glutes",
+   "quadriceps",
+   "calves",
+   "upper back"
+  ],
+  "main_exercises": [
+   "Farmer's walk (loaded carry)",
+   "Static hold for grip",
+   "Suitcase deadlift"
+  ],
+  "setup": [
+   "Load equal plates on both ends of each handle and fit the collars.",
+   "Place the handles parallel with room to stand between them and a clear lane ahead.",
+   "Squat down between them and grip the centre of each top handle.",
+   "Stand up with a flat back, as in a deadlift."
+  ],
+  "form_cues": [
+   "Walk with short quick steps, standing tall.",
+   "Keep shoulders back and down and the handles steady.",
+   "Squat them back to the floor at the end rather than dropping them."
+  ],
+  "common_mistakes": [
+   "Rounding the back on the pick-up.",
+   "Leaning or swaying side to side.",
+   "Long strides that make the handles swing.",
+   "Gripping off-centre so the handles tip."
+  ],
+  "looks_like": "Two long steel bars, each with a raised grip handle welded on top and a plate sleeve at each end, carried one in each hand like suitcases; easily confused with short barbells or a trap bar.",
+  "camera_coaching": "partial",
+  "camera_note": "A view down the lane shows posture and sway; the user walks through the frame, and the plates hide the lower legs from the side.",
+  "example_models": [
+   "Rogue Farmers Walk"
+  ],
+  "sources": [
+   "https://www.roguefitness.com/bodyweight-gymnastics",
+   "https://www.roguefitness.com/eu/fr/conditioning"
+  ]
+ }
+]

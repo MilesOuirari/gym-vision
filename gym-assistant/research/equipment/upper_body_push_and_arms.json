@@ -1,0 +1,1836 @@
+[
+  {
+    "id": "seated_chest_press_machine",
+    "name_en": "Seated chest press machine",
+    "aliases_en": [
+      "chest press",
+      "machine chest press",
+      "vertical chest press",
+      "converging chest press",
+      "dual axis chest press",
+      "machine bench press"
+    ],
+    "name_de": "Brustpresse",
+    "name_fr": "Presse pectorale",
+    "name_ar": "جهاز ضغط الصدر",
+    "category": "upper_body_push_and_arms",
+    "resistance": "selectorized",
+    "primary_muscles": [
+      "chest"
+    ],
+    "secondary_muscles": [
+      "front shoulders",
+      "triceps"
+    ],
+    "main_exercises": [
+      "Seated machine chest press",
+      "Single-arm chest press (on machines with independent arms)"
+    ],
+    "setup": [
+      "Set the seat height so the handles line up with the middle of the chest.",
+      "Put the pin in the weight stack at a load you can control.",
+      "Sit with back and head against the pad and feet flat on the floor.",
+      "If there is a foot lever or start-assist, use it to bring the handles forward before the first rep."
+    ],
+    "form_cues": [
+      "Push forward until the arms are almost straight without locking the elbows hard.",
+      "Keep wrists straight and in line with the forearms.",
+      "Keep shoulder blades back against the pad and shoulders down.",
+      "Return slowly until the hands are level with the chest, without letting the stack slam."
+    ],
+    "common_mistakes": [
+      "Seat too low or too high so the handles end up at neck or belly height.",
+      "Shoulders rolling forward or shrugging up at the end of the press.",
+      "Back lifting off the pad to get momentum.",
+      "Cutting the range short with a load that is too heavy."
+    ],
+    "looks_like": "Upright seat with a back pad, a weight stack behind or beside it and two handles that are pushed straight forward at chest height; easily confused with a shoulder press machine (handles go up, not forward) or a seated row (user faces a chest pad and pulls).",
+    "camera_coaching": "partial",
+    "camera_note": "Best seen from the side, where shoulder, elbow and wrist are visible; the back pad, frame and weight stack hide the torso and the far arm.",
+    "example_models": [
+      "Life Fitness Insignia Series Chest Press",
+      "Technogym Selection 900 Chest Press",
+      "Matrix Aura Chest Press (G3-S10)"
+    ],
+    "sources": [
+      "https://www.lifefitness.com/en-us/catalog/strength-training/selectorized/insignia-series-chest-press",
+      "https://www.lifefitness.com/en-us/catalog/strength-training/selectorized/insignia-series",
+      "https://www.technogym.com/en-HK/category/selection-900/",
+      "https://us.matrixfitness.com/eng/strength/catalog?modalities=single-station",
+      "https://gym80.de/en/weight-stack/",
+      "https://gym80.de/produkte/muscles-brust/",
+      "https://www.basic-fit.com/de-de/blog/fitness-machines-101",
+      "https://www.lifefitness.com/fr-fr/catalog/strength-training/selectorized/insignia-series",
+      "https://www.lifefitness.com/ar-sa/catalog/strength-training/selectorized/insignia-series",
+      "https://www.delta-fitness.com/ar-sa/collections/all-products?page=18"
+    ]
+  },
+  {
+    "id": "incline_chest_press_machine",
+    "name_en": "Incline chest press machine",
+    "aliases_en": [
+      "incline press machine",
+      "machine incline press",
+      "selectorized incline press"
+    ],
+    "name_de": "",
+    "name_fr": "Développé incliné à la machine",
+    "name_ar": "جهاز ضغط الصدر المائل",
+    "category": "upper_body_push_and_arms",
+    "resistance": "selectorized",
+    "primary_muscles": [
+      "upper chest"
+    ],
+    "secondary_muscles": [
+      "front shoulders",
+      "triceps"
+    ],
+    "main_exercises": [
+      "Machine incline press",
+      "Single-arm incline press"
+    ],
+    "setup": [
+      "Adjust the seat so the handles start level with the upper chest, just below the collarbones.",
+      "Select the weight with the pin.",
+      "Lean back fully into the angled back pad with feet planted.",
+      "Use the entry aid or foot lever, if fitted, to get the handles into the start position."
+    ],
+    "form_cues": [
+      "Press up and forward along the machine's path until the arms are nearly straight.",
+      "Keep the elbows slightly below shoulder level rather than flared high.",
+      "Keep the head and upper back on the pad the whole time.",
+      "Lower under control to a comfortable stretch."
+    ],
+    "common_mistakes": [
+      "Seat set so low that the press turns into a shoulder press.",
+      "Arching the lower back off the pad.",
+      "Bouncing the weight out of the bottom position.",
+      "Shrugging the shoulders towards the ears."
+    ],
+    "looks_like": "Looks like a chest press with a weight stack, but the seat leans back and the handles travel diagonally upward; easily confused with a seated chest press (handles go straight forward) and a shoulder press (handles go straight up).",
+    "camera_coaching": "partial",
+    "camera_note": "Best seen from the side to follow the upward pressing angle; the reclined back pad and weight stack hide the trunk and the far arm.",
+    "example_models": [
+      "gym80 Sygnum Incline Chest Press (3023N)",
+      "Hammer Strength MTS Iso-Lateral Incline Press"
+    ],
+    "sources": [
+      "https://gym80.de/en/product/3023n/",
+      "https://gym80.de/en/weight-stack/",
+      "https://www.docteur-fitness.com/exercices-avec-machine",
+      "https://www.delta-fitness.com/ar-sa/collections/all-products?page=18",
+      "https://www.delta-fitness.com/ar-sa/collections/all-products?page=13"
+    ]
+  },
+  {
+    "id": "plate_loaded_chest_press",
+    "name_en": "Plate-loaded chest press",
+    "aliases_en": [
+      "iso-lateral bench press",
+      "Hammer Strength chest press",
+      "plate-loaded seated bench press",
+      "vertical bench press machine",
+      "iso-lateral wide chest press",
+      "lever chest press"
+    ],
+    "name_de": "Bankdrückmaschine sitzend",
+    "name_fr": "",
+    "name_ar": "",
+    "category": "upper_body_push_and_arms",
+    "resistance": "plate_loaded",
+    "primary_muscles": [
+      "chest"
+    ],
+    "secondary_muscles": [
+      "front shoulders",
+      "triceps"
+    ],
+    "main_exercises": [
+      "Plate-loaded seated chest press",
+      "Single-arm (iso-lateral) chest press",
+      "Alternating chest press"
+    ],
+    "setup": [
+      "Slide the same weight plates onto the horn of each lever arm.",
+      "Set the seat height so the handles sit at mid-chest level.",
+      "Sit back against the pad, feet flat, and grip both handles.",
+      "Unload the plates and put them back on the storage pegs when finished."
+    ],
+    "form_cues": [
+      "Press both arms forward evenly; the handles move slightly inward as they travel.",
+      "Keep the shoulder blades squeezed back against the pad.",
+      "Stop just short of locking the elbows.",
+      "Lower slowly until the hands are beside the chest."
+    ],
+    "common_mistakes": [
+      "Loading the two sides with different weights.",
+      "One arm pressing faster than the other.",
+      "Lifting the hips or back off the seat to move a heavy load.",
+      "Only moving through the top half of the range."
+    ],
+    "looks_like": "Open steel frame with an upright seat, no weight stack, and two separate lever arms that carry round weight plates on horns beside or above the user; easily confused with the plate-loaded incline and decline presses, which differ mainly in seat and handle angle.",
+    "camera_coaching": "partial",
+    "camera_note": "Best seen from the side or front-quarter; the plates and lever arms swing in front of the shoulders and the back pad hides the torso.",
+    "example_models": [
+      "Hammer Strength Plate Loaded Iso-Lateral Bench Press",
+      "Hammer Strength Iso-Lateral Wide Chest",
+      "Matrix Magnum Vertical Bench Press (MG-PL12)"
+    ],
+    "sources": [
+      "https://www.lifefitness.com/en-us/catalog/strength-training/plate-loaded/plate-loaded-iso-lateral-bench-press",
+      "https://www.lifefitness.com/en-us/catalog/strength-training/plate-loaded/hammer-strength",
+      "https://us.matrixfitness.com/eng/strength/catalog?modalities=plate-loaded",
+      "https://gym80.de/produkte/muscles-brust/"
+    ]
+  },
+  {
+    "id": "plate_loaded_incline_chest_press",
+    "name_en": "Plate-loaded incline chest press",
+    "aliases_en": [
+      "iso-lateral incline press",
+      "Hammer Strength incline press",
+      "super incline press",
+      "plate-loaded incline bench press machine"
+    ],
+    "name_de": "",
+    "name_fr": "",
+    "name_ar": "",
+    "category": "upper_body_push_and_arms",
+    "resistance": "plate_loaded",
+    "primary_muscles": [
+      "upper chest"
+    ],
+    "secondary_muscles": [
+      "front shoulders",
+      "triceps"
+    ],
+    "main_exercises": [
+      "Plate-loaded incline press",
+      "Single-arm incline press"
+    ],
+    "setup": [
+      "Load equal plates on both lever arms.",
+      "Adjust the seat so the handles start at upper-chest height.",
+      "Sit back into the reclined pad with feet braced on the floor.",
+      "Grip the handles with wrists stacked over elbows."
+    ],
+    "form_cues": [
+      "Drive the handles up and slightly inward until the arms are nearly straight.",
+      "Keep the chest lifted and shoulder blades pinned to the pad.",
+      "Lower with control until the upper arms are about level with the torso.",
+      "Press both sides at the same speed."
+    ],
+    "common_mistakes": [
+      "Flaring the elbows straight out to the sides at shoulder height.",
+      "Letting the lower back arch away from the pad.",
+      "Dropping the weight quickly and bouncing at the bottom.",
+      "Seat too low, which shifts the work to the shoulders."
+    ],
+    "looks_like": "Plate-loaded frame with a reclined seat and two lever arms whose handles travel diagonally upward, plates hanging on horns near the top; easily confused with the plate-loaded shoulder press (more upright seat, handles go straight overhead) and the flat plate-loaded chest press.",
+    "camera_coaching": "partial",
+    "camera_note": "Best seen from the side to follow the diagonal press; lever arms, plates and the back pad cover the far arm and trunk.",
+    "example_models": [
+      "Hammer Strength Plate Loaded Iso-Lateral Incline Press",
+      "Hammer Strength Iso-Lateral Super Incline Press",
+      "Matrix Magnum Incline Bench Press (MG-PL14)"
+    ],
+    "sources": [
+      "https://www.lifefitness.com/en-us/catalog/strength-training/plate-loaded/plate-loaded-iso-lateral-incline-press",
+      "https://www.lifefitness.com/en-us/catalog/strength-training/plate-loaded/hammer-strength",
+      "https://us.matrixfitness.com/eng/strength/catalog?modalities=plate-loaded"
+    ]
+  },
+  {
+    "id": "plate_loaded_decline_chest_press",
+    "name_en": "Plate-loaded decline chest press",
+    "aliases_en": [
+      "iso-lateral decline press",
+      "Hammer Strength decline press",
+      "decline chest press machine",
+      "vertical decline bench press"
+    ],
+    "name_de": "",
+    "name_fr": "Développé décliné à la machine",
+    "name_ar": "",
+    "category": "upper_body_push_and_arms",
+    "resistance": "plate_loaded",
+    "primary_muscles": [
+      "lower chest"
+    ],
+    "secondary_muscles": [
+      "triceps",
+      "front shoulders"
+    ],
+    "main_exercises": [
+      "Plate-loaded decline press",
+      "Single-arm decline press"
+    ],
+    "setup": [
+      "Load equal plates on both lever arms.",
+      "Set the seat so the handles start level with the lower chest.",
+      "Sit upright against the back pad and fasten the seat belt if the machine has one.",
+      "Grip the handles with the elbows a little behind the body."
+    ],
+    "form_cues": [
+      "Press forward and downward along the machine's path.",
+      "Keep the back against the pad and stay seated; the belt is there to stop you lifting off.",
+      "Finish with the arms nearly straight and the chest tight.",
+      "Return slowly to a comfortable stretch across the chest."
+    ],
+    "common_mistakes": [
+      "Leaning the body forward over the handles to use bodyweight.",
+      "Rising off the seat during heavy reps.",
+      "Shoulders rolling forward at the bottom of the press.",
+      "Uneven pressing between the left and right arm."
+    ],
+    "looks_like": "Plate-loaded frame with an upright seat, often a seat belt, and lever arms that swing forward and down from pivots above the user's head; easily confused with the plate-loaded seated dip machine (hands pushed straight down beside the hips) and the flat plate-loaded chest press.",
+    "camera_coaching": "partial",
+    "camera_note": "Best seen from the side; overhead pivots, hanging plates and the seat frame hide part of the shoulders and the far arm.",
+    "example_models": [
+      "Hammer Strength Plate Loaded Iso-Lateral Decline Chest Press",
+      "Matrix Magnum Vertical Decline Bench Press (MG-PL15)"
+    ],
+    "sources": [
+      "https://www.lifefitness.com/en-us/catalog/strength-training/plate-loaded/iso-lateral-decline-chest-press",
+      "https://www.lifefitness.com/en-us/catalog/strength-training/plate-loaded/hammer-strength",
+      "https://us.matrixfitness.com/eng/strength/catalog?modalities=plate-loaded",
+      "https://www.docteur-fitness.com/exercices-avec-machine"
+    ]
+  },
+  {
+    "id": "plate_loaded_lying_chest_press",
+    "name_en": "Plate-loaded lying chest press",
+    "aliases_en": [
+      "horizontal bench press machine",
+      "iso-lateral horizontal bench press",
+      "supine bench press machine",
+      "lying chest press machine"
+    ],
+    "name_de": "Drückbank liegend",
+    "name_fr": "",
+    "name_ar": "",
+    "category": "upper_body_push_and_arms",
+    "resistance": "plate_loaded",
+    "primary_muscles": [
+      "chest"
+    ],
+    "secondary_muscles": [
+      "front shoulders",
+      "triceps"
+    ],
+    "main_exercises": [
+      "Lying machine bench press",
+      "Single-arm lying press"
+    ],
+    "setup": [
+      "Load equal plates on both lever arms.",
+      "Lie back on the pad so the handles are level with the middle of the chest.",
+      "Plant the feet on the floor or footrests.",
+      "Grip the handles with forearms vertical."
+    ],
+    "form_cues": [
+      "Press the handles up until the arms are almost straight.",
+      "Keep the shoulder blades pulled together and flat on the pad.",
+      "Lower until the hands are just above chest level.",
+      "Keep the hips on the pad throughout."
+    ],
+    "common_mistakes": [
+      "Lifting the hips to help the press.",
+      "Lying too high or too low so the handles are at neck or stomach level.",
+      "Elbows flared straight out at shoulder height.",
+      "Letting the arms drop quickly and bounce."
+    ],
+    "looks_like": "Low plate-loaded frame where the user lies almost flat on a pad and pushes two independent lever handles upward, like a barbell bench press without the bar; easily confused with a normal bench press station or a Smith machine bench set-up.",
+    "camera_coaching": "partial",
+    "camera_note": "Best seen from the side at bench height to see elbow and shoulder; the lever arms and plates cross in front of the body and the far arm is hidden.",
+    "example_models": [
+      "Hammer Strength Iso-Lateral Horizontal Bench Press",
+      "Matrix Magnum Supine Bench Press (MG-PL13)",
+      "gym80 Pure Kraft Drückbank liegend Dual (4331)"
+    ],
+    "sources": [
+      "https://www.lifefitness.com/en-us/catalog/strength-training/plate-loaded/plate-loaded-iso-lateral-horizontal-bench-press",
+      "https://www.lifefitness.com/en-us/catalog/strength-training/plate-loaded/hammer-strength",
+      "https://us.matrixfitness.com/eng/strength/catalog?modalities=plate-loaded",
+      "https://gym80.de/produkte/muscles-brust/"
+    ]
+  },
+  {
+    "id": "pec_deck_machine",
+    "name_en": "Pec deck machine",
+    "aliases_en": [
+      "pec deck",
+      "chest fly machine",
+      "pec fly machine",
+      "butterfly machine",
+      "pectoral fly",
+      "machine fly",
+      "seated lever fly"
+    ],
+    "name_de": "Butterfly",
+    "name_fr": "Pec deck (butterfly)",
+    "name_ar": "جهاز الفراشة",
+    "category": "upper_body_push_and_arms",
+    "resistance": "selectorized",
+    "primary_muscles": [
+      "chest"
+    ],
+    "secondary_muscles": [
+      "front shoulders"
+    ],
+    "main_exercises": [
+      "Machine chest fly (pec deck fly)",
+      "Single-arm machine fly"
+    ],
+    "setup": [
+      "Set the seat so the handles or elbow pads are level with the chest and the upper arms are roughly parallel to the floor.",
+      "Set the starting position of the arms (if adjustable) so you feel a light stretch, not a strain.",
+      "Choose the weight with the pin.",
+      "Sit tall with the back flat against the pad and feet on the floor."
+    ],
+    "form_cues": [
+      "Bring both arms together in front of the chest in a wide arc.",
+      "Keep the elbow angle fixed; the movement comes from the shoulders.",
+      "Pause briefly when the handles or pads meet.",
+      "Open slowly and stop when the elbows are in line with the shoulders."
+    ],
+    "common_mistakes": [
+      "Letting the arms swing too far back so the shoulders are over-stretched.",
+      "Bending and straightening the elbows so it becomes a press.",
+      "Shoulders hunching forward off the back pad.",
+      "Letting the weight stack crash between reps."
+    ],
+    "looks_like": "Seat with a tall back pad and two arms that swing horizontally around vertical pivots beside the user's head, ending in vertical handles or upright forearm/elbow pads that close like a book; easily confused with the reverse-fly (rear delt) machine, where the user faces the pad, and with combined pec fly / rear delt machines.",
+    "camera_coaching": "partial",
+    "camera_note": "Best seen from the front or front-quarter to follow both arms; the swinging arms and pads cover the elbows and the back pad hides the spine.",
+    "example_models": [
+      "Technogym Selection 900 Pectoral",
+      "gym80 Sygnum Butterfly (3022)",
+      "Matrix Aura Pectoral Fly (G3-S12)"
+    ],
+    "sources": [
+      "https://www.technogym.com/en-HK/product/selection-900-pectoral_MNTP.html",
+      "https://www.technogym.com/en-HK/category/selection-900/",
+      "https://gym80.de/en/weight-stack/",
+      "https://gym80.de/produkte/muscles-brust/",
+      "https://us.matrixfitness.com/eng/strength/catalog?modalities=single-station",
+      "https://en.wikipedia.org/wiki/Machine_fly",
+      "https://www.docteur-fitness.com/exercices-avec-machine",
+      "https://mawdoo3.com/أسماء_الأجهزة_الرياضية"
+    ]
+  },
+  {
+    "id": "pec_fly_rear_delt_machine",
+    "name_en": "Pec fly / rear delt machine",
+    "aliases_en": [
+      "pec fly rear delt combo",
+      "pectoral fly / rear deltoid",
+      "rear delt / pec fly",
+      "dual fly machine",
+      "butterfly / reverse butterfly combo"
+    ],
+    "name_de": "Butterfly und Butterfly Reverse Combo",
+    "name_fr": "Pec deck / pec deck inversé",
+    "name_ar": "جهاز تفتيح الصدر / العضلة الدالية الخلفية",
+    "category": "upper_body_push_and_arms",
+    "resistance": "selectorized",
+    "primary_muscles": [
+      "chest",
+      "rear shoulders"
+    ],
+    "secondary_muscles": [
+      "front shoulders",
+      "upper back",
+      "rhomboids",
+      "middle trapezius"
+    ],
+    "main_exercises": [
+      "Machine chest fly (sitting with back to the pad)",
+      "Reverse fly / rear delt fly (sitting facing the pad)"
+    ],
+    "setup": [
+      "Decide which exercise you are doing: back against the pad for chest fly, chest against the pad for rear delt fly.",
+      "Move both arm-position selectors to the matching start position (arms wide for chest fly, arms together in front for reverse fly).",
+      "Set the seat so the hands are level with the shoulders.",
+      "Pick the weight with the pin; use less for the reverse fly than for the chest fly."
+    ],
+    "form_cues": [
+      "Keep a small fixed bend in the elbows and move only at the shoulders.",
+      "For the chest fly, bring the handles together in front of the chest and return slowly.",
+      "For the reverse fly, open the arms out to the sides until they are in line with the shoulders.",
+      "Keep the torso still against the pad in both directions."
+    ],
+    "common_mistakes": [
+      "Leaving the two arms set to different start positions.",
+      "Using the chest-fly weight for the reverse fly and jerking it.",
+      "Shrugging the shoulders up during the reverse fly.",
+      "Rocking the torso away from the pad."
+    ],
+    "looks_like": "A fly machine with one seat and one pad that can be used facing either way, with long swing arms hung from overhead pivots and a pin or dial on each arm to change its start angle; easily confused with a single-purpose pec deck or a single-purpose reverse-fly machine.",
+    "camera_coaching": "partial",
+    "camera_note": "Front view works for the chest fly and a rear or side view for the reverse fly; the chest/back pad and overhead arm pivots hide the trunk and shoulder blades.",
+    "example_models": [
+      "Life Fitness Insignia Series Pectoral Fly/Rear Deltoid",
+      "Matrix Aura Rear Delt / Pec Fly (G3-S22)",
+      "Precor Vitality Rear Delt / Pec Fly (VSL015BP)"
+    ],
+    "sources": [
+      "https://www.lifefitness.com/en-us/catalog/strength-training/selectorized/insignia-series-pectoral-fly-rear-deltoid",
+      "https://www.lifefitness.com/en-us/catalog/strength-training/selectorized/insignia-series",
+      "https://us.matrixfitness.com/eng/strength/catalog?modalities=single-station",
+      "https://www.precor.com/strength/selectorized/vitality",
+      "https://gym80.de/produkte/muscles-brust/",
+      "https://en.wikipedia.org/wiki/Machine_fly",
+      "https://www.docteur-fitness.com/exercices-avec-machine",
+      "https://www.delta-fitness.com/ar-sa/collections/all-products?page=13"
+    ]
+  },
+  {
+    "id": "reverse_fly_machine",
+    "name_en": "Reverse fly machine",
+    "aliases_en": [
+      "rear delt fly machine",
+      "rear deltoid machine",
+      "reverse pec deck",
+      "reverse butterfly",
+      "rear delt machine"
+    ],
+    "name_de": "Butterfly Reverse",
+    "name_fr": "Pec deck inversé",
+    "name_ar": "",
+    "category": "upper_body_push_and_arms",
+    "resistance": "selectorized",
+    "primary_muscles": [
+      "rear shoulders"
+    ],
+    "secondary_muscles": [
+      "rhomboids",
+      "middle trapezius",
+      "upper back"
+    ],
+    "main_exercises": [
+      "Reverse fly (rear delt fly)",
+      "Single-arm reverse fly"
+    ],
+    "setup": [
+      "Set the seat so the handles or arm pads are level with the shoulders.",
+      "Sit facing the machine with the chest against the pad.",
+      "Choose a light weight with the pin.",
+      "Start with the arms in front of you, hands or forearms on the pads."
+    ],
+    "form_cues": [
+      "Sweep the arms out and back in a wide arc until they are level with the shoulders.",
+      "Keep the chest on the pad and the neck relaxed.",
+      "Lead with the elbows and keep their bend constant.",
+      "Return slowly without letting the stack touch down hard."
+    ],
+    "common_mistakes": [
+      "Leaning back and pulling the chest off the pad.",
+      "Shrugging the shoulders toward the ears.",
+      "Bending the elbows and turning it into a row.",
+      "Too much weight, so the range becomes very short."
+    ],
+    "looks_like": "Seat facing a chest pad with two arms that swing outward and backward, using handles or roller pads behind the upper arms; easily confused with the pec deck (same shape, user sits the other way round) and with a seated row machine (user also faces a chest pad but pulls straight back).",
+    "camera_coaching": "partial",
+    "camera_note": "Best seen from behind or from a rear-quarter angle to follow both arms; the chest pad and frame hide the front of the body, and from the front the user is covered by the machine.",
+    "example_models": [
+      "Technogym Selection 900 Reverse Fly",
+      "gym80 Sygnum Butterfly Reverse (3025)"
+    ],
+    "sources": [
+      "https://www.technogym.com/en-HK/product/selection-900-reverse-fly_MNXP.html",
+      "https://www.technogym.com/en-HK/category/selection-900/",
+      "https://gym80.de/produkte/muscles-schulter/",
+      "https://www.docteur-fitness.com/exercices-avec-machine",
+      "https://en.wikipedia.org/wiki/Machine_fly"
+    ]
+  },
+  {
+    "id": "plate_loaded_chest_fly_machine",
+    "name_en": "Plate-loaded chest fly machine",
+    "aliases_en": [
+      "plate-loaded pec fly",
+      "Super Fly",
+      "decline pec fly machine",
+      "lever chest fly"
+    ],
+    "name_de": "",
+    "name_fr": "",
+    "name_ar": "",
+    "category": "upper_body_push_and_arms",
+    "resistance": "plate_loaded",
+    "primary_muscles": [
+      "chest"
+    ],
+    "secondary_muscles": [
+      "front shoulders"
+    ],
+    "main_exercises": [
+      "Plate-loaded chest fly",
+      "Decline chest fly",
+      "Single-arm chest fly"
+    ],
+    "setup": [
+      "Load equal plates on both fly arms.",
+      "Set the range-of-motion stops (where fitted) so the start position gives a stretch you can control.",
+      "Choose the flat or decline body position if the machine offers both.",
+      "Sit or lie back on the pad, feet on the footrests, and take the handles."
+    ],
+    "form_cues": [
+      "Close the arms in a wide arc until the hands meet over the chest.",
+      "Keep a slight, fixed bend in the elbows.",
+      "Squeeze briefly at the closed position.",
+      "Open under control back to the stop."
+    ],
+    "common_mistakes": [
+      "Setting the start position too deep for the shoulders.",
+      "Pressing with the triceps instead of sweeping the arms.",
+      "Letting the arms fall open quickly.",
+      "Loading the two sides unevenly."
+    ],
+    "looks_like": "Plate-loaded frame with a narrow back pad and two long fly arms carrying plates, which the user closes together in front of the chest; easily confused with a plate-loaded chest press (handles are pushed, elbows bend) and with the selectorized pec deck (has a weight stack).",
+    "camera_coaching": "partial",
+    "camera_note": "Best seen from the front or slightly above to follow both arms; the long lever arms and plates sweep across the body and hide the shoulders.",
+    "example_models": [
+      "Hammer Strength Plate Loaded Super Fly",
+      "Matrix Magnum Decline Pec Fly (MG-PL22)"
+    ],
+    "sources": [
+      "https://www.lifefitness.com/en-us/catalog/strength-training/plate-loaded/super-fly",
+      "https://www.lifefitness.com/en-us/catalog/strength-training/plate-loaded/hammer-strength",
+      "https://us.matrixfitness.com/eng/strength/catalog?modalities=plate-loaded"
+    ]
+  },
+  {
+    "id": "standing_multi_flight_machine",
+    "name_en": "Standing multi-flight machine",
+    "aliases_en": [
+      "multi flight",
+      "standing fly machine",
+      "standing lateral raise / fly machine"
+    ],
+    "name_de": "",
+    "name_fr": "",
+    "name_ar": "",
+    "category": "upper_body_push_and_arms",
+    "resistance": "selectorized",
+    "primary_muscles": [
+      "shoulders",
+      "chest"
+    ],
+    "secondary_muscles": [
+      "rear shoulders",
+      "upper back"
+    ],
+    "main_exercises": [
+      "Standing lateral raise",
+      "Standing chest fly",
+      "Bent-over reverse fly",
+      "Single-arm raise"
+    ],
+    "setup": [
+      "Adjust the height of the two arms to suit the exercise and your height.",
+      "Set the starting position of the handles.",
+      "Select the weight with the pin.",
+      "Stand centred on the footplate with a firm, hip-width stance."
+    ],
+    "form_cues": [
+      "Keep the trunk still and move only the arms.",
+      "Raise or close the arms smoothly without swinging.",
+      "Keep a soft bend in the elbows.",
+      "Lower slowly back to the start."
+    ],
+    "common_mistakes": [
+      "Using body swing to start the movement.",
+      "Standing off-centre so one arm works harder.",
+      "Raising the hands above shoulder height on lateral raises.",
+      "Choosing a weight that shortens the range."
+    ],
+    "looks_like": "Tall, slim weight-stack tower with a wide footplate and two independent, height-adjustable arms with handles, used standing rather than seated; easily confused with a dual adjustable pulley / functional trainer, which is wider and has two separate columns.",
+    "camera_coaching": "good",
+    "camera_note": "Best seen from the front, where both arms and the trunk are fully visible because the user stands free in front of the tower; only the feet may be hidden by the footplate edge.",
+    "example_models": [
+      "Technogym Selection 900 Multi Flight"
+    ],
+    "sources": [
+      "https://www.technogym.com/en-HK/product/selection-900-multi-flight_MN3P.html",
+      "https://www.technogym.com/en-HK/category/selection-900/"
+    ]
+  },
+  {
+    "id": "shoulder_press_machine",
+    "name_en": "Shoulder press machine",
+    "aliases_en": [
+      "machine shoulder press",
+      "overhead press machine",
+      "seated shoulder press",
+      "converging shoulder press",
+      "deltoid press"
+    ],
+    "name_de": "Schulterpresse",
+    "name_fr": "Presse à épaules",
+    "name_ar": "جهاز ضغط الكتف",
+    "category": "upper_body_push_and_arms",
+    "resistance": "selectorized",
+    "primary_muscles": [
+      "shoulders"
+    ],
+    "secondary_muscles": [
+      "triceps",
+      "upper chest",
+      "upper trapezius"
+    ],
+    "main_exercises": [
+      "Machine shoulder press",
+      "Single-arm shoulder press",
+      "Neutral-grip shoulder press"
+    ],
+    "setup": [
+      "Set the seat so the handles start about level with the shoulders or ears.",
+      "Select the weight with the pin.",
+      "Sit with the back flat against the upright pad and feet on the floor.",
+      "Choose the wide or neutral grip handles."
+    ],
+    "form_cues": [
+      "Press straight up until the arms are almost straight.",
+      "Keep the lower back and head against the pad.",
+      "Keep the wrists stacked over the elbows.",
+      "Lower until the hands are about ear level, without resting the stack."
+    ],
+    "common_mistakes": [
+      "Arching the lower back away from the pad.",
+      "Seat too high, so the handles start far below the shoulders and strain them.",
+      "Shrugging hard and pushing the head forward.",
+      "Stopping the press halfway."
+    ],
+    "looks_like": "Upright seat with a tall back pad and two handles beside the head that are pushed vertically overhead, with a weight stack to the side or rear; easily confused with a seated chest press (handles pushed forward) and an incline press (handles pushed diagonally).",
+    "camera_coaching": "partial",
+    "camera_note": "Best seen from the front, where both arms are visible above the seat; from the side the frame and overhead arms hide the far arm, and the back pad hides the spine.",
+    "example_models": [
+      "Technogym Selection 900 Shoulder Press",
+      "Life Fitness Insignia Series Shoulder Press",
+      "Matrix Aura Shoulder Press (G3-S20)"
+    ],
+    "sources": [
+      "https://www.lifefitness.com/en-us/catalog/strength-training/selectorized/insignia-series-shoulder-press",
+      "https://www.lifefitness.com/en-us/catalog/strength-training/selectorized/insignia-series",
+      "https://www.technogym.com/en-HK/category/selection-900/",
+      "https://us.matrixfitness.com/eng/strength/catalog?modalities=single-station",
+      "https://gym80.de/produkte/muscles-schulter/",
+      "https://www.docteur-fitness.com/exercices-avec-machine",
+      "https://www.delta-fitness.com/ar-sa/collections/all-products?page=18"
+    ]
+  },
+  {
+    "id": "plate_loaded_shoulder_press",
+    "name_en": "Plate-loaded shoulder press",
+    "aliases_en": [
+      "iso-lateral shoulder press",
+      "Hammer Strength shoulder press",
+      "lever shoulder press",
+      "plate-loaded overhead press"
+    ],
+    "name_de": "Schulterdrückmaschine",
+    "name_fr": "",
+    "name_ar": "جهاز ضغط الكتف المحمّل بالأقراص",
+    "category": "upper_body_push_and_arms",
+    "resistance": "plate_loaded",
+    "primary_muscles": [
+      "shoulders"
+    ],
+    "secondary_muscles": [
+      "triceps",
+      "upper chest",
+      "upper trapezius"
+    ],
+    "main_exercises": [
+      "Plate-loaded shoulder press",
+      "Single-arm shoulder press",
+      "Alternating shoulder press"
+    ],
+    "setup": [
+      "Load equal plates on both lever arms.",
+      "Adjust the seat height so the handles line up with the shoulders.",
+      "Sit back into the slightly reclined pad with feet braced.",
+      "Grip the handles and lift them off the rests."
+    ],
+    "form_cues": [
+      "Press both handles overhead until the arms are nearly straight.",
+      "Keep the back and hips in contact with the pad.",
+      "Lower with control to about ear height.",
+      "Keep both arms moving at the same speed."
+    ],
+    "common_mistakes": [
+      "Arching the back to turn it into an incline press.",
+      "Flaring the ribs and pushing the head forward.",
+      "Lowering too far for the shoulders with a heavy load.",
+      "Uneven loading or one arm lagging."
+    ],
+    "looks_like": "Plate-loaded frame with a slightly reclined seat and two lever arms that pivot behind the user and rise overhead, plates on horns at the rear; easily confused with the plate-loaded incline press, whose seat leans further back and whose handles move more forward.",
+    "camera_coaching": "partial",
+    "camera_note": "Best seen from the front or front-quarter; the lever arms, plates and seat frame hide the back and partly cover the shoulders from the side.",
+    "example_models": [
+      "Hammer Strength Plate Loaded Iso-Lateral Shoulder Press",
+      "gym80 Pure Kraft Shoulder Press Dual (4320)",
+      "Matrix Magnum Shoulder Press (MG-PL23)"
+    ],
+    "sources": [
+      "https://www.lifefitness.com/en-us/catalog/strength-training/plate-loaded/plate-loaded-iso-lateral-shoulder-press",
+      "https://www.lifefitness.com/en-us/catalog/strength-training/plate-loaded/hammer-strength",
+      "https://gym80.de/en/plate-loaded/",
+      "https://gym80.de/produkte/muscles-schulter/",
+      "https://us.matrixfitness.com/eng/strength/catalog?modalities=plate-loaded",
+      "https://www.delta-fitness.com/ar-sa/collections/all-products?page=18"
+    ]
+  },
+  {
+    "id": "viking_press_machine",
+    "name_en": "Viking press machine",
+    "aliases_en": [
+      "standing shoulder press machine",
+      "Viking press",
+      "standing overhead press machine"
+    ],
+    "name_de": "Viking Press",
+    "name_fr": "",
+    "name_ar": "",
+    "category": "upper_body_push_and_arms",
+    "resistance": "plate_loaded",
+    "primary_muscles": [
+      "shoulders"
+    ],
+    "secondary_muscles": [
+      "triceps",
+      "upper chest",
+      "upper trapezius",
+      "core"
+    ],
+    "main_exercises": [
+      "Standing Viking press",
+      "Single-arm standing press"
+    ],
+    "setup": [
+      "Load plates on the lever arm(s).",
+      "Set the range-of-motion stop so the handles start around shoulder height.",
+      "Stand between the handles with feet about hip-width apart.",
+      "Grip the handles with palms facing each other and brace the trunk."
+    ],
+    "form_cues": [
+      "Press overhead until the arms are nearly straight.",
+      "Keep the ribs down and glutes tight so the back does not arch.",
+      "Let the head move slightly forward between the arms at the top.",
+      "Lower with control back to shoulder height."
+    ],
+    "common_mistakes": [
+      "Leaning far back to press the weight.",
+      "Using a leg drive on every rep when a strict press is intended.",
+      "Standing too far from the handles.",
+      "Dropping the lever onto the stops."
+    ],
+    "looks_like": "A standing plate-loaded press: a long lever arm or pair of arms hinged at the far end, with neutral-grip handles at shoulder height and no seat; easily confused with a landmine press attachment or the standing jammer press, where the arms are pushed forward and up rather than straight overhead.",
+    "camera_coaching": "good",
+    "camera_note": "Best seen from the side, where ankle, knee, hip, shoulder, elbow and wrist are all visible because there is no seat or pad; the lever arm may briefly cross the far arm.",
+    "example_models": [
+      "gym80 Pure Kraft Viking Press Dual (4388)",
+      "gym80 Standing Shoulder Press (5902)"
+    ],
+    "sources": [
+      "https://gym80.de/en/product/4388/",
+      "https://gym80.de/en/product/5902/",
+      "https://gym80.de/produkte/muscles-schulter/"
+    ]
+  },
+  {
+    "id": "behind_the_neck_press_machine",
+    "name_en": "Neck press machine",
+    "aliases_en": [
+      "behind-the-neck press machine",
+      "neck press",
+      "behind-the-neck shoulder press machine"
+    ],
+    "name_de": "Nackendrückmaschine",
+    "name_fr": "",
+    "name_ar": "",
+    "category": "upper_body_push_and_arms",
+    "resistance": "selectorized",
+    "primary_muscles": [
+      "shoulders"
+    ],
+    "secondary_muscles": [
+      "triceps",
+      "upper trapezius"
+    ],
+    "main_exercises": [
+      "Machine behind-the-neck press",
+      "Front machine press (machine can be used facing either way)"
+    ],
+    "setup": [
+      "Adjust the seat height so the handles start around ear level.",
+      "Select a moderate weight with the pin.",
+      "Sit upright and grip the wide handle.",
+      "Check that your shoulders are comfortable in the start position before adding load."
+    ],
+    "form_cues": [
+      "Press straight up until the arms are nearly straight.",
+      "Keep the torso upright and the neck neutral.",
+      "Lower only as far as the shoulders stay comfortable.",
+      "Move slowly and without bouncing."
+    ],
+    "common_mistakes": [
+      "Lowering the handle too far behind the head.",
+      "Pushing the head forward to make room.",
+      "Using a load that forces the back to arch.",
+      "Ignoring shoulder discomfort instead of switching to a front press."
+    ],
+    "looks_like": "A seated selectorized press with a wide fixed handle that travels overhead in line with or slightly behind the head; easily confused with a normal shoulder press machine, which has two separate handles in front of the shoulders.",
+    "camera_coaching": "partial",
+    "camera_note": "Best seen from behind or the side to judge how far the handle comes down behind the head; the seat, frame and weight stack hide the trunk.",
+    "example_models": [
+      "gym80 Sygnum Neck Press (3096)",
+      "gym80 Pure Kraft Nackendrückmaschine (4371)"
+    ],
+    "sources": [
+      "https://gym80.de/en/product/3096/",
+      "https://gym80.de/produkte/muscles-schulter/"
+    ]
+  },
+  {
+    "id": "lateral_raise_machine",
+    "name_en": "Lateral raise machine",
+    "aliases_en": [
+      "side raise machine",
+      "delts machine",
+      "deltoid machine",
+      "machine lateral raise",
+      "seated lateral raise"
+    ],
+    "name_de": "Seithebemaschine",
+    "name_fr": "Élévations latérales à la machine",
+    "name_ar": "",
+    "category": "upper_body_push_and_arms",
+    "resistance": "selectorized",
+    "primary_muscles": [
+      "side shoulders"
+    ],
+    "secondary_muscles": [
+      "front shoulders",
+      "upper trapezius"
+    ],
+    "main_exercises": [
+      "Machine lateral raise",
+      "Single-arm lateral raise"
+    ],
+    "setup": [
+      "Set the seat so the shoulder joints line up with the machine's pivot points.",
+      "Select a light weight with the pin.",
+      "Sit against the pad and place the upper arms or elbows against the arm pads, holding the handles lightly.",
+      "Start with the elbows close to the sides."
+    ],
+    "form_cues": [
+      "Lift the elbows out to the sides until the arms are level with the shoulders.",
+      "Push through the elbows and pads, not by pulling with the hands.",
+      "Keep the shoulders down away from the ears.",
+      "Lower slowly without letting the stack rest."
+    ],
+    "common_mistakes": [
+      "Shrugging the shoulders as the arms go up.",
+      "Lifting higher than shoulder level with momentum.",
+      "Seat at the wrong height so the pivots do not match the shoulders.",
+      "Leaning the torso side to side."
+    ],
+    "looks_like": "Compact seat with a chest or back pad and two padded arms that rest against the outside of the user's upper arms and swing up sideways like wings, with a weight stack behind; easily confused with a pec deck (arms move horizontally forward) and a shoulder press machine (hands push upward).",
+    "camera_coaching": "partial",
+    "camera_note": "Best seen from the front, where both arms rise in view; the arm pads cover the elbows and the body pad hides the trunk.",
+    "example_models": [
+      "Life Fitness Insignia Series Lateral Raise",
+      "Technogym Selection 900 Delts Machine",
+      "Matrix Aura Lateral Raise (G3-S21)"
+    ],
+    "sources": [
+      "https://www.lifefitness.com/en-us/catalog/strength-training/selectorized/insignia-series-lateral-raise",
+      "https://www.lifefitness.com/en-us/catalog/strength-training/selectorized/insignia-series",
+      "https://www.technogym.com/en-HK/product/selection-900-delts-machine_MNKP.html",
+      "https://www.technogym.com/en-HK/category/selection-900/",
+      "https://us.matrixfitness.com/eng/strength/catalog?modalities=single-station",
+      "https://gym80.de/produkte/muscles-schulter/",
+      "https://www.docteur-fitness.com/exercices-avec-machine"
+    ]
+  },
+  {
+    "id": "plate_loaded_lateral_raise_machine",
+    "name_en": "Plate-loaded lateral raise machine",
+    "aliases_en": [
+      "Hammer Strength lateral raise",
+      "plate-loaded side raise",
+      "seated plate-loaded lateral raise"
+    ],
+    "name_de": "Seithebemaschine (Plate Loaded)",
+    "name_fr": "",
+    "name_ar": "",
+    "category": "upper_body_push_and_arms",
+    "resistance": "plate_loaded",
+    "primary_muscles": [
+      "side shoulders"
+    ],
+    "secondary_muscles": [
+      "front shoulders",
+      "rear shoulders",
+      "upper trapezius"
+    ],
+    "main_exercises": [
+      "Plate-loaded lateral raise",
+      "Single-arm lateral raise"
+    ],
+    "setup": [
+      "Load small, equal plates on both arms.",
+      "Adjust the seat so the shoulders line up with the pivots.",
+      "Sit against the angled pad and place the forearms or elbows against the arm pads.",
+      "Start with the arms hanging by the sides."
+    ],
+    "form_cues": [
+      "Raise both arms out to the side to shoulder height.",
+      "Lead with the elbows and keep the wrists relaxed.",
+      "Keep the torso on the pad without rocking.",
+      "Lower under control."
+    ],
+    "common_mistakes": [
+      "Loading too much and heaving the weight up.",
+      "Shrugging the shoulders.",
+      "Raising one arm faster than the other.",
+      "Letting the arms drop quickly."
+    ],
+    "looks_like": "Small plate-loaded frame with an angled pad and two short independent arms with elbow pads and plate horns, lifted out sideways; easily confused with the selectorized lateral raise machine (has a weight stack) and a plate-loaded shoulder press (arms go overhead).",
+    "camera_coaching": "partial",
+    "camera_note": "Best seen from the front; the elbow pads and plates cover the elbows and the body pad hides the torso.",
+    "example_models": [
+      "Hammer Strength Plate Loaded Lateral Raise",
+      "gym80 Pure Kraft Shoulder Lateral Raise Dual (4325)",
+      "Matrix Magnum Seated Lateral Raise (MG-PL21)"
+    ],
+    "sources": [
+      "https://www.lifefitness.com/en-us/catalog/strength-training/plate-loaded/plate-loaded-lateral-raise",
+      "https://www.lifefitness.com/en-us/catalog/strength-training/plate-loaded/hammer-strength",
+      "https://gym80.de/en/plate-loaded/",
+      "https://gym80.de/produkte/muscles-schulter/",
+      "https://us.matrixfitness.com/eng/strength/catalog?modalities=plate-loaded"
+    ]
+  },
+  {
+    "id": "standing_lateral_raise_machine",
+    "name_en": "Standing lateral raise machine",
+    "aliases_en": [
+      "standing side raise machine",
+      "standing shoulder lateral raise"
+    ],
+    "name_de": "Seithebemaschine stehend",
+    "name_fr": "",
+    "name_ar": "",
+    "category": "upper_body_push_and_arms",
+    "resistance": "selectorized",
+    "primary_muscles": [
+      "side shoulders"
+    ],
+    "secondary_muscles": [
+      "upper trapezius",
+      "front shoulders"
+    ],
+    "main_exercises": [
+      "Standing machine lateral raise",
+      "Single-arm standing lateral raise"
+    ],
+    "setup": [
+      "Adjust the footplate height so the shoulders line up with the arm pivots.",
+      "Set the range-of-motion adjusters for the start position.",
+      "Choose the weight with the pin (or load plates on the plate-loaded version).",
+      "Stand on the plate, lean lightly into the support pad if there is one, and put the hands through the padded loops or take the handles."
+    ],
+    "form_cues": [
+      "Raise the arms sideways to shoulder height.",
+      "Keep the trunk upright and still.",
+      "Keep a soft elbow bend and relaxed hands.",
+      "Lower slowly to the sides."
+    ],
+    "common_mistakes": [
+      "Swinging the body to start each rep.",
+      "Lifting the shoulders toward the ears.",
+      "Going well above shoulder height.",
+      "Standing at the wrong height for the pivots."
+    ],
+    "looks_like": "Upright machine with a height-adjustable footplate and two side arms with padded loops or handles that the standing user lifts outward; easily confused with the seated lateral raise machine and with the standing multi-flight machine.",
+    "camera_coaching": "good",
+    "camera_note": "Best seen from the front, where both arms and the standing trunk are visible; from the side the machine's frame and far arm overlap.",
+    "example_models": [
+      "gym80 Sygnum Standing Shoulder Lateral Raise (3099)",
+      "gym80 Pure Kraft Seithebemaschine stehend Dual (4385)"
+    ],
+    "sources": [
+      "https://gym80.de/en/product/3099/",
+      "https://gym80.de/produkte/muscles-schulter/"
+    ]
+  },
+  {
+    "id": "biceps_curl_machine",
+    "name_en": "Biceps curl machine",
+    "aliases_en": [
+      "arm curl machine",
+      "machine curl",
+      "seated biceps curl",
+      "machine preacher curl",
+      "bicep machine"
+    ],
+    "name_de": "Bizepsmaschine",
+    "name_fr": "Curl biceps assis à la machine",
+    "name_ar": "جهاز ثني العضلة ذات الرأسين",
+    "category": "upper_body_push_and_arms",
+    "resistance": "selectorized",
+    "primary_muscles": [
+      "biceps"
+    ],
+    "secondary_muscles": [
+      "forearms",
+      "brachialis"
+    ],
+    "main_exercises": [
+      "Machine biceps curl",
+      "Single-arm machine curl",
+      "Alternating machine curl"
+    ],
+    "setup": [
+      "Adjust the seat so the upper arms lie flat on the arm pad and the elbows line up with the machine's pivot.",
+      "Select the weight with the pin.",
+      "Sit with the chest against the pad and grip the handles palms up.",
+      "Start with the arms almost straight."
+    ],
+    "form_cues": [
+      "Curl the handles toward the shoulders.",
+      "Keep the elbows and upper arms pressed on the pad.",
+      "Keep the wrists straight.",
+      "Lower slowly to nearly straight arms."
+    ],
+    "common_mistakes": [
+      "Lifting the elbows off the pad.",
+      "Rocking the body back to help the weight up.",
+      "Only doing the top half of the movement.",
+      "Seat too low, which lifts the shoulders toward the ears."
+    ],
+    "looks_like": "Small seat facing a sloped or flat arm pad with two handles on a pivoting arm in front, and a weight stack ahead of or beside the user; easily confused with the triceps extension machine, which looks almost the same but the handles start near the shoulders and are pushed down and away.",
+    "camera_coaching": "partial",
+    "camera_note": "Best seen from the side to follow the elbow angle; the arm pad covers the upper arms and the far arm is hidden.",
+    "example_models": [
+      "Technogym Selection 900 Arm Curl",
+      "Life Fitness Insignia Series Biceps Curl",
+      "Matrix Aura Arm Curl (G3-S40)"
+    ],
+    "sources": [
+      "https://www.lifefitness.com/en-us/catalog/strength-training/selectorized/insignia-series-biceps-curl",
+      "https://www.lifefitness.com/en-us/catalog/strength-training/selectorized/insignia-series",
+      "https://www.technogym.com/en-HK/product/selection-900-arm-curl_MNRP.html",
+      "https://www.technogym.com/en-HK/category/selection-900/",
+      "https://us.matrixfitness.com/eng/strength/catalog?modalities=single-station",
+      "https://gym80.de/en/weight-stack/",
+      "https://gym80.de/produkte/muscles-arme/",
+      "https://www.docteur-fitness.com/exercices-avec-machine",
+      "https://www.delta-fitness.com/ar-sa/collections/all-products?page=18"
+    ]
+  },
+  {
+    "id": "plate_loaded_preacher_curl_machine",
+    "name_en": "Plate-loaded preacher curl machine",
+    "aliases_en": [
+      "plate-loaded biceps curl",
+      "Hammer Strength seated biceps",
+      "lever preacher curl",
+      "Scott curl machine",
+      "elevated biceps curl"
+    ],
+    "name_de": "Bizepsmaschine (Plate Loaded)",
+    "name_fr": "Curl au pupitre à la machine",
+    "name_ar": "",
+    "category": "upper_body_push_and_arms",
+    "resistance": "plate_loaded",
+    "primary_muscles": [
+      "biceps"
+    ],
+    "secondary_muscles": [
+      "forearms",
+      "brachialis"
+    ],
+    "main_exercises": [
+      "Plate-loaded preacher curl",
+      "Single-arm preacher curl"
+    ],
+    "setup": [
+      "Load plates on the lever arm.",
+      "Set the seat so the armpits sit near the top edge of the sloped pad and the elbows line up with the pivot.",
+      "Sit down, rest the upper arms on the pad and grip the handles palms up.",
+      "Start with a slight bend in the elbows."
+    ],
+    "form_cues": [
+      "Curl the handles up without lifting the elbows.",
+      "Keep the chest against the pad.",
+      "Lower slowly and stop just short of fully straight arms.",
+      "Keep the wrists firm."
+    ],
+    "common_mistakes": [
+      "Dropping quickly into fully locked elbows at the bottom.",
+      "Lifting the hips off the seat to swing the weight.",
+      "Shoulders rolling forward over the pad.",
+      "Loading more than can be lowered under control."
+    ],
+    "looks_like": "Low plate-loaded frame with a seat, a sloped (preacher) arm pad and a single lever arm with rotating handles and a plate horn in front; easily confused with a plain preacher curl bench (no lever arm, used with a bar) and the selectorized biceps curl machine (has a weight stack).",
+    "camera_coaching": "partial",
+    "camera_note": "Best seen from the side to follow elbow bend; the sloped pad hides the upper arms and chest, and the plates can cover the hands.",
+    "example_models": [
+      "Hammer Strength Plate Loaded Seated Biceps",
+      "gym80 Pure Kraft Bizepsmaschine (4338N)",
+      "Matrix Magnum Elevated Biceps Curl (MG-PL41)"
+    ],
+    "sources": [
+      "https://www.lifefitness.com/en-us/catalog/strength-training/plate-loaded/plate-loaded-seated-biceps",
+      "https://www.lifefitness.com/en-us/catalog/strength-training/plate-loaded/hammer-strength",
+      "https://gym80.de/produkte/muscles-arme/",
+      "https://gym80.de/en/product/4093/",
+      "https://us.matrixfitness.com/eng/strength/catalog?modalities=plate-loaded",
+      "https://www.docteur-fitness.com/exercices-avec-machine"
+    ]
+  },
+  {
+    "id": "triceps_extension_machine",
+    "name_en": "Triceps extension machine",
+    "aliases_en": [
+      "arm extension machine",
+      "machine triceps extension",
+      "seated triceps extension",
+      "tricep machine"
+    ],
+    "name_de": "Trizepsmaschine",
+    "name_fr": "Extension des triceps à la machine",
+    "name_ar": "جهاز تمديد العضلة ثلاثية الرؤوس",
+    "category": "upper_body_push_and_arms",
+    "resistance": "selectorized",
+    "primary_muscles": [
+      "triceps"
+    ],
+    "secondary_muscles": [
+      "forearms"
+    ],
+    "main_exercises": [
+      "Machine triceps extension",
+      "Single-arm triceps extension"
+    ],
+    "setup": [
+      "Adjust the seat so the upper arms rest flat on the pad and the elbows line up with the pivot.",
+      "Select the weight with the pin.",
+      "Sit against the back pad and grip the handles with the elbows bent.",
+      "Keep the elbows shoulder-width apart on the pad."
+    ],
+    "form_cues": [
+      "Straighten the arms by pushing the handles forward and down.",
+      "Keep the upper arms pressed on the pad.",
+      "Finish with the elbows straight but not snapped.",
+      "Let the handles come back slowly to the start."
+    ],
+    "common_mistakes": [
+      "Elbows lifting off or sliding outward on the pad.",
+      "Leaning the body forward to push the weight.",
+      "Bending the wrists back.",
+      "Letting the stack drop on the way back."
+    ],
+    "looks_like": "Seat with an angled arm pad in front and handles that start near the shoulders and are pushed away until the arms are straight, with a weight stack ahead of or beside the user; easily confused with the biceps curl machine, which has the same seat-and-pad layout but the opposite movement.",
+    "camera_coaching": "partial",
+    "camera_note": "Best seen from the side to follow the elbow straightening; the arm pad hides the upper arms and the far arm is covered.",
+    "example_models": [
+      "Technogym Selection 900 Arm Extension",
+      "Life Fitness Insignia Series Triceps Extension",
+      "Matrix Aura Tricep Extension (G3-S45)"
+    ],
+    "sources": [
+      "https://www.lifefitness.com/en-us/catalog/strength-training/selectorized/insignia-series-triceps-extension",
+      "https://www.lifefitness.com/en-us/catalog/strength-training/selectorized/insignia-series",
+      "https://www.technogym.com/en-HK/product/selection-900-arm-extension_MNSP.html",
+      "https://www.technogym.com/en-HK/category/selection-900/",
+      "https://us.matrixfitness.com/eng/strength/catalog?modalities=single-station",
+      "https://gym80.de/en/weight-stack/",
+      "https://gym80.de/produkte/muscles-arme/",
+      "https://www.docteur-fitness.com/exercices-avec-machine",
+      "https://www.delta-fitness.com/ar-sa/collections/all-products?page=13"
+    ]
+  },
+  {
+    "id": "overhead_triceps_extension_machine",
+    "name_en": "Overhead triceps extension machine",
+    "aliases_en": [
+      "triceps overhead machine",
+      "overhead tricep machine",
+      "seated overhead triceps extension"
+    ],
+    "name_de": "Trizeps Überkopf",
+    "name_fr": "",
+    "name_ar": "",
+    "category": "upper_body_push_and_arms",
+    "resistance": "selectorized",
+    "primary_muscles": [
+      "triceps"
+    ],
+    "secondary_muscles": [
+      "forearms"
+    ],
+    "main_exercises": [
+      "Machine overhead triceps extension"
+    ],
+    "setup": [
+      "Adjust the seat height so the handle sits behind the head with the elbows pointing up and forward.",
+      "Select the weight with the pin.",
+      "Sit against the back pad and reach back for the fixed handle.",
+      "Keep the elbows close to the head."
+    ],
+    "form_cues": [
+      "Straighten the arms to move the handle up and forward.",
+      "Keep the upper arms still beside the head.",
+      "Keep the back against the pad.",
+      "Lower slowly to a comfortable stretch behind the head."
+    ],
+    "common_mistakes": [
+      "Elbows flaring wide.",
+      "Arching the lower back.",
+      "Moving the shoulders instead of only the elbows.",
+      "Dropping too deep with a heavy load."
+    ],
+    "looks_like": "Seated weight-stack machine whose handle starts behind or above the user's head and is extended upward and forward; easily confused with the shoulder press machine (hands start beside the shoulders, whole arm lifts) and the standard triceps extension machine (arms rest on a pad in front).",
+    "camera_coaching": "partial",
+    "camera_note": "Best seen from the side to follow the elbows beside the head; the back pad and frame hide the trunk and the far arm.",
+    "example_models": [
+      "gym80 Sygnum Triceps Overhead (3095)",
+      "gym80 Pure Kraft Trizeps Überkopf Dual (4379)"
+    ],
+    "sources": [
+      "https://gym80.de/en/product/3095/",
+      "https://gym80.de/produkte/muscles-arme/"
+    ]
+  },
+  {
+    "id": "seated_dip_machine",
+    "name_en": "Seated dip machine (triceps press)",
+    "aliases_en": [
+      "triceps press",
+      "tricep dip machine",
+      "seated triceps press",
+      "dip machine",
+      "machine dip"
+    ],
+    "name_de": "Dipmaschine",
+    "name_fr": "Presse à triceps",
+    "name_ar": "جهاز تمرين الضغط للعضلات ثلاثية الرؤوس",
+    "category": "upper_body_push_and_arms",
+    "resistance": "selectorized",
+    "primary_muscles": [
+      "triceps"
+    ],
+    "secondary_muscles": [
+      "lower chest",
+      "front shoulders"
+    ],
+    "main_exercises": [
+      "Seated machine dip",
+      "Triceps press"
+    ],
+    "setup": [
+      "Set the seat height so the elbows are bent to about 90 degrees with the hands on the handles beside the ribs.",
+      "Select the weight with the pin.",
+      "Sit against the back pad, fasten the belt or thigh pad if there is one, and grip the handles.",
+      "Turn the handles to the width that feels natural for the shoulders, if they rotate."
+    ],
+    "form_cues": [
+      "Push the handles straight down until the arms are nearly straight.",
+      "Keep the elbows pointing back, close to the body.",
+      "Keep the shoulders down and the chest up.",
+      "Let the handles rise slowly until the elbows reach about shoulder height."
+    ],
+    "common_mistakes": [
+      "Lifting off the seat when the load is heavy.",
+      "Shoulders rolling forward and up at the top of the movement.",
+      "Elbows flaring far out to the sides.",
+      "Short, fast half reps."
+    ],
+    "looks_like": "Seated weight-stack machine with two handles beside the hips that are pushed downward, often with a forward-tilted back pad; easily confused with a seated chest press (handles pushed forward) and with the assisted dip/chin machine, where the user kneels or stands on a moving platform.",
+    "camera_coaching": "partial",
+    "camera_note": "Best seen from the side to follow elbow and shoulder; the seat, side frames and weight stack hide the hips and the far arm.",
+    "example_models": [
+      "Life Fitness Insignia Series Triceps Press",
+      "Matrix Aura Triceps Press (G3-S42)",
+      "gym80 Sygnum Dip Machine (3036)"
+    ],
+    "sources": [
+      "https://www.lifefitness.com/en-us/catalog/strength-training/selectorized/insignia-series-triceps-press",
+      "https://www.lifefitness.com/en-us/catalog/strength-training/selectorized/insignia-series",
+      "https://us.matrixfitness.com/eng/strength/single-station/us-g3-s42-triceps-press",
+      "https://us.matrixfitness.com/eng/strength/catalog?modalities=single-station",
+      "https://gym80.de/en/product/3036/",
+      "https://gym80.de/produkte/muscles-arme/",
+      "https://www.lifefitness.com/fr-fr/catalog/strength-training/selectorized/insignia-series",
+      "https://www.lifefitness.com/ar-sa/catalog/strength-training/selectorized/insignia-series",
+      "https://www.docteur-fitness.com/exercices-avec-machine"
+    ]
+  },
+  {
+    "id": "plate_loaded_seated_dip_machine",
+    "name_en": "Plate-loaded seated dip machine",
+    "aliases_en": [
+      "Hammer Strength seated dip",
+      "plate-loaded dip machine",
+      "plate-loaded triceps dip",
+      "lever seated dip"
+    ],
+    "name_de": "Trizeps Dip Maschine",
+    "name_fr": "Dips assis à la machine",
+    "name_ar": "",
+    "category": "upper_body_push_and_arms",
+    "resistance": "plate_loaded",
+    "primary_muscles": [
+      "triceps"
+    ],
+    "secondary_muscles": [
+      "lower chest",
+      "front shoulders"
+    ],
+    "main_exercises": [
+      "Plate-loaded seated dip",
+      "Single-arm seated dip"
+    ],
+    "setup": [
+      "Load equal plates on both lever arms.",
+      "Sit down (facing the pad is usually recommended on machines that allow both directions) and secure the thigh pad or seat belt.",
+      "Grip the handles with the elbows bent and close to the body.",
+      "Set the shoulders down before the first rep."
+    ],
+    "form_cues": [
+      "Press the handles down until the arms are almost straight.",
+      "Keep the torso still and the elbows tucked.",
+      "Control the way up and stop when the upper arms are about parallel to the floor.",
+      "Press both arms evenly."
+    ],
+    "common_mistakes": [
+      "Not using the thigh restraint and lifting off the seat.",
+      "Letting the shoulders rise toward the ears at the top.",
+      "Leaning far forward to use bodyweight.",
+      "Loading the sides unevenly."
+    ],
+    "looks_like": "Low plate-loaded frame with a seat, a chest pad or back pad, a thigh restraint or belt and two lever handles pushed down beside the hips, plates on horns at the front; easily confused with the plate-loaded decline chest press and with a plain dip station that has no seat.",
+    "camera_coaching": "partial",
+    "camera_note": "Best seen from the side; the thigh pad, seat and plates hide the hips and lower body and the far arm is covered.",
+    "example_models": [
+      "Hammer Strength Plate Loaded Seated Dip",
+      "gym80 Pure Kraft Trizeps Dip Maschine Dual (4335)"
+    ],
+    "sources": [
+      "https://www.lifefitness.com/en-us/catalog/strength-training/plate-loaded/plate-loaded-seated-dip",
+      "https://www.lifefitness.com/en-us/catalog/strength-training/plate-loaded/hammer-strength",
+      "https://gym80.de/produkte/muscles-arme/",
+      "https://www.docteur-fitness.com/exercices-avec-machine"
+    ]
+  },
+  {
+    "id": "assisted_dip_chin_machine",
+    "name_en": "Assisted dip / chin machine",
+    "aliases_en": [
+      "assisted dip station",
+      "assisted pull-up machine",
+      "dip chin assist",
+      "assist dip chin",
+      "counterweight dip machine",
+      "gravitron"
+    ],
+    "name_de": "Klimmzug-Barrenmaschine",
+    "name_fr": "Dips assistés à la machine",
+    "name_ar": "",
+    "category": "upper_body_push_and_arms",
+    "resistance": "selectorized",
+    "primary_muscles": [
+      "triceps",
+      "chest",
+      "lats"
+    ],
+    "secondary_muscles": [
+      "front shoulders",
+      "biceps",
+      "upper back",
+      "core"
+    ],
+    "main_exercises": [
+      "Assisted dip",
+      "Assisted pull-up",
+      "Assisted chin-up",
+      "Neutral-grip assisted pull-up"
+    ],
+    "setup": [
+      "Pick the assistance with the pin: more weight on the stack makes the exercise easier.",
+      "Unfold the knee pad or platform if it is folded away.",
+      "Step up on the foot steps, take the dip handles or the overhead grips, then place the knees (or feet) on the pad one at a time.",
+      "Turn the dip handles to a comfortable width if they rotate.",
+      "At the end, step off onto the foot steps before letting go so the pad does not shoot up."
+    ],
+    "form_cues": [
+      "For dips, lower until the upper arms are about parallel to the floor, then press back up.",
+      "For pull-ups, pull the chest toward the bar and lower until the arms are almost straight.",
+      "Keep the body upright and steady on the pad.",
+      "Control the lowering phase instead of dropping."
+    ],
+    "common_mistakes": [
+      "Believing a higher number on the stack is harder, when here it gives more help.",
+      "Stepping off the pad carelessly so it springs upward.",
+      "Shoulders shrugging up toward the ears at the bottom of a dip.",
+      "Bouncing on the pad to get out of the bottom position."
+    ],
+    "looks_like": "Tall tower with a weight stack, pull-up grips at the top, dip handles at waist height, foot steps and a padded knee or foot platform that moves up and down; easily confused with a plain power tower / dip station (no weight stack or moving pad) and with the seated dip machine.",
+    "camera_coaching": "partial",
+    "camera_note": "Best seen from behind or from the side; the tall frame, weight stack and knee pad hide the lower legs and, from the front, most of the body.",
+    "example_models": [
+      "Life Fitness Insignia Series Assist Dip Chin",
+      "Matrix Aura Dip / Chin Assist (G3-S60)",
+      "gym80 Sygnum Kneeling Chinning-Dipping Machine (3017)"
+    ],
+    "sources": [
+      "https://www.lifefitness.com/en-us/catalog/strength-training/selectorized/insignia-series-assist-dip-chin",
+      "https://www.lifefitness.com/en-us/catalog/strength-training/selectorized/insignia-series",
+      "https://us.matrixfitness.com/eng/strength/single-station/us-g3-s60-dip-chin-assist",
+      "https://us.matrixfitness.com/eng/strength/catalog?modalities=single-station",
+      "https://gym80.de/en/product/3017/",
+      "https://gym80.de/produkte/muscles-arme/",
+      "https://www.docteur-fitness.com/exercices-avec-machine"
+    ]
+  },
+  {
+    "id": "biceps_triceps_combo_machine",
+    "name_en": "Biceps curl / triceps extension combo machine",
+    "aliases_en": [
+      "biceps/triceps machine",
+      "dual arm machine",
+      "bicep tricep combo",
+      "arm curl / arm extension"
+    ],
+    "name_de": "",
+    "name_fr": "",
+    "name_ar": "جهاز العضلة ذات الرأسين / ثلاثية الرؤوس",
+    "category": "upper_body_push_and_arms",
+    "resistance": "selectorized",
+    "primary_muscles": [
+      "biceps",
+      "triceps"
+    ],
+    "secondary_muscles": [
+      "forearms"
+    ],
+    "main_exercises": [
+      "Machine biceps curl",
+      "Machine triceps extension"
+    ],
+    "setup": [
+      "Set the movement arm to the start position for the exercise you want (low for curls, high for extensions).",
+      "Adjust the seat so the elbows line up with the pivot and the upper arms rest on the pad.",
+      "Select the weight with the pin.",
+      "Take the grip that matches the exercise."
+    ],
+    "form_cues": [
+      "Keep the upper arms on the pad for both exercises.",
+      "Curl up or press down through the full range without jerking.",
+      "Keep the wrists in line with the forearms.",
+      "Return slowly each time."
+    ],
+    "common_mistakes": [
+      "Forgetting to change the start position when switching exercise.",
+      "Elbows lifting off the pad.",
+      "Rocking the trunk for momentum.",
+      "Using the same weight for both exercises when one is too heavy."
+    ],
+    "looks_like": "Looks like a biceps curl machine (seat, arm pad, pivoting handles, weight stack) but with combined grips and an adjustable start position so the same arm is used for both curls and extensions; easily confused with a single-purpose biceps curl or triceps extension machine.",
+    "camera_coaching": "partial",
+    "camera_note": "Best seen from the side to follow the elbow angle; the arm pad hides the upper arms and the far arm is covered.",
+    "example_models": [
+      "Precor Vitality Biceps Curl / Triceps Extension (VSL025BP)"
+    ],
+    "sources": [
+      "https://www.precor.com/strength/selectorized/vitality",
+      "https://www.delta-fitness.com/ar-sa/collections/all-products?page=13"
+    ]
+  },
+  {
+    "id": "multi_press_machine",
+    "name_en": "Multi-press machine",
+    "aliases_en": [
+      "multipress",
+      "chest / incline / shoulder press machine",
+      "3-in-1 press machine",
+      "adjustable press machine"
+    ],
+    "name_de": "",
+    "name_fr": "",
+    "name_ar": "جهاز ضغط متعدد",
+    "category": "upper_body_push_and_arms",
+    "resistance": "selectorized",
+    "primary_muscles": [
+      "chest",
+      "shoulders"
+    ],
+    "secondary_muscles": [
+      "upper chest",
+      "triceps"
+    ],
+    "main_exercises": [
+      "Machine chest press",
+      "Machine incline press",
+      "Machine shoulder press"
+    ],
+    "setup": [
+      "Choose the press angle by moving the seat/back pad or the press arm to the chest, incline or shoulder position.",
+      "Adjust the seat so the handles sit at chest height (chest press) or shoulder height (shoulder press).",
+      "Select the weight with the pin.",
+      "Sit back against the pad with feet flat."
+    ],
+    "form_cues": [
+      "Press along the path of the chosen setting until the arms are nearly straight.",
+      "Keep the back and head against the pad.",
+      "Keep the wrists straight and the shoulders down.",
+      "Lower with control."
+    ],
+    "common_mistakes": [
+      "Leaving the machine on the previous user's angle without checking.",
+      "Seat height not re-adjusted after changing the angle.",
+      "Arching the back in the shoulder press position.",
+      "Using the chest-press weight for the shoulder press."
+    ],
+    "looks_like": "A weight-stack press whose seat, back pad or press arm can be locked at several angles so one machine gives chest, incline and shoulder presses; easily confused with a fixed chest press or fixed shoulder press, depending on how it was last set.",
+    "camera_coaching": "partial",
+    "camera_note": "Best seen from the side, where the press angle and elbow path are clear; the adjustable back pad and frame hide the trunk and far arm.",
+    "example_models": [
+      "Precor Vitality Multi-Press (VSL024BP)"
+    ],
+    "sources": [
+      "https://www.precor.com/strength/selectorized/vitality",
+      "https://www.delta-fitness.com/ar-sa/collections/all-products?page=13"
+    ]
+  },
+  {
+    "id": "forearm_machine",
+    "name_en": "Forearm machine",
+    "aliases_en": [
+      "wrist curl machine",
+      "forearms machine",
+      "wrist flexion / extension machine"
+    ],
+    "name_de": "Unterarmmaschine",
+    "name_fr": "",
+    "name_ar": "",
+    "category": "upper_body_push_and_arms",
+    "resistance": "selectorized",
+    "primary_muscles": [
+      "forearms"
+    ],
+    "secondary_muscles": [
+      "grip muscles"
+    ],
+    "main_exercises": [
+      "Machine wrist curl",
+      "Machine reverse wrist curl"
+    ],
+    "setup": [
+      "Adjust the handles to the position for the exercise you want.",
+      "Select a light weight with the pin.",
+      "Rest the forearms on the support so only the wrists move.",
+      "Grip the handle palms up for wrist curls or palms down for reverse wrist curls."
+    ],
+    "form_cues": [
+      "Move only at the wrists.",
+      "Go through the full comfortable range in both directions.",
+      "Keep the forearms pressed on the support.",
+      "Use a slow, even tempo."
+    ],
+    "common_mistakes": [
+      "Bending the elbows to help.",
+      "Lifting the forearms off the support.",
+      "Too much weight and a tiny range.",
+      "Jerky, fast reps."
+    ],
+    "looks_like": "A small, narrow weight-stack unit with a forearm rest and short rotating handles at about waist or chest height, much smaller than other arm machines; easily confused with a wrist roller station or a compact single-handle cable column.",
+    "camera_coaching": "partial",
+    "camera_note": "Best seen from the side at hand height to follow the wrist; the movement is small and the hands and support cover much of it.",
+    "example_models": [
+      "gym80 Sygnum Forearms Machine (3071)"
+    ],
+    "sources": [
+      "https://gym80.de/en/product/3071/",
+      "https://gym80.de/produkte/muscles-arme/"
+    ]
+  },
+  {
+    "id": "plate_loaded_grip_machine",
+    "name_en": "Plate-loaded grip machine",
+    "aliases_en": [
+      "gripper",
+      "grip strength machine",
+      "Hammer Strength gripper",
+      "hand grip machine"
+    ],
+    "name_de": "",
+    "name_fr": "",
+    "name_ar": "جهاز تقوية القبضة المحمّل بالأقراص",
+    "category": "upper_body_push_and_arms",
+    "resistance": "plate_loaded",
+    "primary_muscles": [
+      "forearms",
+      "grip muscles"
+    ],
+    "secondary_muscles": [
+      "hand muscles",
+      "wrist muscles"
+    ],
+    "main_exercises": [
+      "Plate-loaded grip squeeze (overhand)",
+      "Plate-loaded grip squeeze (underhand)",
+      "Single-hand grip squeeze"
+    ],
+    "setup": [
+      "Load plates on the horn(s).",
+      "Sit on the forward-tilted seat facing the grip handles.",
+      "Place the hands on the fixed and moving bars with the chosen grip (palms down or palms up).",
+      "Start with the fingers open around the moving bar."
+    ],
+    "form_cues": [
+      "Squeeze the moving bar toward the fixed bar using the fingers.",
+      "Keep the arms and shoulders still.",
+      "Hold the squeeze briefly.",
+      "Open the hand slowly under control."
+    ],
+    "common_mistakes": [
+      "Pulling with the arms or leaning back.",
+      "Letting the bar snap open.",
+      "Loading too heavy to close the hand fully.",
+      "Bending the wrists sharply."
+    ],
+    "looks_like": "A very low, small plate-loaded frame with a short seat and two pairs of close-set bars (one fixed, one moving) that are squeezed together by hand; easily confused with a seated calf raise machine, which is a similar size but has knee pads and a foot bar.",
+    "camera_coaching": "poor",
+    "camera_note": "Best seen from the side at hand height, but the movement is only the fingers closing and the hands, bars and plates hide it almost completely.",
+    "example_models": [
+      "Hammer Strength Plate Loaded Gripper"
+    ],
+    "sources": [
+      "https://www.lifefitness.com/en-us/catalog/strength-training/plate-loaded/plate-loaded-gripper",
+      "https://www.lifefitness.com/en-us/catalog/strength-training/plate-loaded/hammer-strength",
+      "https://www.delta-fitness.com/ar-sa/collections/all-products?page=19"
+    ]
+  },
+  {
+    "id": "plate_loaded_chest_back_combo",
+    "name_en": "Plate-loaded chest / back combo machine",
+    "aliases_en": [
+      "iso-lateral chest/back",
+      "chest press / lat pulldown combo",
+      "Hammer Strength chest back"
+    ],
+    "name_de": "",
+    "name_fr": "",
+    "name_ar": "",
+    "category": "upper_body_push_and_arms",
+    "resistance": "plate_loaded",
+    "primary_muscles": [
+      "chest",
+      "lats"
+    ],
+    "secondary_muscles": [
+      "front shoulders",
+      "triceps",
+      "biceps",
+      "upper back"
+    ],
+    "main_exercises": [
+      "Plate-loaded chest press",
+      "Plate-loaded lat pulldown",
+      "Single-arm press or pulldown"
+    ],
+    "setup": [
+      "Load equal plates on both arms; the same plates serve both exercises.",
+      "Sit on the side of the machine that matches the exercise (press side or pulldown side).",
+      "Adjust that seat so the handles are at chest height for pressing or within reach overhead for pulling.",
+      "Brace the feet and take the handles."
+    ],
+    "form_cues": [
+      "For the press, push forward until the arms are nearly straight with the back on the pad.",
+      "For the pulldown, pull the handles down toward the upper chest and control the return.",
+      "Keep the torso steady in both exercises.",
+      "Work both arms evenly."
+    ],
+    "common_mistakes": [
+      "Sitting on the wrong side for the intended exercise.",
+      "Not re-adjusting the seat when changing exercise.",
+      "Leaning back and swinging on the pulldown.",
+      "Lifting the back off the pad on the press."
+    ],
+    "looks_like": "Tall plate-loaded frame with two seats facing opposite ways that share one pair of lever arms, so one side is a chest press and the other a pulldown; easily confused with a plate-loaded lat pulldown or a plate-loaded chest press, depending on the side you look at.",
+    "camera_coaching": "partial",
+    "camera_note": "Best seen from the side of the seat in use; the tall frame, second seat and plates hide the trunk and the far arm.",
+    "example_models": [
+      "Hammer Strength Plate Loaded Iso-Lateral Chest/Back"
+    ],
+    "sources": [
+      "https://www.lifefitness.com/en-us/catalog/strength-training/plate-loaded/plate-loaded-iso-lateral-chest-back",
+      "https://www.lifefitness.com/en-us/catalog/strength-training/plate-loaded/hammer-strength"
+    ]
+  },
+  {
+    "id": "jammer_press_machine",
+    "name_en": "Jammer press machine",
+    "aliases_en": [
+      "jammer",
+      "ground base jammer",
+      "standing jammer press",
+      "jammer arms machine"
+    ],
+    "name_de": "",
+    "name_fr": "",
+    "name_ar": "",
+    "category": "upper_body_push_and_arms",
+    "resistance": "plate_loaded",
+    "primary_muscles": [
+      "shoulders",
+      "chest",
+      "triceps"
+    ],
+    "secondary_muscles": [
+      "legs",
+      "glutes",
+      "core"
+    ],
+    "main_exercises": [
+      "Standing jammer press",
+      "Jammer push press (with leg drive)",
+      "Single-arm jammer press"
+    ],
+    "setup": [
+      "Load equal plates on both press arms.",
+      "Stand between the handles in a split or athletic stance with knees slightly bent.",
+      "Grip the handles at about chest or shoulder height.",
+      "Brace the trunk before pushing."
+    ],
+    "form_cues": [
+      "Drive forward and upward, extending the arms fully.",
+      "For power work, start the push from the legs and hips and finish with the arms.",
+      "Keep the trunk rigid from hips to shoulders.",
+      "Bring the handles back under control and reset the feet."
+    ],
+    "common_mistakes": [
+      "Pushing with the arms only while the body leans backwards.",
+      "Over-arching the lower back at full reach.",
+      "Letting the arms crash back down.",
+      "Feet too close together, giving poor balance."
+    ],
+    "looks_like": "Large open plate-loaded frame with two long, independent arms hinged low at the front and handles at chest height, used standing with no seat; easily confused with the Viking press (arms go straight overhead) and with jammer arms attached to a power rack.",
+    "camera_coaching": "good",
+    "camera_note": "Best seen from the side, where the whole standing body from ankle to wrist is visible; the long arms and plates may cover the far hand.",
+    "example_models": [
+      "Hammer Strength Ground Base Jammer"
+    ],
+    "sources": [
+      "https://www.lifefitness.com/en-us/catalog/strength-training/plate-loaded/ground-base-jammer",
+      "https://www.lifefitness.com/en-us/catalog/strength-training/plate-loaded/hammer-strength"
+    ]
+  }
+]
