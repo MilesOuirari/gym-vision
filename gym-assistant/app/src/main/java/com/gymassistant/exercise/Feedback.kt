@@ -12,6 +12,8 @@ enum class ExerciseType(
     /** What the timed halves of a repetition are called: the judged one, then the other. */
     val loweringWord: String = "down",
     val liftingWord: String = "up",
+    /** True when a repetition is over in a fraction of a second, so its halves are timed in hundredths. */
+    val isQuick: Boolean = false,
 ) {
     SQUAT("Squat", "Whole body in frame, side-on or facing the camera"),
     PUSH_UP("Push-up", "Whole body in frame, side-on to the camera"),
@@ -23,8 +25,22 @@ enum class ExerciseType(
         repWord = "punch",
         loweringWord = "strike",
         liftingWord = "back",
+        isQuick = true,
     ),
     PLANK("Plank", "Whole body in frame, side-on to the camera", isHold = true),
+    LUNGE("Lunge", "Lunge or split squat. Whole body in frame, side-on to the camera"),
+    DEADLIFT("Deadlift", "Deadlift or hip hinge. Whole body in frame, side-on to the camera"),
+    LATERAL_RAISE("Lateral raise", "Upper body and both arms in frame, facing the camera"),
+    BENT_OVER_ROW("Bent-over row", "Whole body in frame, side-on to the camera"),
+    GLUTE_BRIDGE("Glute bridge", "Bridge or hip thrust. Lying side-on to the camera, whole body in frame"),
+    SIT_UP("Sit-up", "Sit-up or crunch. Lying side-on to the camera, whole body in frame"),
+    JUMPING_JACK(
+        "Jumping jack",
+        "Whole body in frame with room for your arms overhead, facing the camera",
+        loweringWord = "jump",
+        liftingWord = "back",
+        isQuick = true,
+    ),
     ;
 
     val repWordPlural: String get() = if (repWord.endsWith("ch")) "${repWord}es" else "${repWord}s"
@@ -131,6 +147,13 @@ interface ExerciseAnalyzer {
             ExerciseType.SHOULDER_PRESS -> ShoulderPressAnalyzer()
             ExerciseType.BOXING -> BoxingAnalyzer()
             ExerciseType.PLANK -> PlankAnalyzer()
+            ExerciseType.LUNGE -> LungeAnalyzer()
+            ExerciseType.DEADLIFT -> DeadliftAnalyzer()
+            ExerciseType.LATERAL_RAISE -> LateralRaiseAnalyzer()
+            ExerciseType.BENT_OVER_ROW -> BentOverRowAnalyzer()
+            ExerciseType.GLUTE_BRIDGE -> GluteBridgeAnalyzer()
+            ExerciseType.SIT_UP -> SitUpAnalyzer()
+            ExerciseType.JUMPING_JACK -> JumpingJackAnalyzer()
         }
     }
 }

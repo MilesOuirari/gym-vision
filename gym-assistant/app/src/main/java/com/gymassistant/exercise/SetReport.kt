@@ -100,17 +100,17 @@ class SetReport(val exercise: ExerciseType, val reps: List<RepResult>) {
 
     private fun buildNotes(): List<String> = buildList {
         // What slows down as a set wears on: the push against the load, or a punch's strike.
-        val fast = exercise == ExerciseType.BOXING
+        val fast = exercise.isQuick
         val times = reps.map { if (fast) it.loweringMs else it.liftingMs }.filter { it > 0 }
         if (times.size >= 3 && times.size == reps.size) {
-            // A punch is over in a few camera frames, so compare halves of the set, not single reps.
+            // A quick movement is over in a few camera frames, so compare halves of the set, not single reps.
             val first = if (fast) times.take(times.size / 2).average().toFloat() else times.first().toFloat()
             val last = if (fast) times.takeLast(times.size / 2).average().toFloat() else times.last().toFloat()
             if (last >= first * FATIGUE_SLOWDOWN && (!fast || times.size >= 6)) {
                 val percent = ((last / first - 1f) * 100f).roundToInt()
                 add(
                     if (fast) {
-                        "The strike took $percent% longer in the second half of the set: a sign of fatigue."
+                        "The ${exercise.loweringWord} took $percent% longer in the second half of the set: a sign of fatigue."
                     } else {
                         "The way up took $percent% longer by rep ${reps.size} than in rep 1: a sign of fatigue."
                     },

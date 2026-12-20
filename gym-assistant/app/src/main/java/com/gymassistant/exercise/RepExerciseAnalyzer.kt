@@ -198,6 +198,19 @@ abstract class RepExerciseAnalyzer(final override val type: ExerciseType) : Exer
         /** Maps [value] linearly so that [start] gives 0 and [target] gives 1. */
         fun progressBetween(value: Float, start: Float, target: Float): Float =
             ((value - start) / (target - start)).coerceIn(-0.5f, 1.5f)
+
+        /**
+         * Like [progressBetween], for a movement that may rightly go far past its [target]
+         * (which must lie above [start]): the rest of the way to [end] is squeezed into the
+         * half step from 1 to 1.5, so that the furthest point still registers as the peak and
+         * the way out to it, or back from it, is timed in full.
+         */
+        fun progressBeyond(value: Float, start: Float, target: Float, end: Float): Float =
+            if (value <= target) {
+                progressBetween(value, start, target)
+            } else {
+                (1f + 0.5f * (value - target) / (end - target)).coerceAtMost(1.5f)
+            }
     }
 }
 

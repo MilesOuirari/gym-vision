@@ -12,7 +12,9 @@ Everything runs on the phone. No picture is stored or sent anywhere.
 **Coaching screen**
 
 - Live camera picture with the detected skeleton drawn over it. Joints involved in a fault turn red.
-- Six exercises: squat, push-up, bicep curl, shoulder press, boxing (straight punches), plank.
+- Thirteen exercises: squat, push-up, bicep curl, shoulder press, boxing (straight punches), plank,
+  lunge, deadlift / hip hinge, lateral raise, bent-over row, glute bridge / hip thrust,
+  sit-up / crunch, jumping jack.
 - A rep counter that separates good reps from reps with a fault, a range-of-motion gauge, and a
   one-line instruction ("Too shallow — thighs down to parallel"). The verdict on each rep can also
   be spoken.
@@ -58,6 +60,13 @@ A processor the phone does not have, or that refuses the model, is shown as "N/A
 | Shoulder press | front | arms lock out overhead and return to the shoulders | no lockout, not lowering, uneven arms, leaning back |
 | Boxing | side | the punching arm straightens and the hand returns to the guard | punch stopping short, hand not back to the guard, other hand dropping, leaning into the punch |
 | Plank | side | — (timed hold) | time only runs while shoulders, hips and ankles are in a line; hips sagging, hips too high |
+| Lunge | side | the front thigh reaches parallel and you stand fully up | too shallow, not standing up, front knee far past the foot, folding forward |
+| Deadlift | side | the torso hinges to 45° or lower and you stand tall | hinge too shallow, no lockout, squatting it (knees past 90°), head out of line with the back |
+| Lateral raise | front | the elbows reach shoulder height and come back to the sides | too low, not lowering, uneven arms, shrugging, leaning |
+| Bent-over row | side | the elbow reaches the line of the back and the arm hangs straight again | pull too short, not lowering, standing too upright, heaving with the back |
+| Glute bridge | side, lying | shoulders, hips and knees reach one line and the hips come back down | hips too low, not lowering, feet too far from or too close to the hips |
+| Sit-up | side, lying | the shoulder blades clear the floor (a crunch) or more, and come back down | too low, not lowering, pulling on the neck, feet lifting |
+| Jumping jack | front | the hands go overhead, the feet jump apart, and the arms come back down | arms too low, arms not coming down, feet too narrow |
 
 ### How a rep is scored
 
@@ -70,6 +79,13 @@ Every rep starts at 100 and loses points on each check, up to that check's weigh
 | Bicep curl | elbow angle at the top (30), upper-arm swing (25), body swing (20), full extension (15), lowering time (10) |
 | Boxing | elbow angle at full reach (35), back to the guard (20), guard hand drop (20), body lean (15), strike time (10) |
 | Shoulder press | arm reach overhead (30), difference between the arms (25), leaning back (20), return to the shoulders (15), lowering time (10) |
+| Lunge | front thigh angle (35), front shin lean (20), torso lean (20), standing fully up (15), lowering time (10) |
+| Deadlift | torso angle at the bottom (35), knee bend (20), head off the back line (20), lockout (15), lowering time (10) |
+| Lateral raise | arm height (30), difference between the arms (15), shoulder shrug (15), body lean (15), back to the sides (15), lowering time (10) |
+| Bent-over row | elbow up to the back (35), torso angle (20), torso movement (20), full stretch (15), lowering time (10) |
+| Glute bridge | hip angle at the top (40), shin angle at the top (20), hold at the top (15, advisory), back down (15), lowering time (10) |
+| Sit-up | torso lift (35), neck bend (20), foot lift (20), back to the floor (15), lowering time (10) |
+| Jumping jack | arms overhead (40), feet apart (35), arms back down (15), jump time (10) |
 
 A check is **on target** (no points lost), **borderline** (up to half its points) or **fix** (half
 to all of them, growing with how far off it was). "Fix" is only given when the same fault was
@@ -85,6 +101,14 @@ lowering time the advisory check is strike time, from leaving the guard to full 
 less is on target). Hand speed in metres per second is not shown: it cannot be had from one
 camera at 30 frames a second with any honesty. Hooks, uppercuts, footwork and hip rotation are
 not judged.
+
+**What one camera cannot see** in the newer exercises is left out rather than guessed. The pose
+model gives one point for the shoulder and one for the hip, so the rounding of the back in a
+deadlift or a row is not judged; the head's line with the torso stands in for it in the deadlift.
+A knee falling inward in a lunge (side view), rocking back and forth in a lateral raise (front
+view), and arching the lower back in a bridge are not visible either. The sit-up counts as full
+from the height of a crunch, and a jumping jack's rhythm is judged by how quickly each jump goes
+out; a pace that drops over the set is noted in the set report.
 
 The thresholds are in the analyzers under `app/src/main/java/com/gymassistant/exercise/`. This is a
 demonstration, not medical or training advice.
@@ -203,8 +227,10 @@ Where this was written:
 
 Not verified:
 
-- Scores for push-ups, curls, presses and punches on real people: only the squat was replayed on
-  footage; the others are tested on simulated movement. Boxing is the least certain: a punch lasts
+- Scores for every exercise but the squat on real people: only the squat was replayed on
+  footage; the others, including the seven added last (lunge to jumping jack), are tested on
+  simulated movement. The pose model is least sure of people lying down, so the bridge and the
+  sit-up are the least certain of those, and the shrug and neck readings rest on the ears. Boxing is the least certain: a punch lasts
   a few camera frames, and whether the pose model keeps hold of a fast, blurred hand on a real
   phone is untested. The thresholds are reasonable defaults, not
   calibrated against a coach's judgement.

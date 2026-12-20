@@ -15,7 +15,6 @@ import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.gymassistant.R
-import com.gymassistant.exercise.ExerciseType
 import com.gymassistant.exercise.Grade
 import com.gymassistant.exercise.SetReport
 import java.util.Locale
@@ -69,8 +68,8 @@ class ReportActivity : AppCompatActivity() {
             val exercise = report.exercise
             add(exercise.count(report.reps.size))
             add("${report.goodReps} without a fault")
-            // A punch is timed in hundredths; a lift in tenths.
-            val format = if (exercise == ExerciseType.BOXING) "%.2f s %s" else "%.1f s %s"
+            // A punch or a jump is timed in hundredths; a lift in tenths.
+            val format = if (exercise.isQuick) "%.2f s %s" else "%.1f s %s"
             if (report.loweringSeconds > 0f) add(String.format(Locale.US, format, report.loweringSeconds, exercise.loweringWord))
             if (report.liftingSeconds > 0f) add(String.format(Locale.US, format, report.liftingSeconds, exercise.liftingWord))
         }.joinToString(" · ")

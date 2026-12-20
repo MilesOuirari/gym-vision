@@ -49,6 +49,32 @@ internal object Body {
 
     fun elbowAngle(pose: Pose, side: Side): Float =
         Geometry.angle(pose[side.shoulder], pose[side.elbow], pose[side.wrist])
+
+    /**
+     * How far an arm is lifted away from the body, seen from the front: 0 hanging along the
+     * torso, 90 level with the shoulder, 180 straight overhead. Measured from the shoulder to
+     * [end] (the elbow or the wrist) against the line from the shoulders to the hips, so that
+     * leaning the body does not count as lifting the arm. Needs both shoulders and both hips.
+     */
+    fun armLift(pose: Pose, side: Side, end: Joint): Float {
+        val shoulders = Geometry.midpoint(pose[Joint.LEFT_SHOULDER], pose[Joint.RIGHT_SHOULDER])
+        val hips = Geometry.midpoint(pose[Joint.LEFT_HIP], pose[Joint.RIGHT_HIP])
+        val shoulder = pose[side.shoulder]
+        val alongTorso = Keypoint(shoulder.x + hips.x - shoulders.x, shoulder.y + hips.y - shoulders.y, shoulder.score)
+        return Geometry.angle(pose[end], shoulder, alongTorso)
+    }
+
+    /**
+     * The angle at the shoulder between the ear and the hip, seen from the side: how the head
+     * sits on the torso. Null when no ear is in view. Only changes of it mean anything, since
+     * where it sits at rest differs from person to person.
+     */
+    fun headLine(pose: Pose, side: Side): Float? {
+        val ear = listOf(Joint.LEFT_EAR, Joint.RIGHT_EAR)
+            .filter { pose.isVisible(it) }
+            .maxByOrNull { pose[it].score } ?: return null
+        return Geometry.angle(pose[ear], pose[side.shoulder], pose[side.hip])
+    }
 }
 
 /** Whether shoulder, hip and foot form the straight line that push-ups and planks need. */

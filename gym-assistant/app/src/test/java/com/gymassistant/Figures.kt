@@ -241,4 +241,254 @@ object Figures {
         b[Joint.NOSE] = shoulderCenter + up(55f, lean)
         return b.build(timeMs, noise, emptySet())
     }
+
+    /**
+     * A lunge or split squat seen from the side, facing right, with the left leg in front.
+     * @param thighAngle front thigh from vertical: 0 standing, 90 parallel to the floor
+     * @param torsoTilt forward lean of the torso from vertical
+     * @param shinLean how far the front knee is ahead of its ankle, as the shin's angle from vertical
+     */
+    fun lungeSide(
+        thighAngle: Float,
+        timeMs: Long,
+        torsoTilt: Float = 4f + thighAngle * 0.1f,
+        shinLean: Float = thighAngle * 0.15f,
+        noise: Random? = null,
+        hidden: Set<Joint> = emptySet(),
+    ): Pose {
+        val b = Builder(480, 640)
+        val frontAnkle = P(300f, 600f)
+        val frontKnee = frontAnkle + up(120f, shinLean)
+        val hip = frontKnee + up(130f, -thighAngle)
+        // The back knee sinks toward the floor behind the hips, and the back foot slides away.
+        val backKnee = hip - up(130f, 5f + thighAngle * 0.25f)
+        val backAnkle = backKnee - up(120f, thighAngle)
+        val shoulder = hip + up(150f, torsoTilt)
+        b[Side.LEFT.ankle] = frontAnkle
+        b[Side.LEFT.knee] = frontKnee
+        b[Side.RIGHT.ankle] = backAnkle
+        b[Side.RIGHT.knee] = backKnee
+        b.both(Side::hip, hip)
+        b.both(Side::shoulder, shoulder)
+        // Hands on the hips.
+        b.both(Side::elbow, shoulder + (hip - shoulder) * 0.55f + P(-30f, 0f))
+        b.both(Side::wrist, hip + P(5f, -10f))
+        b[Joint.NOSE] = shoulder + up(45f, torsoTilt) + P(15f, 0f)
+        return b.build(timeMs, noise, hidden)
+    }
+
+    /**
+     * A deadlift or hip hinge seen from the side, facing right.
+     * @param torsoAngle torso from vertical: 0 standing, 90 parallel to the floor
+     * @param kneeAngle 180 with the legs straight; by default the knees soften as the hips go back
+     * @param headTurn how far the head is lifted (+) or dropped (-) out of its line with the torso
+     */
+    fun hingeSide(
+        torsoAngle: Float,
+        timeMs: Long,
+        kneeAngle: Float = 175f - torsoAngle * 0.4f,
+        headTurn: Float = 0f,
+        noise: Random? = null,
+        hidden: Set<Joint> = emptySet(),
+    ): Pose {
+        val b = Builder(480, 640)
+        val bend = 180f - kneeAngle
+        val ankle = P(240f, 600f)
+        val knee = ankle + up(120f, bend / 3f)
+        val hip = knee + up(130f, -bend * 2f / 3f)
+        val shoulder = hip + up(150f, torsoAngle)
+        b.both(Side::ankle, ankle)
+        b.both(Side::knee, knee)
+        b.both(Side::hip, hip)
+        b.both(Side::shoulder, shoulder)
+        // The arms hang straight down with the weight.
+        b.both(Side::elbow, shoulder + P(0f, 80f))
+        b.both(Side::wrist, shoulder + P(0f, 155f))
+        b[Joint.LEFT_EAR] = shoulder + up(40f, torsoAngle + 10f - headTurn)
+        b[Joint.NOSE] = shoulder + up(50f, torsoAngle + 30f - headTurn)
+        return b.build(timeMs, noise, hidden)
+    }
+
+    /**
+     * A lateral raise seen from the front.
+     * @param left how far the person's left upper arm is lifted from the body, in degrees:
+     *   about 8 hanging, 90 at shoulder height
+     * @param right likewise for the right arm
+     * @param lean sideways tilt of the torso
+     * @param shrug how much of the gap between shoulders and ears the shoulders have closed, 0..1
+     */
+    fun raiseFront(
+        left: Float,
+        right: Float,
+        timeMs: Long,
+        lean: Float = 0f,
+        shrug: Float = 0f,
+        noise: Random? = null,
+        hidden: Set<Joint> = emptySet(),
+    ): Pose {
+        val b = Builder(480, 640)
+        val hipCenter = P(240f, 420f)
+        val relaxed = hipCenter + up(160f, lean)
+        val head = hipCenter + up(210f, lean)
+        val shoulderCenter = relaxed + (head - relaxed) * shrug
+        val down = (hipCenter - relaxed).unit()
+        // Facing the camera, the person's left is on the right of the image.
+        for ((side, sign, lift) in listOf(Triple(Side.LEFT, 1f, left), Triple(Side.RIGHT, -1f, right))) {
+            val shoulder = shoulderCenter + P(sign * 70f, 0f)
+            val arm = down.rotated(-sign * lift)
+            b[side.shoulder] = shoulder
+            b[side.elbow] = shoulder + arm * 80f
+            b[side.wrist] = shoulder + arm * 155f
+            b[side.hip] = hipCenter + P(sign * 45f, 0f)
+            b[side.knee] = P(240f + sign * 45f, 530f)
+            b[side.ankle] = P(240f + sign * 45f, 630f)
+        }
+        b[Joint.LEFT_EAR] = head + P(18f, 0f)
+        b[Joint.RIGHT_EAR] = head + P(-18f, 0f)
+        b[Joint.NOSE] = head + P(0f, 8f)
+        return b.build(timeMs, noise, hidden)
+    }
+
+    /**
+     * A bent-over row seen from the side, facing right.
+     * @param pull 0 with the arm hanging straight down, 1 with the elbow on the line of the back
+     * @param torsoTilt torso from vertical: 90 is parallel to the floor
+     */
+    fun rowSide(
+        pull: Float,
+        timeMs: Long,
+        torsoTilt: Float = 55f,
+        noise: Random? = null,
+        hidden: Set<Joint> = emptySet(),
+    ): Pose {
+        val b = Builder(480, 640)
+        val hip = P(200f, 380f)
+        val shoulder = hip + up(150f, torsoTilt)
+        // The upper arm swings back toward the hips; the forearm keeps hanging.
+        val elbow = shoulder + P(0f, 1f).rotated(pull * torsoTilt) * 90f
+        b.both(Side::hip, hip)
+        b.both(Side::shoulder, shoulder)
+        b.both(Side::elbow, elbow)
+        b.both(Side::wrist, elbow + P(0f, 80f))
+        b.both(Side::knee, P(218f, 490f))
+        b.both(Side::ankle, P(200f, 605f))
+        b[Joint.NOSE] = shoulder + up(48f, torsoTilt + 15f)
+        return b.build(timeMs, noise, hidden)
+    }
+
+    /**
+     * A glute bridge seen from the side, lying with the head to the left and the feet planted.
+     * @param lift 0 with the hips on the floor, 1 with shoulders, hips and knees in one line
+     * @param feetOut pixels the feet are placed further from the hips than usual
+     */
+    fun bridgeSide(
+        lift: Float,
+        timeMs: Long,
+        feetOut: Float = 0f,
+        noise: Random? = null,
+        hidden: Set<Joint> = emptySet(),
+    ): Pose {
+        val b = Builder(640, 480)
+        val shoulder = P(180f, 400f)
+        val ankle = P(445f + feetOut, 405f)
+        fun hipAt(height: Float) = P(180f + kotlin.math.sqrt(150f * 150f - height * height), 400f - height)
+
+        /** Where a 120-long thigh from [hip] meets a 110-long shin from the ankle, knee up. */
+        fun kneeFor(hip: P): P {
+            val toAnkle = ankle - hip
+            val reach = kotlin.math.hypot(toAnkle.x, toAnkle.y)
+            if (reach >= 230f) return hip + toAnkle.unit() * 120f
+            val along = (120f * 120f - 110f * 110f + reach * reach) / (2f * reach)
+            val off = kotlin.math.sqrt((120f * 120f - along * along).coerceAtLeast(0f))
+            val foot = hip + toAnkle.unit() * along
+            val side = P(toAnkle.y, -toAnkle.x).unit() * off
+            return if ((foot + side).y < (foot - side).y) foot + side else foot - side
+        }
+
+        /** How far the hip is below the line from shoulder to knee. */
+        fun below(height: Float): Float {
+            val hip = hipAt(height)
+            val knee = kneeFor(hip)
+            return hip.y - (shoulder.y + (knee.y - shoulder.y) * (hip.x - shoulder.x) / (knee.x - shoulder.x))
+        }
+        var low = 0f
+        var high = 140f
+        repeat(30) {
+            val middle = (low + high) / 2f
+            if (below(middle) > 0f) low = middle else high = middle
+        }
+        val hip = hipAt(high * lift)
+        b.both(Side::shoulder, shoulder)
+        b.both(Side::hip, hip)
+        b.both(Side::knee, kneeFor(hip))
+        b.both(Side::ankle, ankle)
+        // The arms lie on the floor beside the body.
+        b.both(Side::elbow, shoulder + P(70f, 6f))
+        b.both(Side::wrist, shoulder + P(140f, 8f))
+        b[Joint.LEFT_EAR] = shoulder + P(-40f, -4f)
+        b[Joint.NOSE] = shoulder + P(-50f, -22f)
+        return b.build(timeMs, noise, hidden)
+    }
+
+    /**
+     * A sit-up or crunch seen from the side, lying with the head to the left and the knees bent.
+     * @param torsoAngle torso from the floor: 0 lying flat, 90 sitting upright
+     * @param neckBend how far the head is pulled forward out of its line with the torso
+     * @param footLift pixels the feet have come off the floor
+     */
+    fun sitUpSide(
+        torsoAngle: Float,
+        timeMs: Long,
+        neckBend: Float = 0f,
+        footLift: Float = 0f,
+        noise: Random? = null,
+        hidden: Set<Joint> = emptySet(),
+    ): Pose {
+        val b = Builder(640, 480)
+        val hip = P(330f, 400f)
+        // Toward the head: along the floor when lying, straight up when sitting.
+        fun toward(degrees: Float) = P(-1f, 0f).rotated(degrees)
+        val shoulder = hip + toward(torsoAngle) * 150f
+        b.both(Side::hip, hip)
+        b.both(Side::shoulder, shoulder)
+        b.both(Side::knee, P(402f, 304f))
+        b.both(Side::ankle, P(455f, 405f - footLift))
+        // The arms are folded across the chest.
+        b.both(Side::elbow, shoulder + (hip - shoulder).unit() * 55f + toward(torsoAngle + 90f) * 25f)
+        b.both(Side::wrist, shoulder + (hip - shoulder).unit() * 15f + toward(torsoAngle + 90f) * 30f)
+        b[Joint.LEFT_EAR] = shoulder + toward(torsoAngle + 8f + neckBend) * 40f
+        b[Joint.NOSE] = shoulder + toward(torsoAngle + 32f + neckBend) * 48f
+        return b.build(timeMs, noise, hidden)
+    }
+
+    /**
+     * A jumping jack seen from the front.
+     * @param arms 0 with the arms at the sides, 1 with the hands together overhead
+     * @param feet 0 with the feet together, 1 with them jumped wide apart
+     */
+    fun jackFront(
+        arms: Float,
+        timeMs: Long,
+        feet: Float = arms,
+        noise: Random? = null,
+        hidden: Set<Joint> = emptySet(),
+    ): Pose {
+        val b = Builder(480, 640)
+        val hipCenter = P(240f, 400f)
+        val shoulderCenter = hipCenter + up(160f, 0f)
+        for ((side, sign) in listOf(Side.LEFT to 1f, Side.RIGHT to -1f)) {
+            val shoulder = shoulderCenter + P(sign * 70f, 0f)
+            val arm = P(0f, 1f).rotated(-sign * (8f + 167f * arms))
+            val hip = hipCenter + P(sign * 45f, 0f)
+            val ankle = P(240f + sign * (25f + 95f * feet), 620f)
+            b[side.shoulder] = shoulder
+            b[side.elbow] = shoulder + arm * 75f
+            b[side.wrist] = shoulder + arm * 145f
+            b[side.hip] = hip
+            b[side.knee] = hip + (ankle - hip) * 0.5f
+            b[side.ankle] = ankle
+        }
+        b[Joint.NOSE] = shoulderCenter + P(0f, -55f)
+        return b.build(timeMs, noise, hidden)
+    }
 }
