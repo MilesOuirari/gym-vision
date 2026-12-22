@@ -172,7 +172,7 @@ export function MachinePlayer(props: MachinePlayerProps) {
       className={props.className}
       style={props.style}
     >
-      <Scene key={demo.id} demo={demo} speed={props.speed ?? 1} progress={props.progress} from={props.from} showPath={props.showPath ?? !props.picture} onPhase={props.onPhase} onTick={props.onTick} onReady={props.onReady} />
+      <Scene key={demo.id} demo={demo} speed={props.speed ?? 1} progress={props.progress} from={props.from} showPath={props.showPath ?? (!props.picture && demo.path !== false)} onPhase={props.onPhase} onTick={props.onTick} onReady={props.onReady} />
     </Stage>
   )
 }

@@ -318,6 +318,8 @@ export interface DemoSpec {
   pose: (k: number, t: number) => DemoPose
   /** The joints that must move, and between which angles. Written from how the exercise is taught, not from what the pose gives. */
   expect: readonly Expect[]
+  /** false: do not draw the path of the hands or feet, where it would only clutter (default true). */
+  path?: boolean
   /** The equipment, drawn with the parts in kit.tsx. */
   Machine: ComponentType
 }
