@@ -29,6 +29,12 @@ export interface MachinePlayerProps {
   /** Draw the path of the hands or feet (default true). */
   showPath?: boolean
   onPhase?: (phase: 0 | 1) => void
+  /** Called every drawn frame with the moment of the rep, 0..1. */
+  onTick?: (t: number) => void
+  /** Continue from this moment instead of the start (after scrubbing). */
+  from?: number
+  /** Just machine and body on a transparent background, for the library pictures. */
+  picture?: boolean
   /** Developer hook: the machine's parts and the drive, for the clipping check. */
   onReady?: (machine: Group) => void
   className?: string
@@ -83,6 +89,8 @@ const machineTheme: FigureTheme = {
   light: { ...theme.light, keyIntensity: 2.5, ambient: 0.6, fillIntensity: 0.6, shadowStrength: 0.5 },
 }
 
+const pictureTheme: FigureTheme = { ...machineTheme, stage: { ...machineTheme.stage, background: null, plain: true, reflection: 0 } }
+
 const studios = new WeakMap<WebGLRenderer, Texture>()
 function studioOf(gl: WebGLRenderer): Texture {
   let t = studios.get(gl)
@@ -95,7 +103,7 @@ function studioOf(gl: WebGLRenderer): Texture {
   return t
 }
 
-function Scene({ demo, speed, progress, showPath, onPhase, onReady }: Required<Pick<MachinePlayerProps, 'demo' | 'speed' | 'showPath'>> & Pick<MachinePlayerProps, 'progress' | 'onPhase' | 'onReady'>) {
+function Scene({ demo, speed, progress, from, showPath, onPhase, onTick, onReady }: Required<Pick<MachinePlayerProps, 'demo' | 'speed' | 'showPath'>> & Pick<MachinePlayerProps, 'progress' | 'from' | 'onPhase' | 'onTick' | 'onReady'>) {
   const { reducedMotion, running, theme } = useStage()
   const invalidate = useThree((s) => s.invalidate)
   const gl = useThree((s) => s.gl)
@@ -112,6 +120,7 @@ function Scene({ demo, speed, progress, showPath, onPhase, onReady }: Required<P
   const { Machine } = demo
 
   useEffect(() => { time.current = 0; phase.current = -1 }, [demo])
+  useEffect(() => { if (from !== undefined) time.current = from }, [from])
   useEffect(() => { invalidate() }, [invalidate, demo, progress, reducedMotion])
   useEffect(() => { if (machine.current) onReady?.(machine.current) }, [demo, onReady])
 
@@ -134,6 +143,7 @@ function Scene({ demo, speed, progress, showPath, onPhase, onReady }: Required<P
     f.hints = s.hints
     f.muscles = m
     const now = demo.cycle || t < demo.peakT ? 0 : 1
+    onTick?.(t)
     if (now !== phase.current) { phase.current = now; onPhase?.(now) }
   }, PRIORITY.POSE)
 
@@ -151,7 +161,7 @@ export function MachinePlayer(props: MachinePlayerProps) {
   const focus = useMemo(() => demoFocus(demo), [demo])
   return (
     <Stage
-      theme={machineTheme}
+      theme={props.picture ? pictureTheme : machineTheme}
       viewAngle={props.viewAngle ?? demo.view}
       elevation={props.elevation ?? demo.elevation ?? 9}
       focus={focus}
@@ -162,7 +172,7 @@ export function MachinePlayer(props: MachinePlayerProps) {
       className={props.className}
       style={props.style}
     >
-      <Scene key={demo.id} demo={demo} speed={props.speed ?? 1} progress={props.progress} showPath={props.showPath ?? true} onPhase={props.onPhase} onReady={props.onReady} />
+      <Scene key={demo.id} demo={demo} speed={props.speed ?? 1} progress={props.progress} from={props.from} showPath={props.showPath ?? !props.picture} onPhase={props.onPhase} onTick={props.onTick} onReady={props.onReady} />
     </Stage>
   )
 }

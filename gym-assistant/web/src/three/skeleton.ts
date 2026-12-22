@@ -254,8 +254,15 @@ function palmOffset(S: 'L' | 'R'): { fingers: number; normal: number; across: nu
 
 /** How a hand sits on a handle running along `axis`, its palm facing `palm`, at the end of a forearm. */
 export function handAxes(S: 'L' | 'R', foreDir: V3, axis: V3, palm: V3): { across: V3; normal: V3; fingers: V3 } {
-  const line = normalize(axis)
-  const fingers = perpendicular(foreDir, line, palm)
+  let line = normalize(axis)
+  let fingers = perpendicular(foreDir, line, palm)
+  // A wrist gives about 38° sideways; past that a hand holds the bar diagonally across the palm.
+  const give = Math.cos(0.66)
+  if (dot(foreDir, fingers) < give) {
+    const side = perpendicular(fingers, foreDir, palm)
+    fingers = normalize(add(scale(foreDir, give), scale(side, Math.sin(0.66))))
+    line = perpendicular(line, fingers, line)
+  }
   const normal = scale(cross(line, fingers), bindHands[S].handed)
   return dot(normal, palm) >= 0 ? { across: line, normal, fingers } : { across: scale(line, -1), normal: scale(normal, -1), fingers }
 }

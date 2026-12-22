@@ -1,26 +1,26 @@
 /**
- * One piece of equipment: what it is, what it trains (heat on the figure), the 3D how-to when
- * one of the app's demonstrations genuinely fits, set-up / cues / common faults, how well the
+ * One piece of equipment: what it is, what it trains, the machine in 3D with the figure moving
+ * correctly on it, set-up / cues / common faults, how well the
  * camera can coach it, and "Coach me on this" only when the camera coach follows a fitting
  * exercise.
  */
 import { AnimatePresence, motion } from 'motion/react'
 import { useMemo, useState } from 'react'
 import { areaKey, bestSide, equipmentAreas, equipmentById, exercisesOn, heatOf } from '../../app/catalogue'
-import { animationOf } from '../../app/exercises'
 import { back, navigate } from '../../app/router'
 import { useReducedMotion } from '../../app/settings'
 import type { Equipment } from '../../contracts/catalogue'
-import { muscleList, muscleName, type MessageKey, useI18n } from '../../i18n'
+import { muscleList, type MessageKey, useI18n } from '../../i18n'
 import { bridge, isNative } from '../../native/bridge'
-import { ExercisePlayer } from '../../three/ExercisePlayer'
 import { BodyStage } from '../../ui/BodyStage'
 import { Pill, RoundButton, Segmented } from '../../ui/controls'
 import { toast } from '../../ui/feedback'
 import { GradeMark } from '../../ui/grade'
 import { Icon } from '../../ui/icons'
 import { DUR, EASE, rowIn } from '../../ui/motion'
+import { hasDemo } from '../../machines/registry'
 import { ExerciseRow } from '../shared'
+import { MachineHowTo } from './MachineHowTo'
 
 type Tab = 'setup' | 'cues' | 'faults'
 const RES_KEY: Record<Equipment['resistance'], MessageKey> = {
@@ -46,16 +46,12 @@ function EquipmentDetail({ e, from }: { e: Equipment; from?: string }) {
   const [tab, setTab] = useState<Tab>('setup')
   const heat = useMemo(() => heatOf(e.primaryMuscles, e.secondaryMuscles), [e])
   const fits = exercisesOn(e)
-  const demo = fits.find((x) => animationOf(x))
-  const anim = animationOf(demo)
   const coached = fits.find((x) => x.liveCoaching)
   const area = equipmentAreas(e)[0]
   const kind = t(RES_KEY[e.resistance])
   const subtitle = area && area !== 'cardio' ? t('for_area', { kind, area: t(areaKey(area)).toLowerCase() }) : kind
   const cam = CAMERA[e.cameraCoaching]
   const lines = tab === 'setup' ? e.setup : tab === 'cues' ? e.formCues : e.commonMistakes
-  const mainM = e.primaryMuscles.slice(0, 2)
-  const assistM = e.secondaryMuscles.slice(0, 2)
 
   const coach = (): void => {
     if (!coached?.liveCoaching) return
@@ -75,21 +71,13 @@ function EquipmentDetail({ e, from }: { e: Equipment; from?: string }) {
       </header>
 
       <section className="eq-stage">
-        {anim ? (
-          <div className="stage-box how" role="img" aria-label={t('exercise_figure', { name: loc(demo!.name) })}>
-            <ExercisePlayer animation={anim} orbit="horizontal" reducedMotion={reduced} />
-          </div>
-        ) : (
-          <BodyStage className="how" heat={heat} yaw={bestSide(heat) === 'back' ? 200 : -20} sweep drift reduced={reduced}
-            label={t('equipment_figure', { list: muscleList([...e.primaryMuscles, ...e.secondaryMuscles], lang) })} />
+        {hasDemo(e.id) ? <MachineHowTo e={e} reduced={reduced} /> : (
+          <>
+            <BodyStage className="how" heat={heat} yaw={bestSide(heat) === 'back' ? 200 : -20} sweep drift reduced={reduced}
+              label={t('equipment_figure', { list: muscleList([...e.primaryMuscles, ...e.secondaryMuscles], lang) })} />
+            <p className="stage-caption">{t('no_demo')}</p>
+          </>
         )}
-        <ul className="mus" aria-hidden="true">
-          {mainM.map((m) => <li key={m}><i className="sw sw5" />{muscleName(m, lang)}<span>{t('main')}</span></li>)}
-          {assistM.map((m, i) => <li key={m}><i className={`sw ${i ? 'sw1' : 'sw3'}`} />{muscleName(m, lang)}<span>{t('assist')}</span></li>)}
-        </ul>
-        <p className="stage-caption">
-          {demo ? <><Icon name="turn" />{t('demo_of', { name: loc(demo.name) })}</> : t('no_demo')}
-        </p>
       </section>
 
       <div className="pad">

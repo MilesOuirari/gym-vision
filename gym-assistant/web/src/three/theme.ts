@@ -22,6 +22,8 @@ export interface FigureTheme {
     shadowOpacity: number
     /** How strongly the figure is mirrored in the floor, 0 = not at all. */
     reflection: number
+    /** No floor at all: only what stands on it. */
+    plain?: boolean
   }
   light: {
     /** Soft light from the sky and its bounce from the floor. */

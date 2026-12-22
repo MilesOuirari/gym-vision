@@ -20,3 +20,12 @@ export function Thumb({ heat, side, className }: { heat: Heat; side: 'front' | '
     </span>
   )
 }
+
+/** The baked picture of a machine in use (public/machines, from scripts/bake-machine-pictures.mjs). */
+export function MachineThumb({ id, onMissing }: { id: string; onMissing: () => void }) {
+  return (
+    <span className="thumb machine" aria-hidden="true">
+      <img src={`${import.meta.env.BASE_URL}machines/${id}.webp`} alt="" loading="lazy" decoding="async" width={76} height={76} onError={onMissing} />
+    </span>
+  )
+}

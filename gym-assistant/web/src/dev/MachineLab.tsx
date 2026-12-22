@@ -2,7 +2,7 @@
  * Developer view of the machine demonstrations. Not part of the product UI.
  *   #/dev/machine                      all of them
  *   #/dev/machine/<equipment id>       one, playing; ?demo=<n> for its second movement
- *   #/dev/machine/<id>?bare=1&t=0.4&view=90   a still
+ *   #/dev/machine/<id>?t=0.4&view=90   a still; &picture=1 without the stage
  * window.__lab lets scripts/shoot-machines.mjs step through the rep and read the checks.
  */
 import { useCallback, useEffect, useRef, useState } from 'react'
@@ -36,6 +36,7 @@ export default function MachineLab() {
   const [demos, setDemos] = useState<readonly MachineDemo[]>([])
   const [still, setStill] = useState<{ t: number; view: number; el?: number } | null>(q.has('t') ? { t: Number(q.get('t')), view: Number(q.get('view') ?? 60) } : null)
   const machine = useRef<Group | null>(null)
+  useEffect(() => { if (q.has('picture')) for (const el of [document.documentElement, document.body, document.getElementById('root')]) if (el) el.style.background = 'none' }, [q])
   useEffect(() => { if (id) void load(id).then(setDemos) }, [id])
   const demo = demos[Number(q.get('demo') ?? 0)]
   const ready = useCallback((g: Group) => {
@@ -60,9 +61,10 @@ export default function MachineLab() {
     )
   }
   if (!demo) return <p style={{ color: '#f3efe7' }}>No demonstration for {id}</p>
+  const picture = q.has('picture')
   return (
-    <div style={{ height: '100vh', background: '#15191b' }}>
-      <MachinePlayer demo={demo} progress={still?.t} viewAngle={still?.view} elevation={still?.el} onReady={ready} zoom />
+    <div style={{ height: '100vh', background: picture ? 'none' : '#15191b' }}>
+      <MachinePlayer demo={demo} picture={picture} progress={still?.t} viewAngle={still?.view} elevation={still?.el} onReady={ready} zoom />
     </div>
   )
 }

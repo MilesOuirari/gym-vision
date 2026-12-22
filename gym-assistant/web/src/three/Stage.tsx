@@ -330,7 +330,7 @@ export function Stage(props: StageProps) {
         {t.stage.background !== null && <color attach="background" args={[t.stage.background]} />}
         <StageContext.Provider value={state}>
           <Rig orbit={orbit} focus={focus} theme={t} shadows={shadows} />
-          <Floor theme={t} focus={focus} shadows={shadows} />
+          {!t.stage.plain && <Floor theme={t} focus={focus} shadows={shadows} />}
           {props.children}
         </StageContext.Provider>
       </Canvas>
