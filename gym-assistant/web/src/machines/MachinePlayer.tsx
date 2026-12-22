@@ -140,6 +140,7 @@ function Scene({ demo, speed, progress, from, showPath, onPhase, onTick, onReady
     f.pose = s.joints
     f.hints = s.hints
     f.muscles = m
+    f.sides = demo.works === 'left' ? [1, 0.12] : demo.works === 'right' ? [0.12, 1] : undefined
     const now = demo.cycle || t < demo.peakT ? 0 : 1
     onTick?.(t)
     if (now !== phase.current) { phase.current = now; onPhase?.(now) }

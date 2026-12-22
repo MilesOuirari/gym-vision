@@ -9,7 +9,7 @@ import { useFrame } from '@react-three/fiber'
 import { type RefObject, useEffect, useMemo, useRef } from 'react'
 import {
   AdditiveBlending, Bone, Color, DoubleSide, type Group, LessEqualDepth, Matrix4, type Mesh, MeshBasicMaterial,
-  MeshStandardMaterial, ShaderMaterial, Skeleton, SkinnedMesh,
+  MeshStandardMaterial, ShaderMaterial, Skeleton, SkinnedMesh, Vector2,
 } from 'three'
 import { JOINTS, type JointName, MUSCLES, type MuscleId, type Pose3D } from '../contracts/body'
 import type { FigureProps } from '../contracts/figure'
@@ -23,6 +23,8 @@ export interface FigureFrame {
   pose: Pose3D
   muscles?: Readonly<Partial<Record<MuscleId, number>>>
   hints?: FigureHints
+  /** How much of the muscle light each side of the body shows: [left, right], default [1, 1]. */
+  sides?: readonly [number, number]
   /** Written by the figure each frame: where the hands are, for drawing what they hold. */
   hands?: { left: HandGrip; right: HandGrip }
 }
@@ -49,6 +51,7 @@ function solidMaterial(t: FigureTheme, tint: string | undefined, uniforms: Solid
 attribute vec4 aMuscleId;
 attribute vec4 aMuscleWeight;
 uniform float uMuscle[${MUSCLES.length}];
+uniform vec2 uSides;
 varying float vGlow;
 varying float vOcclusion;
 varying float vShorts;`)
@@ -60,7 +63,7 @@ transformed += objectNormal * vShorts * 0.003;
 vec3 heatOf = vec3(uMuscle[int(aMuscleId.x + 0.5)], uMuscle[int(aMuscleId.y + 0.5)], uMuscle[int(aMuscleId.z + 0.5)]);
 float lit = dot(aMuscleWeight.xyz, step(0.004, heatOf));
 float level = lit > 0.001 ? dot(aMuscleWeight.xyz, heatOf) / lit : 0.0;
-vGlow = level * min(1.0, lit);
+vGlow = level * min(1.0, lit) * mix(uSides.y, uSides.x, smoothstep(-0.02, 0.02, position.x));
 vOcclusion = aMuscleId.w / 255.0;`)
     shader.fragmentShader = shader.fragmentShader
       .replace('#include <common>', `#include <common>
@@ -104,6 +107,7 @@ reflectedLight.directSpecular *= crease;`)
 
 interface SolidUniforms {
   uMuscle: { value: Float32Array }
+  uSides: { value: Vector2 }
   uRamp: { value: Color[] }
   uGlow: { value: number }
   uOcclusion: { value: number }
@@ -220,6 +224,7 @@ export function Figure(props: FigureProps & FigureExtraProps) {
 
   const uniforms = useMemo<SolidUniforms>(() => ({
     uMuscle: { value: new Float32Array(MUSCLES.length) },
+    uSides: { value: new Vector2(1, 1) },
     uRamp: { value: Array.from({ length: 5 }, () => new Color()) },
     uGlow: { value: 1 },
     uOcclusion: { value: 1 },
@@ -275,6 +280,7 @@ export function Figure(props: FigureProps & FigureExtraProps) {
     if (frame) frame.hands = hands
     for (let i = 0; i < BONE_COUNT; i++) rig.bones[i].matrixWorld.fromArray(rig.matrices, i * 16)
     const u = uniforms.uMuscle.value
+    uniforms.uSides.value.set(frame?.sides?.[0] ?? 1, frame?.sides?.[1] ?? 1)
     for (let i = 0; i < MUSCLES.length; i++) u[i] = Math.min(1, Math.max(0, muscles?.[MUSCLES[i]] ?? 0))
 
     const g = rings.current

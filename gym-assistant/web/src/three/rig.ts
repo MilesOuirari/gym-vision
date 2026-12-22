@@ -123,6 +123,9 @@ export interface HandHint {
   close?: number
 }
 
+/** Where a shoulder has gone on the ribcage: the world offset, and the same as lift and pull-back in metres. */
+export interface GirdleHint { offset: V3; up: number; back: number }
+
 /** Exactly how a foot sits: on a plate, a pedal, tiptoe. */
 export interface FootHint {
   /** Heel to toe. */
@@ -140,12 +143,14 @@ export interface FigureHints {
   grip?: Grip
   hand?: { left?: HandHint; right?: HandHint }
   foot?: { left?: FootHint; right?: FootHint }
+  /** Shoulder blades moved from their resting place; the trunk itself stays where it is. */
+  girdle?: { left: GirdleHint; right: GirdleHint }
 }
 
 /** Everything the rig works out for one pose. */
 export interface RigSolve {
   joints: Pose3D
-  hints: Required<Pick<FigureHints, 'elbowAxis' | 'kneeAxis'>> & Pick<FigureHints, 'grip' | 'hand' | 'foot'>
+  hints: Required<Pick<FigureHints, 'elbowAxis' | 'kneeAxis'>> & Pick<FigureHints, 'grip' | 'hand' | 'foot' | 'girdle'>
   /** Orientation of pelvis, chest and head: columns are left, up, forward. */
   pelvis: M3
   chest: M3

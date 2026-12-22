@@ -13,7 +13,7 @@ import type { Localized } from '../contracts/catalogue'
 import type { RigPose } from '../contracts/figure'
 import { FOOT } from '../three/body/proportions'
 import {
-  type AuthoredAnimation, BODY, bendAngle, easeInOut, type FootHint, type Grip, type HandHint, reach, type RigSolve,
+  type AuthoredAnimation, BODY, bendAngle, easeInOut, type FootHint, type GirdleHint, type Grip, type HandHint, reach, type RigSolve,
   solveRig, STANDING_HIP,
 } from '../three/rig'
 import { HAND_REACH, handAxes } from '../three/skeleton'
@@ -66,6 +66,8 @@ export type Arm = HandOn | ArmFree
 export type Leg = FootOn | LegFree
 export interface Turn { pitch?: number; roll?: number; yaw?: number }
 
+export interface Girdle { up?: number; back?: number }
+
 export interface DemoPose {
   /** The point midway between the hip joints. */
   hips: V3
@@ -74,6 +76,11 @@ export interface DemoPose {
   /** Chest relative to the pelvis. */
   spine?: Turn
   head?: { pitch?: number; yaw?: number }
+  /**
+   * Shoulder blades, metres from rest: `up` + shrugs, − pulls the shoulders down; `back` + squeezes the
+   * blades together, − lets them reach forward. Natural ranges: up −0.03 … 0.07, back −0.04 … 0.04.
+   */
+  girdle?: Girdle | { left: Girdle; right: Girdle }
   /** One entry for both (mirrored), or each its own. An own right entry is written in real coordinates. */
   arms?: Arm | { left: Arm; right: Arm }
   legs?: Leg | { left: Leg; right: Leg }
@@ -166,6 +173,20 @@ export function solveDemoPose(p: DemoPose): DemoSolve {
   const s = solveRig(pose, { ground: 'none' })
   const j = s.joints as Joints
   const misses: Miss[] = []
+  let girdle: DemoSolve['hints']['girdle']
+  if (p.girdle) {
+    const both = 'left' in p.girdle ? p.girdle : { left: p.girdle, right: p.girdle }
+    const shift = (g: Girdle, sx: number): GirdleHint => {
+      const up = g.up ?? 0
+      const back = g.back ?? 0
+      const c = s.chest
+      // squeezing the blades also draws the shoulders a little toward the spine; reaching spreads them round
+      const x = -sx * (Math.abs(back) * 0.3 + Math.max(0, up) * 0.12)
+      return { up, back, offset: [c[0] * x + c[3] * up - c[6] * back, c[1] * x + c[4] * up - c[7] * back, c[2] * x + c[5] * up - c[8] * back] }
+    }
+    girdle = { left: shift(both.left, 1), right: shift(both.right, -1) }
+    for (const side of ['left', 'right'] as const) for (const n of ['shoulder', 'elbow', 'wrist'] as const) j[`${side}_${n}`] = add(j[`${side}_${n}`], girdle[side].offset)
+  }
   const hand: { left?: HandHint; right?: HandHint } = {}
   const foot: { left?: FootHint; right?: FootHint } = {}
   const elbowAxis = { ...s.hints.elbowAxis }
@@ -227,12 +248,12 @@ export function solveDemoPose(p: DemoPose): DemoSolve {
       }
     }
   }
-  return { ...s, joints: j, hints: { elbowAxis, kneeAxis, hand, foot }, misses }
+  return { ...s, joints: j, hints: { elbowAxis, kneeAxis, hand, foot, girdle }, misses }
 }
 
 // ---------------------------------------------------------------- what is measured
 
-export type Measure = 'knee' | 'elbow' | 'hip' | 'shoulder' | 'shoulder_out' | 'trunk' | 'spine' | 'ankle' | 'hip_out' | 'twist' | 'wrist' | 'fingers'
+export type Measure = 'knee' | 'elbow' | 'hip' | 'shoulder' | 'shoulder_out' | 'trunk' | 'spine' | 'ankle' | 'hip_out' | 'twist' | 'wrist' | 'fingers' | 'blades_up' | 'blades_back'
 
 /**
  * Joint angles of a solved pose, in degrees, for checking that the right joints move.
@@ -246,13 +267,15 @@ export type Measure = 'knee' | 'elbow' | 'hip' | 'shoulder' | 'shoulder_out' | '
  *  hip_out       thigh out to its own side from the body's midline
  *  twist         shoulders turned against the hips: + to the left
  *  wrist         hand bent toward its palm side (as given by `flex`), only for a hand on a handle
+ *  blades_up, blades_back  shoulder blades lifted / squeezed together, in CENTIMETRES (as given by `girdle`)
  *  fingers       how far closed, 0 open … 100 a full grip (as given by `close`)
  */
 export function measure(s: RigSolve, m: Measure, side: 'left' | 'right' = 'left'): number {
   const j = s.joints as Joints
   const sx = side === 'left' ? 1 : -1
   const hips = mid(j.left_hip, j.right_hip)
-  const shoulders = mid(j.left_shoulder, j.right_shoulder)
+  const g = s.hints.girdle
+  const shoulders = g ? mid(sub(j.left_shoulder, g.left.offset), sub(j.right_shoulder, g.right.offset)) : mid(j.left_shoulder, j.right_shoulder)
   const down = normalize(sub(hips, shoulders))
   const thigh = normalize(sub(j[`${side}_knee`], j[`${side}_hip`]))
   const upper = normalize(sub(j[`${side}_elbow`], j[`${side}_shoulder`]))
@@ -271,6 +294,8 @@ export function measure(s: RigSolve, m: Measure, side: 'left' | 'right' = 'left'
     case 'spine': return Math.atan2(dot(col(s.chest, 1), col(s.pelvis, 2)), dot(col(s.chest, 1), col(s.pelvis, 1))) / DEG
     case 'hip_out': return Math.asin(clamp(dot(thigh, scale(col(s.pelvis, 0), sx)), -1, 1)) / DEG
     case 'twist': return Math.atan2(dot(col(s.chest, 2), col(s.pelvis, 0)), dot(col(s.chest, 2), col(s.pelvis, 2))) / DEG
+    case 'blades_up': return (g?.[side].up ?? 0) * 100
+    case 'blades_back': return (g?.[side].back ?? 0) * 100
     case 'wrist': return s.hints.hand?.[side]?.flex ?? 0
     case 'fingers': return (s.hints.hand?.[side]?.close ?? 1) * 100
     case 'ankle': {
@@ -318,6 +343,8 @@ export interface DemoSpec {
   bounds: readonly [V3, V3]
   /** How hard each muscle works, 0..1; the main movers 1. */
   muscles: Readonly<Partial<Record<MuscleId, number>>>
+  /** For one-sided exercises: only this side's muscles light up fully. */
+  works?: 'left' | 'right'
   /** The body at k (0 start … 1 turning point) and t (0..1 of the whole rep). */
   pose: (k: number, t: number) => DemoPose
   /** The joints that must move, and between which angles. Written from how the exercise is taught, not from what the pose gives. */

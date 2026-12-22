@@ -17,7 +17,7 @@ const load = (id: string): Promise<readonly MachineDemo[]> => import.meta.env.DE
   ? (import(/* @vite-ignore */ `${location.origin}/src/machines/demos/${id}.tsx`) as Promise<{ demos: readonly MachineDemo[] }>).then((m) => m.demos)
   : loadDemos(id)
 
-interface Lab { ready: boolean; count: number; view: number; peakT: number; cycle: boolean; name: string; show: (t: number, view: number, el?: number) => void; check: (t: number) => unknown }
+interface Lab { ready: boolean; count: number; view: number; peakT: number; cycle: boolean; name: string; drawn: number; show: (t: number, view: number, el?: number) => void; check: (t: number) => unknown }
 declare global { interface Window { __lab?: Lab } }
 
 const read = (): { id: string; q: URLSearchParams } => {
@@ -46,7 +46,7 @@ export default function MachineLab() {
   useEffect(() => {
     if (!demo) return
     window.__lab = {
-      ready: !!machine.current, count: demos.length, view: demo.view, peakT: demo.peakT, cycle: !!demo.cycle, name: demo.name.en,
+      ready: !!machine.current, count: demos.length, view: demo.view, peakT: demo.peakT, cycle: !!demo.cycle, name: demo.name.en, drawn: NaN,
       show: (t, view, el) => setStill({ t, view, el }),
       check: (t) => ({ misses: demo.solve(t).misses, contacts: machine.current ? contacts(machine.current, demo.solve(t)) : [] }),
     }
@@ -64,7 +64,7 @@ export default function MachineLab() {
   const picture = q.has('picture')
   return (
     <div style={{ height: '100vh', background: picture ? 'none' : '#15191b' }}>
-      <MachinePlayer demo={demo} picture={picture} progress={still?.t} viewAngle={still?.view} elevation={still?.el} onReady={ready} zoom />
+      <MachinePlayer demo={demo} picture={picture} progress={still?.t} viewAngle={still?.view} elevation={still?.el} onReady={ready} onTick={(t) => { if (window.__lab) window.__lab.drawn = t }} zoom />
     </div>
   )
 }

@@ -34,9 +34,12 @@ const moved = (m: Move, p: V3): V3 => add(apply(m.R, p), m.t)
 
 interface Torso { pelvis: M3; chest: M3; hipMid: V3; shoulderMid: V3 }
 
-function torsoFrames(p: Pose3D): Torso {
+function torsoFrames(p: Pose3D, girdle?: FigureHints['girdle']): Torso {
+  // the ribcage is where the shoulders would be with the shoulder blades at rest
+  const ls = girdle ? sub(p.left_shoulder, girdle.left.offset) : (p.left_shoulder as V3)
+  const rs = girdle ? sub(p.right_shoulder, girdle.right.offset) : (p.right_shoulder as V3)
   const hipMid = mid(p.left_hip, p.right_hip)
-  const shoulderMid = mid(p.left_shoulder, p.right_shoulder)
+  const shoulderMid = mid(ls, rs)
   const up = sub(shoulderMid, hipMid)
   const frame = (l: V3, r: V3): M3 => {
     const x = normalize(sub(l, r), [1, 0, 0])
@@ -45,7 +48,7 @@ function torsoFrames(p: Pose3D): Torso {
   }
   return {
     pelvis: frame(p.left_hip as V3, p.right_hip as V3),
-    chest: frame(p.left_shoulder as V3, p.right_shoulder as V3),
+    chest: frame(ls, rs),
     hipMid,
     shoulderMid,
   }
@@ -192,7 +195,7 @@ interface Frames {
 const SIDES = [['L', 'left', 1], ['R', 'right', -1]] as const
 
 function frames(p: Pose3D, hints: FigureHints | undefined): Frames {
-  const torso = torsoFrames(p)
+  const torso = torsoFrames(p, hints?.girdle)
   const out = { torso, head: headFrame(p, torso.chest), arm: {}, leg: {} } as Frames
   for (const [S, name] of SIDES) {
     const upperDir = normalize(sub(p[`${name}_elbow`], p[`${name}_shoulder`]), [0, -1, 0])
@@ -357,7 +360,11 @@ export function solveSkin(pose: Pose3D, hints: FigureHints | undefined, out: Flo
     put(`upperarm02.${S}`, moveAbout(upperRot, shoulderB, shoulder, upperStretch))
     put(`upperarm01.${S}`, moveAbout(slerpM(swing, upperRot, 0.5), shoulderB, shoulder, upperStretch))
     put(`shoulder01.${S}`, moveAbout(slerpM(chest.rot, swing, 0.42), shoulderB, shoulder))
-    put(`clavicle.${S}`, moveAbout(slerpM(chest.rot, swing, 0.14), BIND.clavicle[S], moved(chest, BIND.clavicle[S])))
+    const collar = moved(chest, BIND.clavicle[S])
+    const collarRot = slerpM(chest.rot, swing, 0.14)
+    // the collar bone points at the shoulder wherever the shoulder blade has taken it
+    const follow = hints?.girdle ? mulM(arcBetween(normalize(sub(moved(chest, shoulderB), collar)), normalize(sub(shoulder, collar))), collarRot) : collarRot
+    put(`clavicle.${S}`, moveAbout(follow, BIND.clavicle[S], collar))
 
     const foreRot = mulM(a.fore, transpose(ab.fore))
     put(`lowerarm01.${S}`, moveAbout(foreRot, elbowB, elbow, foreStretch))

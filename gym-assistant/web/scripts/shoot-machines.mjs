@@ -57,7 +57,8 @@ for (let arg; (arg = queue.shift()); ) {
     for (const t of lab.cycle ? [0, 0.17, 0.33, 0.5, 0.67, 0.83] : [0, lab.peakT * 0.3, lab.peakT * 0.5, lab.peakT * 0.7, lab.peakT]) {
       const r = await page.evaluate(async (t) => {
         window.__lab.show(t, window.__lab.view)
-        await new Promise((r) => setTimeout(r, 200)) // the machine has to be drawn at this moment first
+for (let i = 0; i < 200 && Math.abs(window.__lab.drawn - t) > 1e-6; i++) await new Promise((r) => setTimeout(r, 25))
+        await new Promise((r) => requestAnimationFrame(() => setTimeout(r, 30))) // the machine has to be drawn at this moment first
         return window.__lab.check(t)
       }, t)
       for (const m of r.misses) { const k = `MISS ${m.limb} cannot reach by`; seen.set(k, Math.max(seen.get(k) ?? 0, m.cm)) }

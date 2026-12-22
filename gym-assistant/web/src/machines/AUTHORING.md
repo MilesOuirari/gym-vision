@@ -43,10 +43,15 @@ pads, `shared/gear.tsx` = bench, cable column, rack, bars and dumbbells in the h
 - Arms and legs are written for the LEFT; the right is mirrored. For one-sided or alternating
   movements give `{ left, right }`, the right in real coordinates (negative x).
 - `hand` = centre of the handle; `axis` = the line the handle runs along; `palm` = where the palm
-  faces ([0,0,1] pushing forward, [0,0,-1] pulling toward you with a horizontal bar, [0,-1,0]
+  faces ([0,0,1] pushing forward, [0,-1,0.2] an overhand
+  row (a palm that points exactly along the forearm leaves the hand's turn undecided), [0,-1,0]
   resting on or pushing down, [0,1,0] curling or holding from below, [-1,0,0] facing each other).
   `elbow` = where the elbow points from the shoulder. The thumb side of an overhand grip takes care
   of itself.
+- `girdle: { up, back }` moves the shoulder blades (metres). Rows: reach forward at the start
+  (back −0.02), squeeze at the end (0.03). Pulldowns and pull-ups: up 0.03 at the arms-long start,
+  −0.015 and back 0.02 at the end. Shrugs: up 0 to 0.06. Presses: keep them still, back 0.01.
+  Check with `blades_up` / `blades_back` in `expect` (centimetres).
 - `flex` (degrees, + toward the palm) bends the wrist and `close` (0 open … 1 closed) moves the fingers,
   for wrist curls and grippers; both optional, on a held hand.
 - `foot` = the point of the surface under the sole; `up` = out of that surface; `forward` = heel to toe.
@@ -69,6 +74,7 @@ pads, `shared/gear.tsx` = bench, cable column, rack, bars and dumbbells in the h
   is curved. It must not look like toy blocks.
 - Keep the machine from hiding the working joints from the starting `view`; put stacks behind or
   on the figure's right (−x) side.
+- One-sided exercise: set `works: 'left'` (or `'right'`) so that only the working side lights up.
 - `bounds` just encloses body and machine through the whole rep; the framing uses it.
 - `Machine` is a component without props. For anything the ready-made movers cannot do, use
   `useDrive`, or `<Carry at={(k,t,s) => …}>` where `s.joints` is the solved body (null on the
