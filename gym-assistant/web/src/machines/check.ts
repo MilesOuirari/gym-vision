@@ -91,7 +91,7 @@ export function handGaps(root: Object3D, pose: DemoPose, s: DemoSolve): { hand: 
       const mesh = o as Mesh
       if (!mesh.isMesh) return
       const g = mesh.geometry
-      if (!g.boundingSphere) g.computeBoundingSphere()
+      g.computeBoundingSphere() // every time: ropes and bands change shape
       const p = g.attributes.position
       const n = g.index ? g.index.count : p.count
       const ropes = mesh as InstancedMesh // ropes and cables are many small copies of one part

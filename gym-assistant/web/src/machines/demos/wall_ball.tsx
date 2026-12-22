@@ -64,7 +64,7 @@ export const demos = [defineDemo({
     pelvis: { pitch: pitch(k) },
     head: { pitch: lerpN(-22, -22, k) },
     legs: { ...feetOn(0.2, 0.0, 16), knee: [0.3, 0, 1] },
-    arms: { hand: hand(k), axis: [0.8, 0, -0.6], palm: [-0.45, 0.85, 0.25], elbow: [0.45, -1, 0.15] },
+    arms: { hand: hand(k), axis: [0.8, 0, -0.6], palm: [-0.45, 0.85, 0.25], elbow: [0.45, -1, 0.15], close: 0.2 },
   }),
   expect: [
     { joint: 'knee', start: [100, 140], end: [0, 20] },

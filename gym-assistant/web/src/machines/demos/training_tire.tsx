@@ -14,11 +14,11 @@ const PIVOT: V3 = [0, 0.012, NEAR + 2 * OUTER]
 const LIFT = 46
 const up = (k: number): number => LIFT * k
 /** The hands, under the near edge, going round with the tyre. */
-const grip = (k: number): V3 => turned([0.34, 0.075, NEAR + 0.05], PIVOT, [1, 0, 0], up(k))
+const grip = (k: number): V3 => turned([0.29, 0.06, NEAR + 0.125], PIVOT, [1, 0, 0], up(k))
 const pitch = (k: number): number => lerpN(58, 33, k)
 /** Shoulders from the hands: nearly above them at the start, then leaning in behind them. */
 const shoulders = (k: number): V3 => {
-  const a = lerpN(-5, 52, k) * DEG
+  const a = lerpN(-5, 46, k) * DEG
   const h = grip(k)
   return [0, h[1] + 0.615 * Math.cos(a), h[2] - 0.615 * Math.sin(a)]
 }
@@ -72,15 +72,16 @@ export const demos = [defineDemo({
   name: { en: 'Tyre flip (the drive)', de: 'Reifenflip (der Antrieb)', fr: 'Retournement de pneu (la poussée)', ar: 'قلب الإطار (مرحلة الدفع)' },
   phases: ['lift', 'lower'],
   tempo: { out: 1.5, hold: 0.25, back: 1.8, rest: 0.5 },
-  view: 80,
+  view: 100,
+  path: false,
   bounds: [[-1.3, 0, -0.75], [0.75, 1.8, 1.7]],
   muscles: { glutes: 1, quads: 1, hamstrings: 0.8, mid_back: 0.7, front_delts: 0.4 },
   pose: (k) => ({
     hips: hipsUnder(shoulders(k), pitch(k)),
     pelvis: { pitch: pitch(k) },
     head: { pitch: lerpN(-30, -18, k) },
-    legs: { ...feetOn(0.24, -0.23, 14), at: 'ball', heel: 'free', knee: [0.45, 0.1, 1] },
-    arms: { hand: grip(k), axis: [1, 0, 0], palm: [0, 1, 0.4], elbow: [0.6, -0.3, -1] },
+    legs: { ...feetOn(0.24, -0.16, 14), at: 'ball', heel: 'free', knee: [0.45, 0.1, 1] },
+    arms: { hand: grip(k), axis: [1, 0, 0], palm: [0, 1, 0.4], close: 0.55, elbow: [0.6, -0.3, -1] },
   }),
   expect: [
     { joint: 'knee', start: [90, 135], end: [0, 35] },
