@@ -10,10 +10,10 @@ const HIPS: V3 = [0, 0.44, -0.3]
 const BACK = -52
 const trunk: V3 = [0, Math.cos((BACK * Math.PI) / 180), Math.sin((BACK * Math.PI) / 180)]
 const chest: V3 = [0, -trunk[2], trunk[1]] // out of the back pad
-const NEAR = 0.615 // hips to plate at the bottom
+const NEAR = 0.685 // hips to plate at the bottom
 const FAR = 0.905 // almost straight, never locked
-// the feet stand a little high on the plate
-const FEET: V3 = addScaled(HIPS, [0, S, -S], 0.05)
+// the feet stand high enough on the plate for the ankles
+const FEET: V3 = addScaled(HIPS, [0, S, -S], 0.115)
 const plateAt = (k: number): V3 => addScaled(FEET, RAIL, lerpN(FAR, NEAR, k))
 const P0 = plateAt(0)
 const railFrom = (x: number): V3 => [x, 0.16, -0.02]
@@ -68,6 +68,7 @@ export const demos = [defineDemo({
     arms: { hand: [0.33, 0.33, -0.25], axis: [0, 0, 1], palm: [-0.3, -1, 0], elbow: [0.6, -0.3, -1] },
   }),
   expect: [
+    { joint: 'ankle', start: [-25, 5], end: [-40, -10] },
     { joint: 'knee', start: [5, 35], end: [85, 115] },
     { joint: 'hip', start: [70, 105], end: [105, 135] },
   ],

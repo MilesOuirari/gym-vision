@@ -209,7 +209,7 @@ function frames(p: Pose3D, hints: FigureHints | undefined): Frames {
     const shin = boneFrame(shinDir, kh)
     const given = hints?.foot?.[name]
     const foot = given
-      ? { ...given, toes: given.forward }
+      ? { ...given, toes: given.toes ?? given.forward }
       : footOnFloor(p[`${name}_ankle`] as V3, scale(shinDir, -1), [shin[0], shin[1], shin[2]])
     out.leg[S] = {
       thigh: boneFrame(thighDir, kh),

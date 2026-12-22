@@ -54,6 +54,8 @@ pads, `shared/gear.tsx` = bench, cable column, rack, bars and dumbbells in the h
   Check with `blades_up` / `blades_back` in `expect` (centimetres).
 - `flex` (degrees, + toward the palm) bends the wrist and `close` (0 open … 1 closed) moves the fingers,
   for wrist curls and grippers; both optional, on a held hand.
+- `heel: 'free'` lets the heel come up when the shin leans further than an ankle bends (deep lunge,
+  stairs, sled); `heel: 20` lifts it that many degrees. The ball and toes stay flat on the surface.
 - `foot` = the point of the surface under the sole; `up` = out of that surface; `forward` = heel to toe.
 - Sitting: feet flat, knees about 90°. Standing: hips at `STANDING_HIP` (minus ~0.01 for soft knees);
   arm fully straight ≈ 0.64 m from shoulder joint to the centre of the grip, leg fully straight

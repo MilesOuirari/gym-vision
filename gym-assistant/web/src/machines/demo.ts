@@ -56,6 +56,11 @@ export interface FootOn {
   up?: V3
   /** Heel to toe (default forward). */
   forward?: V3
+  /**
+   * Heel off the surface while the ball and toes stay on it: degrees, or 'free' to let it come up by
+   * itself when the shin leans further than an ankle can bend (deep lunges, stairs, pushing a sled).
+   */
+  heel?: number | 'free'
   /** Which way the knee points, seen from the hip. Default: forward and a little out and up. */
   knee?: V3
 }
@@ -153,6 +158,10 @@ const flipLeg = (l: Leg): Leg => isFoot(l)
 export const bothArms = (a: DemoPose['arms']): { left: Arm; right: Arm } => !a ? { left: {}, right: {} } : 'left' in a ? a : { left: a, right: flipArm(a) }
 export const bothLegs = (l: DemoPose['legs']): { left: Leg; right: Leg } => !l ? { left: {}, right: {} } : 'left' in l ? l : { left: l, right: flipLeg(l) }
 
+/** Height of the ball joint above the sole, about which the heel lifts. */
+const BALL_UP = 0.02
+/** How far an ankle bends (degrees) before a free heel leaves the floor. */
+const ANKLE_FREE = 32
 const SOLE = { mid: (FOOT.ball - FOOT.heelBack * 0.6) / 2, ball: FOOT.ball, heel: -FOOT.heelBack * 0.6 } as const
 
 type Joints = Record<JointName, V3>
@@ -226,9 +235,25 @@ export function solveDemoPose(p: DemoPose): DemoSolve {
     if (isFoot(l)) {
       const up = normalize(l.up ?? [0, 1, 0])
       const forward = perpendicular(l.forward ?? [0, 0, 1], up, [0, 0, 1])
-      const ankle = addScaled(addScaled(l.foot, up, FOOT.ankleHeight), forward, -SOLE[l.at ?? 'mid'])
+      const ball = addScaled(addScaled(l.foot, forward, FOOT.ball - SOLE[l.at ?? 'mid']), up, BALL_UP)
+      /** The foot with its heel up by so many degrees, turned about the ball. */
+      const lifted = (deg: number): { forward: V3; up: V3; ankle: V3 } => {
+        const c = Math.cos(deg * DEG), n = Math.sin(deg * DEG)
+        const f = addScaled(scale(forward, c), up, -n)
+        const u = addScaled(scale(up, c), forward, n)
+        return { forward: f, up: u, ankle: addScaled(addScaled(ball, u, FOOT.ankleHeight - BALL_UP), f, -FOOT.ball) }
+      }
+      let heel = typeof l.heel === 'number' ? l.heel : 0
+      let placed = lifted(heel)
       const pole = add(hip, normalize(l.knee ?? [0.12 * sx, 0.3, 1]))
-      const r = reach(hip, pole, ankle, BODY.thigh, BODY.shin)
+      let r = reach(hip, pole, placed.ankle, BODY.thigh, BODY.shin)
+      if (l.heel === 'free') for (let i = 0; i < 12; i++) {
+        const bent = Math.asin(clamp(dot(placed.forward, normalize(sub(r.mid, r.end))), -1, 1)) / DEG
+        heel = clamp(heel + (bent - ANKLE_FREE) * 0.8, 0, 70)
+        placed = lifted(heel)
+        r = reach(hip, pole, placed.ankle, BODY.thigh, BODY.shin)
+      }
+      const ankle = placed.ankle
       const off = distance(r.end, ankle)
       if (off > 0.004) misses.push({ limb: `${side}_foot`, cm: Math.round(off * 1000) / 10 })
       j[`${side}_knee`] = r.mid
@@ -236,7 +261,7 @@ export function solveDemoPose(p: DemoPose): DemoSolve {
       const thigh = sub(r.mid, hip)
       const hinge = cross(thigh, sub(r.end, r.mid))
       kneeAxis[side] = length(hinge) > 2e-3 ? normalize(hinge) : perpendicular(cross(sub(pole, hip), thigh), normalize(thigh))
-      foot[side] = { forward, up }
+      foot[side] = heel > 0 ? { forward: placed.forward, up: placed.up, toes: forward } : { forward, up }
     } else {
       // A free foot: at `ankle` to the shin (default a relaxed, slightly pointed foot).
       const shinUp = normalize(sub(j[`${side}_knee`], j[`${side}_ankle`]))

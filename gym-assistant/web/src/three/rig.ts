@@ -132,6 +132,8 @@ export interface FootHint {
   forward: V3
   /** Out of the top of the foot. */
   up: V3
+  /** Where the toes point when they stay flat while the heel is up (default: along the foot). */
+  toes?: V3
 }
 
 /** Extra facts the rig knows that joint positions alone do not carry; the figure uses them when given. */

@@ -77,7 +77,7 @@ export const demos = [defineDemo({
         right: {
           foot, at: 'mid',
           up: mixV(feet.right.up ?? [0, 1, 0], [0.92, 0.38, 0.05], e),
-          forward: mixV(feet.right.forward ?? [0, 0, 1], [-0.1, -0.15, 0.98], e),
+          forward: mixV(feet.right.forward ?? [0, 0, 1], [0.3, -0.15, 0.9], e),
           knee: mixV(mixV([-0.75, 0.15, 0.65], [0, 0.6, 0.8], k), mixV([0, 0.6, 0.8], [0.9, 0.3, 0.2], k), k),
         },
       },

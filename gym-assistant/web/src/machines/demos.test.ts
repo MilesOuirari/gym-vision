@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest'
 import equipment from '../data/equipment.json'
 import { JOINTS, type JointName } from '../contracts/body'
 import { distance, type V3 } from '../three/vec'
-import { BODY, type MachineDemo, measure } from './demo'
+import { BODY, type MachineDemo, type Measure, measure } from './demo'
 
 const files = import.meta.glob<{ demos: readonly MachineDemo[] }>('./demos/*.tsx', { eager: true })
 const all = Object.entries(files).map(([path, m]) => ({ id: path.replace(/^.*\/|\.tsx$/g, ''), demos: m.demos }))
@@ -13,6 +13,10 @@ interface Item { id: string; primaryMuscles?: readonly string[]; secondaryMuscle
 const items = ((equipment as unknown as { equipment?: Item[] }).equipment ?? (equipment as unknown as Item[])) as Item[]
 const catalogue = new Map(items.map((e) => [e.id, e]))
 const N = 60
+/** What a healthy joint can do, degrees; no demonstration may show more. */
+const LIMITS: readonly [Measure, number, number][] = [
+  ['elbow', -1, 152], ['knee', -1, 155], ['hip', -32, 142], ['hip_out', -35, 64], ['ankle', -46, 68], ['spine', -42, 66], ['twist', -58, 58], ['wrist', -82, 82],
+]
 
 describe.each(all)('$id', ({ id, demos }) => {
   it('belongs to a piece of equipment and has demos with their own ids', () => {
@@ -59,8 +63,10 @@ describe.each(all)('$id', ({ id, demos }) => {
       for (const side of ['left', 'right'] as const) {
         if (Math.abs(distance(j[`${side}_shoulder`], j[`${side}_elbow`]) - BODY.upperArm) > 5e-4) wrong.add(`${side} upper arm changes length`)
         if (Math.abs(distance(j[`${side}_hip`], j[`${side}_knee`]) - BODY.thigh) > 5e-4) wrong.add(`${side} thigh changes length`)
-        if (measure(s, 'elbow', side) > 152) wrong.add(`${side} elbow bends over 152° ${when}`)
-        if (measure(s, 'knee', side) > 155) wrong.add(`${side} knee bends over 155° ${when}`)
+        for (const [m, lo, hi] of LIMITS) {
+          const v = measure(s, m, side)
+          if (v < lo || v > hi) wrong.add(`${side} ${m} outside ${lo}…${hi}°`)
+        }
       }
       before = j
     }

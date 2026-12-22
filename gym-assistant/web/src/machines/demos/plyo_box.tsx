@@ -30,7 +30,7 @@ const SECONDS = 5.4
 
 function pose(_: number, t: number): DemoPose {
   const [hy, hz, lean, ly, lz, ry, rz, flex, bend] = track(KEYS, t)
-  const foot = (x: number, y: number, z: number) => ({ foot: [x, y, z] as V3, forward: [x, 0, 1] as V3 })
+  const foot = (x: number, y: number, z: number) => ({ foot: [x, y, z] as V3, forward: [x, 0, 1] as V3, heel: 'free' as const })
   return {
     hips: [0, hy, hz],
     pelvis: { pitch: lean },
