@@ -12,7 +12,7 @@ const LOW: V3 = [0, 0.52, 0.86] // where the cable leaves the low pulley
 const TOWER = 1.12
 const V = 0.055
 const REACH = 0.12
-const hand = (k: number): V3 => [0, lerpN(0.735, 0.665, k), lerpN(0.25, -0.185, k)]
+const hand = (k: number): V3 => [0, lerpN(0.735, 0.665, k), lerpN(0.275, -0.2, k)]
 const pull = (k: number): V3 => { const h = hand(k); return [0, h[1] - LOW[1], h[2] - LOW[2]] }
 const dirOf = (k: number): V3 => { const p = pull(k); const l = Math.hypot(...p); return [0, p[1] / l, p[2] / l] }
 const gripOf = (k: number): V3 => { const d = dirOf(k); return [0, -d[2], d[1]] }
@@ -59,6 +59,7 @@ export const demos = [defineDemo({
     hips: HIPS,
     pelvis: { pitch: lerpN(3, -4, k) },
     spine: { pitch: lerpN(2, -3, k) },
+    girdle: { up: lerpN(0, -0.01, k), back: lerpN(-0.025, 0.03, k) },
     head: { pitch: 4 },
     legs: { foot: PLATE, up: PLATE_N, forward: [0.1, 1, 0.45], knee: [0.15, 1, 0.3] },
     arms: { hand: [V, hand(k)[1], hand(k)[2]], axis: gripOf(k), palm: [-1, 0, 0], elbow: [0.3, -0.7, -1] },
@@ -66,6 +67,7 @@ export const demos = [defineDemo({
   expect: [
     { joint: 'elbow', start: [5, 35], end: [80, 115] },
     { joint: 'shoulder', start: [45, 80], end: [10, 45] },
+    { joint: 'blades_back', start: [-5, -1], end: [1, 5] },
     { joint: 'trunk', start: [-8, 12], end: [-10, 10] },
     { joint: 'knee', start: [10, 45], end: [10, 45] },
   ],

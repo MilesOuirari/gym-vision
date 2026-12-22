@@ -13,13 +13,13 @@ const LINE = 0.11
 const GRIP = 0.4
 const TOWER = 1.0
 const POST = TOWER - 0.18
-const bar = (k: number): V3 => [0, lerpN(1.553, 0.985, k), LINE]
+const bar = (k: number): V3 => [0, lerpN(1.583, 0.985, k), LINE]
 
 const ROW_HIPS: V3 = [0, SEAT + 0.072, -0.3]
 const PLATE: V3 = [0.15, 0.3, 0.57]
 const PLATE_N: V3 = [0, 0.42, -1]
 const LOW: V3 = [0, 0.4, POST - 0.09] // where the cable leaves the low pulley
-const row = (k: number): V3 => [0, lerpN(0.735, 0.7, k), lerpN(0.305, -0.1, k)]
+const row = (k: number): V3 => [0, lerpN(0.735, 0.7, k), lerpN(0.33, -0.11, k)]
 const V = 0.055
 const REACH = 0.12
 // the handle points along the pull
@@ -73,6 +73,7 @@ export const demos = [
     pose: (k) => ({
       hips: HIPS,
       pelvis: { pitch: LEAN },
+      girdle: { up: lerpN(0.035, -0.02, k), back: lerpN(0, 0.02, k) },
       head: { pitch: 2 },
       legs: feetOn(0.17, 0.4, 10),
       arms: { hand: [GRIP, bar(k)[1], LINE], axis: [1, 0, 0], palm: [0, -0.25, 1], elbow: [0.6, -1, -0.15] },
@@ -80,6 +81,8 @@ export const demos = [
     expect: [
       { joint: 'elbow', start: [5, 35], end: [100, 135] },
       { joint: 'shoulder', start: [135, 170], end: [25, 60] },
+      { joint: 'blades_up', start: [1, 6], end: [-4, 0] },
+      { joint: 'blades_back', start: [-3, 1], end: [1, 4] },
       { joint: 'trunk', start: [-20, -5], end: [-20, -5] },
     ],
     Machine: Pulldown,
@@ -96,6 +99,7 @@ export const demos = [
       hips: ROW_HIPS,
       pelvis: { pitch: lerpN(3, -4, k) },
       spine: { pitch: lerpN(2, -3, k) },
+      girdle: { up: lerpN(0, -0.01, k), back: lerpN(-0.025, 0.03, k) },
       head: { pitch: 4 },
       legs: { foot: PLATE, up: PLATE_N, forward: [0.12, 1, 0.42], knee: [0.15, 1, 0.3] },
       arms: { hand: [V, row(k)[1], row(k)[2]], axis: gripOf(k), palm: [-1, 0, 0], elbow: [0.3, -0.7, -1] },
@@ -103,6 +107,7 @@ export const demos = [
     expect: [
       { joint: 'elbow', start: [5, 35], end: [80, 115] },
       { joint: 'shoulder', start: [45, 80], end: [15, 45] },
+      { joint: 'blades_back', start: [-5, -1], end: [1, 5] },
       { joint: 'trunk', start: [-8, 12], end: [-10, 10] },
       { joint: 'knee', start: [15, 50], end: [15, 50] },
     ],

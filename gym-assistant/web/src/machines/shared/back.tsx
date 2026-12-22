@@ -1,7 +1,7 @@
 /** Parts shared by the pulldown, row, pullover, shrug and deadlift machines. */
 import type { ReactNode } from 'react'
 import { addScaled, normalize, sub } from '../../three/vec'
-import { type DemoSolve, type MachineDemo, solveDemoPose, type V3 } from '../demo'
+import { type V3 } from '../demo'
 import { Beam, Bent, Block, Both, Cable, Cushion, FloorBar, FootPlate, Handle, Pulley, Roller, stackTop, Tube, WeightStack } from '../kit'
 import { chestPad } from './body'
 
@@ -133,27 +133,4 @@ export function VHandle({ half = 0.055, reach = 0.12 }: { half?: number; reach?:
       <Tube from={[0, -reach - 0.012, -0.014]} to={[0, -reach - 0.012, 0.014]} r={0.018} finish="steel" />
     </group>
   )
-}
-
-/**
- * Shoulders lifted toward the ears by `lift(k)` metres. The rig has no movable shoulder girdle,
- * so the trunk above the waist is solved that much higher (with its arms on the handles) while
- * hips, legs and head keep their place; the neck shortens and the shoulders rise beside it.
- */
-export function shrugging(lift: (k: number) => number, demo: MachineDemo): MachineDemo {
-  const solve = (t: number): DemoSolve => {
-    const k = demo.drive(t)
-    const pose = demo.pose(k, t - Math.floor(t))
-    const still = solveDemoPose(pose)
-    const up = solveDemoPose({ ...pose, hips: [pose.hips[0], pose.hips[1] + lift(k), pose.hips[2]] })
-    const joints = { ...still.joints }
-    for (const j of ['left_shoulder', 'right_shoulder', 'left_elbow', 'right_elbow', 'left_wrist', 'right_wrist'] as const) joints[j] = up.joints[j]
-    return {
-      ...still,
-      joints,
-      hints: { ...still.hints, elbowAxis: up.hints.elbowAxis, hand: up.hints.hand },
-      misses: [...up.misses.filter((m) => m.limb.endsWith('hand')), ...still.misses.filter((m) => m.limb.endsWith('foot'))],
-    }
-  }
-  return { ...demo, solve, animation: { ...demo.animation, solveAt: solve } }
 }

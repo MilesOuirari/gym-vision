@@ -52,12 +52,20 @@ attribute vec4 aMuscleId;
 attribute vec4 aMuscleWeight;
 uniform float uMuscle[${MUSCLES.length}];
 uniform vec2 uSides;
+uniform vec2 uLift;
 varying float vGlow;
 varying float vOcclusion;
 varying float vShorts;`)
       .replace('#include <begin_vertex>', `#include <begin_vertex>
 vShorts = aMuscleWeight.w;
 transformed += objectNormal * vShorts * 0.003;
+// When the shoulders lift, the upper trapezius rises with them as one slope from neck to shoulder.
+// The bones alone leave a notch beside the neck; this adds what is missing there.
+float side = abs(position.x);
+float slope = pow(min(1.0, side / 0.22), 0.55) * smoothstep(0.0, 0.05, side) - smoothstep(0.07, 0.19, side)
+  + 0.16 * exp(-pow((side - 0.075) / 0.022, 2.0)) - 0.2 * exp(-pow((side - 0.12) / 0.022, 2.0));
+transformed.y += mix(uLift.y, uLift.x, step(0.0, position.x)) * slope
+  * smoothstep(1.32, 1.46, position.y) * (1.0 - smoothstep(1.5, 1.58, position.y)) * (1.0 - smoothstep(0.03, 0.08, position.z));
 // Heat is the intensity of the muscles here, blended by how much of each this spot belongs to,
 // so two working muscles meet without a seam and a lone one fades out softly at its edge.
 vec3 heatOf = vec3(uMuscle[int(aMuscleId.x + 0.5)], uMuscle[int(aMuscleId.y + 0.5)], uMuscle[int(aMuscleId.z + 0.5)]);
@@ -108,6 +116,7 @@ reflectedLight.directSpecular *= crease;`)
 interface SolidUniforms {
   uMuscle: { value: Float32Array }
   uSides: { value: Vector2 }
+  uLift: { value: Vector2 }
   uRamp: { value: Color[] }
   uGlow: { value: number }
   uOcclusion: { value: number }
@@ -225,6 +234,7 @@ export function Figure(props: FigureProps & FigureExtraProps) {
   const uniforms = useMemo<SolidUniforms>(() => ({
     uMuscle: { value: new Float32Array(MUSCLES.length) },
     uSides: { value: new Vector2(1, 1) },
+    uLift: { value: new Vector2(0, 0) },
     uRamp: { value: Array.from({ length: 5 }, () => new Color()) },
     uGlow: { value: 1 },
     uOcclusion: { value: 1 },
@@ -281,6 +291,8 @@ export function Figure(props: FigureProps & FigureExtraProps) {
     for (let i = 0; i < BONE_COUNT; i++) rig.bones[i].matrixWorld.fromArray(rig.matrices, i * 16)
     const u = uniforms.uMuscle.value
     uniforms.uSides.value.set(frame?.sides?.[0] ?? 1, frame?.sides?.[1] ?? 1)
+    const girdle = (frame?.hints ?? p.hints)?.girdle
+    uniforms.uLift.value.set(Math.max(0, girdle?.left.up ?? 0), Math.max(0, girdle?.right.up ?? 0))
     for (let i = 0; i < MUSCLES.length; i++) u[i] = Math.min(1, Math.max(0, muscles?.[MUSCLES[i]] ?? 0))
 
     const g = rings.current

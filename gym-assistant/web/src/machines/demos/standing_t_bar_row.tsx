@@ -1,6 +1,6 @@
 import { Beam, Bent, Block, Both, FloorBar, Handle, Pivot, Plates, Swing, Tube } from '../kit'
 import { addScaled, normalize } from '../../three/vec'
-import { defineDemo, turned, type V3 } from '../demo'
+import { defineDemo, lerpN, turned, type V3 } from '../demo'
 
 // Standing astride the bar on two raised foot plates, hips pushed back, flat back, soft knees.
 // The bar is hinged on the floor behind; only the arms and shoulder blades move it.
@@ -8,8 +8,8 @@ const STEP = 0.14
 const HIPS: V3 = [0, STEP + 0.862, -0.31]
 const LEAN = 49
 const P: V3 = [0, 0.12, -1.25]
-const GRIP: V3 = [0.17, 0.672, 0.17]
-const TURN = -14.5
+const GRIP: V3 = [0.17, 0.652, 0.18]
+const TURN = -15.3
 const angle = (k: number): number => TURN * k
 const hand = (k: number): V3 => turned(GRIP, P, [1, 0, 0], angle(k))
 // the bar runs lower than the handles, which stand up from it on a bracket
@@ -59,6 +59,7 @@ export const demos = [defineDemo({
     hips: HIPS,
     pelvis: { pitch: LEAN },
     spine: { pitch: -3 },
+    girdle: { up: lerpN(0, -0.01, k), back: lerpN(-0.025, 0.03, k) },
     head: { pitch: -18 },
     legs: { foot: [0.25, STEP, -0.03], forward: [0.2, 0, 1], knee: [0.3, 0.2, 1] },
     arms: { hand: hand(k), axis: [1, 0, 0], palm: [0, -0.2, -1], elbow: [0.45, 0.5, -1] },
@@ -66,6 +67,7 @@ export const demos = [defineDemo({
   expect: [
     { joint: 'elbow', start: [5, 35], end: [90, 135] },
     { joint: 'shoulder', start: [35, 65], end: [10, 50] },
+    { joint: 'blades_back', start: [-5, -1], end: [1, 5] },
     { joint: 'trunk', start: [38, 60], end: [38, 60] },
     { joint: 'knee', start: [15, 45], end: [15, 45] },
     { joint: 'spine', start: [-10, 5], end: [-10, 5] },

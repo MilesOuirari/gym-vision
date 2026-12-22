@@ -9,7 +9,7 @@ const HIPS: V3 = [0, 0.53, 0]
 const LEAN = -14
 const LINE = 0.11 // the cable hangs here
 const GRIP = 0.4
-const bar = (k: number): V3 => [0, lerpN(1.553, 0.985, k), LINE]
+const bar = (k: number): V3 => [0, lerpN(1.583, 0.985, k), LINE]
 
 function Machine() {
   return (
@@ -34,6 +34,7 @@ export const demos = [defineDemo({
   pose: (k) => ({
     hips: HIPS,
     pelvis: { pitch: LEAN },
+    girdle: { up: lerpN(0.035, -0.02, k), back: lerpN(0, 0.02, k) },
     head: { pitch: 2 },
     legs: feetOn(0.17, 0.42, 10),
     arms: { hand: [GRIP, bar(k)[1], LINE], axis: [1, 0, 0], palm: [0, -0.25, 1], elbow: [0.6, -1, -0.15], r: 0.0165 },
@@ -41,6 +42,8 @@ export const demos = [defineDemo({
   expect: [
     { joint: 'elbow', start: [5, 35], end: [100, 135] },
     { joint: 'shoulder', start: [135, 170], end: [25, 60] },
+    { joint: 'blades_up', start: [1, 6], end: [-4, 0] },
+    { joint: 'blades_back', start: [-3, 1], end: [1, 4] },
     { joint: 'trunk', start: [-20, -5], end: [-20, -5] },
   ],
   Machine,

@@ -1,16 +1,16 @@
 import { Beam, Bent, Block, Both, FloorBar, Handle, Pivot, Plates, Swing, Tube } from '../kit'
-import { CONTACT, defineDemo, lerpN, turned, type V3 } from '../demo'
+import { CONTACT, defineDemo, turned, type V3 } from '../demo'
 import { feetOn } from '../shared/body'
-import { SeatOnPost, shrugging } from '../shared/back'
+import { SeatOnPost } from '../shared/back'
 
 // Sitting tall on a small seat between two plate-loaded levers. The arms hang straight and only
 // hook on to the handles; the shoulders go straight up toward the ears and all the way down.
 const HIPS: V3 = [0, 0.62, 0]
 const SEAT = HIPS[1] - CONTACT.hipToSeat
 const P: V3 = [0.42, 0.36, -0.52]
-const GRIP: V3 = [0.31, 0.425, 0.025]
+const GRIP: V3 = [0.31, 0.4445, 0.025]
 const REACH = Math.hypot(GRIP[1] - P[1], GRIP[2] - P[2])
-const RISE = 0.066
+const RISE = 0.06
 const START = Math.asin((GRIP[1] - P[1]) / REACH)
 const angle = (k: number): number => -((Math.asin((GRIP[1] - P[1] + RISE * k) / REACH) - START) * 180) / Math.PI
 const hand = (k: number): V3 => turned(GRIP, P, [1, 0, 0], angle(k))
@@ -45,7 +45,7 @@ function Machine() {
   )
 }
 
-export const demos = [shrugging((k) => lerpN(-0.02, RISE - 0.02, k), defineDemo({
+export const demos = [defineDemo({
   id: 'shrug_machine',
   name: { en: 'Machine shrug', de: 'Schulterheben an der Maschine', fr: 'Haussement d’épaules à la machine', ar: 'رفع الكتفين على الجهاز' },
   phases: ['raise', 'lower'],
@@ -56,6 +56,7 @@ export const demos = [shrugging((k) => lerpN(-0.02, RISE - 0.02, k), defineDemo(
   pose: (k) => ({
     hips: HIPS,
     pelvis: { pitch: 0 },
+    girdle: { up: RISE * k },
     head: { pitch: 2 },
     legs: feetOn(0.17, 0.43, 10),
     arms: { hand: hand(k), axis: [0, 0, 1], palm: [-1, 0, 0], elbow: [0.3, -1, -1] },
@@ -63,7 +64,8 @@ export const demos = [shrugging((k) => lerpN(-0.02, RISE - 0.02, k), defineDemo(
   expect: [
     { joint: 'elbow', start: [0, 20], end: [0, 20] },
     { joint: 'shoulder', start: [0, 25], end: [0, 25] },
+    { joint: 'blades_up', start: [-3, 1], end: [4.5, 7.5] },
     { joint: 'trunk', start: [-8, 12], end: [-8, 12] },
   ],
   Machine,
-}))]
+})]

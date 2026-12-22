@@ -1,5 +1,5 @@
 import { Beam, Bent, Block, Both, FloorBar, Handle, Pivot, Plates, Swing, Tube } from '../kit'
-import { defineDemo, turned, type V3 } from '../demo'
+import { defineDemo, lerpN, turned, type V3 } from '../demo'
 import { feetOn } from '../shared/body'
 import { ChestPadOnArm, SeatOnPost, ThighRollers } from '../shared/back'
 
@@ -9,8 +9,8 @@ import { ChestPadOnArm, SeatOnPost, ThighRollers } from '../shared/back'
 const HIPS: V3 = [0, 0.53, 0]
 const LEAN = 3
 const P: V3 = [0.46, 0.86, 0.89]
-const GRIP: V3 = [0.355, 1.4, 0.503]
-const TURN = -52
+const GRIP: V3 = [0.355, 1.42, 0.53]
+const TURN = -54.5
 const angle = (k: number): number => TURN * k
 const hand = (k: number): V3 => turned(GRIP, P, [1, 0, 0], angle(k))
 const HORN: V3 = [0.46, 0.53, 1.17]
@@ -56,6 +56,7 @@ export const demos = [defineDemo({
   pose: (k) => ({
     hips: HIPS,
     pelvis: { pitch: LEAN },
+    girdle: { up: lerpN(0.03, -0.015, k), back: lerpN(-0.025, 0.03, k) },
     head: { pitch: -4 },
     legs: feetOn(0.17, 0.4, 10),
     arms: { hand: hand(k), axis: [1, 0, 0], palm: [0, -1, 0.6], elbow: [0.55, -1, -0.5] },
@@ -63,6 +64,8 @@ export const demos = [defineDemo({
   expect: [
     { joint: 'elbow', start: [5, 35], end: [100, 140] },
     { joint: 'shoulder', start: [110, 145], end: [15, 50] },
+    { joint: 'blades_up', start: [1, 6], end: [-4, 0] },
+    { joint: 'blades_back', start: [-5, -1], end: [1, 5] },
     { joint: 'trunk', start: [-5, 15], end: [-5, 15] },
   ],
   Machine,

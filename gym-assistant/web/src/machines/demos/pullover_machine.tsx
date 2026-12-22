@@ -1,6 +1,6 @@
 import { Beam, Bent, Block, Both, Cable, Cushion, FloorBar, Handle, Pivot, Pulley, stackTop, Swing, Tube, WeightStack } from '../kit'
 import { add, addScaled, DEG } from '../../three/vec'
-import { BODY, CONTACT, defineDemo, turned, turnedDir, type V3 } from '../demo'
+import { BODY, CONTACT, defineDemo, lerpN, turned, turnedDir, type V3 } from '../demo'
 import { backPad, seatPad, shouldersOf } from '../shared/body'
 
 // Reclined against the pad, belt on, shoulder joints level with the machine's pivots. The upper
@@ -80,6 +80,7 @@ export const demos = [defineDemo({
   pose: (k) => ({
     hips: HIPS,
     pelvis: { pitch: LEAN },
+    girdle: { up: lerpN(0.02, -0.015, k) },
     head: { pitch: 10 },
     legs: { foot: [0.17, 0, 0.42], forward: [0.17, 0, 1] },
     arms: {
@@ -92,6 +93,7 @@ export const demos = [defineDemo({
   expect: [
     { joint: 'shoulder', start: [140, 175], end: [10, 45] },
     { joint: 'elbow', start: [35, 65], end: [35, 65] },
+    { joint: 'blades_up', start: [0.5, 4], end: [-4, 0] },
     { joint: 'trunk', start: [-22, -5], end: [-22, -5] },
   ],
   Machine,

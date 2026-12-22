@@ -1,6 +1,6 @@
 import { Beam, Bent, Block, Both, Cushion, FloorBar, FootPlate, Handle, Pivot, Plates, Swing, Tube } from '../kit'
 import { addScaled } from '../../three/vec'
-import { defineDemo, turned, type V3 } from '../demo'
+import { defineDemo, lerpN, turned, type V3 } from '../demo'
 import { chestPad, trunkOf } from '../shared/body'
 
 // Standing on a slanted plate, chest on the inclined pad with its top below the collarbones.
@@ -11,8 +11,8 @@ const LEAN = 48
 const FEET: V3 = [0.14, 0.21, -0.825]
 const FEET_N: V3 = [0, 0.85, 0.527]
 const P: V3 = [0.4, 0.12, -1.12]
-const GRIP: V3 = [0.3, 0.548, 0.235]
-const TURN = -14.5
+const GRIP: V3 = [0.3, 0.528, 0.245]
+const TURN = -15.5
 const angle = (k: number): number => TURN * k
 const hand = (k: number): V3 => turned(GRIP, P, [1, 0, 0], angle(k))
 
@@ -65,6 +65,7 @@ export const demos = [defineDemo({
   pose: (k) => ({
     hips: HIPS,
     pelvis: { pitch: LEAN },
+    girdle: { up: lerpN(0, -0.01, k), back: lerpN(-0.025, 0.03, k) },
     head: { pitch: -16 },
     legs: { foot: FEET, up: FEET_N, forward: [0.1, -0.527, 0.85], knee: [0.12, 0, 1] },
     arms: { hand: hand(k), axis: [1, 0, 0], palm: [0, -0.3, -1], elbow: [0.6, 0.4, -1] },
@@ -72,6 +73,7 @@ export const demos = [defineDemo({
   expect: [
     { joint: 'elbow', start: [5, 35], end: [90, 130] },
     { joint: 'shoulder', start: [35, 65], end: [15, 50] },
+    { joint: 'blades_back', start: [-5, -1], end: [1, 5] },
     { joint: 'trunk', start: [40, 60], end: [40, 60] },
     { joint: 'knee', start: [5, 35], end: [5, 35] },
   ],

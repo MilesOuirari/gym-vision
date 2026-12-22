@@ -1,5 +1,5 @@
 import { Beam, Bent, Both, Cable, FloorBar, Handle, Pivot, Pulley, stackTop, Swing, Tube, WeightStack } from '../kit'
-import { defineDemo, turned, turnedDir, type V3 } from '../demo'
+import { defineDemo, lerpN, turned, turnedDir, type V3 } from '../demo'
 import { feetOn } from '../shared/body'
 import { ChestPadOnArm, SeatOnPost } from '../shared/back'
 
@@ -10,8 +10,8 @@ const LEAN = 2
 const P: V3 = [0.5, 1.8, 0.45]
 const SPREAD = 0.3 // how far the pivots are toed so that the handles part
 const AXIS: V3 = [1, 0, SPREAD]
-const GRIP: V3 = [0.36, 0.985, 0.645]
-const TURN = 25
+const GRIP: V3 = [0.36, 0.985, 0.668]
+const TURN = 27
 const angle = (k: number): number => TURN * k
 const hand = (k: number): V3 => turned(GRIP, P, AXIS, angle(k))
 const BAR: V3 = [1, 0.12, 0]
@@ -64,6 +64,7 @@ export const demos = [defineDemo({
   pose: (k) => ({
     hips: HIPS,
     pelvis: { pitch: LEAN },
+    girdle: { back: lerpN(-0.025, 0.035, k) },
     head: { pitch: 0 },
     legs: feetOn(0.17, 0.42, 10),
     arms: { hand: hand(k), axis: turnedDir(BAR, AXIS, angle(k)), palm: [0, -1, 0], elbow: [1, -0.08, -0.25] },
@@ -72,6 +73,7 @@ export const demos = [defineDemo({
     { joint: 'elbow', start: [5, 35], end: [90, 130] },
     { joint: 'shoulder', start: [75, 100], end: [70, 100] },
     { joint: 'shoulder_out', start: [5, 45], end: [55, 90] },
+    { joint: 'blades_back', start: [-5, -1], end: [1, 5] },
     { joint: 'trunk', start: [-5, 15], end: [-5, 15] },
   ],
   Machine,
