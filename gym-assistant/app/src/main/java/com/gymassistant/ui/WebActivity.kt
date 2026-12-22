@@ -1,8 +1,10 @@
 package com.gymassistant.ui
 
+import android.Manifest
 import android.annotation.SuppressLint
 import android.content.Intent
 import android.content.pm.ApplicationInfo
+import android.content.pm.PackageManager
 import android.graphics.Color
 import android.net.Uri
 import android.os.Build
@@ -27,7 +29,10 @@ import android.widget.TextView
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import androidx.camera.view.PreviewView
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -36,6 +41,8 @@ import androidx.webkit.WebViewClientCompat
 import com.gymassistant.R
 import com.gymassistant.exercise.ExerciseType
 import com.gymassistant.soc.SocInfo
+import com.gymassistant.vision.Lens
+import com.gymassistant.vision.PictureModel
 import java.util.Locale
 
 /**
@@ -59,6 +66,19 @@ class WebActivity : AppCompatActivity(), NativeBridge.Host {
 
     /** The set the page has been given, as "setId/reps", so each set is handed over once. */
     private var deliveredSet: String? = null
+
+    // The camera that names machines and meals. It lies behind the page, which is see-through meanwhile.
+    private var lens: Lens? = null
+    private var lensPreview: PreviewView? = null
+    private var pendingLens: (() -> Unit)? = null
+    private val cameraPermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        val open = pendingLens
+        pendingLens = null
+        if (granted) open?.invoke() else if (open != null) sendLens("{\"type\":\"state\",\"state\":\"denied\",\"on\":\"\"}")
+    }
+    private val picturePicker = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+        if (uri != null) lens?.choose(uri)
+    }
 
     private var speech: TextToSpeech? = null
     private var speechReady = false
@@ -116,6 +136,7 @@ class WebActivity : AppCompatActivity(), NativeBridge.Host {
         view.destroy()
         webView = null
         pageReady = false
+        closeLens()
         rendererLosses++
         if (rendererLosses <= MAX_RENDERER_RESTARTS) showPage() else showMessage(R.string.web_crashed)
     }
@@ -143,6 +164,8 @@ class WebActivity : AppCompatActivity(), NativeBridge.Host {
     override fun onDestroy() {
         speech?.shutdown()
         speech = null
+        lens?.shut()
+        lens = null
         webView?.let {
             it.removeJavascriptInterface(NativeBridge.NAME)
             it.destroy()
@@ -365,6 +388,65 @@ class WebActivity : AppCompatActivity(), NativeBridge.Host {
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) HapticFeedbackConstants.REJECT else HapticFeedbackConstants.LONG_PRESS
         }
         view.performHapticFeedback(constant)
+    }
+
+    override fun hasLens(): Boolean = PictureModel.isIncluded(this) && packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY)
+
+    override fun openLens(mode: Lens.Mode, x: Float, y: Float, size: Float) {
+        if (isFinishing || isDestroyed) return
+        val open = { showLens(mode, guide(x, y, size)) }
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
+            open()
+        } else {
+            pendingLens = open
+            cameraPermission.launch(Manifest.permission.CAMERA)
+        }
+    }
+
+    private fun showLens(mode: Lens.Mode, guide: Lens.Guide) {
+        val root = root ?: return
+        val view = lensPreview ?: PreviewView(this).also {
+            // A texture, not a surface of its own, so that it can lie under the see-through page.
+            it.implementationMode = PreviewView.ImplementationMode.COMPATIBLE
+            it.scaleType = PreviewView.ScaleType.FILL_CENTER
+            root.addView(it, 0, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
+            lensPreview = it
+        }
+        view.visibility = View.VISIBLE
+        webView?.setBackgroundColor(Color.TRANSPARENT)
+        val lens = lens ?: Lens(applicationContext, this, view, ::sendLens).also { lens = it }
+        // The view has its size only after the next layout.
+        view.post { if (view.visibility == View.VISIBLE) lens.open(mode, guide) }
+    }
+
+    override fun shootLens(plateCm: Float, x: Float, y: Float, size: Float) {
+        lens?.shoot(plateCm, guide(x, y, size))
+    }
+
+    override fun pickLensPicture() {
+        if (isFinishing || isDestroyed) return
+        picturePicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+    }
+
+    override fun measureLens(plateCm: Float, left: Float, top: Float, size: Float) {
+        lens?.measure(plateCm, left, top, size)
+    }
+
+    override fun closeLens() {
+        pendingLens = null
+        lens?.close()
+        lensPreview?.visibility = View.GONE
+        webView?.setBackgroundColor(ContextCompat.getColor(this, R.color.bg))
+    }
+
+    private fun guide(x: Float, y: Float, size: Float): Lens.Guide {
+        val density = resources.displayMetrics.density
+        return Lens.Guide(x * density, y * density, size * density)
+    }
+
+    /** Any thread. [json] is a LensEvent of the page's contract. */
+    private fun sendLens(json: String) = onMain {
+        webView?.evaluateJavascript("window.onNativeLens&&window.onNativeLens(${SetRecordJson.quote(json)})", null)
     }
 
     companion object {

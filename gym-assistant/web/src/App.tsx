@@ -13,6 +13,8 @@ import { bridge, installNativeSetHandler, setPreviewLanguage } from './native/br
 import { EquipmentScreen } from './screens/equipment/EquipmentScreen'
 import { ExerciseScreen } from './screens/exercise/ExerciseScreen'
 import { FindAreaScreen, FindScreen } from './screens/find/FindScreen'
+import { ScanScreen } from './screens/find/ScanScreen'
+import { PhotoMealScreen } from './screens/fuel/PhotoMeal'
 import { FuelSlot } from './screens/FuelSlot'
 import { LibraryScreen } from './screens/library/LibraryScreen'
 import { PlanScreen } from './screens/plan/PlanScreen'
@@ -39,7 +41,9 @@ function screenFor(r: Route): ReactNode {
     case 'library': return <LibraryScreen area={r.area} q={r.q} />
     case 'fuel': return <FuelSlot />
     case 'progress': return <ProgressScreen />
-    case 'find': return <FindScreen />
+    case 'find': return bridge.lensReady() ? <ScanScreen /> : <FindScreen />
+    case 'findList': return <FindScreen />
+    case 'fuelPhoto': return <PhotoMealScreen />
     case 'findArea': return <FindAreaScreen area={r.area} />
     case 'equipment': return <EquipmentScreen id={r.id} from={r.from} />
     case 'exercise': return <ExerciseScreen id={r.id} k={r.k} n={r.n} />

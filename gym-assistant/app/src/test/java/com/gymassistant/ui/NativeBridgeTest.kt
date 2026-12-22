@@ -1,6 +1,7 @@
 package com.gymassistant.ui
 
 import com.gymassistant.exercise.ExerciseType
+import com.gymassistant.vision.Lens
 import org.json.JSONArray
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
@@ -28,6 +29,13 @@ class NativeBridgeTest {
         override fun openProcessorTest() { processorTests++ }
         override fun speak(text: String) { spoken += text }
         override fun haptic(kind: NativeBridge.Haptic) { haptics += kind }
+        val lens = ArrayList<String>()
+        override fun hasLens() = true
+        override fun openLens(mode: Lens.Mode, x: Float, y: Float, size: Float) { lens += "open $mode $size" }
+        override fun shootLens(plateCm: Float, x: Float, y: Float, size: Float) { lens += "shoot $plateCm" }
+        override fun pickLensPicture() { lens += "pick" }
+        override fun measureLens(plateCm: Float, left: Float, top: Float, size: Float) { lens += "measure $plateCm" }
+        override fun closeLens() { lens += "close" }
     }
 
     @Test
@@ -52,6 +60,25 @@ class NativeBridgeTest {
         assertEquals(listOf(ExerciseType.LUNGE), host.opened)
         bridge.openProcessorTest()
         assertEquals(1, host.processorTests)
+    }
+
+    @Test
+    fun `the lens takes only sensible calls`() {
+        val host = FakeHost()
+        val bridge = NativeBridge(host)
+        assertEquals("1", bridge.lensReady())
+        bridge.lensOpen("machine", 20f, 100f, 300f)
+        bridge.lensOpen("meal", 20f, 100f, 300f)
+        bridge.lensOpen("selfie", 20f, 100f, 300f)
+        bridge.lensOpen("meal", Float.NaN, 100f, 300f)
+        bridge.lensOpen("meal", 20f, 100f, 0f)
+        bridge.lensShoot(26f, 20f, 100f, 300f)
+        bridge.lensShoot(900f, 20f, 100f, 300f)
+        bridge.lensPick()
+        bridge.lensMeasure(18f, 0.1f, 0.2f, 0.8f)
+        bridge.lensMeasure(18f, 0.1f, 0.2f, Float.NaN)
+        bridge.lensClose()
+        assertEquals(listOf("open MACHINE 300.0", "open MEAL 300.0", "shoot 26.0", "pick", "measure 18.0", "close"), host.lens)
     }
 
     @Test

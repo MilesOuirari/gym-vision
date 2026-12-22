@@ -3,6 +3,7 @@ package com.gymassistant.ui
 import android.util.Log
 import android.webkit.JavascriptInterface
 import com.gymassistant.exercise.ExerciseType
+import com.gymassistant.vision.Lens
 import java.util.Locale
 import java.util.concurrent.Callable
 import java.util.concurrent.FutureTask
@@ -27,6 +28,12 @@ class NativeBridge(private val host: Host) {
         fun openProcessorTest()
         fun speak(text: String)
         fun haptic(kind: Haptic)
+        fun hasLens(): Boolean
+        fun openLens(mode: Lens.Mode, x: Float, y: Float, size: Float)
+        fun shootLens(plateCm: Float, x: Float, y: Float, size: Float)
+        fun pickLensPicture()
+        fun measureLens(plateCm: Float, left: Float, top: Float, size: Float)
+        fun closeLens()
     }
 
     enum class Haptic { TICK, SUCCESS, WARNING }
@@ -89,7 +96,47 @@ class NativeBridge(private val host: Host) {
         host.onMain { host.haptic(haptic) }
     }
 
+    /** Whether this app can look at machines and meals: "1" or "". */
+    @JavascriptInterface
+    fun lensReady(): String = if (host.hasLens()) "1" else ""
+
+    /** Shows the camera behind the page. x, y and size: the square guide in CSS pixels. */
+    @JavascriptInterface
+    fun lensOpen(mode: String?, x: Float, y: Float, size: Float) {
+        val wanted = Lens.Mode.entries.firstOrNull { it.name.equals(mode, ignoreCase = true) }
+        if (wanted == null || !sound(x, y) || !(size > 0f)) {
+            Log.w(TAG, "lensOpen($mode, $x, $y, $size) ignored")
+            return
+        }
+        host.onMain { host.openLens(wanted, x, y, size) }
+    }
+
+    /** Takes the picture of a meal; the plate, [plateCm] wide, fills the guide. */
+    @JavascriptInterface
+    fun lensShoot(plateCm: Float, x: Float, y: Float, size: Float) {
+        if (plateCm !in PLATES_CM || !sound(x, y) || !(size > 0f)) return
+        host.onMain { host.shootLens(plateCm, x, y, size) }
+    }
+
+    /** Lets the person choose a picture they already have. */
+    @JavascriptInterface
+    fun lensPick() = host.onMain { host.pickLensPicture() }
+
+    /** Estimates the picture in view again. The plate's square in shares of the picture's width. */
+    @JavascriptInterface
+    fun lensMeasure(plateCm: Float, left: Float, top: Float, size: Float) {
+        if (plateCm !in PLATES_CM || !sound(left, top) || !(size > 0.01f && size < 20f)) return
+        host.onMain { host.measureLens(plateCm, left, top, size) }
+    }
+
+    @JavascriptInterface
+    fun lensClose() = host.onMain { host.closeLens() }
+
+    private fun sound(a: Float, b: Float) = a.isFinite() && b.isFinite()
+
     companion object {
+        private val PLATES_CM = 8f..45f
+
         /** The name the bridge is registered under, `window.GymNative`. */
         const val NAME = "GymNative"
         private const val TAG = "GymBridge"

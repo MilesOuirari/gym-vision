@@ -5,8 +5,9 @@
  * Sets arriving from the camera coach (window.onNativeSet) are kept in a small history on the
  * phone (app/history.ts).
  */
-import type { DeviceInfo, GymNative, SetRecord } from '../contracts/bridge'
+import type { DeviceInfo, GymNative, LensEvent, SetRecord } from '../contracts/bridge'
 import type { Lang } from '../contracts/catalogue'
+import { sampleLens } from './sampleLens'
 import { SAMPLE_COACHED, SAMPLE_DEVICE, sampleSet } from './sample'
 
 const native = (): GymNative | undefined => (typeof window !== 'undefined' ? window.GymNative : undefined)
@@ -28,6 +29,16 @@ export function isSetRecord(v: unknown): v is SetRecord {
 let previewLang: () => Lang = () => 'en'
 /** Where the browser preview finds the language for its sample sentences (the real coach speaks the phone's language). */
 export const setPreviewLanguage = (get: () => Lang): void => { previewLang = get }
+
+export interface Lens {
+  shoot(plateCm: number, guide: Square): void
+  pick(): void
+  /** `plate`: its square, in shares of the picture's width. */
+  measure(plateCm: number, plate: Square): void
+  close(): void
+}
+export interface Square { x: number; y: number; size: number }
+type LensListener = (e: LensEvent) => void
 
 type SetListener = (record: SetRecord) => void
 const setListeners = new Set<SetListener>()
@@ -72,6 +83,29 @@ export const bridge = {
 
   speak(text: string): void { native()?.speak(text) },
   haptic(kind: 'tick' | 'success' | 'warning'): void { native()?.haptic(kind) },
+
+  /** False in an app built without the picture model. The browser preview plays a sample. */
+  lensReady(): boolean {
+    const n = native()
+    return n ? typeof n.lensReady === 'function' && n.lensReady() === '1' : true
+  },
+
+  /** Opens the camera behind the page. Returns the handle that ends it. */
+  openLens(mode: 'machine' | 'meal', guide: Square, listener: LensListener): Lens {
+    const n = native()
+    if (!n) return sampleLens(mode, listener)
+    window.onNativeLens = (json: string) => {
+      const e = parse<LensEvent | null>(json, null)
+      if (e && typeof e.type === 'string') listener(e)
+    }
+    n.lensOpen(mode, guide.x, guide.y, guide.size)
+    return {
+      shoot: (plateCm, g) => n.lensShoot(plateCm, g.x, g.y, g.size),
+      pick: () => n.lensPick(),
+      measure: (plateCm, s) => n.lensMeasure(plateCm, s.x, s.y, s.size),
+      close: () => { window.onNativeLens = undefined; n.lensClose() },
+    }
+  },
 
   onSet(listener: SetListener): () => void {
     setListeners.add(listener)

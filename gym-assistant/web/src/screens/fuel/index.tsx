@@ -1,6 +1,8 @@
 import { AnimatePresence } from 'motion/react'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { Food, Profile } from '../../contracts/nutrition'
+import { navigate } from '../../app/router'
+import { bridge } from '../../native/bridge'
 import { addEntry, DISCLAIMER, dayTotals, FOODS, mealPlan, swap, targets as computeTargets, weekPlan } from '../../nutrition'
 import type { DayPlan, MealSlot, Region } from '../../nutrition'
 import './fuel.css'
@@ -135,14 +137,12 @@ export function FuelScreen() {
           onRetryPlan={regenerate}
         />
         <div className="fx-actions">
-          <button type="button" className="fx-pill is-primary fx-photo" disabled aria-disabled="true" aria-describedby="fx-photo-note">
-            <Icon name="camera" size={22} />
-            <span>{ctx.t('photo')}</span>
-            <i className="fx-soon">{ctx.t('coming')}</i>
-          </button>
-          <span id="fx-photo-note" className="fx-sr">
-            {ctx.t('photoNote')}
-          </span>
+          {bridge.lensReady() ? (
+            <button type="button" className="fx-pill is-primary fx-photo" onClick={() => navigate('/fuel/photo')}>
+              <Icon name="camera" size={22} />
+              <span>{ctx.t('photo')}</span>
+            </button>
+          ) : null}
           <button type="button" className="fx-pill is-ghost fx-type" onClick={() => open('log')}>
             {ctx.t('typeIt')}
           </button>

@@ -14,8 +14,9 @@ import org.tensorflow.lite.Interpreter
  * A float picture model: numbers in, numbers out, on the Hexagon NPU when it gives the right
  * answer there and on the CPU otherwise.
  *
- * An NPU can accept a model and compute it wrongly. So the first time a model is loaded the same
- * input goes through the CPU as well, and the NPU is only kept if every output agrees.
+ * An NPU can accept a model and compute it wrongly. So the first time this version of the app
+ * loads a model, the same input goes through the CPU as well, and the NPU is only kept if every
+ * output agrees. The verdict is remembered.
  *
  * Create, run and close on one thread.
  */
@@ -73,9 +74,11 @@ class VisionModel private constructor(
         /** Outputs count as the same answer from this cosine similarity up. */
         private const val SAME = 0.99
 
-        /** Models the NPU got wrong or refused, so that they are not tried again until the app restarts. */
+        private const val RIGHT = "right"
+        private const val WRONG = "wrong"
+
+        /** Models the NPU refused, so that they are not tried again until the app restarts. */
         private val npuRefused = java.util.Collections.synchronizedSet(HashSet<String>())
-        private val npuChecked = java.util.Collections.synchronizedSet(HashSet<String>())
 
         /**
          * @param asset the model file in the app's assets
@@ -87,13 +90,16 @@ class VisionModel private constructor(
             } catch (e: Exception) {
                 throw EngineUnavailableException("Model file $asset is missing from the app", e)
             }
-            if (asset !in npuRefused) {
+            val verdicts = context.getSharedPreferences("npu_verdicts", Context.MODE_PRIVATE)
+            val key = asset + "@" + context.packageManager.getPackageInfo(context.packageName, 0).lastUpdateTime
+            val verdict = verdicts.getString(key, null)
+            if (asset !in npuRefused && verdict != WRONG) {
                 try {
                     val onNpu = npu(context, file, asset)
-                    if (asset in npuChecked || agrees(onNpu, file, probe(), cpuThreads)) {
-                        npuChecked += asset
-                        return onNpu
-                    }
+                    if (verdict == RIGHT) return onNpu
+                    val right = agrees(onNpu, file, probe(), cpuThreads)
+                    verdicts.edit().putString(key, if (right) RIGHT else WRONG).apply()
+                    if (right) return onNpu
                     onNpu.close()
                     Log.w(TAG, "$asset: the NPU's answer differs from the CPU's; using the CPU")
                 } catch (t: Throwable) {

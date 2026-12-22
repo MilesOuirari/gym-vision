@@ -15,6 +15,18 @@ Everything runs on the phone. No picture is stored or sent anywhere.
   working muscles light up; the figure can be turned with a finger, slowed down, and dragged through
   the rep. `web/src/machines/AUTHORING.md` says how a machine is made and checked.
 
+**Find your machine** (the button in the middle)
+
+- Point the camera at a machine and it is named while you look, with up to three alternatives and
+  the way into its 3D how-to. Recognised on the phone; no picture is kept.
+
+**Meal from a photo** (under Fuel)
+
+- Fill the ring with the plate, say how wide the plate is, and the phone estimates weight, energy,
+  protein, carbohydrate and fat, with the span the truth most likely lies in. Naming the foods on
+  the plate replaces the estimate's energy per gram with that of the food list; every weight can be
+  corrected before the meal is logged. A picture from the gallery works too.
+
 **Coaching screen**
 
 - Live camera picture with the detected skeleton drawn over it. Joints involved in a fault turn red.
@@ -147,8 +159,10 @@ cd gym-assistant
 ./gradlew :app:assembleRelease       # app/build/outputs/apk/release/app-release.apk
 ```
 
-The first build downloads the four MoveNet models (about 27 MB) from TensorFlow Hub and verifies
-their SHA-256 checksums (`app/models.gradle.kts`). The release build is signed with the debug key
+The first build downloads the models and verifies their SHA-256 checksums (`app/models.gradle.kts`):
+four MoveNet models (27 MB, TensorFlow Hub), MediaPipe's pose model (Google) and the image half of
+SigLIP 2 (185 MB, Hugging Face). `-PskipLens` leaves the last one out; the app is then 185 MB
+smaller and has no camera search and no meal photos. The release build is signed with the debug key
 so that it installs directly; use your own key before publishing anywhere.
 
 ## How it works
@@ -178,6 +192,16 @@ camera frame ─► crop around the body ─► MoveNet (CPU / GPU / NPU) ─►
   small state machine that decides when a rep starts, reaches full range and ends. No second
   neural network is involved.
 
+- **The curve of the back** — MoveNet has no points between shoulder and hip. In the squat, the
+  deadlift and the row, MediaPipe's pose model also gives the outline of the body; `BackLineReader`
+  follows its rear edge at nine points and measures the bend. Seen from the side only.
+- **Naming machines and food** — the image half of SigLIP 2 turns a picture into 768 numbers;
+  `LabelBank` compares them with one row per name, made from the written names by the text half
+  (`tools/lens/build_labels.py`).
+- **Calories** — the same numbers, for the whole plate and its four quarters, go into a small
+  network trained on weighed meals (`MealModel`, `tools/lens/train_meal.py`). The plate in the ring
+  gives the scale, because a picture alone does not tell a small plate close by from a big one.
+
 Source layout, under `app/src/main/java/com/gymassistant/`:
 
 | Package | Contents |
@@ -185,6 +209,7 @@ Source layout, under `app/src/main/java/com/gymassistant/`:
 | `pose` | joints, model output decoding, body crop, smoothing |
 | `exercise` | one analyzer per exercise, rep state machine, scoring and set report, voice phrases |
 | `inference` | model loading per processor, camera frame preparation, pipeline, processor test |
+| `vision` | the camera behind the web pages: naming machines and food, the calorie estimate |
 | `soc` | chip name, CPU cores and clusters, core pinning, GPU name |
 | `ui` | the three screens, the camera overlay and the rep score tiles |
 
@@ -216,9 +241,28 @@ Changed since then, and **not yet re-run on the phone**:
 - Rep scores, live measurements and the set report (version 1.1) and boxing (version 1.2) have not
   been tried on a phone.
 
+- Everything new in 2.x (the 3D machines, the curve of the back, the camera search, meals from a
+  photo) has not been tried on a phone either.
+
+Measured for the camera search and the calorie estimate, on a computer, with the same model file:
+
+- **Machines.** 394 openly licensed photos of 15 kinds of equipment in real rooms (Open Images):
+  the right name came first in 65 %, among the first three in 84 %. When the app says "Recognised"
+  (confidence 0.6 or more) it was right in about 9 of 10. A few names that kept winning wrongly are
+  held back a little, and that list was partly drawn up on the same photos, so expect slightly
+  less. Look-alike weight machines could not be measured: there is no open set of labelled photos.
+- **Calories.** 507 weighed meals of Nutrition5k that were kept out of training, framed as the app
+  frames them and with varied light and sharpness: off by 55 kcal on average (22 %); always
+  guessing the average meal is off by 167. Half the estimates were within 20 %. Weight was off by
+  17 %, protein 27 %, carbohydrate 29 %, fat 32 %. Meals above 600 kcal come out about 150 kcal too
+  low. All of these meals were photographed from above in one canteen; other food, a slanted photo
+  or a wrong plate size will be further off, and that has not been measured.
+- The app's own cropping, run on 23 of those photos, gives the same estimate as the trainer within
+  4 %.
+
 Where this was written:
 
-- 115 tests pass. They drive every analyzer with simulated movement (good reps, each fault,
+- The tests pass (`testDebugUnitTest`, and `npm test` in `web`). They drive every analyzer with simulated movement (good reps, each fault,
   jitter, people leaving the frame) and cover the rep state machine, the scoring of each check,
   the set report, pose decoding, cropping, smoothing, CPU topology parsing and the pass/fail rule
   of the processor test.
@@ -247,6 +291,10 @@ Not verified:
 ## Credits and licences
 
 - MoveNet models: Google, Apache 2.0, downloaded at build time from TensorFlow Hub.
+- MediaPipe Pose Landmarker and SigLIP 2 (`siglip2-base-patch16-224`): Google, Apache 2.0,
+  downloaded at build time.
+- The calorie network was trained on [Nutrition5k](https://github.com/google-research-datasets/Nutrition5k):
+  Google Research, CC BY 4.0 (Thames et al., CVPR 2021). No photo of it is in the app.
 - LiteRT and its GPU delegate: Google, Apache 2.0.
 - QNN runtime and LiteRT delegate (`com.qualcomm.qti:qnn-runtime`, `qnn-litert-delegate`):
   Qualcomm, under the Qualcomm AI Hub Model License. They are fetched from Maven and packaged

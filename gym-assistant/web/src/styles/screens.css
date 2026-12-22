@@ -121,15 +121,6 @@
 /* ---------- Find ---------- */
 .find-head { margin-top: 4px; }
 .find-head p { margin-top: 8px; font-size: 14px; }
-.coming { margin-top: 18px; display: grid; grid-template-columns: 76px 1fr; gap: 16px; align-items: center; padding-block: 18px; border-block: 1px solid var(--c-line); }
-.coming h2 { font-size: 16px; font-weight: var(--fw-semibold); margin-bottom: 4px; }
-.coming p { font-size: 14px; line-height: 1.45; }
-.coming-frame { position: relative; width: 76px; height: 76px; display: grid; place-items: center; color: var(--c-text-3); }
-.coming-frame i { position: absolute; width: 18px; height: 18px; border: 2px solid var(--c-line-strong); border-radius: 3px; }
-.coming-frame i:nth-child(1) { inset-block-start: 0; inset-inline-start: 0; border-inline-end: 0; border-block-end: 0; }
-.coming-frame i:nth-child(2) { inset-block-start: 0; inset-inline-end: 0; border-inline-start: 0; border-block-end: 0; }
-.coming-frame i:nth-child(3) { inset-block-end: 0; inset-inline-start: 0; border-inline-end: 0; border-block-start: 0; }
-.coming-frame i:nth-child(4) { inset-block-end: 0; inset-inline-end: 0; border-inline-start: 0; border-block-start: 0; }
 .find-pick { margin: 22px 0 8px; }
 
 /* ---------- Report ---------- */

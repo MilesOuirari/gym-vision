@@ -1,5 +1,5 @@
-// Downloads the MoveNet single-pose models and the MediaPipe pose model (Apache 2.0, Google) into
-// src/main/assets/models and verifies each file against a pinned SHA-256. The files are not committed to the repository.
+// Downloads the MoveNet single-pose models, the MediaPipe pose model and the image half of SigLIP2
+// (all Apache 2.0, Google) into src/main/assets/models and verifies each file against a pinned SHA-256. The files are not committed to the repository.
 
 import java.net.HttpURLConnection
 import java.net.URI
@@ -30,7 +30,13 @@ tasks.register("downloadModels") {
     val outlineFile = "pose_outline_full.tflite"
     val outlineSha = "82be6d591b9dad7d29fe21dc9fd892bf8b9602c458fb05209283de8282a0c488"
 
-    inputs.property("models", models.toString() + outlineBundle + outlineSha)
+    // Names machines and meals. 185 MB; `-PskipLens` builds a smaller app without it.
+    val pictureUrl = "https://huggingface.co/litert-community/SigLIP2-base-patch16-224/resolve/509b5cbcf1a849f37696be08f8297c6cd3050bf4/siglip2_base_224_fp16.tflite"
+    val pictureFile = "siglip2_base_224_fp16.tflite"
+    val pictureSha = "a30ebb7b3ee15eaa68a18f9ab6a2ed740c15c343d25d898dc482317473320854"
+    val withLens = !project.hasProperty("skipLens")
+
+    inputs.property("models", models.toString() + outlineBundle + outlineSha + pictureUrl + pictureSha + withLens)
     outputs.dir(targetDir)
 
     doLast {
@@ -71,13 +77,12 @@ tasks.register("downloadModels") {
         }
 
         val dir = targetDir.asFile.apply { mkdirs() }
-        for ((fileName, source) in models) {
-            val (variant, expected) = source
+        fun fetch(url: String, fileName: String, expected: String) {
             val target = File(dir, fileName)
-            if (target.exists() && sha256Of(target) == expected) continue
+            if (target.exists() && sha256Of(target) == expected) return
             logger.lifecycle("Downloading $fileName")
             val partial = File(dir, "$fileName.part")
-            download("$hub/$variant?lite-format=tflite", partial)
+            download(url, partial)
             val actual = sha256Of(partial)
             if (actual != expected) {
                 partial.delete()
@@ -86,6 +91,9 @@ tasks.register("downloadModels") {
             target.delete()
             if (!partial.renameTo(target)) throw GradleException("Could not move $partial into place")
         }
+
+        for ((fileName, source) in models) fetch("$hub/${source.first}?lite-format=tflite", fileName, source.second)
+        if (withLens) fetch(pictureUrl, pictureFile, pictureSha) else File(dir, pictureFile).delete()
 
         val outline = File(dir, outlineFile)
         if (!outline.exists() || sha256Of(outline) != outlineSha) {

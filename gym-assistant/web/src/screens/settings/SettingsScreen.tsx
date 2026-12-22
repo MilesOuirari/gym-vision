@@ -86,6 +86,7 @@ export function SettingsScreen() {
         <dl className="licences">
           <dt>{t('licence_body_title')}</dt><dd>{t('licence_body')}</dd>
           <dt>{t('licence_fonts_title')}</dt><dd>{t('licence_fonts')}</dd>
+          <dt>{t('licence_models_title')}</dt><dd>{t('licence_models')}</dd>
           <dt>{t('licence_libs_title')}</dt><dd>{t('licence_libs')}</dd>
         </dl>
       </Sheet>

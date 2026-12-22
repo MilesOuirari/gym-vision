@@ -2,7 +2,9 @@
  * Hash routing with a real back stack.
  *
  *   #/today  #/library[/area]  #/fuel  #/progress            tabs (switching tabs replaces, so back goes to Today)
- *   #/find  #/find/<area>                                     "Find your machine" (stands in for camera scan)
+ *   #/find                                                    the camera that names machines
+ *   #/find/list  #/find/<area>                                the same by body area, without the camera
+ *   #/fuel/photo                                              a meal from a picture
  *   #/equipment/<id>[?from=find]  #/exercise/<id>[?k=1]       how-to screens
  *   #/report/<setId|last>  #/replay/<setId|last>/<rep>        after a set
  *   #/settings  #/plan  #/dev/figure…                         the rest
@@ -20,6 +22,8 @@ export type Route =
   | { name: 'fuel' }
   | { name: 'progress' }
   | { name: 'find' }
+  | { name: 'findList' }
+  | { name: 'fuelPhoto' }
   | { name: 'findArea'; area: string }
   | { name: 'equipment'; id: string; from?: string }
   | { name: 'exercise'; id: string; k?: number; n?: number }
@@ -42,9 +46,9 @@ export function parse(hash: string): Route {
   switch (p[0]) {
     case undefined: case 'today': return { name: 'today' }
     case 'library': return { name: 'library', area: p[1], q: q.get('q') ?? undefined }
-    case 'fuel': return { name: 'fuel' }
+    case 'fuel': return p[1] === 'photo' ? { name: 'fuelPhoto' } : { name: 'fuel' }
     case 'progress': return { name: 'progress' }
-    case 'find': return p[1] ? { name: 'findArea', area: p[1] } : { name: 'find' }
+    case 'find': return p[1] === 'list' ? { name: 'findList' } : p[1] ? { name: 'findArea', area: p[1] } : { name: 'find' }
     case 'equipment': return p[1] ? { name: 'equipment', id: p[1], from: q.get('from') ?? undefined } : { name: 'notFound' }
     case 'exercise': return p[1] ? { name: 'exercise', id: p[1], k: Number(q.get('k')) || undefined, n: Number(q.get('n')) || undefined } : { name: 'notFound' }
     case 'report': return { name: 'report', setId: p[1] ?? 'last' }
@@ -60,7 +64,9 @@ export function parse(hash: string): Route {
 function parentOf(r: Route): string | null {
   switch (r.name) {
     case 'today': return null
-    case 'findArea': return '/find'
+    case 'findArea': return '/find/list'
+    case 'findList': return '/find'
+    case 'fuelPhoto': return '/fuel'
     case 'equipment': return r.from === 'find' ? '/find' : '/library'
     case 'replay': return `/report/${r.setId}`
     case 'report': return '/progress'

@@ -20,6 +20,46 @@ export interface GymNative {
   speak(text: string): void
   /** A short vibration: 'tick' | 'success' | 'warning'. */
   haptic(kind: string): void
+  /** "1" when the app can look at machines and meals with the camera, else "". */
+  lensReady(): string
+  /**
+   * Shows the camera behind the page, which has to be see-through, and starts looking. `mode` is
+   * 'machine' or 'meal'; x, y and size are the square guide in CSS pixels of the page.
+   */
+  lensOpen(mode: string, x: number, y: number, size: number): void
+  /** Takes the picture of a meal. The plate, `plateCm` wide, fills the guide. */
+  lensShoot(plateCm: number, x: number, y: number, size: number): void
+  /** Lets the person choose a picture from the phone. */
+  lensPick(): void
+  /** Estimates the last picture again. The plate's square, in shares of the picture's width. */
+  lensMeasure(plateCm: number, left: number, top: number, size: number): void
+  lensClose(): void
+}
+
+/** One thing the camera may be looking at: an id of data/equipment.json or data/foods.json. */
+export interface LensMatch { id: string; confidence: number }
+
+/** What the camera tells the page, through window.onNativeLens. */
+export type LensEvent =
+  /** `on`: the processor the model runs on, "NPU" or "CPU", once ready. */
+  | { type: 'state'; state: 'loading' | 'ready' | 'denied' | 'failed' | 'unreadable'; on: string }
+  /** Several a second while a machine is looked for. `known` is false when it is none of the list. */
+  | { type: 'machines'; known: boolean; sure: boolean; matches: LensMatch[]; ms: number }
+  /** The picture about to be estimated, as a data URL; `chosen` when it came from the phone's pictures. */
+  | { type: 'photo'; photo: string; chosen: boolean }
+  | MealEstimate
+
+export interface MealEstimate {
+  type: 'meal'
+  /** False when the picture does not look like food. */
+  known: boolean
+  grams: number
+  kcal: number
+  protein: number
+  carbs: number
+  fat: number
+  matches: LensMatch[]
+  ms: number
 }
 
 export interface DeviceInfo {
@@ -81,6 +121,8 @@ declare global {
     GymNative?: GymNative
     /** Called by the Android app when it returns from the camera coach with a new set. */
     onNativeSet?: (json: string) => void
+    /** Called with the JSON of a LensEvent while the camera is open. */
+    onNativeLens?: (json: string) => void
     /** Called for the phone's back button; return true if the interface handled it. */
     onNativeBack?: () => boolean
   }
