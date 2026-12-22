@@ -253,7 +253,7 @@ function palmOffset(S: 'L' | 'R'): { fingers: number; normal: number; across: nu
 }
 
 /** How a hand sits on a handle running along `axis`, its palm facing `palm`, at the end of a forearm. */
-export function handAxes(S: 'L' | 'R', foreDir: V3, axis: V3, palm: V3): { across: V3; normal: V3; fingers: V3 } {
+export function handAxes(S: 'L' | 'R', foreDir: V3, axis: V3, palm: V3, flex = 0): { across: V3; normal: V3; fingers: V3 } {
   let line = normalize(axis)
   let fingers = perpendicular(foreDir, line, palm)
   // A wrist gives about 38° sideways; past that a hand holds the bar diagonally across the palm.
@@ -264,7 +264,15 @@ export function handAxes(S: 'L' | 'R', foreDir: V3, axis: V3, palm: V3): { acros
     line = perpendicular(line, fingers, line)
   }
   const normal = scale(cross(line, fingers), bindHands[S].handed)
-  return dot(normal, palm) >= 0 ? { across: line, normal, fingers } : { across: scale(line, -1), normal: scale(normal, -1), fingers }
+  const flat = dot(normal, palm) >= 0 ? { across: line, normal, fingers } : { across: scale(line, -1), normal: scale(normal, -1), fingers }
+  if (!flex) return flat
+  const c = Math.cos(flex * DEG)
+  const s = Math.sin(flex * DEG)
+  return {
+    across: flat.across,
+    fingers: add(scale(flat.fingers, c), scale(flat.normal, s)),
+    normal: add(scale(flat.normal, c), scale(flat.fingers, -s)),
+  }
 }
 
 const NECK_LENGTH = distance(BIND.head, BIND.neck[0])
@@ -363,7 +371,7 @@ export function solveSkin(pose: Pose3D, hints: FigureHints | undefined, out: Flo
     const twistOnly = mulM(rotation(a.foreDir, (PALM[g] - hb.palmAngle) * DEG * sx), foreRot)
     let handRot = twistOnly
     if (held) {
-      const h = handAxes(S, a.foreDir, held.axis, held.palm)
+      const h = handAxes(S, a.foreDir, held.axis, held.palm, held.flex)
       handRot = mulM(fromAxes(h.across, h.normal, h.fingers), transpose(rest))
     } else if ((g === 'overhand' || g === 'underhand') && Math.abs(dot(a.foreDir, handLine)) < 0.9) {
       // Both hands on one bar (or a pair of handles in line): knuckles along the line between the hands.
@@ -385,7 +393,7 @@ export function solveSkin(pose: Pose3D, hints: FigureHints | undefined, out: Flo
     put(`lowerarm02.${S}`, moveAbout(mulM(rotation(a.foreDir, turn * 0.6), foreRot), elbowB, elbow, foreStretch))
     const hand = moveAbout(handRot, wristB, wrist)
     put(`hand.${S}`, hand)
-    const curls = fingerMoves(S, hb, CURL[g] * (1 - onFloor))
+    const curls = fingerMoves(S, hb, (held?.close ?? CURL[g]) * (1 - onFloor))
     for (let fi = 0; fi < 5; fi++) {
       for (let k = 0; k < 3; k++) {
         const d = curls[fi * 3 + k]

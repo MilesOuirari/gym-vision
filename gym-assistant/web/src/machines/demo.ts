@@ -38,6 +38,10 @@ export interface HandOn {
   /** Radius of the handle (default 0.016). */
   r?: number
   curl?: Grip
+  /** Wrist bend in degrees: + brings the hand toward its palm side, − back. Default 0. */
+  flex?: number
+  /** Fingers from 0 open to 1 closed, for a hand that opens and closes; overrides `curl`. */
+  close?: number
 }
 /** An arm not holding the machine, by joint angles (same meaning as in the rig). */
 export interface ArmFree { flex?: number; abduct?: number; rotate?: number; bend?: number; axis?: V3; palm?: V3; curl?: Grip }
@@ -179,7 +183,7 @@ export function solveDemoPose(p: DemoPose): DemoSolve {
       let wrist = addScaled(a.hand, normalize(sub(a.hand, shoulder)), -BODY.grip)
       let r = reach(shoulder, pole, wrist, BODY.upperArm, BODY.forearm)
       for (let i = 0; i < 14; i++) {
-        const h = handAxes(S, normalize(sub(r.end, r.mid)), a.axis, palm)
+        const h = handAxes(S, normalize(sub(r.end, r.mid)), a.axis, palm, a.flex)
         const next = addScaled(addScaled(addScaled(a.hand, h.fingers, -off.fingers), h.normal, -(off.normal + (a.r ?? 0.016) - 0.012)), h.across, -off.across)
         wrist = [(wrist[0] + next[0]) / 2, (wrist[1] + next[1]) / 2, (wrist[2] + next[2]) / 2]
         r = reach(shoulder, pole, wrist, BODY.upperArm, BODY.forearm)
@@ -191,7 +195,7 @@ export function solveDemoPose(p: DemoPose): DemoSolve {
       const upper = sub(r.mid, shoulder)
       const hinge = cross(upper, sub(r.end, r.mid))
       elbowAxis[side] = length(hinge) > 2e-3 ? normalize(hinge) : perpendicular(cross(upper, sub(pole, shoulder)), normalize(upper))
-      hand[side] = { axis: normalize(a.axis), palm, curl: a.curl }
+      hand[side] = { axis: normalize(a.axis), palm, curl: a.curl, flex: a.flex, close: a.close }
     } else if (a.palm) {
       hand[side] = { axis: normalize(a.axis ?? [0, 0, 1]), palm: normalize(a.palm), curl: a.curl ?? 'relaxed' }
     }

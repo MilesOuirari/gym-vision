@@ -47,6 +47,8 @@ pads, `shared/gear.tsx` = bench, cable column, rack, bars and dumbbells in the h
   resting on or pushing down, [0,1,0] curling or holding from below, [-1,0,0] facing each other).
   `elbow` = where the elbow points from the shoulder. The thumb side of an overhand grip takes care
   of itself.
+- `flex` (degrees, + toward the palm) bends the wrist and `close` (0 open … 1 closed) moves the fingers,
+  for wrist curls and grippers; both optional, on a held hand.
 - `foot` = the point of the surface under the sole; `up` = out of that surface; `forward` = heel to toe.
 - Sitting: feet flat, knees about 90°. Standing: hips at `STANDING_HIP` (minus ~0.01 for soft knees);
   arm fully straight ≈ 0.64 m from shoulder joint to the centre of the grip, leg fully straight

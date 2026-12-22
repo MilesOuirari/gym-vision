@@ -117,6 +117,10 @@ export interface HandHint {
   palm: V3
   /** How closed the fingers are (default closed). */
   curl?: Grip
+  /** Wrist bend in degrees: + brings the hand toward its palm side, − back. Default 0. */
+  flex?: number
+  /** Fingers from 0 open to 1 closed, for a hand that opens and closes; overrides `curl`. */
+  close?: number
 }
 
 /** Exactly how a foot sits: on a plate, a pedal, tiptoe. */
