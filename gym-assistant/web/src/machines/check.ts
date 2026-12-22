@@ -3,10 +3,10 @@
  * on the CPU and measures, for every solid part, how deep any skin is inside it and how far
  * the nearest skin is from it. Used by the machine lab (src/dev/MachineLab.tsx), not the app.
  */
-import { Matrix4, type Object3D, Vector3 } from 'three'
+import { type InstancedMesh, Matrix4, type Mesh, type Object3D, Triangle, Vector3 } from 'three'
 import { bodyGeometry } from '../three/body/geometry'
 import { BONE_COUNT, BONE_NAMES, solveSkin } from '../three/skeleton'
-import type { DemoSolve } from './demo'
+import { bothArms, type DemoPose, type DemoSolve } from './demo'
 import type { Solid } from './kit'
 
 export interface Contact { part: string; solid: Solid; pad: boolean; /** Deepest skin inside it, cm. */ depth: number; /** Nearest skin outside it, cm (0 when touching). */ gap: number; where: string }
@@ -69,5 +69,49 @@ export function contacts(root: Object3D, s: DemoSolve): Contact[] {
     }
     out.push({ part: o.name, solid: u.solid, pad: !!u.pad, depth: Math.round(depth * 1000) / 10, gap: Math.round(Math.max(0, gap) * 1000) / 10, where })
   })
+  return out
+}
+
+/**
+ * Hands that are meant to hold or lean on something: how far (cm) that spot is from the nearest
+ * surface drawn there, machine or body. More than a few centimetres is a hand in the air.
+ */
+export function handGaps(root: Object3D, pose: DemoPose, s: DemoSolve): { hand: string; gap: number }[] {
+  root.updateMatrixWorld(true)
+  const { points, bone } = skinPoints(s)
+  const arms = bothArms(pose.arms)
+  const out: { hand: string; gap: number }[] = []
+  const a = new Vector3(), b = new Vector3(), c = new Vector3(), near = new Vector3(), tri = new Triangle(), world = new Matrix4(), one = new Matrix4()
+  for (const side of ['left', 'right'] as const) {
+    const arm = arms[side]
+    if (!('hand' in arm)) continue
+    const at = new Vector3(...arm.hand)
+    let gap = Infinity
+    root.traverseVisible((o) => {
+      const mesh = o as Mesh
+      if (!mesh.isMesh) return
+      const g = mesh.geometry
+      if (!g.boundingSphere) g.computeBoundingSphere()
+      const p = g.attributes.position
+      const n = g.index ? g.index.count : p.count
+      const ropes = mesh as InstancedMesh // ropes and cables are many small copies of one part
+      for (let copy = 0; copy < (ropes.isInstancedMesh ? ropes.count : 1); copy++) {
+        world.copy(mesh.matrixWorld)
+        if (ropes.isInstancedMesh) { ropes.getMatrixAt(copy, one); world.multiply(one) }
+        if (g.boundingSphere!.clone().applyMatrix4(world).distanceToPoint(at) > Math.min(gap, 0.3)) continue
+        const v = (i: number, into: Vector3): Vector3 => into.fromBufferAttribute(p, g.index ? g.index.getX(i) : i).applyMatrix4(world)
+        for (let i = 0; i < n; i += 3) {
+          tri.set(v(i, a), v(i + 1, b), v(i + 2, c))
+          gap = Math.min(gap, tri.closestPointToPoint(at, near).distanceTo(at))
+        }
+      }
+    })
+    const own = side === 'left' ? /^(hand|finger|lowerarm|upperarm).*\.L$/ : /^(hand|finger|lowerarm|upperarm).*\.R$/
+    for (let i = 0; i < points.length / 3; i++) {
+      if (own.test(BONE_NAMES[bone[i]])) continue
+      gap = Math.min(gap, Math.hypot(points[i * 3] - at.x, points[i * 3 + 1] - at.y, points[i * 3 + 2] - at.z))
+    }
+    out.push({ hand: side, gap: Math.round(Math.min(gap, 1) * 1000) / 10 })
+  }
   return out
 }

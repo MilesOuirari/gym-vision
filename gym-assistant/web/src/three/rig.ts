@@ -121,6 +121,8 @@ export interface HandHint {
   flex?: number
   /** Fingers from 0 open to 1 closed, for a hand that opens and closes; overrides `curl`. */
   close?: number
+  /** Which way along `axis` the hand sits, +1 or −1. Without it `palm` decides at each moment by itself. */
+  thumb?: 1 | -1
 }
 
 /** Where a shoulder has gone on the ribcage: the world offset, and the same as lift and pull-back in metres. */

@@ -7,7 +7,7 @@
  */
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { Group } from 'three'
-import { contacts } from '../machines/check'
+import { contacts, handGaps } from '../machines/check'
 import type { MachineDemo } from '../machines/demo'
 import { MachinePlayer } from '../machines/MachinePlayer'
 import { DEMO_IDS, loadDemos } from '../machines/registry'
@@ -48,7 +48,7 @@ export default function MachineLab() {
     window.__lab = {
       ready: !!machine.current, count: demos.length, view: demo.view, peakT: demo.peakT, cycle: !!demo.cycle, name: demo.name.en, drawn: NaN,
       show: (t, view, el) => setStill({ t, view, el }),
-      check: (t) => ({ misses: demo.solve(t).misses, contacts: machine.current ? contacts(machine.current, demo.solve(t)) : [] }),
+      check: (t) => ({ misses: demo.solve(t).misses, contacts: machine.current ? contacts(machine.current, demo.solve(t)) : [], hands: machine.current ? handGaps(machine.current, demo.pose(demo.drive(t), t), demo.solve(t)) : [] }),
     }
   }, [demo, demos])
 

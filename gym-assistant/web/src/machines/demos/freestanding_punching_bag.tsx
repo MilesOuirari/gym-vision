@@ -43,7 +43,7 @@ export const demos = [defineDemo({
     arms: {
       left: {
         // round the side: out, then across
-        hand: mixV(mixV(GUARD.left, [0.42, 1.46, 0.53], k), mixV([0.42, 1.46, 0.53], [0.0, 1.45, 0.6], k), k),
+        hand: mixV(mixV(GUARD.left, [0.42, 1.46, 0.53], k), mixV([0.42, 1.46, 0.53], [0.0, 1.45, 0.625], k), k),
         axis: [0, 1, 0],
         palm: mixV([-1, 0, -0.2], [-0.5, 0, -1], k),
         elbow: mixV([0.25, -1, -0.15], [1, -0.05, -0.25], k),

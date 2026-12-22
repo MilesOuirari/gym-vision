@@ -41,7 +41,7 @@ export interface MachinePlayerProps {
 }
 
 export function demoFocus(d: MachineDemo): StageFocus {
-  const [lo, hi] = d.bounds
+  const [lo, hi] = d.frame ?? d.bounds
   return {
     center: [(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, (lo[2] + hi[2]) / 2],
     size: [hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]],

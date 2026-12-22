@@ -106,7 +106,7 @@ function Glove({ side }: { side: Side }) {
     const w = solve.joints[`${side}_wrist`] as V3
     const fore = normalize(sub(w, solve.joints[`${side}_elbow`] as V3))
     const hint = solve.hints.hand?.[side]
-    const a = handAxes(side === 'left' ? 'L' : 'R', fore, (hint?.axis ?? [0, 1, 0]) as V3, (hint?.palm ?? [-sx, 0, 0]) as V3)
+    const a = handAxes(side === 'left' ? 'L' : 'R', fore, (hint?.axis ?? [0, 1, 0]) as V3, (hint?.palm ?? [-sx, 0, 0]) as V3, 0, hint?.thumb)
     g.current.position.set(w[0], w[1], w[2])
     g.current.quaternion.set(...facing(a.fingers, a.normal))
   })

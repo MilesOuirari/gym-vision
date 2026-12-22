@@ -256,9 +256,16 @@ function palmOffset(S: 'L' | 'R'): { fingers: number; normal: number; across: nu
 }
 
 /** How a hand sits on a handle running along `axis`, its palm facing `palm`, at the end of a forearm. */
-export function handAxes(S: 'L' | 'R', foreDir: V3, axis: V3, palm: V3, flex = 0): { across: V3; normal: V3; fingers: V3 } {
+export function handAxes(S: 'L' | 'R', foreDir: V3, axis: V3, palm: V3, flex = 0, thumb?: 1 | -1): { across: V3; normal: V3; fingers: V3 } {
   let line = normalize(axis)
-  let fingers = perpendicular(foreDir, line, palm)
+  let reachOut = foreDir
+  if (thumb) {
+    // A handle nearly in line with the forearm leaves the way the fingers point open; the palm settles
+    // it, or the hand would spin as the forearm swings past the handle.
+    const open = smoothstep(0.62, 0.2, length(cross(foreDir, line)))
+    if (open > 0) reachOut = addScaled(foreDir, perpendicular(scale(cross(palm, line), thumb * bindHands[S].handed), line, foreDir), open * 0.7)
+  }
+  let fingers = perpendicular(reachOut, line, palm)
   // A wrist gives about 38° sideways; past that a hand holds the bar diagonally across the palm.
   const give = Math.cos(0.66)
   if (dot(foreDir, fingers) < give) {
@@ -267,7 +274,7 @@ export function handAxes(S: 'L' | 'R', foreDir: V3, axis: V3, palm: V3, flex = 0
     line = perpendicular(line, fingers, line)
   }
   const normal = scale(cross(line, fingers), bindHands[S].handed)
-  const flat = dot(normal, palm) >= 0 ? { across: line, normal, fingers } : { across: scale(line, -1), normal: scale(normal, -1), fingers }
+  const flat = (thumb ?? dot(normal, palm)) >= 0 ? { across: line, normal, fingers } : { across: scale(line, -1), normal: scale(normal, -1), fingers }
   if (!flex) return flat
   const c = Math.cos(flex * DEG)
   const s = Math.sin(flex * DEG)
@@ -378,7 +385,7 @@ export function solveSkin(pose: Pose3D, hints: FigureHints | undefined, out: Flo
     const twistOnly = mulM(rotation(a.foreDir, (PALM[g] - hb.palmAngle) * DEG * sx), foreRot)
     let handRot = twistOnly
     if (held) {
-      const h = handAxes(S, a.foreDir, held.axis, held.palm, held.flex)
+      const h = handAxes(S, a.foreDir, held.axis, held.palm, held.flex, held.thumb)
       handRot = mulM(fromAxes(h.across, h.normal, h.fingers), transpose(rest))
     } else if ((g === 'overhand' || g === 'underhand') && Math.abs(dot(a.foreDir, handLine)) < 0.9) {
       // Both hands on one bar (or a pair of handles in line): knuckles along the line between the hands.

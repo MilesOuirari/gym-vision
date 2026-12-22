@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest'
 import equipment from '../data/equipment.json'
 import { JOINTS, type JointName } from '../contracts/body'
 import { distance, type V3 } from '../three/vec'
+import { BONE_COUNT, solveSkin } from '../three/skeleton'
 import { BODY, type MachineDemo, type Measure, measure } from './demo'
 
 const files = import.meta.glob<{ demos: readonly MachineDemo[] }>('./demos/*.tsx', { eager: true })
@@ -71,6 +72,18 @@ describe.each(all)('$id', ({ id, demos }) => {
     }
     expect([...wrong].slice(0, 8)).toEqual([])
     // a jump (also across the loop) shows up as an impossible speed
+    // nor may a hand spin round on its handle: fast punches turn at up to about 900°/s
+    const buf = new Float32Array(BONE_COUNT * 16)
+    const M = 240
+    const grip = (t: number) => { const s = d.solve(t); return solveSkin(s.joints, s.hints, buf) }
+    let held = grip(1 - 1 / M)
+    let spin = 0
+    for (let i = 0; i < M; i++) {
+      const now = grip(i / M)
+      for (const side of ['left', 'right'] as const) for (const v of ['normal', 'fingers'] as const) spin = Math.max(spin, (distance(now[side][v], held[side][v]) * 57.3 * M) / seconds)
+      held = now
+    }
+    expect(spin, 'fastest turn of a hand, degrees per second').toBeLessThan(1500)
     expect(fastest, 'fastest joint, m/s').toBeLessThan(d.cycle ? 9 : 4.5)
   })
   it.each(demos.map((d) => [d.id, d] as const))('%s: lights the muscles the equipment is for, and is named', (_, d) => {

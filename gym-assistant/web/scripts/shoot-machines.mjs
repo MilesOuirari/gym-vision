@@ -1,7 +1,8 @@
 // Pictures and clipping checks of machine demonstrations.
-//   node scripts/shoot-machines.mjs [--out DIR] [--url http://localhost:5180] <equipment id>[:demo number] ...
+//   node scripts/shoot-machines.mjs [--out DIR] [--url http://localhost:5180] [--check] <equipment id>[:demo number] ...
 // Writes one contact sheet per demo (start / halfway / turning point, from its own view, and
-// from a quarter turn away) and prints what the hands miss and what the body sinks into.
+// from a quarter turn away) and prints what the hands miss, hands in the air, and what the
+// body sinks into. --check prints only, for every demo of the items named.
 import { createRequire } from 'node:module'
 import { execSync } from 'node:child_process'
 import { mkdirSync } from 'node:fs'
@@ -16,6 +17,7 @@ const opt = (name, fallback) => { const i = args.indexOf(name); return i < 0 ? f
 const out = opt('--out', '/tmp/machine-shots')
 const base = opt('--url', 'http://localhost:5180')
 const jobs = Number(opt('--jobs', '3'))
+const checkOnly = args.includes('--check') && !!args.splice(args.indexOf('--check'), 1) // no pictures, every demo of each item
 const second = opt('--view2', null)
 mkdirSync(out, { recursive: true })
 
@@ -24,7 +26,7 @@ const CELL = 440
 let bad = 0
 const queue = [...args]
 await Promise.all(Array.from({ length: Math.min(jobs, args.length) }, async () => {
-const page = await browser.newPage({ viewport: { width: CELL, height: CELL }, deviceScaleFactor: 1 })
+const page = await browser.newPage({ viewport: checkOnly ? { width: 48, height: 48 } : { width: CELL, height: CELL }, deviceScaleFactor: 1 })
 const errors = []
 page.on('pageerror', (e) => errors.push(e.message))
 page.on('console', (m) => { if (m.type() === 'error' && !/favicon|404/.test(m.text())) errors.push(m.text().slice(0, 300)) })
@@ -41,27 +43,29 @@ for (let arg; (arg = queue.shift()); ) {
     const ts = lab.cycle ? [0, 0.25, 0.5] : [0, lab.peakT * 0.44, lab.peakT]
     const v2 = second !== null ? Number(second) : lab.view + (Math.abs(Math.sin((lab.view * Math.PI) / 180)) > 0.7 ? -90 : 90)
     const cells = []
-    for (const view of [lab.view, v2]) {
+    if (checkOnly && !arg.includes(':')) for (let i = 1; i < lab.count; i++) queue.push(`${id}:${i}`)
+    if (!checkOnly) for (const view of [lab.view, v2]) {
       for (const t of ts) {
         await page.evaluate(([t, view]) => window.__lab.show(t, view), [t, view])
         await page.waitForTimeout(260)
         cells.push({ src: (await page.screenshot({ type: 'jpeg', quality: 88 })).toString('base64'), label: `t ${t.toFixed(2)}  view ${Math.round(view)}` })
       }
     }
-    await sheet.setContent(`<body style="margin:0;background:#000;color:#f3efe7;font:14px system-ui"><div style="height:32px;line-height:32px;padding-left:10px">${id} [${n}] ${lab.name}</div><div style="display:grid;grid-template-columns:repeat(3,${CELL}px);gap:4px">${cells.map((c) => `<div style="position:relative"><img src="data:image/jpeg;base64,${c.src}" style="display:block"><span style="position:absolute;left:8px;top:6px;opacity:.7">${c.label}</span></div>`).join('')}</div>`)
+    if (!checkOnly) await sheet.setContent(`<body style="margin:0;background:#000;color:#f3efe7;font:14px system-ui"><div style="height:32px;line-height:32px;padding-left:10px">${id} [${n}] ${lab.name}</div><div style="display:grid;grid-template-columns:repeat(3,${CELL}px);gap:4px">${cells.map((c) => `<div style="position:relative"><img src="data:image/jpeg;base64,${c.src}" style="display:block"><span style="position:absolute;left:8px;top:6px;opacity:.7">${c.label}</span></div>`).join('')}</div>`)
     const file = join(out, `${id}${n === '0' ? '' : `-${n}`}.jpg`)
-    await sheet.screenshot({ path: file, type: 'jpeg', quality: 86 })
+    if (!checkOnly) await sheet.screenshot({ path: file, type: 'jpeg', quality: 86 })
 
     const seen = new Map()
     const pads = new Map()
     for (const t of lab.cycle ? [0, 0.17, 0.33, 0.5, 0.67, 0.83] : [0, lab.peakT * 0.3, lab.peakT * 0.5, lab.peakT * 0.7, lab.peakT]) {
       const r = await page.evaluate(async (t) => {
         window.__lab.show(t, window.__lab.view)
-for (let i = 0; i < 200 && Math.abs(window.__lab.drawn - t) > 1e-6; i++) await new Promise((r) => setTimeout(r, 25))
+        for (let i = 0; i < 200 && Math.abs(window.__lab.drawn - t) > 1e-6; i++) await new Promise((r) => setTimeout(r, 25))
         await new Promise((r) => requestAnimationFrame(() => setTimeout(r, 30))) // the machine has to be drawn at this moment first
         return window.__lab.check(t)
       }, t)
       for (const m of r.misses) { const k = `MISS ${m.limb} cannot reach by`; seen.set(k, Math.max(seen.get(k) ?? 0, m.cm)) }
+      for (const h of r.hands) if (h.gap > 4) { const k = `HAND ${h.hand} hand holds nothing: nearest surface`; seen.set(k, Math.max(seen.get(k) ?? 0, h.gap)) }
       r.contacts.forEach((c, i) => {
         const limit = c.solid === 'soft' ? 3.5 : 1.2
         if (c.depth > limit) { const k = `CLIP ${c.where} is inside ${c.solid} "${c.part}" #${i} by`; seen.set(k, Math.max(seen.get(k) ?? 0, c.depth)) }

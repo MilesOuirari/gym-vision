@@ -42,9 +42,11 @@ export interface HandOn {
   flex?: number
   /** Fingers from 0 open to 1 closed, for a hand that opens and closes; overrides `curl`. */
   close?: number
+  /** Set by defineDemo: a hand keeps its side of the handle through the whole rep. */
+  thumb?: 1 | -1
 }
 /** An arm not holding the machine, by joint angles (same meaning as in the rig). */
-export interface ArmFree { flex?: number; abduct?: number; rotate?: number; bend?: number; axis?: V3; palm?: V3; curl?: Grip }
+export interface ArmFree { flex?: number; abduct?: number; rotate?: number; bend?: number; axis?: V3; palm?: V3; curl?: Grip; thumb?: 1 | -1 }
 
 /** A foot on a floor, plate or pedal. Written for the LEFT foot. */
 export interface FootOn {
@@ -213,7 +215,7 @@ export function solveDemoPose(p: DemoPose): DemoSolve {
       let wrist = addScaled(a.hand, normalize(sub(a.hand, shoulder)), -BODY.grip)
       let r = reach(shoulder, pole, wrist, BODY.upperArm, BODY.forearm)
       for (let i = 0; i < 14; i++) {
-        const h = handAxes(S, normalize(sub(r.end, r.mid)), a.axis, palm, a.flex)
+        const h = handAxes(S, normalize(sub(r.end, r.mid)), a.axis, palm, a.flex, a.thumb)
         const next = addScaled(addScaled(addScaled(a.hand, h.fingers, -off.fingers), h.normal, -(off.normal + (a.r ?? 0.016) - 0.012)), h.across, -off.across)
         wrist = [(wrist[0] + next[0]) / 2, (wrist[1] + next[1]) / 2, (wrist[2] + next[2]) / 2]
         r = reach(shoulder, pole, wrist, BODY.upperArm, BODY.forearm)
@@ -225,9 +227,9 @@ export function solveDemoPose(p: DemoPose): DemoSolve {
       const upper = sub(r.mid, shoulder)
       const hinge = cross(upper, sub(r.end, r.mid))
       elbowAxis[side] = length(hinge) > 2e-3 ? normalize(hinge) : perpendicular(cross(upper, sub(pole, shoulder)), normalize(upper))
-      hand[side] = { axis: normalize(a.axis), palm, curl: a.curl, flex: a.flex, close: a.close }
+      hand[side] = { axis: normalize(a.axis), palm, curl: a.curl, flex: a.flex, close: a.close, thumb: a.thumb }
     } else if (a.palm) {
-      hand[side] = { axis: normalize(a.axis ?? [0, 0, 1]), palm: normalize(a.palm), curl: a.curl ?? 'relaxed' }
+      hand[side] = { axis: normalize(a.axis ?? [0, 0, 1]), palm: normalize(a.palm), curl: a.curl ?? 'relaxed', thumb: a.thumb }
     }
 
     const l = legs[side]
@@ -366,6 +368,8 @@ export interface DemoSpec {
   elevation?: number
   /** The room machine and body take, metres: lowest corner and highest corner. Everything must stay in view. */
   bounds: readonly [V3, V3]
+  /** What the camera frames instead of `bounds`, for work done by a small part of the body (a hand gripper). */
+  frame?: readonly [V3, V3]
   /** How hard each muscle works, 0..1; the main movers 1. */
   muscles: Readonly<Partial<Record<MuscleId, number>>>
   /** For one-sided exercises: only this side's muscles light up fully. */
@@ -401,11 +405,34 @@ export function defineDemo(spec: DemoSpec): MachineDemo {
       if (s < out + hold + back) return 1 - easeInOut((s - out - hold) / back)
       return 0
     }
+  // A hand does not turn round on its handle in the middle of a rep: which way it sits is decided
+  // once, by how well each way agrees with `palm` over the whole rep.
+  let sits: { left?: 1 | -1; right?: 1 | -1 } | null = null
+  const settle = (): NonNullable<typeof sits> => {
+    const sum = { left: 0, right: 0 }
+    for (let i = 0; i < 16; i++) {
+      const s = solveDemoPose(spec.pose(drive(i / 16), i / 16))
+      for (const side of ['left', 'right'] as const) {
+        const h = s.hints.hand?.[side]
+        if (!h) continue
+        const fore = normalize(sub(s.joints[`${side}_wrist`] as V3, s.joints[`${side}_elbow`] as V3))
+        sum[side] += dot(handAxes(side === 'left' ? 'L' : 'R', fore, h.axis, h.palm, 0, 1).normal, h.palm)
+      }
+    }
+    return { left: sum.left >= 0 ? 1 : -1, right: sum.right >= 0 ? 1 : -1 }
+  }
+  const poseAt = (t: number): DemoPose => {
+    const pose = spec.pose(drive(t), t - Math.floor(t))
+    if (!pose.arms) return pose
+    sits ??= settle()
+    const arms = bothArms(pose.arms)
+    return { ...pose, arms: { left: { ...arms.left, thumb: sits.left }, right: { ...arms.right, thumb: sits.right } } }
+  }
   let lastT = NaN
   let last: DemoSolve | null = null
   const solve = (t: number): DemoSolve => {
     if (last && t === lastT) return last
-    last = solveDemoPose(spec.pose(drive(t), t - Math.floor(t)))
+    last = solveDemoPose(poseAt(t))
     lastT = t
     return last
   }
