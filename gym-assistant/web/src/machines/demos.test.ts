@@ -52,7 +52,6 @@ describe.each(all)('$id', ({ id, demos }) => {
     for (let i = 0; i < STEPS; i++) {
       const s = d.solve(i / STEPS)
       const j = s.joints as Record<JointName, V3>
-      const when = `at t ${(i / STEPS).toFixed(2)}`
       for (const n of JOINTS) {
         const p = j[n]
         if (!p.every(Number.isFinite)) wrong.add(`${n} is not a number`)
