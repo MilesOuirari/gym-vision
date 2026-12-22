@@ -232,7 +232,7 @@ export function solveDemoPose(p: DemoPose): DemoSolve {
 
 // ---------------------------------------------------------------- what is measured
 
-export type Measure = 'knee' | 'elbow' | 'hip' | 'shoulder' | 'shoulder_out' | 'trunk' | 'spine' | 'ankle' | 'hip_out' | 'twist'
+export type Measure = 'knee' | 'elbow' | 'hip' | 'shoulder' | 'shoulder_out' | 'trunk' | 'spine' | 'ankle' | 'hip_out' | 'twist' | 'wrist' | 'fingers'
 
 /**
  * Joint angles of a solved pose, in degrees, for checking that the right joints move.
@@ -245,6 +245,8 @@ export type Measure = 'knee' | 'elbow' | 'hip' | 'shoulder' | 'shoulder_out' | '
  *  ankle         + toes pointed down, 0 right angle, − toes pulled up
  *  hip_out       thigh out to its own side from the body's midline
  *  twist         shoulders turned against the hips: + to the left
+ *  wrist         hand bent toward its palm side (as given by `flex`), only for a hand on a handle
+ *  fingers       how far closed, 0 open … 100 a full grip (as given by `close`)
  */
 export function measure(s: RigSolve, m: Measure, side: 'left' | 'right' = 'left'): number {
   const j = s.joints as Joints
@@ -269,6 +271,8 @@ export function measure(s: RigSolve, m: Measure, side: 'left' | 'right' = 'left'
     case 'spine': return Math.atan2(dot(col(s.chest, 1), col(s.pelvis, 2)), dot(col(s.chest, 1), col(s.pelvis, 1))) / DEG
     case 'hip_out': return Math.asin(clamp(dot(thigh, scale(col(s.pelvis, 0), sx)), -1, 1)) / DEG
     case 'twist': return Math.atan2(dot(col(s.chest, 2), col(s.pelvis, 0)), dot(col(s.chest, 2), col(s.pelvis, 2))) / DEG
+    case 'wrist': return s.hints.hand?.[side]?.flex ?? 0
+    case 'fingers': return (s.hints.hand?.[side]?.close ?? 1) * 100
     case 'ankle': {
       const f = s.hints.foot?.[side]
       const shinUp = normalize(sub(j[`${side}_knee`], j[`${side}_ankle`]))

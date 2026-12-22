@@ -8,7 +8,6 @@ import { CatmullRomCurve3, type Group, PMREMGenerator, type Texture, TubeGeometr
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
 import { type JointName, MUSCLES, type MuscleId } from '../contracts/body'
 import { Figure, type FigureFrame, PRIORITY } from '../three/Figure'
-import { repProfile } from '../three/rig'
 import { Stage, type StageFocus, type StageProps, useStage } from '../three/Stage'
 import { type FigureTheme, theme } from '../three/theme'
 import { distance, type V3 } from '../three/vec'
@@ -112,7 +111,6 @@ function Scene({ demo, speed, progress, from, showPath, onPhase, onTick, onReady
   const live = useRef<FigureFrame>({ pose: first.joints, hints: first.hints })
   const drive = useRef<DriveState>({ k: 0, t: 0, solve: first })
   const muscles = useRef<Partial<Record<MuscleId, number>>>({})
-  const profile = useMemo(() => repProfile(demo.animation), [demo])
   const paths = useMemo(() => (showPath ? workPaths(demo) : []), [demo, showPath])
   const machine = useRef<Group>(null)
   const time = useRef(0)
@@ -132,7 +130,7 @@ function Scene({ demo, speed, progress, from, showPath, onPhase, onTick, onReady
     drive.current.k = demo.drive(t)
     drive.current.solve = s
     const m = muscles.current
-    const effort = demo.cycle || profile.hold ? 0.92 + 0.08 * Math.sin(t * Math.PI * 4) : 0.5 + 0.5 * drive.current.k
+    const effort = demo.cycle ? 0.92 + 0.08 * Math.sin(t * Math.PI * 4) : 0.5 + 0.5 * drive.current.k
     for (const id of MUSCLES) {
       const base = demo.muscles[id]
       if (base) m[id] = base * effort
