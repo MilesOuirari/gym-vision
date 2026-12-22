@@ -88,7 +88,7 @@ export function MachineHowTo({ e, reduced }: { e: Equipment; reduced: boolean })
       )}
       <AnimatePresence mode="wait" initial={false}>
         <motion.div key={demo.id} className="pad demo-line" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: DUR.std, ease: EASE.out }}>
-          <b>{loc(demo.name)}</b>
+          {demos.length === 1 && <b>{loc(demo.name)}</b>}
           <ul>
             {main.map((m) => <li key={m}><i className="sw sw5" />{muscleName(m, lang)}</li>)}
             {assist.map((m, i) => <li key={m} className="as"><i className={`sw ${i ? 'sw1' : 'sw3'}`} />{muscleName(m, lang)}</li>)}

@@ -49,7 +49,7 @@ function EquipmentDetail({ e, from }: { e: Equipment; from?: string }) {
   const coached = fits.find((x) => x.liveCoaching)
   const area = equipmentAreas(e)[0]
   const kind = t(RES_KEY[e.resistance])
-  const subtitle = area && area !== 'cardio' ? t('for_area', { kind, area: t(areaKey(area)).toLowerCase() }) : kind
+  const subtitle = area && area !== 'cardio' ? t('for_area', { kind, area: lang === 'de' ? t(areaKey(area)) : t(areaKey(area)).toLowerCase() }) : kind
   const cam = CAMERA[e.cameraCoaching]
   const lines = tab === 'setup' ? e.setup : tab === 'cues' ? e.formCues : e.commonMistakes
 

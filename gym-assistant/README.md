@@ -9,6 +9,12 @@ Everything runs on the phone. No picture is stored or sent anywhere.
 
 ## What it does
 
+**Library**
+
+- 194 kinds of gym equipment, each with its own 3D model and a figure doing the movement on it. The
+  working muscles light up; the figure can be turned with a finger, slowed down, and dragged through
+  the rep. `web/src/machines/AUTHORING.md` says how a machine is made and checked.
+
 **Coaching screen**
 
 - Live camera picture with the detected skeleton drawn over it. Joints involved in a fault turn red.

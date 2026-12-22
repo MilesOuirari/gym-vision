@@ -98,7 +98,7 @@ export const ar: Partial<Messages> = {
   res_free_weight: 'أوزان حرّة',
   res_cardio: 'جهاز كارديو',
   res_other: 'معدّات رياضية',
-  for_area: '{kind} لـ{area}',
+  for_area: '{kind}: {area}',
   main: 'رئيسية',
   assist: 'مساعدة',
   tab_setup: 'الضبط',

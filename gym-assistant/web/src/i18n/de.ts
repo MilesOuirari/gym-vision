@@ -92,7 +92,7 @@ export const de: Partial<Messages> = {
   res_free_weight: 'Freie Gewichte',
   res_cardio: 'Ausdauergerät',
   res_other: 'Trainingsgerät',
-  for_area: '{kind} für {area}',
+  for_area: '{kind}: {area}',
   main: 'Haupt',
   assist: 'hilft',
   tab_setup: 'Einstellen',
