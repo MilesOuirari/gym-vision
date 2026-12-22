@@ -31,6 +31,8 @@ export interface FigureTheme {
     /** Warm main light, from the upper left in front. */
     key: string
     keyIntensity: number
+    /** How dark the shadows it casts on things are, 0..1 (default 1). */
+    shadowStrength?: number
     /** Cool light from behind right that draws the outline of the body. */
     rim: string
     rimIntensity: number

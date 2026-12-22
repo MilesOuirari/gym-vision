@@ -26,6 +26,7 @@ import { DUR, EASE } from './ui/motion'
 import { TabBar } from './ui/TabBar'
 import { ThumbBaker } from './ui/thumbs'
 
+const MachineLab = lazy(() => import('./dev/MachineLab'))
 const FigureGallery = lazy(() => import('./dev/FigureGallery').then((m) => ({ default: m.FigureGallery })))
 
 installBackHandler()
@@ -86,7 +87,7 @@ export function App() {
   useEffect(() => bridge.onSet((record) => { const id = addSet(record); navigate(`/report/${id}`) }), [])
 
   if (route.name === 'dev') {
-    return <Suspense fallback={null}><FigureGallery /></Suspense>
+    return <Suspense fallback={null}>{location.hash.startsWith('#/dev/machine') ? <MachineLab /> : <FigureGallery />}</Suspense>
   }
 
   const custom = { dir: direction, rtl }

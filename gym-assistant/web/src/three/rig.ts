@@ -105,6 +105,26 @@ export interface AuthoredAnimation extends ExerciseAnimation {
    * raises, carrying). 'fist', 'open' (flat hand), or 'relaxed' (default).
    */
   grip?: Grip
+  /** Works out the whole body for a moment of the rep; used by machine demonstrations (src/machines) instead of the keyframes. */
+  solveAt?: (t: number) => RigSolve
+}
+
+/** How one hand holds a handle: used instead of `grip` when the machine says exactly where its handle is. */
+export interface HandHint {
+  /** The line the handle runs along. */
+  axis: V3
+  /** Roughly where the palm faces. */
+  palm: V3
+  /** How closed the fingers are (default closed). */
+  curl?: Grip
+}
+
+/** Exactly how a foot sits: on a plate, a pedal, tiptoe. */
+export interface FootHint {
+  /** Heel to toe. */
+  forward: V3
+  /** Out of the top of the foot. */
+  up: V3
 }
 
 /** Extra facts the rig knows that joint positions alone do not carry; the figure uses them when given. */
@@ -114,12 +134,14 @@ export interface FigureHints {
   /** Hinge of each knee: the unit axis the shin turns about (thigh × shin). */
   kneeAxis?: { left?: V3; right?: V3 }
   grip?: Grip
+  hand?: { left?: HandHint; right?: HandHint }
+  foot?: { left?: FootHint; right?: FootHint }
 }
 
 /** Everything the rig works out for one pose. */
 export interface RigSolve {
   joints: Pose3D
-  hints: Required<Pick<FigureHints, 'elbowAxis' | 'kneeAxis'>> & { grip?: Grip }
+  hints: Required<Pick<FigureHints, 'elbowAxis' | 'kneeAxis'>> & Pick<FigureHints, 'grip' | 'hand' | 'foot'>
   /** Orientation of pelvis, chest and head: columns are left, up, forward. */
   pelvis: M3
   chest: M3
@@ -269,7 +291,7 @@ const plantPoint = (j: Joints, point: 'both' | 'left' | 'right'): V3 =>
   point === 'both' ? mid(j.left_ankle, j.right_ankle) : j[`${point}_ankle`]
 
 /** Places the end of a two-bone limb at `target`, keeping the middle joint on the side it was. */
-function reach(rootPos: V3, midPos: V3, target: V3, l1: number, l2: number): { mid: V3; end: V3 } {
+export function reach(rootPos: V3, midPos: V3, target: V3, l1: number, l2: number): { mid: V3; end: V3 } {
   const to = sub(target, rootPos)
   const dist = clamp(length(to), Math.abs(l1 - l2) + 1e-4, l1 + l2 - 1e-4)
   const dir = normalize(to)
@@ -520,6 +542,8 @@ export function sampleRigPose(animation: ExerciseAnimation, t: number): RigPose 
 
 /** Everything the rig knows about the figure at time t of the rep. */
 export function sampleRig(animation: ExerciseAnimation, t: number): RigSolve {
+  const own = (animation as AuthoredAnimation).solveAt
+  if (own) return own(wrap(t))
   return solveRig(sampleRigPose(animation, t), prepare(animation).options)
 }
 

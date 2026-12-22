@@ -146,10 +146,11 @@ function Rig({ orbit, focus, theme, shadows }: { orbit: Orbit; focus: StageFocus
         intensity={theme.light.keyIntensity}
         position={[-2.2, 4.2, 3.4]}
         castShadow={shadows}
-        shadow-mapSize={[1024, 1024]}
+        shadow-mapSize={reach > 1.6 ? [2048, 2048] : [1024, 1024]}
         shadow-bias={-0.0004}
-        shadow-normalBias={0.03}
+        shadow-normalBias={reach > 1.6 ? 0.045 : 0.03}
         shadow-radius={5}
+        shadow-intensity={theme.light.shadowStrength ?? 1}
       />
       <directionalLight color={theme.light.rim} intensity={theme.light.rimIntensity} position={[2.4, 2.6, -3.6]} />
       <directionalLight color={theme.light.rim} intensity={theme.light.rimIntensity * 0.55} position={[-3.2, 1.6, -2.6]} />

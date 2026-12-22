@@ -204,7 +204,10 @@ function frames(p: Pose3D, hints: FigureHints | undefined): Frames {
     const shinDir = normalize(sub(p[`${name}_ankle`], p[`${name}_knee`]), thighDir)
     const kh = kneeHinge(thighDir, shinDir, torso.pelvis, hints?.kneeAxis?.[name])
     const shin = boneFrame(shinDir, kh)
-    const foot = footOnFloor(p[`${name}_ankle`] as V3, scale(shinDir, -1), [shin[0], shin[1], shin[2]])
+    const given = hints?.foot?.[name]
+    const foot = given
+      ? { ...given, toes: given.forward }
+      : footOnFloor(p[`${name}_ankle`] as V3, scale(shinDir, -1), [shin[0], shin[1], shin[2]])
     out.leg[S] = {
       thigh: boneFrame(thighDir, kh),
       shin,
@@ -238,6 +241,25 @@ const bindInv = {
   head: transpose(bind.head.R),
 }
 const bindHands = { L: bindHand('L'), R: bindHand('R') }
+/** From the wrist to the middle of what the closed hand holds, along the hand's own directions. */
+export const HAND_REACH = {
+  L: palmOffset('L'),
+  R: palmOffset('R'),
+}
+function palmOffset(S: 'L' | 'R'): { fingers: number; normal: number; across: number } {
+  const h = bindHands[S]
+  const d = sub(h.palm, BIND.wrist[S] as V3)
+  return { fingers: dot(d, h.fingers), normal: dot(d, h.normal), across: dot(d, h.across) }
+}
+
+/** How a hand sits on a handle running along `axis`, its palm facing `palm`, at the end of a forearm. */
+export function handAxes(S: 'L' | 'R', foreDir: V3, axis: V3, palm: V3): { across: V3; normal: V3; fingers: V3 } {
+  const line = normalize(axis)
+  const fingers = perpendicular(foreDir, line, palm)
+  const normal = scale(cross(line, fingers), bindHands[S].handed)
+  return dot(normal, palm) >= 0 ? { across: line, normal, fingers } : { across: scale(line, -1), normal: scale(normal, -1), fingers }
+}
+
 const NECK_LENGTH = distance(BIND.head, BIND.neck[0])
 const SPINE_BLEND = [0.12, 0.38, 0.7] // spine04, spine03, spine02: how far from pelvis toward chest
 const NECK_BLEND = [0.2, 0.5, 0.8]
@@ -327,12 +349,16 @@ export function solveSkin(pose: Pose3D, hints: FigureHints | undefined, out: Flo
 
     const hb = bindHands[S]
     // On the floor (push-up, plank on the hands) the hand lies flat whatever the grip says.
-    const onFloor = smoothstep(0.16, 0.08, wrist[1]) * smoothstep(-0.25, -0.6, a.foreDir[1])
-    const g: Grip = onFloor > 0.5 ? 'open' : grip
+    const held = hints?.hand?.[name]
+    const onFloor = held ? 0 : smoothstep(0.16, 0.08, wrist[1]) * smoothstep(-0.25, -0.6, a.foreDir[1])
+    const g: Grip = held ? held.curl ?? 'neutral' : onFloor > 0.5 ? 'open' : grip
     const rest = fromAxes(hb.across, hb.normal, hb.fingers)
     const twistOnly = mulM(rotation(a.foreDir, (PALM[g] - hb.palmAngle) * DEG * sx), foreRot)
     let handRot = twistOnly
-    if ((g === 'overhand' || g === 'underhand') && Math.abs(dot(a.foreDir, handLine)) < 0.9) {
+    if (held) {
+      const h = handAxes(S, a.foreDir, held.axis, held.palm)
+      handRot = mulM(fromAxes(h.across, h.normal, h.fingers), transpose(rest))
+    } else if ((g === 'overhand' || g === 'underhand') && Math.abs(dot(a.foreDir, handLine)) < 0.9) {
       // Both hands on one bar (or a pair of handles in line): knuckles along the line between the hands.
       const fingers = perpendicular(a.foreDir, handLine)
       const across = scale(handLine, g === 'overhand' ? sx : -sx)
