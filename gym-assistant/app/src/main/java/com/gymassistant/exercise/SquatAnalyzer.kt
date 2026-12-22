@@ -77,6 +77,9 @@ class SquatAnalyzer : RepExerciseAnalyzer(ExerciseType.SQUAT) {
         joints = setOf(Joint.LEFT_SHOULDER, Joint.RIGHT_SHOULDER, Joint.LEFT_HIP, Joint.RIGHT_HIP),
     )
 
+    private val backWatch = BackWatch("squat", "squat")
+    override val readsBack get() = true
+
     /** The thigh-to-shank height ratio of this person standing; learned as they move. */
     private var standingRatio = 0f
     private var lastTimeMs = -1L
@@ -84,6 +87,7 @@ class SquatAnalyzer : RepExerciseAnalyzer(ExerciseType.SQUAT) {
     override fun resetMeasurement() {
         standingRatio = 0f
         lastTimeMs = -1L
+        backWatch.reset()
     }
 
     override fun measure(pose: Pose): Measurement {
@@ -118,6 +122,10 @@ class SquatAnalyzer : RepExerciseAnalyzer(ExerciseType.SQUAT) {
                 }
             }
             if (!frontal) {
+                backWatch.look(pose, legs.first(), atRest = progress < 0.15f)?.let { (reading, fault) ->
+                    readings += reading
+                    fault?.let { add(it) }
+                }
                 val tilt = Body.torsoTilt(pose, legs.first())
                 if (tilt != null) {
                     readings += Reading(torsoCheck, tilt, legs.first().shoulder)

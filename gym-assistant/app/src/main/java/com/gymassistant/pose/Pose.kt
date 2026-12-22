@@ -45,10 +45,14 @@ class Pose(
     val imageWidth: Int,
     val imageHeight: Int,
     val timestampMs: Long,
+    /** The line of the back, when it was looked for and can be seen. */
+    val back: BackLine? = null,
 ) {
     init {
         require(keypoints.size == Joint.COUNT) { "Expected ${Joint.COUNT} keypoints, got ${keypoints.size}" }
     }
+
+    fun withBack(back: BackLine?) = Pose(keypoints, imageWidth, imageHeight, timestampMs, back)
 
     operator fun get(joint: Joint): Keypoint = keypoints[joint.ordinal]
 

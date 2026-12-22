@@ -34,7 +34,7 @@ const moved = (m: Move, p: V3): V3 => add(apply(m.R, p), m.t)
 
 interface Torso { pelvis: M3; chest: M3; hipMid: V3; shoulderMid: V3 }
 
-function torsoFrames(p: Pose3D, girdle?: FigureHints['girdle']): Torso {
+function torsoFrames(p: Pose3D, girdle?: FigureHints['girdle'], bent?: FigureHints['torso']): Torso {
   // the ribcage is where the shoulders would be with the shoulder blades at rest
   const ls = girdle ? sub(p.left_shoulder, girdle.left.offset) : (p.left_shoulder as V3)
   const rs = girdle ? sub(p.right_shoulder, girdle.right.offset) : (p.right_shoulder as V3)
@@ -47,8 +47,9 @@ function torsoFrames(p: Pose3D, girdle?: FigureHints['girdle']): Torso {
     return fromAxes(x, cross(z, x), z)
   }
   return {
-    pelvis: frame(p.left_hip as V3, p.right_hip as V3),
-    chest: frame(ls, rs),
+    // four joints cannot show a rounded back: a movement that knows its spine says how each end of it is turned
+    pelvis: bent?.pelvis ?? frame(p.left_hip as V3, p.right_hip as V3),
+    chest: bent?.chest ?? frame(ls, rs),
     hipMid,
     shoulderMid,
   }
@@ -195,7 +196,7 @@ interface Frames {
 const SIDES = [['L', 'left', 1], ['R', 'right', -1]] as const
 
 function frames(p: Pose3D, hints: FigureHints | undefined): Frames {
-  const torso = torsoFrames(p, hints?.girdle)
+  const torso = torsoFrames(p, hints?.girdle, hints?.torso)
   const out = { torso, head: headFrame(p, torso.chest), arm: {}, leg: {} } as Frames
   for (const [S, name] of SIDES) {
     const upperDir = normalize(sub(p[`${name}_elbow`], p[`${name}_shoulder`]), [0, -1, 0])

@@ -275,7 +275,7 @@ export function solveDemoPose(p: DemoPose): DemoSolve {
       }
     }
   }
-  return { ...s, joints: j, hints: { elbowAxis, kneeAxis, hand, foot, girdle }, misses }
+  return { ...s, joints: j, hints: { elbowAxis, kneeAxis, hand, foot, girdle, torso: s.hints.torso }, misses }
 }
 
 // ---------------------------------------------------------------- what is measured

@@ -77,12 +77,15 @@ class BentOverRowAnalyzer : RepExerciseAnalyzer(ExerciseType.BENT_OVER_ROW) {
     )
 
     private val sidePicker = StickySide()
+    private val backWatch = BackWatch("row", "pull")
+    override val readsBack get() = true
 
     /** The torso's tilt while the arms hang, to tell heaving from the chosen position. */
     private var restTilt: Float? = null
 
     override fun resetMeasurement() {
         sidePicker.reset()
+        backWatch.reset()
         restTilt = null
     }
 
@@ -116,7 +119,13 @@ class BentOverRowAnalyzer : RepExerciseAnalyzer(ExerciseType.BENT_OVER_ROW) {
         val readings = ArrayList<Reading>()
         readings += Reading(pullCheck, armAngle.coerceAtLeast(0f), side.elbow)
         readings += Reading(torsoCheck, torsoTilt, side.hip)
+        // Hanging in the hinge is not standing: the zero is the plain neutral back.
+        val back = backWatch.look(pose, side, atRest = false)
         val faults = buildList {
+            if (back != null) {
+                readings += back.first
+                back.second?.let { add(it) }
+            }
             if (torsoTilt < MIN_TORSO_TILT) add(upright(side))
             val rest = restTilt
             if (rest != null) {

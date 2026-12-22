@@ -136,6 +136,9 @@ interface ExerciseAnalyzer {
     /** Clears counts and any movement in progress. */
     fun reset()
 
+    /** Whether this exercise looks at [Pose.back], which takes a second model to find. */
+    val readsBack: Boolean get() = false
+
     /** What the four [Phase]s are called in this exercise; empty if it has none. */
     val phaseNames: List<String> get() = emptyList()
 

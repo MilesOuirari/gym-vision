@@ -9,6 +9,8 @@ import com.gymassistant.exercise.ExerciseAnalyzer
 import com.gymassistant.exercise.ExerciseType
 import com.gymassistant.exercise.Feedback
 import com.gymassistant.exercise.VoiceCoach
+import com.gymassistant.pose.BackLine
+import com.gymassistant.pose.BackLineReader
 import com.gymassistant.pose.CropRegion
 import com.gymassistant.pose.MoveNetDecoder
 import com.gymassistant.pose.Pose
@@ -74,6 +76,8 @@ class PosePipeline(context: Context) {
 
     // Everything below is touched only on the executor thread.
     private var engine: PoseEngine? = null
+    private var outlineEngine: OutlineEngine? = null
+    private var outlineFailed = false
     /** What to try on the NPU, per model size; narrowed to the arrangement that worked. */
     private val npuPlans = HashMap<ModelSize, List<Attempt>>()
     private val npuFailures = HashMap<ModelSize, String>()
@@ -117,7 +121,7 @@ class PosePipeline(context: Context) {
 
             val rawPose = MoveNetDecoder.decode(output, region, uprightWidth, uprightHeight, now)
             crop = CropRegion.following(rawPose)
-            val pose = smoother.smooth(rawPose)
+            val smooth = smoother.smooth(rawPose)
 
             if (analyzer.type != exercise) {
                 analyzer = ExerciseAnalyzer.create(exercise)
@@ -127,6 +131,7 @@ class PosePipeline(context: Context) {
                 analyzer.reset()
                 voiceCoach.reset()
             }
+            val pose = if (analyzer.readsBack) smooth.withBack(backOf(rawPose, frame, image, region)) else smooth
             val feedback = analyzer.analyze(pose)
             val phrase = voiceCoach.phraseFor(feedback, now)
 
@@ -149,8 +154,28 @@ class PosePipeline(context: Context) {
         executor.execute {
             engine?.close()
             engine = null
+            outlineEngine?.close()
+            outlineEngine = null
         }
         executor.shutdown()
+    }
+
+    /** The line of the back in this frame, or null when it cannot be seen. */
+    private fun backOf(pose: Pose, frame: Bitmap, image: ImageProxy, region: CropRegion): BackLine? {
+        if (outlineFailed) return null
+        return try {
+            val outlines = outlineEngine ?: OutlineEngine.create(appContext).also {
+                outlineEngine = it
+                Log.i(TAG, "Body outline on ${it.target.label}")
+            }
+            val outline = outlines.outline(frame, image.width, image.height, image.imageInfo.rotationDegrees, region)
+            BackLineReader.read(outline, region, pose)
+        } catch (t: Throwable) {
+            // Coaching goes on without the back.
+            Log.e(TAG, "Body outline failed", t)
+            outlineFailed = true
+            null
+        }
     }
 
     private fun ensureEngine() {

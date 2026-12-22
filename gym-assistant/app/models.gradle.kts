@@ -1,9 +1,10 @@
-// Downloads the MoveNet single-pose models (Apache 2.0, Google) into src/main/assets/models and
-// verifies each file against a pinned SHA-256. The files are not committed to the repository.
+// Downloads the MoveNet single-pose models and the MediaPipe pose model (Apache 2.0, Google) into
+// src/main/assets/models and verifies each file against a pinned SHA-256. The files are not committed to the repository.
 
 import java.net.HttpURLConnection
 import java.net.URI
 import java.security.MessageDigest
+import java.util.zip.ZipFile
 
 tasks.register("downloadModels") {
     description = "Fetches the MoveNet .tflite models and verifies their checksums."
@@ -23,7 +24,13 @@ tasks.register("downloadModels") {
     val hub = "https://tfhub.dev/google/lite-model/movenet/singlepose"
     val targetDir = layout.projectDirectory.dir("src/main/assets/models")
 
-    inputs.property("models", models.toString())
+    // The body outline comes from the landmark half of MediaPipe's pose bundle, which is a zip.
+    val outlineBundle = "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task"
+    val outlineEntry = "pose_landmarks_detector.tflite"
+    val outlineFile = "pose_outline_full.tflite"
+    val outlineSha = "82be6d591b9dad7d29fe21dc9fd892bf8b9602c458fb05209283de8282a0c488"
+
+    inputs.property("models", models.toString() + outlineBundle + outlineSha)
     outputs.dir(targetDir)
 
     doLast {
@@ -78,6 +85,23 @@ tasks.register("downloadModels") {
             }
             target.delete()
             if (!partial.renameTo(target)) throw GradleException("Could not move $partial into place")
+        }
+
+        val outline = File(dir, outlineFile)
+        if (!outline.exists() || sha256Of(outline) != outlineSha) {
+            logger.lifecycle("Downloading $outlineFile")
+            val bundle = File(temporaryDir, "pose.task")
+            download(outlineBundle, bundle)
+            ZipFile(bundle).use { zip ->
+                val entry = zip.getEntry(outlineEntry) ?: throw GradleException("$outlineEntry is not in the pose bundle")
+                zip.getInputStream(entry).use { input -> outline.outputStream().use { input.copyTo(it) } }
+            }
+            bundle.delete()
+            val actual = sha256Of(outline)
+            if (actual != outlineSha) {
+                outline.delete()
+                throw GradleException("Checksum mismatch for $outlineFile: expected $outlineSha, got $actual")
+            }
         }
     }
 }

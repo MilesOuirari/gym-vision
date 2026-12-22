@@ -40,6 +40,7 @@ class OverlayView @JvmOverloads constructor(
     private val neutralColor = ContextCompat.getColor(context, R.color.skeleton)
     private val infoColor = ContextCompat.getColor(context, R.color.info)
     private val warnColor = ContextCompat.getColor(context, R.color.warn)
+    private val backColor = 0xFFFFC857.toInt()
     private val quietColor = ContextCompat.getColor(context, R.color.text_secondary)
 
     private val bonePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -120,6 +121,17 @@ class OverlayView @JvmOverloads constructor(
             if (!pose.isVisible(from) || !pose.isVisible(to)) continue
             bonePaint.color = if (from in faultJoints && to in faultJoints) faultColor else baseColor
             canvas.drawLine(viewX(pose[from].x), viewY(pose[from].y), viewX(pose[to].x), viewY(pose[to].y), bonePaint)
+        }
+        pose.back?.let { back ->
+            val rounded = feedback.readings.any { it.check.id.endsWith("_back") && it.zone == Grade.FIX }
+            val color = if (rounded) faultColor else backColor
+            bonePaint.color = color
+            for ((a, b) in back.points.zipWithNext()) canvas.drawLine(viewX(a.x), viewY(a.y), viewX(b.x), viewY(b.y), bonePaint)
+            jointPaint.color = color
+            for (point in back.points) {
+                canvas.drawCircle(viewX(point.x), viewY(point.y), 4.5f * density, jointPaint)
+                canvas.drawCircle(viewX(point.x), viewY(point.y), 4.5f * density, jointRimPaint)
+            }
         }
         for (joint in BODY_JOINTS) {
             if (!pose.isVisible(joint)) continue

@@ -11,9 +11,8 @@ import kotlin.math.abs
  * from the floor is counted when it is locked out.
  *
  * Progress is the angle of the torso: upright when standing, tipped well forward at the bottom.
- * The camera gives one point for the shoulder and one for the hip, so the rounding of the back
- * itself cannot be seen. What can be judged is how far the hinge goes, whether it turns into a
- * squat, whether the head stays in line with the torso, and the lockout.
+ * Judged are how far the hinge goes, whether it turns into a squat, whether the back rounds
+ * ([BackWatch]), whether the head stays in line with the torso, and the lockout.
  */
 class DeadliftAnalyzer : RepExerciseAnalyzer(ExerciseType.DEADLIFT) {
 
@@ -78,12 +77,15 @@ class DeadliftAnalyzer : RepExerciseAnalyzer(ExerciseType.DEADLIFT) {
     )
 
     private val sidePicker = StickySide()
+    private val backWatch = BackWatch("hinge", "lift")
+    override val readsBack get() = true
 
     /** How the head sits on the torso while standing, to tell craning the neck from posture. */
     private var restHeadLine: Float? = null
 
     override fun resetMeasurement() {
         sidePicker.reset()
+        backWatch.reset()
         restHeadLine = null
     }
 
@@ -111,7 +113,13 @@ class DeadliftAnalyzer : RepExerciseAnalyzer(ExerciseType.DEADLIFT) {
 
         val readings = ArrayList<Reading>()
         readings += Reading(depthCheck, torsoAngle, side.shoulder)
+        val back = backWatch.look(pose, side, atRest = progress < 0.15f)
         val faults = buildList {
+            // A rounded back under load matters most, so it is said first.
+            if (back != null) {
+                readings += back.first
+                back.second?.let { add(it) }
+            }
             if (pose.isVisible(side.ankle)) {
                 val kneeAngle = Geometry.angle(hip, knee, pose[side.ankle])
                 readings += Reading(kneeCheck, kneeAngle, side.knee)

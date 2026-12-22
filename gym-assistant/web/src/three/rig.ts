@@ -38,7 +38,7 @@ import type { ExerciseAnimation, HipAngles, RigPose, ShoulderAngles } from '../c
 import { BIND, FOOT } from './body/proportions'
 import { flatAnkle, soleDrop, solePoints } from './foot'
 import {
-  DEG, type M3, type V3, add, addScaled, apply, axisX, axisY, axisZ, clamp, cross, distance, dot, length, mid, mulM,
+  DEG, type M3, type V3, add, addScaled, apply, axisX, axisY, axisZ, clamp, cross, distance, dot, fromAxes, length, mid, mulM,
   normalize, perpendicular, rotX, rotY, rotZ, rotation, scale, sub,
 } from './vec'
 
@@ -71,6 +71,13 @@ export const BODY = {
   ear: sub(BIND.ear.L, BIND.head),
   headTop: sub(BIND.headTop, BIND.head),
 } as const
+
+/** The trunk's own directions when standing straight: `up` runs from between the hips to between the shoulders. */
+const TRUNK_REST: M3 = (() => {
+  const x: V3 = [1, 0, 0]
+  const z = normalize(cross(x, sub(bindShoulderMid, bindHipMid)))
+  return fromAxes(x, cross(z, x), z)
+})()
 
 /** Height of the hip joints when standing straight. */
 export const STANDING_HIP = BODY.ankleHeight + BODY.shin + BODY.thigh
@@ -149,12 +156,14 @@ export interface FigureHints {
   foot?: { left?: FootHint; right?: FootHint }
   /** Shoulder blades moved from their resting place; the trunk itself stays where it is. */
   girdle?: { left: GirdleHint; right: GirdleHint }
+  /** How each end of the trunk is turned (columns left, up from hips to shoulders, forward), when the spine is known. */
+  torso?: { pelvis: M3; chest: M3 }
 }
 
 /** Everything the rig works out for one pose. */
 export interface RigSolve {
   joints: Pose3D
-  hints: Required<Pick<FigureHints, 'elbowAxis' | 'kneeAxis'>> & Pick<FigureHints, 'grip' | 'hand' | 'foot' | 'girdle'>
+  hints: Required<Pick<FigureHints, 'elbowAxis' | 'kneeAxis'>> & Pick<FigureHints, 'grip' | 'hand' | 'foot' | 'girdle' | 'torso'>
   /** Orientation of pelvis, chest and head: columns are left, up, forward. */
   pelvis: M3
   chest: M3
@@ -373,7 +382,7 @@ export function solveRig(pose: RigPose, options: SolveOptions = {}): RigSolve {
   }
   return {
     joints: raw.joints,
-    hints: { elbowAxis: raw.elbowAxis, kneeAxis: raw.kneeAxis, grip: options.grip },
+    hints: { elbowAxis: raw.elbowAxis, kneeAxis: raw.kneeAxis, grip: options.grip, torso: { pelvis: mulM(raw.pelvis, TRUNK_REST), chest: mulM(raw.chest, TRUNK_REST) } },
     pelvis: raw.pelvis,
     chest: raw.chest,
     head: raw.head,
