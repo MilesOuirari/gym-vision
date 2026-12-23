@@ -15,8 +15,8 @@ android {
         applicationId = "com.gymassistant"
         minSdk = 26
         targetSdk = 36
-        versionCode = 6
-        versionName = "2.2"
+        versionCode = 7
+        versionName = "2.3"
 
         ndk {
             // arm64-v8a is the Snapdragon target. x86_64 only exists so the app can be
@@ -96,6 +96,9 @@ dependencies {
     implementation("androidx.camera:camera-camera2:$cameraX")
     implementation("androidx.camera:camera-lifecycle:$cameraX")
     implementation("androidx.camera:camera-view:$cameraX")
+
+    // Measures plates (Google Play Services for AR). Optional: the app also runs on phones without it.
+    implementation("com.google.ar:core:1.58.0")
 
     // Serves the bundled web interface from the APK's assets over a secure origin.
     implementation("androidx.webkit:webkit:1.14.0")

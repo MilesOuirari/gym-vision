@@ -18,6 +18,9 @@
 
         <!-- The web interface (built from web/ into assets/web) is the front door. Rotation and
              resizing are handled by the WebView itself, so the page is never reloaded for them. -->
+        <!-- ARCore measures plates where it is available; the app does not need it. -->
+        <meta-data android:name="com.google.ar.core" android:value="optional" />
+
         <activity
             android:name=".ui.WebActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|density|uiMode"

@@ -277,6 +277,9 @@ export const en = {
   licences: 'Open-source notices',
   disclaimer: 'General guidance, not medical advice. Stop if something hurts, and ask a doctor or physiotherapist before training with an injury or a health condition.',
   privacy: 'Video is processed on the phone. Nothing is uploaded.',
+  ar_notice: 'This application runs on {arcore}, which is provided by Google and governed by the {privacy}.',
+  ar_notice_arcore: 'Google Play Services for AR (ARCore)',
+  ar_notice_privacy: 'Google Privacy Policy',
   licence_body_title: '3D body',
   licence_body: 'MakeHuman base mesh, skeleton and morph targets (CC0 1.0, public domain). Only data files are used; none of MakeHuman’s program code is shipped.',
   licence_fonts_title: 'Typefaces',
@@ -284,7 +287,7 @@ export const en = {
   licence_models_title: 'Picture and pose models',
   licence_models: 'MoveNet, MediaPipe Pose and SigLIP 2 by Google, Apache Licence 2.0. The calorie estimate was trained on Nutrition5k by Google Research, CC BY 4.0.',
   licence_libs_title: 'Libraries',
-  licence_libs: 'React, React Three Fiber, drei, three.js and Motion, MIT licence.',
+  licence_libs: 'React, React Three Fiber, drei, three.js and Motion, MIT licence. The camera ruler is ARCore by Google, under the ARCore Additional Terms of Service.',
   browser_preview: 'Browser preview (no phone connected)',
 
   // fuel slot

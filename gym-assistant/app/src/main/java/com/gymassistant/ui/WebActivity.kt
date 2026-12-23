@@ -2,6 +2,7 @@ package com.gymassistant.ui
 
 import android.Manifest
 import android.annotation.SuppressLint
+import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
@@ -43,6 +44,7 @@ import com.gymassistant.exercise.ExerciseType
 import com.gymassistant.soc.SocInfo
 import com.gymassistant.vision.Lens
 import com.gymassistant.vision.PictureModel
+import com.gymassistant.vision.PlateRuler
 import java.util.Locale
 
 /**
@@ -71,6 +73,7 @@ class WebActivity : AppCompatActivity(), NativeBridge.Host {
     private var lens: Lens? = null
     private var lensPreview: PreviewView? = null
     private var pendingLens: (() -> Unit)? = null
+    private var ruler: PlateRuler? = null
     private val cameraPermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         val open = pendingLens
         pendingLens = null
@@ -137,6 +140,7 @@ class WebActivity : AppCompatActivity(), NativeBridge.Host {
         webView = null
         pageReady = false
         closeLens()
+        closeRuler()
         rendererLosses++
         if (rendererLosses <= MAX_RENDERER_RESTARTS) showPage() else showMessage(R.string.web_crashed)
     }
@@ -148,10 +152,12 @@ class WebActivity : AppCompatActivity(), NativeBridge.Host {
     override fun onResume() {
         super.onResume()
         webView?.onResume()
+        ruler?.onResume()
         deliverSet()
     }
 
     override fun onPause() {
+        ruler?.onPause()
         webView?.onPause()
         super.onPause()
     }
@@ -166,6 +172,8 @@ class WebActivity : AppCompatActivity(), NativeBridge.Host {
         speech = null
         lens?.shut()
         lens = null
+        ruler?.close()
+        ruler = null
         webView?.let {
             it.removeJavascriptInterface(NativeBridge.NAME)
             it.destroy()
@@ -393,8 +401,12 @@ class WebActivity : AppCompatActivity(), NativeBridge.Host {
     override fun hasLens(): Boolean = PictureModel.isIncluded(this) && packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY)
 
     override fun openLens(mode: Lens.Mode, x: Float, y: Float, size: Float) {
+        withCamera { showLens(mode, guide(x, y, size)) }
+    }
+
+    /** Runs [open] now, or once the person has allowed the camera. */
+    private fun withCamera(open: () -> Unit) {
         if (isFinishing || isDestroyed) return
-        val open = { showLens(mode, guide(x, y, size)) }
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
             open()
         } else {
@@ -437,6 +449,32 @@ class WebActivity : AppCompatActivity(), NativeBridge.Host {
         lens?.close()
         lensPreview?.visibility = View.GONE
         webView?.setBackgroundColor(ContextCompat.getColor(this, R.color.bg))
+    }
+
+    override fun hasRuler(): Boolean = PlateRuler.isPossible(this)
+
+    override fun openRuler(x: Float, y: Float, size: Float, rimCm: Float) = withCamera {
+        val root = root ?: return@withCamera
+        val ruler = ruler ?: PlateRuler(this, ::sendLens).also {
+            root.addView(it.view, 0, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
+            ruler = it
+        }
+        webView?.setBackgroundColor(Color.TRANSPARENT)
+        ruler.open(guide(x, y, size), rimCm)
+    }
+
+    override fun closeRuler() {
+        pendingLens = null
+        ruler?.close()
+        webView?.setBackgroundColor(ContextCompat.getColor(this, R.color.bg))
+    }
+
+    override fun openLink(link: NativeBridge.Link) {
+        try {
+            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(link.url)))
+        } catch (e: ActivityNotFoundException) {
+            Log.w(TAG, "Nothing on this phone opens ${link.url}")
+        }
     }
 
     private fun guide(x: Float, y: Float, size: Float): Lens.Guide {

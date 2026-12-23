@@ -24,7 +24,7 @@ export interface GymNative {
   lensReady(): string
   /**
    * Shows the camera behind the page, which has to be see-through, and starts looking. `mode` is
-   * 'machine' or 'meal'; x, y and size are the square guide in CSS pixels of the page.
+   * 'machine', 'meal' or 'picture' (only takes or chooses one); x, y and size are the square guide in CSS pixels of the page.
    */
   lensOpen(mode: string, x: number, y: number, size: number): void
   /** Takes the picture of a meal. The plate, `plateCm` wide, fills the guide. */
@@ -34,10 +34,29 @@ export interface GymNative {
   /** Estimates the last picture again. The plate's square, in shares of the picture's width. */
   lensMeasure(plateCm: number, left: number, top: number, size: number): void
   lensClose(): void
+  /** "1" when the phone can measure with ARCore, installed or not yet, else "". */
+  rulerReady(): string
+  /**
+   * Shows ARCore's camera behind the page and measures the plate that fills the guide (CSS
+   * pixels). `rimCm`: how far its rim is above the table. Answers with RulerEvents.
+   */
+  rulerOpen(x: number, y: number, size: number, rimCm: number): void
+  rulerClose(): void
+  /** Opens one of the pages Google's ARCore notice links to: 'arcore' or 'privacy'. */
+  openLink(name: string): void
 }
 
 /** One thing the camera may be looking at: an id of data/equipment.json or data/foods.json. */
 export interface LensMatch { id: string; confidence: number }
+
+/** What ARCore tells the page, through window.onNativeLens too. `cm` and `steady` belong to 'ready'. */
+export interface RulerEvent {
+  type: 'ruler'
+  /** 'move': the table is not found yet. 'flat': the phone is tilted. 'failed': no ARCore here, or declined. */
+  state: 'starting' | 'move' | 'flat' | 'ready' | 'failed' | 'denied'
+  cm: number
+  steady: boolean
+}
 
 /** What the camera tells the page, through window.onNativeLens. */
 export type LensEvent =

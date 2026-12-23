@@ -3,6 +3,7 @@ import { type ReactNode, useMemo, useState } from 'react'
 import { type MotionPref, setSetting, type Units, useSettings } from '../../app/settings'
 import { LANGUAGES, useI18n } from '../../i18n'
 import { bridge, isNative } from '../../native/bridge'
+import { ArNotice } from '../../ui/ArNotice'
 import { Segmented, TopBar } from '../../ui/controls'
 import { toast } from '../../ui/feedback'
 import { Icon, type IconName } from '../../ui/icons'
@@ -78,6 +79,7 @@ export function SettingsScreen() {
           <Line icon="chip" title={t('device')} sub={`${device.model} · ${t('chipset')}: ${device.chipset}`} />
           <Line icon="doc" title={t('licences')} onClick={() => setLicences(true)} />
           <Line icon="shield" title={t('privacy')} />
+          <ArNotice className="set-ar" text={t('ar_notice')} arcore={t('ar_notice_arcore')} privacy={t('ar_notice_privacy')} />
           <p className="disclaimer">{t('disclaimer')}</p>
         </Group>
       </div>

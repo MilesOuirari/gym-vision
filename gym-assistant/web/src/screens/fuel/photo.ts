@@ -3,12 +3,8 @@ import type { LensMatch, MealEstimate } from '../../contracts/bridge'
 import type { Food } from '../../contracts/nutrition'
 import { addNutrients, nutrientsOf, roundNutrients, ZERO } from '../../nutrition/foods'
 import type { LogEntry, MealSlot, Nutrients } from '../../nutrition'
-import type { Square } from '../../native/bridge'
 
 export interface Part { food: Food; grams: number }
-
-/** How wide the plate is, rim to rim. */
-export const PLATES = [18, 26, 30] as const
 
 /**
  * The truth lay between these shares of the estimate for three meals in four, among weighed meals
@@ -71,23 +67,3 @@ export function suggestions(matches: LensMatch[], foods: Food[], parts: Part[], 
   return out
 }
 
-// ---- the picture under the guide -----------------------------------------------------------
-
-/** Where the picture lies on the page: its top left corner and its width. */
-export interface Placed { x: number; y: number; w: number }
-
-/** Fills the page with the picture, as the camera's preview does. */
-export function cover(pw: number, ph: number, vw: number, vh: number): Placed {
-  const w = Math.max(vw, (vh * pw) / ph)
-  return { x: (vw - w) / 2, y: (vh - (w * ph) / pw) / 2, w }
-}
-
-/** The guide in shares of the picture's width. */
-export const plateIn = (p: Placed, g: Square): Square => ({ x: (g.x - p.x) / p.w, y: (g.y - p.y) / p.w, size: g.size / p.w })
-
-/** Zooms about a point of the page, within reason, and moves. */
-export function moved(p: Placed, zoom: number, cx: number, cy: number, dx: number, dy: number, g: Square): Placed {
-  const w = Math.min(g.size * 8, Math.max(g.size * 0.8, p.w * zoom))
-  const k = w / p.w
-  return { x: cx - (cx - p.x) * k + dx, y: cy - (cy - p.y) * k + dy, w }
-}

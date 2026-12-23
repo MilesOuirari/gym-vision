@@ -4,13 +4,16 @@
  * per gram with that of the food list, and every weight can be put right before it is logged.
  */
 import { motion } from 'motion/react'
-import { type PointerEvent, useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { back, navigate } from '../../app/router'
 import { useReducedMotion } from '../../app/settings'
+import { useStore } from '../../app/store'
 import type { LensEvent, MealEstimate } from '../../contracts/bridge'
 import type { Food } from '../../contracts/nutrition'
+import { cover, moved, type Placed, plateIn, useFingers } from '../../lens/placing'
 import { squareOf, useLens } from '../../lens/useLens'
 import { bridge, type Square } from '../../native/bridge'
+import { useI18n } from '../../i18n'
 import { FOODS } from '../../nutrition'
 import type { MealSlot } from '../../nutrition'
 import { Pill, RoundButton, Segmented } from '../../ui/controls'
@@ -18,21 +21,36 @@ import { Icon } from '../../ui/icons'
 import { DUR, EASE, SPRING } from '../../ui/motion'
 import '../../styles/lens.css'
 import { dateKey, dec, foodName, int, searchFoods, slotForHour } from './logic'
-import { CountUp, FuelCtx } from './parts'
-import { cover, entriesOf, moved, type Part, type Placed, PLATES, plateIn, range, setGrams, stepGrams, suggestions, toggle, totals } from './photo'
-import { currentLang, makeT } from './strings'
+import { MeasurePlate } from './MeasurePlate'
+import { CountUp, FuelCtx, useFuel } from './parts'
+import { entriesOf, type Part, range, setGrams, stepGrams, suggestions, toggle, totals } from './photo'
+import { type Plate, plates, USUAL, widthOf } from './plates'
+import { makeT } from './strings'
 import { load, save } from './store'
 
 type Stage = 'aim' | 'place' | 'busy' | 'result'
 
 export function PhotoMealScreen() {
-  const lang = currentLang()
+  const { lang } = useI18n()
   const t = useMemo(() => makeT(lang), [lang])
-  const reduced = useReducedMotion()
+  const reduce = useReducedMotion()
+  // One camera at a time: measuring a plate takes the place of the meal, not a place above it.
+  const [measuring, setMeasuring] = useState<{ edit: Plate | null } | null>(null)
+  const ctx = useMemo(() => ({ t, lang, rtl: lang === 'ar', reduce }), [t, lang, reduce])
+  return (
+    <FuelCtx.Provider value={ctx}>
+      {measuring ? <MeasurePlate edit={measuring.edit} onClose={() => setMeasuring(null)} /> : <PhotoMeal onMeasure={(edit) => setMeasuring({ edit })} />}
+    </FuelCtx.Provider>
+  )
+}
+
+function PhotoMeal({ onMeasure }: { onMeasure: (edit: Plate | null) => void }) {
+  const { t, lang, reduce: reduced } = useFuel()
   const root = useRef<HTMLElement>(null)
   const guide = useRef<HTMLDivElement>(null)
   const [stage, setStage] = useState<Stage>('aim')
-  const [plate, setPlate] = useState<number>(26)
+  const mine = useStore(plates)
+  const plate = widthOf(mine, mine.last) ?? 26
   const [photo, setPhoto] = useState<{ src: string; ratio: number } | null>(null)
   const [at, setAt] = useState<Placed | null>(null)
   const [meal, setMeal] = useState<MealEstimate | null>(null)
@@ -66,8 +84,9 @@ export function PhotoMealScreen() {
   const shoot = (): void => { bridge.haptic('tick'); setStage('busy'); setParts([]); lens.current?.shoot(plate, square()) }
   const measure = (cm: number): void => { if (at) lens.current?.measure(cm, plateIn(at, square())) }
   const again = (): void => { setPhoto(null); setAt(null); setMeal(null); setParts([]); setQuery(null); setStage('aim') }
-  const resize = (cm: number): void => {
-    setPlate(cm)
+  const resize = (key: string): void => {
+    const cm = widthOf(mine, key) ?? plate
+    plates.set((p) => ({ ...p, last: key }))
     // The food keeps its share of the plate, so what was named grows with the area.
     if (stage === 'result') { setParts((p) => p.map((x) => ({ ...x, grams: x.grams * (cm / plate) ** 2 }))); measure(cm) }
   }
@@ -85,21 +104,11 @@ export function PhotoMealScreen() {
   }
 
   // Dragging and pinching a chosen picture until the plate fills the ring.
-  const fingers = useRef(new Map<number, { x: number; y: number }>())
-  const track = (e: PointerEvent): void => {
-    if (stage !== 'place') return
-    const all = fingers.current
-    const old = all.get(e.pointerId)
-    if (e.type === 'pointerup' || e.type === 'pointercancel') { all.delete(e.pointerId); return }
-    if (e.type === 'pointerdown') { (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId); all.set(e.pointerId, { x: e.clientX, y: e.clientY }); return }
-    if (!old) return
-    const other = [...all].find(([id]) => id !== e.pointerId)?.[1]
-    const now = { x: e.clientX, y: e.clientY }
-    const zoom = other ? Math.hypot(now.x - other.x, now.y - other.y) / Math.max(20, Math.hypot(old.x - other.x, old.y - other.y)) : 1
-    all.set(e.pointerId, now)
-    const g = square()
-    setAt((p) => p && moved(p, zoom, other?.x ?? now.x, other?.y ?? now.y, other ? 0 : now.x - old.x, other ? 0 : now.y - old.y, g))
-  }
+  const track = useFingers(stage === 'place', false, (m) => { const { size } = square(); setAt((p) => p && moved(p, m, size * 0.8, size * 8)) })
+
+  // The plate in use is in sight, even as the last of many.
+  const row = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => { row.current?.querySelector('[aria-pressed="true"]')?.scrollIntoView({ block: 'nearest', inline: 'center' }) }, [stage])
 
   // With the result in, the plate moves up into what the sheet leaves free.
   const [lift, setLift] = useState({ y: 0, scale: 1 })
@@ -112,11 +121,35 @@ export function PhotoMealScreen() {
     setLift({ y: free / 2 + 8 - (g.y + g.size / 2) * scale, scale })
   }, [stage])
 
-  const sizes = PLATES.map((cm, i) => ({ value: String(cm), label: <>{t((['plateSmall', 'plateNormal', 'plateLarge'] as const)[i])}<em>{cm} cm</em></> }))
+  const usual = USUAL.map((cm, i) => ({ value: String(cm), label: <>{t((['plateSmall', 'plateNormal', 'plateLarge'] as const)[i])}<em>{cm} cm</em></> }))
+  const nameOf = (p: Plate): string => p.name || t('plateMine')
   const plateSize = (
     <div className="plate-size">
-      <small>{t('plateSize')}</small>
-      <Segmented options={sizes} value={String(plate)} onChange={(v) => resize(Number(v))} label={t('plateSize')} />
+      <div>
+        <small>{t('plateSize')}</small>
+        {stage === 'aim' && <button type="button" className="link" onClick={() => onMeasure(null)}><Icon name="ruler" />{t(mine.list.length ? 'plateAdd' : 'plateMeasure')}</button>}
+      </div>
+      {mine.list.length === 0
+        ? <Segmented options={usual} value={mine.last} onChange={resize} label={t('plateSize')} />
+        : (
+          <div className="plate-row" role="group" aria-label={t('plateSize')} ref={row}>
+            {mine.list.map((p) => {
+              const on = p.id === mine.last
+              // The plate in use can be changed by tapping it again.
+              const opens = on && stage === 'aim'
+              return (
+                <button key={p.id} type="button" aria-pressed={on} aria-label={opens ? t('plateEdit', { name: nameOf(p) }) : undefined} onClick={() => (opens ? onMeasure(p) : resize(p.id))}>
+                  <span>{nameOf(p)}{opens && <Icon name="edit" />}</span><em>{dec(p.cm)} cm</em>
+                </button>
+              )
+            })}
+            {USUAL.map((cm, i) => (
+              <button key={cm} type="button" aria-pressed={mine.last === String(cm)} onClick={() => resize(String(cm))}>
+                <span>{t((['plateSmall', 'plateNormal', 'plateLarge'] as const)[i])}</span><em>{cm} cm</em>
+              </button>
+            ))}
+          </div>
+        )}
     </div>
   )
   const trouble = state === 'denied' || state === 'failed'
@@ -124,9 +157,7 @@ export function PhotoMealScreen() {
   const hits = query === null ? [] : searchFoods(FOODS, query, lang, null, 8)
   const pick = (f: Food): void => { bridge.haptic('tick'); setParts((p) => toggle(p, f, meal?.grams ?? 0)); setQuery(null) }
 
-  const ctx = useMemo(() => ({ t, lang, rtl: lang === 'ar', reduce: reduced }), [t, lang, reduced])
   return (
-    <FuelCtx.Provider value={ctx}>
     <main className="lens" ref={root} aria-labelledby="meal-title">
       <motion.div className={`meal-stage ${stage === 'place' ? 'placing' : ''}`} style={{ transformOrigin: '50% 0' }} animate={lift} transition={reduced ? { duration: 0 } : SPRING.figure}
         onPointerDown={track} onPointerMove={track} onPointerUp={track} onPointerCancel={track}>
@@ -213,6 +244,5 @@ export function PhotoMealScreen() {
         </motion.section>
       )}
     </main>
-    </FuelCtx.Provider>
   )
 }

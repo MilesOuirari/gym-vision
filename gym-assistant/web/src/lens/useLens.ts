@@ -1,6 +1,6 @@
 import { type RefObject, useEffect, useRef, useState } from 'react'
 import type { LensEvent } from '../contracts/bridge'
-import { bridge, type Lens, type Square } from '../native/bridge'
+import { bridge, type Lens, type LensMode, type Square } from '../native/bridge'
 
 /** Where the guide is on the page, whatever is being animated around it. */
 export function squareOf(el: HTMLElement): Square {
@@ -14,7 +14,7 @@ export function squareOf(el: HTMLElement): Square {
  * Runs the camera behind the page while the component is mounted: opens it on the guide, makes
  * the page see-through, and closes it at the end.
  */
-export function useLens(mode: 'machine' | 'meal', guide: RefObject<HTMLElement | null>, on: (e: LensEvent) => void): { lens: RefObject<Lens | null>; state: string; unit: string; retry: () => void } {
+export function useLens(mode: LensMode, guide: RefObject<HTMLElement | null>, on: (e: LensEvent) => void): { lens: RefObject<Lens | null>; state: string; unit: string; retry: () => void } {
   const lens = useRef<Lens | null>(null)
   const listener = useRef(on)
   listener.current = on

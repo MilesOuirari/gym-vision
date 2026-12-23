@@ -36,6 +36,10 @@ class NativeBridgeTest {
         override fun pickLensPicture() { lens += "pick" }
         override fun measureLens(plateCm: Float, left: Float, top: Float, size: Float) { lens += "measure $plateCm" }
         override fun closeLens() { lens += "close" }
+        override fun hasRuler() = false
+        override fun openRuler(x: Float, y: Float, size: Float, rimCm: Float) { lens += "ruler $size $rimCm" }
+        override fun closeRuler() { lens += "ruler close" }
+        override fun openLink(link: NativeBridge.Link) { lens += link.url }
     }
 
     @Test
@@ -79,6 +83,21 @@ class NativeBridgeTest {
         bridge.lensMeasure(18f, 0.1f, 0.2f, Float.NaN)
         bridge.lensClose()
         assertEquals(listOf("open MACHINE 300.0", "open MEAL 300.0", "shoot 26.0", "pick", "measure 18.0", "close"), host.lens)
+    }
+
+    @Test
+    fun `the ruler and the links take only sensible calls`() {
+        val host = FakeHost()
+        val bridge = NativeBridge(host)
+        assertEquals("", bridge.rulerReady())
+        bridge.rulerOpen(20f, 100f, 300f, 2f)
+        bridge.rulerOpen(20f, 100f, 300f, 99f)
+        bridge.rulerOpen(20f, Float.NaN, 300f, 2f)
+        bridge.rulerClose()
+        bridge.openLink("privacy")
+        bridge.openLink("https://example.com")
+        bridge.openLink(null)
+        assertEquals(listOf("ruler 300.0 2.0", "ruler close", "https://policies.google.com/privacy"), host.lens)
     }
 
     @Test

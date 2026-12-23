@@ -41,7 +41,8 @@ class Lens(
     private val preview: PreviewView,
     private val onEvent: (String) -> Unit,
 ) {
-    enum class Mode { MACHINE, MEAL }
+    /** PICTURE only takes or chooses one and shows it to the page; no model is needed. */
+    enum class Mode { MACHINE, MEAL, PICTURE }
 
     /** The square guide on the screen, in pixels of the view. */
     data class Guide(val x: Float, val y: Float, val size: Float)
@@ -85,7 +86,7 @@ class Lens(
                 state("failed")
             }
         }, ContextCompat.getMainExecutor(context))
-        worker.execute { steady = null; ready() }
+        worker.execute { steady = null; if (mode == Mode.PICTURE) state("ready") else ready() }
     }
 
     fun shoot(plateCm: Float, guide: Guide) {
@@ -115,7 +116,7 @@ class Lens(
         try {
             val chosen = decode(uri)
             picture = chosen
-            send { field("type", "photo"); field("photo", dataUrl(chosen)); field("chosen", true) }
+            send { field("type", "photo"); field("photo", dataUrl(chosen, shownSize())); field("chosen", true) }
         } catch (e: Exception) {
             Log.e(TAG, "The picture could not be read", e)
             state("unreadable")
@@ -153,7 +154,7 @@ class Lens(
         val guide = guide ?: return
         val now = SystemClock.elapsedRealtime()
         val plate = shootPlateCm
-        if (plate == null && (mode == Mode.MEAL || now < nextLookMs)) return
+        if (plate == null && (mode != Mode.MACHINE || now < nextLookMs)) return
         guarded {
             val upright = upright(image)
             val region = LensGeometry.toPicture(guide.x, guide.y, guide.size, viewWidth, viewHeight, upright.width, upright.height)
@@ -162,10 +163,10 @@ class Lens(
                 picture = upright
                 send {
                     field("type", "photo")
-                    field("photo", dataUrl(upright))
+                    field("photo", dataUrl(upright, shownSize()))
                     field("chosen", false)
                 }
-                estimate(upright, region, plate)
+                if (mode == Mode.MEAL) estimate(upright, region, plate)
             } else {
                 look(upright, region)
                 // A few looks a second are plenty, and keep the phone cool.
@@ -234,6 +235,8 @@ class Lens(
         }
     }
 
+    private fun shownSize() = if (mode == Mode.PICTURE) MEASURED_PICTURE else SHOWN_PICTURE
+
     private inline fun guarded(block: () -> Unit) {
         try {
             block()
@@ -293,6 +296,9 @@ class Lens(
         private const val MAX_PICTURE = 1600
         private const val SHOWN_PICTURE = 900
 
+        /** A card on a plate is zoomed into and measured on the page. */
+        private const val MEASURED_PICTURE = 1600
+
         private fun upright(image: ImageProxy): Bitmap {
             val frame = image.toBitmap()
             val degrees = image.imageInfo.rotationDegrees
@@ -313,8 +319,8 @@ class Lens(
             return square to CropRegion(0f, 0f, size.toFloat())
         }
 
-        private fun dataUrl(picture: Bitmap): String {
-            val scale = (SHOWN_PICTURE.toFloat() / max(picture.width, picture.height)).coerceAtMost(1f)
+        private fun dataUrl(picture: Bitmap, longest: Int): String {
+            val scale = (longest.toFloat() / max(picture.width, picture.height)).coerceAtMost(1f)
             val small = Bitmap.createScaledBitmap(picture, (picture.width * scale).toInt(), (picture.height * scale).toInt(), true)
             val bytes = ByteArrayOutputStream()
             small.compress(Bitmap.CompressFormat.JPEG, 82, bytes)

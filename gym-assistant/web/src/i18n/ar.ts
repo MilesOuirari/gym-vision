@@ -267,6 +267,9 @@ export const ar: Partial<Messages> = {
   licences: 'إشعارات المصادر المفتوحة',
   disclaimer: 'إرشادات عامة وليست نصيحة طبية. توقّف إن شعرت بألم، واستشر طبيبًا أو أخصائي علاج طبيعي قبل التمرّن مع إصابة أو حالة صحية.',
   privacy: 'يُعالَج الفيديو على الهاتف. لا يُرفع أي شيء.',
+  ar_notice: 'يعمل هذا التطبيق على {arcore}، وهي خدمة تقدمها Google وتخضع لـ{privacy}.',
+  ar_notice_arcore: 'خدمات Google Play للواقع المعزّز (ARCore)',
+  ar_notice_privacy: 'سياسة خصوصية Google',
   licence_body_title: 'المجسّم ثلاثي الأبعاد',
   licence_body: 'شبكة MakeHuman الأساسية والهيكل وأهداف التشكيل (CC0 1.0، ملك عام). تُستعمل ملفات البيانات فقط، دون أي شيفرة برمجية من MakeHuman.',
   licence_fonts_title: 'الخطوط',
@@ -274,7 +277,7 @@ export const ar: Partial<Messages> = {
   licence_models_title: 'نماذج الصور والوضعيات',
   licence_models: 'MoveNet و MediaPipe Pose و SigLIP 2 من Google، رخصة Apache 2.0. دُرّب تقدير السعرات على بيانات Nutrition5k من Google Research، رخصة CC BY 4.0.',
   licence_libs_title: 'المكتبات',
-  licence_libs: 'React و React Three Fiber و drei و three.js و Motion، رخصة MIT.',
+  licence_libs: 'React و React Three Fiber و drei و three.js و Motion، رخصة MIT. القياس بالكاميرا يعتمد على ARCore من Google وفق شروط ARCore Additional Terms of Service.',
   browser_preview: 'معاينة في المتصفح (لا هاتف متصل)',
 
   fuel_loading: 'جارٍ تحميل التغذية',

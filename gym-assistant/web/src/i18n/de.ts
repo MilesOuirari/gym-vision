@@ -260,6 +260,9 @@ export const de: Partial<Messages> = {
   licences: 'Open-Source-Hinweise',
   disclaimer: 'Allgemeine Hinweise, keine medizinische Beratung. Hör auf, wenn etwas schmerzt, und frag vor dem Training mit Verletzung oder Erkrankung eine Ärztin, einen Arzt oder die Physiotherapie.',
   privacy: 'Das Video wird auf dem Telefon verarbeitet. Nichts wird hochgeladen.',
+  ar_notice: 'Diese App nutzt {arcore}. Der Dienst wird von Google bereitgestellt und unterliegt der {privacy}.',
+  ar_notice_arcore: 'Google Play-Dienste für AR (ARCore)',
+  ar_notice_privacy: 'Datenschutzerklärung von Google',
   licence_body_title: '3D-Körper',
   licence_body: 'MakeHuman-Basismodell, Skelett und Morph-Ziele (CC0 1.0, gemeinfrei). Es werden nur Datendateien genutzt, kein Programmcode von MakeHuman.',
   licence_fonts_title: 'Schriften',
@@ -267,7 +270,7 @@ export const de: Partial<Messages> = {
   licence_models_title: 'Bild- und Posenmodelle',
   licence_models: 'MoveNet, MediaPipe Pose und SigLIP 2 von Google, Apache-Lizenz 2.0. Die Kalorienschätzung wurde mit Nutrition5k von Google Research trainiert, CC BY 4.0.',
   licence_libs_title: 'Bibliotheken',
-  licence_libs: 'React, React Three Fiber, drei, three.js und Motion, MIT-Lizenz.',
+  licence_libs: 'React, React Three Fiber, drei, three.js und Motion, MIT-Lizenz. Das Kamera-Lineal ist ARCore von Google, unter den ARCore Additional Terms of Service.',
   browser_preview: 'Browser-Vorschau (kein Telefon verbunden)',
 
   fuel_loading: 'Ernährung wird geladen',

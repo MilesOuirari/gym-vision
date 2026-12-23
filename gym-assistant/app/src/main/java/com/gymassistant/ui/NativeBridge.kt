@@ -34,9 +34,19 @@ class NativeBridge(private val host: Host) {
         fun pickLensPicture()
         fun measureLens(plateCm: Float, left: Float, top: Float, size: Float)
         fun closeLens()
+        fun hasRuler(): Boolean
+        fun openRuler(x: Float, y: Float, size: Float, rimCm: Float)
+        fun closeRuler()
+        fun openLink(link: Link)
     }
 
     enum class Haptic { TICK, SUCCESS, WARNING }
+
+    /** The only pages outside the app that the interface can open, in the browser: those Google's ARCore notice links to. */
+    enum class Link(val url: String) {
+        ARCORE("https://play.google.com/store/apps/details?id=com.google.ar.core"),
+        PRIVACY("https://policies.google.com/privacy"),
+    }
 
     @JavascriptInterface
     fun deviceInfo(): String {
@@ -66,13 +76,15 @@ class NativeBridge(private val host: Host) {
 
     /** The set lives on the main thread, so it is read there; "" when there is none. */
     @JavascriptInterface
-    fun lastSet(): String {
-        val task = FutureTask(Callable { SetRecordJson.ofWorkoutLog() })
+    fun lastSet(): String = askMain("lastSet") { SetRecordJson.ofWorkoutLog() }
+
+    private fun askMain(what: String, answer: () -> String): String {
+        val task = FutureTask(Callable(answer))
         host.onMain(task)
         return try {
-            task.get(LAST_SET_TIMEOUT_S, TimeUnit.SECONDS)
+            task.get(MAIN_TIMEOUT_S, TimeUnit.SECONDS)
         } catch (e: Exception) {
-            Log.e(TAG, "lastSet failed", e)
+            Log.e(TAG, "$what failed", e)
             ""
         }
     }
@@ -132,6 +144,26 @@ class NativeBridge(private val host: Host) {
     @JavascriptInterface
     fun lensClose() = host.onMain { host.closeLens() }
 
+    /** Whether this phone can measure with ARCore: "1" or "". */
+    @JavascriptInterface
+    fun rulerReady(): String = askMain("rulerReady") { if (host.hasRuler()) "1" else "" }
+
+    /** Measures the plate that fills the guide (CSS pixels); its rim is [rimCm] above the table. */
+    @JavascriptInterface
+    fun rulerOpen(x: Float, y: Float, size: Float, rimCm: Float) {
+        if (!sound(x, y) || !(size > 0f) || rimCm !in 0f..20f) return
+        host.onMain { host.openRuler(x, y, size, rimCm) }
+    }
+
+    @JavascriptInterface
+    fun rulerClose() = host.onMain { host.closeRuler() }
+
+    @JavascriptInterface
+    fun openLink(name: String?) {
+        val link = Link.entries.firstOrNull { it.name.equals(name, ignoreCase = true) } ?: return
+        host.onMain { host.openLink(link) }
+    }
+
     private fun sound(a: Float, b: Float) = a.isFinite() && b.isFinite()
 
     companion object {
@@ -140,7 +172,7 @@ class NativeBridge(private val host: Host) {
         /** The name the bridge is registered under, `window.GymNative`. */
         const val NAME = "GymNative"
         private const val TAG = "GymBridge"
-        private const val LAST_SET_TIMEOUT_S = 5L
+        private const val MAIN_TIMEOUT_S = 5L
         private const val MAX_SPOKEN_CHARS = 400
 
         /** The exercise of a NativeExercise name such as "SQUAT" or "push_up"; null for anything else. */

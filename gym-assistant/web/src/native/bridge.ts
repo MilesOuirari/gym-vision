@@ -5,9 +5,9 @@
  * Sets arriving from the camera coach (window.onNativeSet) are kept in a small history on the
  * phone (app/history.ts).
  */
-import type { DeviceInfo, GymNative, LensEvent, SetRecord } from '../contracts/bridge'
+import type { DeviceInfo, GymNative, LensEvent, RulerEvent, SetRecord } from '../contracts/bridge'
 import type { Lang } from '../contracts/catalogue'
-import { sampleLens } from './sampleLens'
+import { sampleLens, sampleRuler } from './sampleLens'
 import { SAMPLE_COACHED, SAMPLE_DEVICE, sampleSet } from './sample'
 
 const native = (): GymNative | undefined => (typeof window !== 'undefined' ? window.GymNative : undefined)
@@ -37,8 +37,19 @@ export interface Lens {
   measure(plateCm: number, plate: Square): void
   close(): void
 }
+export type LensMode = 'machine' | 'meal' | 'picture'
 export interface Square { x: number; y: number; size: number }
 type LensListener = (e: LensEvent) => void
+
+/** Listens to the camera until the returned function is called. */
+function hear<E extends { type: string }>(listener: (e: E) => void): () => void {
+  const handler = (json: string): void => {
+    const e = parse<E | null>(json, null)
+    if (e && typeof e.type === 'string') listener(e)
+  }
+  window.onNativeLens = handler
+  return () => { if (window.onNativeLens === handler) window.onNativeLens = undefined }
+}
 
 type SetListener = (record: SetRecord) => void
 const setListeners = new Set<SetListener>()
@@ -91,20 +102,42 @@ export const bridge = {
   },
 
   /** Opens the camera behind the page. Returns the handle that ends it. */
-  openLens(mode: 'machine' | 'meal', guide: Square, listener: LensListener): Lens {
+  openLens(mode: LensMode, guide: Square, listener: LensListener): Lens {
     const n = native()
     if (!n) return sampleLens(mode, listener)
-    window.onNativeLens = (json: string) => {
-      const e = parse<LensEvent | null>(json, null)
-      if (e && typeof e.type === 'string') listener(e)
-    }
+    const stop = hear<LensEvent>(listener)
     n.lensOpen(mode, guide.x, guide.y, guide.size)
     return {
       shoot: (plateCm, g) => n.lensShoot(plateCm, g.x, g.y, g.size),
       pick: () => n.lensPick(),
       measure: (plateCm, s) => n.lensMeasure(plateCm, s.x, s.y, s.size),
-      close: () => { window.onNativeLens = undefined; n.lensClose() },
+      close: () => { stop(); n.lensClose() },
     }
+  },
+
+  /** Whether a plate can be measured with ARCore. The browser preview plays a sample. */
+  rulerReady(): boolean {
+    const n = native()
+    return n ? typeof n.rulerReady === 'function' && n.rulerReady() === '1' : true
+  },
+
+  /** Measures the plate in the guide until the returned function is called. */
+  openRuler(guide: Square, rimCm: number, listener: (e: RulerEvent) => void): () => void {
+    const n = native()
+    if (!n) return sampleRuler(listener)
+    const stop = hear<RulerEvent | LensEvent>((e) => {
+      // Asking for the camera is shared with the lens, and so is its answer.
+      if (e.type === 'ruler') listener(e)
+      else if (e.type === 'state' && e.state === 'denied') listener({ type: 'ruler', state: 'denied', cm: 0, steady: false })
+    })
+    n.rulerOpen(guide.x, guide.y, guide.size, rimCm)
+    return () => { stop(); n.rulerClose() }
+  },
+
+  openLink(name: 'arcore' | 'privacy'): void {
+    const n = native()
+    if (n) { n.openLink?.(name); return }
+    window.open(name === 'arcore' ? 'https://play.google.com/store/apps/details?id=com.google.ar.core' : 'https://policies.google.com/privacy', '_blank', 'noopener')
   },
 
   onSet(listener: SetListener): () => void {

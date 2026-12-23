@@ -26,6 +26,11 @@ Everything runs on the phone. No picture is stored or sent anywhere.
   protein, carbohydrate and fat, with the span the truth most likely lies in. Naming the foods on
   the plate replaces the estimate's energy per gram with that of the food list; every weight can be
   corrected before the meal is logged. A picture from the gallery works too.
+- **My plates.** Measure a plate once, then tap it before each picture. There are three ways, each
+  the way out of the one before: with the camera alone (ARCore finds the table and how far away it
+  is), with a bank card lying on the plate (all are 85.6 mm wide), or with a ruler and the number
+  typed in. If ARCore is missing, declined or fails, the app moves on to the card by itself. The
+  width can be corrected at the end of each way.
 
 **Coaching screen**
 
@@ -209,7 +214,7 @@ Source layout, under `app/src/main/java/com/gymassistant/`:
 | `pose` | joints, model output decoding, body crop, smoothing |
 | `exercise` | one analyzer per exercise, rep state machine, scoring and set report, voice phrases |
 | `inference` | model loading per processor, camera frame preparation, pipeline, processor test |
-| `vision` | the camera behind the web pages: naming machines and food, the calorie estimate |
+| `vision` | the camera behind the web pages: naming machines and food, the calorie estimate, the ARCore plate ruler (`PlateRuler`, `PlateGeometry`) |
 | `soc` | chip name, CPU cores and clusters, core pinning, GPU name |
 | `ui` | the three screens, the camera overlay and the rep score tiles |
 
@@ -262,6 +267,11 @@ Measured for the camera search and the calorie estimate, on a computer, with the
 
 Where this was written:
 
+- **Measuring plates** has not been tried with a real plate. The ARCore geometry is right to half a
+  millimetre in tests with a simulated camera, which says nothing about how well a phone finds a
+  given table; plain white ones are the hardest. Both ways assume the rim of a dinner plate, 2 cm
+  above the table. A deep bowl's rim is higher, so it comes out too wide: use a ruler for bowls.
+  Compare the first plate with a ruler.
 - The tests pass (`testDebugUnitTest`, and `npm test` in `web`). They drive every analyzer with simulated movement (good reps, each fault,
   jitter, people leaving the frame) and cover the rep state machine, the scoring of each check,
   the set report, pose decoding, cropping, smoothing, CPU topology parsing and the pass/fail rule
@@ -293,6 +303,11 @@ Not verified:
 - MoveNet models: Google, Apache 2.0, downloaded at build time from TensorFlow Hub.
 - MediaPipe Pose Landmarker and SigLIP 2 (`siglip2-base-patch16-224`): Google, Apache 2.0,
   downloaded at build time.
+- This application runs on [Google Play Services for AR](https://play.google.com/store/apps/details?id=com.google.ar.core)
+  (ARCore), which is provided by Google and governed by the
+  [Google Privacy Policy](https://policies.google.com/privacy). The library is used under the
+  [ARCore Additional Terms of Service](https://developers.google.com/ar/develop/terms). The notice
+  is also shown before the first measurement and in the settings, as Google asks.
 - The calorie network was trained on [Nutrition5k](https://github.com/google-research-datasets/Nutrition5k):
   Google Research, CC BY 4.0 (Thames et al., CVPR 2021). No photo of it is in the app.
 - LiteRT and its GPU delegate: Google, Apache 2.0.

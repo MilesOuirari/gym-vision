@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { MealEstimate } from '../../contracts/bridge'
 import { FOODS } from '../../nutrition'
-import { cover, entriesOf, moved, plateIn, range, setGrams, stepGrams, suggestions, toggle, totals } from './photo'
+import { entriesOf, range, setGrams, stepGrams, suggestions, toggle, totals } from './photo'
 
 const food = (id: string) => FOODS.find((f) => f.id === id)!
 const est: MealEstimate = { type: 'meal', known: true, grams: 400, kcal: 600, protein: 30, carbs: 70, fat: 20, matches: [{ id: 'salmon', confidence: 0.4 }, { id: 'nope', confidence: 0.2 }, { id: 'rice_white', confidence: 0.1 }], ms: 100 }
@@ -51,24 +51,5 @@ describe('naming what is on the plate', () => {
     expect(a).toBeLessThan(600)
     expect(b).toBeGreaterThan(600)
     expect(range(0)).toEqual([0, 0])
-  })
-})
-
-describe('the picture under the guide', () => {
-  const g = { x: 40, y: 100, size: 320 }
-  it('fills the page and finds the plate in it', () => {
-    const p = cover(900, 1200, 400, 800)
-    expect(p.w).toBe(600)
-    expect(p.x).toBe(-100)
-    expect(plateIn(p, g)).toEqual({ x: 140 / 600, y: 100 / 600, size: 320 / 600 })
-  })
-
-  it('zooms about the fingers and stays within reason', () => {
-    const p = cover(900, 1200, 400, 800)
-    const q = moved(p, 2, 200, 260, 0, 0, g)
-    expect((200 - q.x) / q.w).toBeCloseTo((200 - p.x) / p.w)
-    expect((260 - q.y) / q.w).toBeCloseTo((260 - p.y) / p.w)
-    expect(moved(p, 0.001, 0, 0, 0, 0, g).w).toBeCloseTo(256)
-    expect(moved(p, 1, 0, 0, 5, -7, g)).toEqual({ x: p.x + 5, y: p.y - 7, w: p.w })
   })
 })

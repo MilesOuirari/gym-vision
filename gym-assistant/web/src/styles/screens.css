@@ -216,6 +216,7 @@
 .set-group .set-row:first-of-type { border-top: 0; }
 .set-row.dim b { color: var(--c-text-2); }
 .set-icon { color: var(--c-text-3); }
+.set-ar { margin-top: 10px; padding-inline: 4px; font-size: var(--fs-small); }
 .disclaimer { margin-top: 14px; padding: 14px 16px; border-radius: var(--r-2); background: var(--c-stage-2); font-size: var(--fs-small); color: var(--c-text-2); line-height: 1.5; }
 .licences { display: grid; gap: 4px; margin-top: 10px; }
 .licences dt { font-weight: var(--fw-semibold); margin-top: 10px; }

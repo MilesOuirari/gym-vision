@@ -191,3 +191,7 @@ button.chip { min-height: 32px; }
 .empty p { color: var(--c-text-2); max-width: 36ch; }
 .note { display: flex; gap: 10px; align-items: flex-start; font-size: var(--fs-small); color: var(--c-text-2); line-height: 1.45; }
 .note svg { width: 18px; height: 18px; flex: none; margin-top: 1px; color: var(--c-text-3); }
+
+/* ---------- Google's notice about ARCore ---------- */
+.ar-notice { font-size: var(--fs-micro); line-height: 1.5; color: var(--c-text-3); }
+.ar-notice a { color: var(--c-text-2); text-decoration: underline; text-underline-offset: 2px; }
