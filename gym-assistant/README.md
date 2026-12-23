@@ -15,6 +15,20 @@ Everything runs on the phone. No picture is stored or sent anywhere.
   working muscles light up; the figure can be turned with a finger, slowed down, and dragged through
   the rep. `web/src/machines/AUTHORING.md` says how a machine is made and checked.
 
+**Train with me** (on the Today screen)
+
+- A guided first workout on five machines, without the camera. The 3D figure does every repetition
+  with you: a count you can read from the machine, a line that shows the tempo ahead, a voice, and
+  rests that end by themselves. It cannot see you; it goes by the clock and by what you tell it.
+- Tell it anything in your own words, in English, German, French or Arabic: "too heavy, take five
+  off", "somebody is on it", "my knee hurts, give me something else", "I only have fifteen
+  minutes". A small language model on the phone turns the sentence into actions. When it is not
+  sure, it asks first; it never asks before stopping for pain or when you feel unwell.
+- Weights, repetitions, rests and stand-in machines are decided by plain rules
+  (`web/src/train/engine.ts`), never by the language model. A sore joint rules out the machines
+  that load it. What you managed sets the weight of the next workout.
+- Everything can also be done by tapping, so a microphone is not needed.
+
 **Find your machine** (the button in the middle)
 
 - Point the camera at a machine and it is named while you look, with up to three alternatives and
@@ -167,7 +181,9 @@ cd gym-assistant
 The first build downloads the models and verifies their SHA-256 checksums (`app/models.gradle.kts`):
 four MoveNet models (27 MB, TensorFlow Hub), MediaPipe's pose model (Google) and the image half of
 SigLIP 2 (185 MB, Hugging Face). `-PskipLens` leaves the last one out; the app is then 185 MB
-smaller and has no camera search and no meal photos. The release build is signed with the debug key
+smaller and has no camera search and no meal photos. Granite 4.0 350M (237 MB, Hugging Face) is the
+coach's language model; `-PskipCoach` leaves it out and key words take over. The source of llama.cpp
+is fetched and checked the same way and built with CMake 3.31.5 (SDK Manager). The release build is signed with the debug key
 so that it installs directly; use your own key before publishing anywhere.
 
 ## How it works
@@ -206,6 +222,14 @@ camera frame ─► crop around the body ─► MoveNet (CPU / GPU / NPU) ─►
 - **Calories** — the same numbers, for the whole plate and its four quarters, go into a small
   network trained on weighed meals (`MealModel`, `tools/lens/train_meal.py`). The plate in the ring
   gives the scale, because a picture alone does not tell a small plate close by from a big one.
+
+- **Understanding what is said** — Android's speech recognition writes down one sentence (on the
+  phone where it can, otherwise through the phone's speech service, after a notice). Granite 4.0 350M
+  with an adapter trained for this app (`tools/coach`) turns it into a few actions such as
+  `pain knee; swap other`. A grammar (`talk/src/main/assets/coach/actions.gbnf`) makes any other
+  answer impossible. It runs on the CPU with llama.cpp (`talk` module). A list of warning words in
+  all four languages is checked beside the model, so that a missed "chest pain" still stops the
+  workout.
 
 Source layout, under `app/src/main/java/com/gymassistant/`:
 
@@ -300,6 +324,9 @@ Not verified:
 
 ## Credits and licences
 
+- [Granite 4.0 350M](https://huggingface.co/ibm-granite/granite-4.0-350m): IBM, Apache 2.0, downloaded
+  at build time. The adapter and its training sentences were made for this app.
+- llama.cpp and ggml: the ggml authors, MIT (`talk/src/main/assets/licences/llama.cpp.txt`).
 - MoveNet models: Google, Apache 2.0, downloaded at build time from TensorFlow Hub.
 - MediaPipe Pose Landmarker and SigLIP 2 (`siglip2-base-patch16-224`): Google, Apache 2.0,
   downloaded at build time.

@@ -122,7 +122,7 @@ function Plan({ workout, w, onStart }: { workout: Workout; w: W; onStart: () => 
             </motion.li>
           ))}
         </ol>
-        <div className="pad train-notes"><p>{w('no_camera')}</p><p>{w('safety_note')}</p></div>
+        <div className="pad train-notes"><p>{w('safety_note')}</p><p>{w('no_camera')}</p></div>
       </div>
       <div className="train-foot"><Pill onClick={onStart}>{w('start')}</Pill></div>
     </>
