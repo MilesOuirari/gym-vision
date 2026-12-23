@@ -2,6 +2,12 @@
  * Library: the body is the filter. Tap an area on the figure, or its row, and the figure turns
  * to face it (600 ms spring) while the list below changes. Search covers machines and exercises.
  */
+import { MOVES } from '../../moves/list'
+import { moveName } from '../../moves/words'
+import { plain } from '../../person/tell'
+import { usePersonWords } from '../../person/words'
+import { Picture } from '../person/parts'
+import '../../styles/person.css'
 import { AnimatePresence, motion } from 'motion/react'
 import { type MouseEvent, useMemo, useRef, useState } from 'react'
 import { type Area, AREA_MUSCLES, AREA_YAW, AREAS, areaCounts, areaKey, EQUIPMENT, equipmentInArea, isArea, searchEquipment, searchExercises } from '../../app/catalogue'
@@ -32,7 +38,8 @@ function areaAt(e: MouseEvent<HTMLDivElement>, yawDeg: number): Area | null {
 }
 
 export function LibraryScreen({ area: areaParam, q: initialQ }: { area?: string; q?: string }) {
-  const { t, rtl } = useI18n()
+  const { t, rtl, lang } = useI18n()
+  const p = usePersonWords()
   const reduced = useReducedMotion()
   const area: Area = isArea(areaParam) ? areaParam : 'back'
   const [q, setQ] = useState(initialQ ?? '')
@@ -40,6 +47,7 @@ export function LibraryScreen({ area: areaParam, q: initialQ }: { area?: string;
   const list = useMemo(() => equipmentInArea(area), [area])
   const searching = q.trim().length > 0
   const found = useMemo(() => (searching ? searchEquipment(q) : []), [q, searching])
+  const foundMoves = useMemo(() => { const x = plain(q); return x ? MOVES.filter((m) => plain(moveName(m.id, lang)).includes(x) || m.id.replaceAll('_', ' ').includes(x)).slice(0, 12) : [] }, [q, lang])
   const foundEx = useMemo(() => (searching ? searchExercises(q, EXERCISES) : []), [q, searching])
   const pick = (a: Area): void => navigate(`/library/${a}`, { replace: true })
 
@@ -70,7 +78,7 @@ export function LibraryScreen({ area: areaParam, q: initialQ }: { area?: string;
       <AnimatePresence mode="wait" initial={false}>
         {searching ? (
           <motion.section key="search" className="pad search-results" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: DUR.std }}>
-            {found.length + foundEx.length === 0 ? (
+            {found.length + foundEx.length + foundMoves.length === 0 ? (
               <p className="t2 no-results">{t('no_results', { q })}</p>
             ) : (
               <>
@@ -78,6 +86,16 @@ export function LibraryScreen({ area: areaParam, q: initialQ }: { area?: string;
                   <>
                     <div className="sub"><span>{t('exercises_heading')}</span><span className="num">{foundEx.length}</span></div>
                     <ul className="items">{foundEx.map((x, i) => <ExerciseRow key={x.id} x={x} index={i} reduced={reduced} onOpen={() => navigate(`/exercise/${x.id}`)} />)}</ul>
+                  </>
+                )}
+                {foundMoves.length > 0 && (
+                  <>
+                    <div className="sub"><span>{p('movements')}</span><span className="num">{foundMoves.length}</span></div>
+                    <ul className="found-moves">
+                      {foundMoves.map((m) => (
+                        <li key={m.id}><button type="button" className="row" onClick={() => navigate(`/move/${m.id}`)}><Picture id={m.id} /><b>{moveName(m.id, lang)}</b></button></li>
+                      ))}
+                    </ul>
                   </>
                 )}
                 {found.length > 0 && (

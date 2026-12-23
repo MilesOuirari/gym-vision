@@ -36,8 +36,8 @@ export const demo = defineMove('butt_kicks', {
     }
   },
   expect: [
-    { joint: 'knee', side: 'left', start: [115, 145], end: [5, 40] },
-    { joint: 'knee', side: 'right', start: [5, 40], end: [115, 145] },
+    { joint: 'knee', side: 'left', start: [118, 152], end: [5, 40] },
+    { joint: 'knee', side: 'right', start: [5, 40], end: [118, 152] },
     { joint: 'hip', side: 'left', start: [-10, 25], end: [-10, 25] },
   ],
   path: false,

@@ -9,9 +9,10 @@ import { dayHeat, dayOf, isTimed, minutesOf, PROGRAMME_WEEKS, templateOf, usePro
 import { navigate } from '../../app/router'
 import { formatLoad, useReducedMotion, useSettings } from '../../app/settings'
 import { muscleList, useI18n } from '../../i18n'
+import { usePersonWords } from '../../person/words'
 import { wordsIn } from '../../train/words'
 import { BodyStage } from '../../ui/BodyStage'
-import { Pill, RoundButton } from '../../ui/controls'
+import { Pill, TopBar } from '../../ui/controls'
 import { Icon } from '../../ui/icons'
 import { DUR, EASE, rowIn } from '../../ui/motion'
 
@@ -24,14 +25,13 @@ export function TodayScreen() {
   const { units } = useSettings()
   const reduced = useReducedMotion()
   const w = wordsIn(lang)
+  const pw = usePersonWords()
   const p = useProgramme()
   const day = dayOf(p)
   const tpl = templateOf(p)
   const heat = useMemo(() => dayHeat(day), [day])
   const tiers = heatTiers(heat)
   const now = new Date()
-  const hour = now.getHours()
-  const greet = hour < 5 ? 'greet_night' : hour < 12 ? 'greet_morning' : hour < 18 ? 'greet_afternoon' : hour < 23 ? 'greet_evening' : 'greet_night'
   const date = new Intl.DateTimeFormat(lang === 'ar' ? 'ar-TN-u-nu-latn' : lang, { weekday: 'long', day: 'numeric', month: 'long' }).format(now)
   const first = day.items[0]
 
@@ -49,19 +49,17 @@ export function TodayScreen() {
   })
 
   return (
-    <main className="screen has-tabs today" aria-labelledby="today-title">
+    <main className="screen today" aria-labelledby="today-title">
+      <TopBar />
       <header className="today-head pad">
         <motion.div {...fade(0)}>
           <div className="lab">{date}</div>
-          <h1 className="greet">{t(greet)}</h1>
+          <h1 className="greet">{pw('m_camera')}</h1>
         </motion.div>
         <div className="today-tools">
           <button type="button" className="chip" onClick={() => navigate('/plan')}>
             {t('week_of', { n: weekOf(p), total: PROGRAMME_WEEKS })}
           </button>
-          <RoundButton label={t('settings')} onClick={() => navigate('/settings')} style={{ width: 44, height: 44 }}>
-            <Icon name="gear" />
-          </RoundButton>
         </div>
       </header>
 

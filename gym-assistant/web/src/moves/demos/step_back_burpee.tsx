@@ -1,7 +1,7 @@
 import type { ArmFree, DemoPose, V3 } from '../../machines/demo'
 import { Floor, hipsUnder, mirrorLeg } from '../body'
 import { defineMove } from '../demo'
-import { curve, handsTo, type HandWay, heelFor, mixed, PALM_AHEAD, PLANK_SHOULDER, plankOn, sole } from '../shared_cardio'
+import { curve, handsTo, type HandWay, heelFor, mixed, PALM_AHEAD, palmDownAt, PLANK_SHOULDER, plankOn, sole } from '../shared_cardio'
 
 // The quiet burpee: hands down, step back into the plank one foot at a time, step in again, stand
 // up tall and reach overhead. One foot always stands, nothing jumps.
@@ -36,7 +36,7 @@ function pose(_: number, t: number): DemoPose {
     head: { pitch: -0.24 * pitch(s) + 2 },
   }
   const way = (sx: 1 | -1): HandWay => {
-    const free: ArmFree & { palm: V3 } = { flex: raise(s), abduct: 8, bend: 13, palm: mixed([-sx, 0, -0.2], [-0.2 * sx, 0, -1], palmDown(s)) }
+    const free: ArmFree & { palm: V3 } = { flex: raise(s), abduct: 8, bend: 13, palm: mixed([-sx, 0, -0.2], palmDownAt(raise(s) - pitch(s), sx), palmDown(s)) }
     return { free, plant: { at: [sx * PALM[0], PALM[1], PALM[2]], fingers: [0.08 * sx, 0, 1], elbow: [0.5 * sx, 0.15, -1] }, on: on(s) }
   }
   return { ...trunk, arms: handsTo(trunk, way(1), way(-1)), legs: { left: left(s, trunk.hips), right: mirrorLeg(right(s, trunk.hips)) } }

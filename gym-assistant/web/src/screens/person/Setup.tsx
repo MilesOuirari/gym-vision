@@ -48,6 +48,8 @@ export function PersonSetup({ only }: { only?: Step }) {
   const [test, setTest] = useState<(typeof TESTS)[number][0]>('push')
   const [gear, setGear] = useState<string>(d.gear[0] ?? 'backpack')
   const step = steps[Math.min(at, steps.length - 1)]
+  // Nobody is healthy by default: the health question waits for an answer.
+  const [answered, setAnswered] = useState(known.asked)
   const set = (part: Partial<Person>): void => setD((x) => ({ ...x, ...part }))
   const basics = (part: Partial<Person['basics']>): void => set({ basics: { ...d.basics, ...part } })
   const go = (to: number): void => { setDir(to > at ? 1 : -1); setAt(to) }
@@ -132,7 +134,7 @@ export function PersonSetup({ only }: { only?: Step }) {
             {step === 'health' && (
               <>
                 <ul className="phealth">{(['health_1', 'health_2', 'health_3'] as const).map((k) => <li key={k}>{p(k)}</li>)}</ul>
-                <div className="pseg wide"><Segmented label={p('q_health')} value={d.care ? 'some' : 'none'} options={[{ value: 'none', label: p('health_none') }, { value: 'some', label: p('health_some') }]} onChange={(v) => set({ care: v === 'some' })} /></div>
+                <div className="pseg wide"><Segmented<string> label={p('q_health')} value={!answered ? '' : d.care ? 'some' : 'none'} options={[{ value: 'none', label: p('health_none') }, { value: 'some', label: p('health_some') }]} onChange={(v) => { setAnswered(true); set({ care: v === 'some' }) }} /></div>
                 {d.care && <p className="pcare" role="status"><Icon name="info" />{p('health_care')}</p>}
                 <Many label={p('sore_where')} value={d.sore} options={SORE.map((s) => ({ value: s, label: p(`part_${s}` as 'part_knee') }))} onChange={(sore) => set({ sore })} />
               </>
@@ -141,7 +143,7 @@ export function PersonSetup({ only }: { only?: Step }) {
         </AnimatePresence>
       </div>
       <footer className="psetup-foot">
-        {only ? <><GhostButton onClick={() => back()}>{p('close')}</GhostButton><Pill onClick={finish}>{p('save')}</Pill></> : <Pill onClick={next}>{p(last ? 'finish' : 'next')}</Pill>}
+        {only ? <><GhostButton onClick={() => back()}>{p('close')}</GhostButton><Pill onClick={finish}>{p('save')}</Pill></> : <Pill disabled={step === 'health' && !answered} onClick={next}>{p(last ? 'finish' : 'next')}</Pill>}
       </footer>
     </main>
   )

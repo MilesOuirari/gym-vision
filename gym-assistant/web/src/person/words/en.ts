@@ -162,6 +162,7 @@ export const en = {
   zone_1: 'Very easy', zone_2: 'Easy', zone_3: 'Brisk', zone_4: 'Hard', zone_5: 'Very hard',
   talk_1: 'You could sing.', talk_2: 'You can talk in whole sentences.', talk_3: 'Short sentences only.', talk_4: 'A few words at most.', talk_5: 'No talking.',
   bpm_range: '{lo}–{hi} bpm',
+  movements: 'Movements',
   zones_est: 'From your age, right to about 10 beats. It gets better with your resting pulse.',
   active_week: 'active minutes this week', of_150: 'of 150',
   part_warm: 'Warm up', part_work: 'Go', part_easy: 'Easy', part_cool: 'Cool down', part_steady: 'Steady',
@@ -173,6 +174,7 @@ export const en = {
   end_title: 'End the session?', end_text: 'What you’ve done counts.', end_yes: 'End', end_no: 'Go on',
   did_min: 'minutes', did_kcal: 'About kcal', did_zones: 'Time in each zone', did_run_up: 'Was it easy enough? Next time a little more running.', did_run_yes: 'Yes, more next time', did_run_same: 'The same again',
   how_was: 'How was it?', feel_easy: 'Easy', feel_good: 'Right', feel_hard: 'Hard',
+  c_screen: 'Keep the screen on. When it’s off, I can’t talk to you.', voice: 'Voice',
   cardio_stop: 'Stop if you get chest pain, feel dizzy or can’t catch your breath.',
 
   // ---- said during cardio

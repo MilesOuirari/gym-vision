@@ -3,7 +3,7 @@ import { FRESH, type Person, validPerson } from '../person/person'
 import type { Line } from '../train/engine'
 import { hasMove, move } from '../moves/list'
 import { Session } from './engine'
-import { activitiesFor, ACTIVITY_IDS, buildCardio, RUN_STEPS, stylesFor, totalSecs, validCardio } from './plan'
+import { activitiesFor, ACTIVITY_IDS, buildCardio, RUN_STEPS, stylesFor, totalSecs, validCardio, LONGEST } from './plan'
 import { pulseFromTaps, pulseIn, zoneOf, ZONES } from './zones'
 
 const who = (x: Partial<Person>): Person => validPerson({ ...FRESH, ...x })!
@@ -39,7 +39,7 @@ describe('plans', () => {
         expect(plan.stretches.some((x) => x.part === 'work'), label).toBe(true)
         expect(plan.stretches.every((x) => x.secs > 0), label).toBe(true)
         expect(totalSecs(plan) / 60, label).toBeLessThanOrEqual(min + 4)
-        if (s !== 'walk_run' && s !== 'short') expect(totalSecs(plan) / 60, label).toBeGreaterThanOrEqual(min - 6)
+        if (s !== 'walk_run' && s !== 'short') expect(totalSecs(plan) / 60, label).toBeGreaterThanOrEqual(Math.min(min, LONGEST[s]) - 6)
         if (care) expect(Math.max(...plan.stretches.map((x) => x.zone)), label).toBeLessThanOrEqual(2 + (s === 'walk_run' ? 1 : 0))
         for (const x of plan.stretches) if (x.move) expect(hasMove(x.move), label).toBe(true)
         expect(validCardio(plan)).toBe(plan)

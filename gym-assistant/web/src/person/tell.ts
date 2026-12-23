@@ -15,7 +15,7 @@ export type Wish =
   | { k: 'tired' } | { k: 'rest' } | { k: 'focus'; focus: DayFocus } | { k: 'days'; n: number } | { k: 'quiet' } | { k: 'loud' } | { k: 'weight'; kg: number } | { k: 'aim'; aim: Aim } | { k: 'skill'; skill: SkillId }
 
 /** Lower case, without accents and Arabic vowel signs, one form of each Arabic letter, Western digits. */
-export const plain = (s: string): string => s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f\u064b-\u0652\u0640]/g, '').replace(/ß/g, 'ss').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x660)).replace(/[’'`]/g, ' ').replace(/\s+/g, ' ').trim()
+export const plain = (s: string): string => s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f\u064b-\u0655\u0640]/g, '').replace(/ß/g, 'ss').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x660)).replace(/[’'`-]/g, ' ').replace(/\s+/g, ' ').trim()
 const any = (words: string): RegExp => new RegExp(`(?:^|[^\\p{L}])(?:${words})`, 'u')
 
 const PART: ReadonlyArray<[BodyPart, RegExp]> = [
@@ -25,8 +25,8 @@ const PART: ReadonlyArray<[BodyPart, RegExp]> = [
 ]
 // Arabic words take their article and "my" on the front and back, so those are looked for without a word start.
 const ar = (words: string): RegExp => new RegExp(words, 'u')
-const HURT = /hurt|pain|sore|ache|aching|weh|schmerz|zwick|mal (?:au|a la|aux)|douleur|fait mal|يولم|الم(?![\u0600-\u06ff]{2})|وجع|يوجع/u
-const FINE = /(?:fine|better|okay|ok|good) again|no longer hurt|doesn t hurt|not hurt|stopped hurting|wieder gut|wieder okay|nicht mehr weh|tut nicht|va mieux|plus mal|ne fait plus|لم يعد|تحسن|لا يولم/u
+const HURT = /hurt|pain|sore|ache|aching|weh|schmerz|zwick|mal (?:au|a la|aux)|douleur|fait mal|ولمن|تولم|يولم|الم(?![\u0600-\u06ff]{2})|وجع|يوجع/u
+const FINE = /(?:fine|better|okay|ok|good) again|no longer hurt|doesn t hurt|not hurt|stopped hurting|wieder gut|wieder okay|nicht mehr weh|tut nicht|va mieux|plus mal|ne fait plus|لم يعد|تحسن|لا (?:ي|ت)ولم/u
 const GEAR_WORDS: ReadonlyArray<[Need, RegExp]> = [
   ['bar', any('pull ?up bar|chin ?up bar|klimmzugstange|turstange|barre de traction|barre fixe')], ['rope', any('(?:skipping|jump) ?rope|springseil|seil|corde')], ['band', any('(?:resistance )?bands?(?![a-z])|theraband|widerstandsband|elastique|bande')],
   ['dumbbells', any('dumb ?bells?|hantel|kurzhantel|halteres?')], ['backpack', any('back ?pack|rucksack|sac a dos')], ['parallettes', any('parallettes?|liegestutzgriff|minibarren')], ['rings', any('rings?(?![a-z])|ringe|anneaux')],
@@ -59,7 +59,7 @@ export function listen(text: string): Wish[] {
     const n = Number(kilos[1].replace(',', '.')) * (/lb|pound/.test(kilos[0]) ? 0.45359237 : 1)
     if (n >= 35 && n <= 220) out.push({ k: 'weight', kg: Math.round(n * 10) / 10 })
   }
-  const minutes = /min|دقيق|دقائ/u.test(s) ? number(s) ?? NUMBER.find(([r]) => r.test(s))?.[1] : /hour|stunde|heure|ساع/u.test(s) ? NUMBER.slice(0, 6).find(([r]) => r.test(s))?.[1] : undefined
+  const minutes = /min|دقيق|دقاي/u.test(s) ? number(s) ?? NUMBER.find(([r]) => r.test(s))?.[1] : /hour|stunde|heure|ساع/u.test(s) ? NUMBER.slice(0, 6).find(([r]) => r.test(s))?.[1] : undefined
   if (minutes && minutes >= 5 && minutes <= 120) out.push({ k: TODAY.test(s) || !/always|every|per session|from now|immer|jedes|ab jetzt|pro training|toujours|chaque|par seance|دائم|كل /u.test(s) ? 'minutes_today' : 'minutes', n: Math.min(90, Math.max(10, minutes)) })
 
   const gear = GEAR_WORDS.find(([, r]) => r.test(s)) ?? GEAR_AR.find(([, r]) => r.test(s))
@@ -69,7 +69,7 @@ export function listen(text: string): Wish[] {
   else if (/(?:at|in|to) the gym|im (?:gym|studio|fitness)|ins (?:gym|studio|fitness)|fitnessstudio|salle|في النادي|في الجيم|النادي|الجيم/u.test(s)) out.push({ k: 'place', place: 'gym' })
   else if (/park|outside|outdoors|draussen|dehors|exterieur|حديقه|في الخارج|الهواء الطلق/u.test(s)) out.push({ k: 'place', place: 'park' })
 
-  const week = /(?:days?|times|x|mal|tage?|jours?|fois|ايام|مرات)(?: \w+)? (?:a|per|die|pro|in der|par) (?:week|woche|semaine)|(?:days|times) a week|في الاسبوع|tage? (?:die|pro) woche/u.test(s)
+  const week = /(?:days?|times|x|mal|tage?n?|jours?|fois|ايام|مرات)(?: \w+)? (?:a|per|die|pro|in der|par) (?:week|woche|semaine)|(?:days|times) a week|في الاسبوع|tage?n? (?:die|pro) woche/u.test(s)
   if (week) { const n = number(s) ?? DAY_NUMBER.find(([r]) => r.test(s))?.[1]; if (n && n >= 1 && n <= 7) out.push({ k: 'days', n }) }
 
   const skill = SKILL_WORDS.find(([, r]) => r.test(s))

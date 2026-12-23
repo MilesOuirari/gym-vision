@@ -22,7 +22,18 @@ import { ProgressScreen } from './screens/progress/ProgressScreen'
 import { ReplayScreen } from './screens/replay/ReplayScreen'
 import { ReportScreen } from './screens/report/ReportScreen'
 import { SettingsScreen } from './screens/settings/SettingsScreen'
+import { BuildScreen } from './screens/build/BuildScreen'
+import { CardioScreen } from './screens/cardio/CardioScreen'
+import { CardioGoScreen } from './screens/cardio/GoScreen'
+import { CoachIntro, CoachToday } from './screens/person/CoachToday'
+import { ProfileScreen } from './screens/person/Profile'
+import { PersonSetup, STEPS, type Step } from './screens/person/Setup'
+import { WeekScreen } from './screens/person/Week'
+import { CalisthenicsScreen } from './screens/skills/Calisthenics'
+import { MovePage } from './screens/skills/MovePage'
 import { TodayScreen } from './screens/today/TodayScreen'
+import { usePersonOr } from './person/person'
+import { useCurrent } from './session/current'
 import { TrainScreen } from './train/TrainScreen'
 import { ErrorBoundary, Toasts } from './ui/feedback'
 import { DUR, EASE } from './ui/motion'
@@ -38,7 +49,7 @@ setPreviewLanguage(() => settings.get().lang)
 
 function screenFor(r: Route): ReactNode {
   switch (r.name) {
-    case 'today': return <TodayScreen />
+    case 'today': return <Today />
     case 'library': return <LibraryScreen area={r.area} q={r.q} />
     case 'fuel': return <FuelSlot />
     case 'progress': return <ProgressScreen />
@@ -53,9 +64,22 @@ function screenFor(r: Route): ReactNode {
     case 'settings': return <SettingsScreen />
     case 'plan': return <PlanScreen />
     case 'train': return <TrainScreen />
+    case 'session': return <CurrentSession />
+    case 'week': return <WeekScreen />
+    case 'profile': return <ProfileScreen />
+    case 'personSetup': return <PersonSetup only={STEPS.includes(r.step as Step) ? (r.step as Step) : undefined} />
+    case 'calisthenics': return <CalisthenicsScreen />
+    case 'move': return <MovePage id={r.id} />
+    case 'build': return <BuildScreen place={r.place} />
+    case 'cardio': return <CardioScreen />
+    case 'cardioGo': return <CardioGoScreen />
+    case 'cameraPlan': return <TodayScreen />
     default: return <NotFound />
   }
 }
+
+const Today = () => (usePersonOr().asked ? <CoachToday /> : <CoachIntro />)
+const CurrentSession = () => <TrainScreen session={useCurrent() ?? undefined} />
 
 function NotFound() {
   const { t } = useI18n()

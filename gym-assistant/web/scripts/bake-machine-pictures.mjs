@@ -19,7 +19,7 @@ const moves = args.includes('--moves') && !!args.splice(args.indexOf('--moves'),
 const root = new URL('..', import.meta.url).pathname
 const out = opt('--out', join(root, moves ? 'public/moves' : 'public/machines'))
 mkdirSync(out, { recursive: true })
-const ids = args.length ? args : readdirSync(join(root, moves ? 'src/moves/demos' : 'src/machines/demos')).filter((f) => f.endsWith('.tsx')).map((f) => f.slice(0, -4))
+const ids = args.length ? args : [...readdirSync(join(root, moves ? 'src/moves/demos' : 'src/machines/demos')).filter((f) => f.endsWith('.tsx')).map((f) => f.slice(0, -4)), ...(moves ? ['dip', 'dumbbell_lateral_raise', 'dumbbell_overhead_press', 'glute_bridge', 'jump_rope', 'pull_up', 'ring_dip', 'shadow_boxing', 'step_up'] : [])]
 const queue = [...ids]
 const failed = []
 const browser = await playwright.chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] })

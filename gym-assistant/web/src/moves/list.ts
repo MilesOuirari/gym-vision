@@ -50,7 +50,7 @@ export const MOVES: readonly Move[] = [
   m('scapular_pull_up', 'pull', 2, 'lats mid_back forearms', 'shoulder wrist', [6, 12], { needs: ['bar'], met: 3.8 }),
   m('negative_pull_up', 'pull', 3, 'lats biceps mid_back', 'shoulder elbow wrist', [3, 6], { needs: ['bar'] }),
   m('chin_up', 'pull', 4, 'lats biceps mid_back', 'shoulder elbow wrist', [3, 10], { needs: ['bar'], met: 6 }),
-  m('pull_up', 'pull', 5, 'lats biceps mid_back', 'shoulder elbow wrist', [3, 10], { needs: ['bar'], met: 6, demo: ['pull_up_bar', 0] }),
+  m('pull_up', 'pull', 5, 'lats biceps mid_back', 'shoulder elbow wrist', [3, 10], { needs: ['bar'], met: 6 }),
   m('archer_pull_up', 'pull', 7, 'lats biceps mid_back', 'shoulder elbow wrist', [2, 6], { needs: ['bar'], sides: true, met: 6 }),
   m('high_pull_up', 'pull', 7, 'lats mid_back biceps', 'shoulder elbow wrist', [3, 6], { needs: ['bar'], met: 7 }),
   m('muscle_up', 'pull', 8, 'lats chest triceps', 'shoulder elbow wrist', [1, 5], { needs: ['bar'], met: 8 }),

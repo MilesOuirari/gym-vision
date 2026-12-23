@@ -8,6 +8,12 @@
  *   #/equipment/<id>[?from=find]  #/exercise/<id>[?k=1]       how-to screens
  *   #/report/<setId|last>  #/replay/<setId|last>/<rep>        after a set
  *   #/train                                                   the guided workout
+ *   #/session                                                 a session put together by the coach or by hand
+ *   #/week  #/profile  #/profile/setup[/<step>]               the personal coach
+ *   #/calisthenics  #/move/<id>                               skills and single movements
+ *   #/gym-training  #/home-training  #/park-training          a session for here and now
+ *   #/cardio  #/cardio/go                                     cardio, choosing and doing
+ *   #/camera-plan                                             the programme the camera checks
  *   #/settings  #/plan  #/dev/figure…                         the rest
  *
  * Pushed screens add a history entry; `back()` pops it, or, when the screen was opened
@@ -33,6 +39,16 @@ export type Route =
   | { name: 'settings' }
   | { name: 'plan' }
   | { name: 'train' }
+  | { name: 'session' }
+  | { name: 'week' }
+  | { name: 'profile' }
+  | { name: 'personSetup'; step?: string }
+  | { name: 'calisthenics' }
+  | { name: 'move'; id: string }
+  | { name: 'build'; place: 'gym' | 'home' | 'park' }
+  | { name: 'cardio' }
+  | { name: 'cardioGo' }
+  | { name: 'cameraPlan' }
   | { name: 'dev' }
   | { name: 'notFound' }
 
@@ -58,6 +74,16 @@ export function parse(hash: string): Route {
     case 'settings': return { name: 'settings' }
     case 'plan': return { name: 'plan' }
     case 'train': return { name: 'train' }
+    case 'session': return { name: 'session' }
+    case 'week': return { name: 'week' }
+    case 'profile': return p[1] === 'setup' ? { name: 'personSetup', step: p[2] } : { name: 'profile' }
+    case 'calisthenics': return { name: 'calisthenics' }
+    case 'move': return p[1] ? { name: 'move', id: p[1] } : { name: 'notFound' }
+    case 'gym-training': return { name: 'build', place: 'gym' }
+    case 'home-training': return { name: 'build', place: 'home' }
+    case 'park-training': return { name: 'build', place: 'park' }
+    case 'cardio': return p[1] === 'go' ? { name: 'cardioGo' } : { name: 'cardio' }
+    case 'camera-plan': return { name: 'cameraPlan' }
     case 'dev': return { name: 'dev' }
     default: return { name: 'notFound' }
   }
@@ -73,6 +99,11 @@ function parentOf(r: Route): string | null {
     case 'equipment': return r.from === 'find' ? '/find' : '/library'
     case 'replay': return `/report/${r.setId}`
     case 'report': return '/progress'
+    case 'personSetup': return r.step ? '/profile' : '/today'
+    case 'move': return '/calisthenics'
+    case 'cardioGo': return '/cardio'
+    case 'plan': return '/camera-plan'
+    case 'build': return r.place === 'park' ? '/calisthenics' : '/today'
     default: return '/today'
   }
 }

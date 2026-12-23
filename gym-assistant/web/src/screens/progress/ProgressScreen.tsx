@@ -2,6 +2,13 @@
  * Progress: the sets kept on this phone. One line per exercise with its scores over time, then
  * the recent sets. Simple and honest: an empty state until there is something to show.
  */
+import { type Entry, useLog } from '../../person/log'
+import { focusOfEntry } from '../../person/week'
+import { usePersonWords } from '../../person/words'
+import { thing } from '../../train/things'
+import { machineName } from '../../train/words'
+import { WeekStrip } from '../person/CoachToday'
+import { focusName } from '../person/parts'
 import { motion } from 'motion/react'
 import { useMemo } from 'react'
 import { exerciseByNative } from '../../app/exercises'
@@ -34,10 +41,30 @@ function Trend({ scores, reduced, label }: { scores: number[]; reduced: boolean;
   )
 }
 
+/** Everything trained with the coach: the week, and one line for each session. */
+function Trained({ entries, fmt }: { entries: readonly Entry[]; fmt: Intl.DateTimeFormat }) {
+  const p = usePersonWords()
+  const { lang } = useI18n()
+  return (
+    <section className="trained">
+      <WeekStrip onOpen={() => navigate('/week')} />
+      <ul className="pad">
+        {entries.slice(0, 12).map((e) => (
+          <li key={e.at} className="row">
+            <span className="pg-name"><b>{focusName(p, focusOfEntry(e))}</b><small>{fmt.format(e.at)}{e.items.length > 0 && <> · {e.items.filter((x) => thing(x.id).job !== 'warm').slice(0, 2).map((x) => machineName(x.id, lang)).join(', ')}</>}</small></span>
+            <span className="val">{p('n_min', { n: Math.round(e.minutes) })}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
 export function ProgressScreen() {
   const { t, loc, lang } = useI18n()
   const reduced = useReducedMotion()
   const list = useHistory()
+  const entries = useLog()
   const groups = useMemo(() => {
     const m = new Map<string, StoredSet[]>()
     for (const s of list) m.set(s.record.exercise, [...(m.get(s.record.exercise) ?? []), s])
@@ -53,7 +80,9 @@ export function ProgressScreen() {
         <RoundButton label={t('settings')} onClick={() => navigate('/settings')} style={{ width: 44, height: 44 }}><Icon name="gear" /></RoundButton>
       </div>
 
-      {list.length === 0 ? (
+      {entries.length > 0 && <Trained entries={entries} fmt={fmt} />}
+
+      {list.length === 0 ? (entries.length > 0 ? null : (
         <motion.div className="empty" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: DUR.sheet, ease: EASE.out }}>
           <svg className="empty-art" viewBox="0 0 220 74" width="220" height="74" aria-hidden="true">
             {[0.55, 0.62, 0.5, 0.7, 0.66, 0.78, 0.74, 0.86].map((h, i) => (
@@ -64,7 +93,7 @@ export function ProgressScreen() {
           <p>{t('empty_progress')}</p>
           <div style={{ width: '100%', marginTop: 12 }}><Pill small onClick={() => navigate('/today')}>{t('go_today')}</Pill></div>
         </motion.div>
-      ) : (
+      )) : (
         <>
           <ul className="pad pg-groups">
             {groups.map((g, i) => {

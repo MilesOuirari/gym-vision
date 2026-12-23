@@ -39,9 +39,9 @@ export function Picture({ id, size = 84, className }: { id: string; size?: numbe
 }
 
 /** One of several, as words in a wrapping line of buttons. */
-export function Pick<T extends string | number>({ label, options, value, onChange, hide }: { label: string; options: ReadonlyArray<{ value: T; label: ReactNode }>; value: T | null; onChange: (v: T) => void; hide?: boolean }) {
+export function Pick<T extends string | number>({ label, options, value, onChange, hide, className }: { className?: string; label: string; options: ReadonlyArray<{ value: T; label: ReactNode }>; value: T | null; onChange: (v: T) => void; hide?: boolean }) {
   return (
-    <div className="pick">
+    <div className={`pick ${className ?? ''}`}>
       <h3 className={hide ? 'sr-only' : ''}>{label}</h3>
       <div role="radiogroup" aria-label={label}>
         {options.map((o) => <button key={o.value} type="button" role="radio" aria-checked={o.value === value} onClick={() => onChange(o.value)}>{o.label}</button>)}

@@ -3,7 +3,7 @@
  * how you are, your week, and the four ways to train something else.
  */
 import { AnimatePresence, motion } from 'motion/react'
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { cardioPlan } from '../../cardio/current'
 import { ACTIVITIES } from '../../cardio/plan'
 import { navigate } from '../../app/router'
@@ -17,6 +17,7 @@ import { useToday } from '../../person/use'
 import { type P, type PKey, usePersonWords } from '../../person/words'
 import { current } from '../../session/current'
 import { heatOf } from '../../session/build'
+import { wordsIn } from '../../train/words'
 import { BodyStage } from '../../ui/BodyStage'
 import { GhostButton, Pill, RoundButton } from '../../ui/controls'
 import { Icon } from '../../ui/icons'
@@ -83,9 +84,9 @@ export function CoachToday() {
             <h2 id="today-title" className={`disp-xl ${title.length > 11 ? 'long' : ''}`}>{title}</h2>
             {day.focus && !done && day.place && <p>{p('meta', { min: lasts, place: placeName(p, day.place) })}</p>}
             {(done || !day.focus) && <p className="coach-short">{done ? p('today_done_text', sum) : p('today_rest_text')}</p>}
+            {why.length > 0 && day.focus && !done && <p className="coach-why">{whyText(p, why[0], lang)}</p>}
           </motion.div>
         </AnimatePresence>
-        {why.length > 0 && day.focus && !done && <motion.p key={why[0].k} className="coach-why" {...fade(0.25)}>{whyText(p, why[0], lang)}</motion.p>}
       </section>
 
       <div className="pad start-wrap coach-go">
@@ -98,7 +99,7 @@ export function CoachToday() {
 
       <WeekStrip onOpen={() => navigate('/week')} />
 
-      <section className="pad ways" aria-label={p('ways')}><h3>{p('ways')}</h3><Ways /></section>
+      <section className="pad pways" aria-label={p('ways')}><h3>{p('ways')}</h3><Ways /></section>
 
       <div className="pad"><button type="button" className="row coach-cam" onClick={() => navigate('/camera-plan')}><Icon name="cam" /><b>{p('m_camera')}</b><Icon name="fwd" className="flip-rtl chev" /></button></div>
 
@@ -109,6 +110,36 @@ export function CoachToday() {
     </main>
   )
 }
+
+/** Before the questions: what the coach is, and every way to train without one. */
+export function CoachIntro() {
+  const p = usePersonWords()
+  const { t, lang, rtl } = useI18n()
+  const w = wordsIn(lang)
+  const reduced = useReducedMotion()
+  const focus = useMemo(() => focusFor(rtl), [rtl])
+  const [i, setI] = useState(0)
+  // The figure shows what a week can hold, one day after another.
+  useEffect(() => { if (reduced) return; const id = window.setInterval(() => setI((n) => (n + 1) % INTRO.length), 3200); return () => window.clearInterval(id) }, [reduced])
+  return (
+    <main className="screen has-tabs today coach intro" aria-labelledby="today-title">
+      <header className="today-head pad"><div /><div className="today-tools"><RoundButton label={t('settings')} onClick={() => navigate('/settings')} style={{ width: 48, height: 48 }}><Icon name="gear" /></RoundButton></div></header>
+      <section className="hero">
+        <BodyStage className="hero-stage" heat={INTRO[i]} yaw={(rtl ? 14 : -14) + (i === 1 ? 150 : 0)} sweep drift focus={focus} elevation={6} reduced={reduced} label={p('intro_title')} />
+        <div className="plan-title"><h1 id="today-title" className="disp-xl long">{p('intro_title')}</h1><p>{p('intro_text')}</p></div>
+      </section>
+      <div className="pad start-wrap coach-go"><Pill onClick={() => navigate('/profile/setup')}>{p('intro_go')}</Pill></div>
+      <section className="pad pways" aria-label={p('ways')}><h3>{p('ways')}</h3><Ways /></section>
+      <div className="pad coach-more">
+        <button type="button" className="row coach-cam" onClick={() => navigate('/train')}><Icon name="body" /><span><b>{w('title')}</b><small>{w('first_workout_sub')}</small></span><Icon name="fwd" className="flip-rtl chev" /></button>
+        <button type="button" className="row coach-cam" onClick={() => navigate('/camera-plan')}><Icon name="cam" /><b>{p('m_camera')}</b><Icon name="fwd" className="flip-rtl chev" /></button>
+      </div>
+    </main>
+  )
+}
+const INTRO: ReadonlyArray<Partial<Record<MuscleId, number>>> = [
+  { chest: 1, front_delts: 0.8, triceps: 0.7, abs: 0.4 }, { lats: 1, mid_back: 0.8, biceps: 0.6, rear_delts: 0.6 }, { quads: 1, glutes: 0.8, calves: 0.6, hamstrings: 0.6 },
+]
 
 export function Ways() {
   const p = usePersonWords()

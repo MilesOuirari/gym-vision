@@ -164,6 +164,7 @@ export const fr: PWords = {
   zone_1: 'Très facile', zone_2: 'Facile', zone_3: 'Soutenu', zone_4: 'Dur', zone_5: 'Très dur',
   talk_1: 'Vous pourriez chanter.', talk_2: 'Vous pouvez parler en phrases entières.', talk_3: 'Des phrases courtes seulement.', talk_4: 'Quelques mots au plus.', talk_5: 'Impossible de parler.',
   bpm_range: '{lo}–{hi} bpm',
+  movements: 'Mouvements',
   zones_est: 'D’après votre âge, à environ 10 battements près. Avec le pouls au repos, ce sera plus juste.',
   active_week: 'minutes actives cette semaine', of_150: 'sur 150',
   part_warm: 'Échauffement', part_work: 'Allez', part_easy: 'Facile', part_cool: 'Retour au calme', part_steady: 'Régulier',
@@ -175,6 +176,7 @@ export const fr: PWords = {
   end_title: 'Arrêter la séance ?', end_text: 'Ce que vous avez fait compte.', end_yes: 'Arrêter', end_no: 'Continuer',
   did_min: 'minutes', did_kcal: 'Environ kcal', did_zones: 'Temps dans chaque zone', did_run_up: 'C’était assez facile ? La prochaine fois, un peu plus de course.', did_run_yes: 'Oui, plus la prochaine fois', did_run_same: 'Pareil encore une fois',
   how_was: 'C’était comment ?', feel_easy: 'Facile', feel_good: 'Parfait', feel_hard: 'Dur',
+  c_screen: 'Gardez l’écran allumé. S’il est éteint, je ne peux pas vous parler.', voice: 'Voix',
   cardio_stop: 'Arrêtez en cas de douleur dans la poitrine, de vertige ou si vous n’arrivez pas à reprendre votre souffle.',
 
   // ---- said during cardio

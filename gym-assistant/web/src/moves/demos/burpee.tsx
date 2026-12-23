@@ -1,7 +1,7 @@
 import type { ArmFree, DemoPose, V3 } from '../../machines/demo'
 import { Floor, hipsUnder } from '../body'
 import { defineMove } from '../demo'
-import { curve, GRAVITY, handsTo, type HandWay, heelFor, mixed, PALM_AHEAD, PLANK_SHOULDER, plankOn, sole } from '../shared_cardio'
+import { curve, GRAVITY, handsTo, type HandWay, heelFor, mixed, PALM_AHEAD, palmDownAt, PLANK_SHOULDER, plankOn, sole } from '../shared_cardio'
 
 // Down with the hands beside the feet, hop back into a firm plank, hop in, and jump up with the
 // arms overhead. The hands do not move while they carry; the landing is caught by ankle, knee and
@@ -38,7 +38,7 @@ function pose(_: number, t: number): DemoPose {
     head: { pitch: -0.24 * pitch(s) + 2 },
   }
   const way = (sx: 1 | -1): HandWay => {
-    const free: ArmFree & { palm: V3 } = { flex: raise(s), abduct: 8, rotate: 0, bend: bend(s), palm: mixed([-sx, 0, -0.2], [-0.2 * sx, 0, -1], palmDown(s)) }
+    const free: ArmFree & { palm: V3 } = { flex: raise(s), abduct: 8, rotate: 0, bend: bend(s), palm: mixed([-sx, 0, -0.2], palmDownAt(raise(s) - pitch(s), sx), palmDown(s)) }
     return { free, plant: { at: [sx * PALM[0], PALM[1], PALM[2]], fingers: [0.08 * sx, 0, 1], elbow: [0.5 * sx, 0.15, -1] }, on: on(s) }
   }
   return { ...trunk, arms: handsTo(trunk, way(1), way(-1)), legs: sole(0.12, footY(s), footZ(s), heelFor(trunk.hips, footZ(s), footY(s), heel(s)), { out: 8, knee: [0.26, -0.6, 1] }) }

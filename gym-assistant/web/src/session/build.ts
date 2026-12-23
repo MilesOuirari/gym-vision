@@ -252,3 +252,13 @@ export function newlyPassed(items: readonly Item[], before: readonly string[]): 
     return ok ? [x.id] : []
   })
 }
+
+/** One movement on its own, after warming up, at the first of the person's places where it can be done. */
+export function justThis(p: Person, id: string, known: Wish['known'] = {}): Session {
+  const m = move(id)
+  const place = [...p.places, 'park' as const, 'home' as const, 'gym' as const].find((x) => possible(m, { ...aroundOf(p, { place: x }), quiet: false }, [])) ?? 'park'
+  const lower = m.job === 'legs' || m.job === 'hinge'
+  const warm = warmUp(p, lower ? 'lower' : 'upper', aroundOf(p, { place }), 150, true).filter((x) => x.id !== id)
+  const hold = m.hold || m.job === 'skill'
+  return { v: 1, kind: 'calisthenics', focus: 'skill', place, style: 'sets', steps: [...warm, { id, sets: hold ? 5 : 4, reps: askFor(id, p, { known }), rest: REST.skills, role: 'main' }] }
+}

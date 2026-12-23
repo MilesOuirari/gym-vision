@@ -163,6 +163,7 @@ export const de: PWords = {
   zone_1: 'Sehr locker', zone_2: 'Locker', zone_3: 'Zügig', zone_4: 'Hart', zone_5: 'Sehr hart',
   talk_1: 'Du könntest singen.', talk_2: 'Du kannst in ganzen Sätzen reden.', talk_3: 'Nur kurze Sätze.', talk_4: 'Höchstens ein paar Wörter.', talk_5: 'Kein Reden mehr.',
   bpm_range: '{lo}–{hi} bpm',
+  movements: 'Bewegungen',
   zones_est: 'Aus deinem Alter, auf etwa 10 Schläge genau. Mit deinem Ruhepuls wird es besser.',
   active_week: 'aktive Minuten diese Woche', of_150: 'von 150',
   part_warm: 'Aufwärmen', part_work: 'Los', part_easy: 'Locker', part_cool: 'Auslaufen', part_steady: 'Gleichmäßig',
@@ -174,6 +175,7 @@ export const de: PWords = {
   end_title: 'Training beenden?', end_text: 'Was du geschafft hast, zählt.', end_yes: 'Beenden', end_no: 'Weiter',
   did_min: 'Minuten', did_kcal: 'Etwa kcal', did_zones: 'Zeit in jeder Zone', did_run_up: 'War es locker genug? Nächstes Mal etwas mehr Laufen.', did_run_yes: 'Ja, nächstes Mal mehr', did_run_same: 'Noch mal gleich',
   how_was: 'Wie war’s?', feel_easy: 'Leicht', feel_good: 'Passt', feel_hard: 'Schwer',
+  c_screen: 'Lass den Bildschirm an. Ist er aus, kann ich nicht mit dir sprechen.', voice: 'Stimme',
   cardio_stop: 'Hör auf, wenn du Brustschmerzen bekommst, dir schwindlig wird oder du keine Luft bekommst.',
 
   // ---- said during cardio

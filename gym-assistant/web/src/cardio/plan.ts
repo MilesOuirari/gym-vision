@@ -76,8 +76,11 @@ export function circuitMoves(p: Person, gear: readonly Need[], quiet: boolean, c
   return out
 }
 
+/** Longer than this a style is no longer what it says: nobody keeps up hard intervals for an hour. */
+export const LONGEST: Readonly<Record<Style, number>> = { easy: 90, walk_run: 90, tempo: 60, four: 45, short: 30, circuit: 30 }
+
 export function buildCardio(p: Person, activity: Activity, style: Style, minutes: number, place: Place, gear: readonly Need[] = p.gear, quiet = p.quiet && place === 'home'): CardioPlan {
-  const total = Math.max(8, minutes) * 60
+  const total = Math.min(LONGEST[style], Math.max(8, minutes)) * 60
   const warm = round(Math.min(600, Math.max(150, total * (style === 'four' ? 0.22 : 0.15))))
   const cool = round(Math.min(300, Math.max(90, total * 0.1)))
   const main = total - warm - cool

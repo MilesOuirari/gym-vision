@@ -45,7 +45,7 @@ function pose(_: number, t: number): DemoPose {
     const sx = side === 'left' ? 1 : -1
     const g = (4 + 42 * a) * DEG
     const wide = 0.1 + 0.28 * (0.5 - 0.5 * a) - 0.3 * (0.5 + 0.5 * a)
-    return armAlong(trunk, side, [sx * wide, -Math.cos(g), Math.sin(g)], 34 + 12 * a, [-sx * (0.35 + 0.35 * a), 0.2, 1], { palm: [-sx, 0, 0.1], axis: [0, 1, 0.2] })
+    return armAlong(trunk, side, [sx * wide, -Math.cos(g), Math.sin(g)], 34 + 12 * a, [-sx * (0.35 + 0.35 * a), 0.2, 1], { palm: [-sx, 0, 0.1] })
   }
   return { ...trunk, legs: { left: foot(s), right: mirrorLeg(foot(s + HALF)) }, arms: { left: arm('left', w), right: arm('right', -w) } }
 }
@@ -59,8 +59,8 @@ export const demo = defineMove('skater_hop', {
   pose,
   expect: [
     { joint: 'knee', side: 'left', start: [65, 105], end: [65, 110] },
-    { joint: 'hip', side: 'left', start: [70, 112], end: [-5, 35] },
-    { joint: 'hip', side: 'right', start: [-5, 35], end: [70, 112] },
+    { joint: 'hip', side: 'left', start: [70, 112], end: [25, 60] },
+    { joint: 'hip', side: 'right', start: [25, 60], end: [70, 112] },
     { joint: 'trunk', start: [28, 50], end: [28, 50] },
   ],
   path: false,

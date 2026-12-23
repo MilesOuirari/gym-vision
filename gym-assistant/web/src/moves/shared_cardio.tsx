@@ -6,7 +6,7 @@
 import { useRef } from 'react'
 import type { Group } from 'three'
 import { FOOT } from '../three/body/proportions'
-import { addScaled, clamp, cross, DEG, distance, lerp, normalize, perpendicular, sub, transpose, apply, type M3 } from '../three/vec'
+import { addScaled, clamp, cross, DEG, distance, lerp, normalize, perpendicular, scale, sub, transpose, apply, type M3 } from '../three/vec'
 import { HAND_REACH } from '../three/skeleton'
 import { type Arm, type ArmFree, BODY, bothArms, bothLegs, type DemoPose, type FootOn, solveDemoPose, type V3 } from '../machines/demo'
 import { Block, useDrive } from '../machines/kit'
@@ -192,8 +192,19 @@ export function armAlong(trunk: DemoPose, side: 'left' | 'right', dir: V3, bend:
   // the bend direction in the upper arm's own frame
   const y1 = f[1] * Math.cos(x) - f[2] * Math.sin(x), z1 = f[1] * Math.sin(x) + f[2] * Math.cos(x)
   const x2 = f[0] * Math.cos(a) + y1 * Math.sin(a)
-  return { flex: x / DEG, abduct: (sx * a) / DEG, rotate: (sx * Math.atan2(x2, z1)) / DEG, bend, ...more }
+  const angles: ArmFree = { flex: x / DEG, abduct: (sx * a) / DEG, rotate: (sx * Math.atan2(x2, z1)) / DEG, bend, ...more }
+  if (!more.palm) return angles
+  // the hand goes straight on from the forearm, its palm as near to the wanted way as that allows
+  const fore = addScaled(scale(normalize(dir), Math.cos(bend * DEG)), perpendicular(toward, normalize(dir), [0, 0, 1]), Math.sin(bend * DEG))
+  const palm = perpendicular(more.palm, fore, [0, 0, 1])
+  return { ...angles, palm, axis: cross(fore, palm) }
 }
+
+/**
+ * The way the palm of an arm swinging forward and up faces when it is turned to the floor in front:
+ * `raised` degrees from hanging it looks back, down, and overhead forward. `side` 1 left, −1 right.
+ */
+export const palmDownAt = (raised: number, side: 1 | -1): V3 => [-0.2 * side, -Math.sin(raised * DEG), -Math.cos(raised * DEG)]
 
 /** A palm flat on the floor: where, where the fingers point, where the elbow points. */
 export interface Plant { at: V3; fingers: V3; elbow: V3 }
@@ -238,11 +249,13 @@ export function handsTo(trunk: DemoPose, left: HandWay, right: HandWay): { left:
 export function mirrored(p: DemoPose): DemoPose {
   const arms = bothArms(p.arms), legs = bothLegs(p.legs)
   const turn = (a: DemoPose['pelvis']): DemoPose['pelvis'] => a && { pitch: a.pitch, roll: -(a.roll ?? 0), yaw: -(a.yaw ?? 0) }
+  // a free hand's axis goes with its palm like a screw: in the mirror it runs the other way
+  const flip = (a: Arm): Arm => { const m = mirrorArm(a); return 'hand' in m || !m.axis ? m : { ...m, axis: scale(m.axis, -1) } }
   const girdle = p.girdle && 'left' in p.girdle ? { left: p.girdle.right, right: p.girdle.left } : p.girdle
   return {
     hips: [-p.hips[0], p.hips[1], p.hips[2]], pelvis: turn(p.pelvis), spine: turn(p.spine), girdle,
     head: p.head && { pitch: p.head.pitch, yaw: -(p.head.yaw ?? 0) },
-    arms: { left: mirrorArm(arms.right), right: mirrorArm(arms.left) },
+    arms: { left: flip(arms.right), right: flip(arms.left) },
     legs: { left: mirrorLeg(legs.right), right: mirrorLeg(legs.left) },
   }
 }
