@@ -30,9 +30,9 @@
 .train-stage.paused .train-figure { opacity: .45; }
 .train-big { position: absolute; inset: -14px 0 auto; z-index: 0; display: grid; place-items: center; pointer-events: none; direction: ltr; }
 .train-big b { grid-area: 1 / 1; font-size: min(var(--fs-glance), 33vh); line-height: .92; font-weight: var(--fw-semibold); letter-spacing: -.02em; color: var(--c-text-1); }
-.train-big.time b { font-size: 132px; }
+.train-big b.time { font-size: 132px; }
 .train-stage:has(.train-big.time) .train-figure { inset: 20% 0 2%; }
-.train-big.word b { font-size: 170px; }
+.train-big b.word { font-size: 170px; }
 
 .train-dock { position: relative; z-index: 2; padding: 0 var(--pad) calc(var(--safe-bottom) + 14px); display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
 .train[data-stage="rest"] .train-dock { grid-template-rows: auto 76px auto; align-items: center; }

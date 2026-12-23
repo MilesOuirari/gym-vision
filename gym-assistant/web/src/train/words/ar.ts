@@ -139,6 +139,7 @@ export const ar: Words = {
   say_sets_now: 'حسنًا، عدد المجموعات {n}.',
   say_slower: 'حسنًا، أبطأ.',
   say_faster: 'حسنًا، أسرع قليلًا. مع الحفاظ على التحكم.',
+  say_ask_unwell: 'هل تشعر بتوعّك الآن؟',
   say_paused: 'توقفنا مؤقتًا. أخبرني عند الرغبة في المتابعة.',
   say_go_on: 'لنتابع',
   say_take_your_time: 'لا داعي للعجلة.',

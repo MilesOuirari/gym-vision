@@ -138,6 +138,7 @@ export const fr: Words = {
   say_sets_now: 'D’accord, {n} séries.',
   say_slower: 'D’accord, plus lentement.',
   say_faster: 'D’accord, un peu plus vite. Gardez le contrôle.',
+  say_ask_unwell: 'Vous ne vous sentez pas bien ?',
   say_paused: 'On fait une pause. Dites-moi quand reprendre.',
   say_go_on: 'On reprend',
   say_take_your_time: 'Prenez votre temps.',

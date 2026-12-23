@@ -59,6 +59,7 @@ export class Workout {
   at = 0
   stage: Stage = 'plan'
   paused = false
+  private held = false
   /** Repetitions finished in this set. */
   rep = 0
   /** Where the figure is in the repetition, 0..1. */
@@ -185,14 +186,29 @@ export class Workout {
     this.arrive(this.at)
   }
 
+  /** Holds everything while the coach asks whether the person feels unwell; `release` when they do not. */
+  hold(): void {
+    if (!this.paused && this.stage !== 'ready') { this.paused = true; this.held = true }
+    this.say('say_ask_unwell')
+    this.changed()
+  }
+  release(): void {
+    if (this.held && this.stage === 'rest') this.paused = false
+    this.held = false
+    this.changed()
+  }
+
   /** Does what was said, in the order it was said. */
   act(actions: readonly Action[]): void {
     // Feeling unwell ends everything, whatever else was in the sentence.
     if (actions.some((a) => a.do === 'unwell')) { this.unwell(); return }
     const pain = actions.find((a) => a.do === 'pain')
     if (pain) {
+      const at = this.at
       this.pain(pain.part, actions.some((a) => a.do === 'swap' || a.do === 'skip' || a.do === 'stop'))
-      for (const a of actions) if (a.do === 'swap' || a.do === 'skip' || a.do === 'stop' || a.do === 'time' || a.do === 'tired') this.one(a)
+      // The machine that hurt was finished and the next one, which spares the joint, is announced: that is the "something else".
+      const moved = this.at !== at
+      for (const a of actions) if ((!moved && (a.do === 'swap' || a.do === 'skip')) || a.do === 'stop' || a.do === 'time' || a.do === 'tired') this.one(a)
       return
     }
     for (const a of actions) this.one(a)

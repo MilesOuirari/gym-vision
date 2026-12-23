@@ -13,7 +13,7 @@ export interface Heard { actions: Action[]; /** How sure the model was; 1 for th
 export const promptFor = (phase: Phase, asked: Asked, text: string): string => `${phase} ${asked}: ${text.trim()}\n`
 
 /** Below this the coach asks "Did you mean …?" instead of doing it. Chosen on 575 sentences
- *  held back in training: at 0.8, of what is done unasked 91 % is right (at 0.6: 85 %). */
+ *  held back in training: at 0.8, of what is done unasked 89 % is right (at 0.6: 85 %). */
 export const SURE = 0.8
 
 const IN_KILOS = /kilo|kg|كيلو|كجم|كغ/u
@@ -34,11 +34,19 @@ export function understand(text: string, asked: Asked, units: Units, answer: { t
     ? { actions: read, sureness: answer.sureness, by: 'model' }
     : { actions: byRules(text, asked), sureness: 1, by: 'rules' }
   const sign = alarm(text)
-  if (sign === 'unwell') return { ...heard, actions: [{ do: 'unwell' }], sureness: 1 }
+  if (sign === 'unwell') {
+    // The words of a warning in a sentence that the model surely reads as something else ("my friend felt dizzy"):
+    // never ignored, but asked about. In every other case the workout stops at once.
+    const otherwise = heard.by === 'model' && heard.sureness >= SURE && !heard.actions.some((a) => a.do === 'unwell')
+    return { ...heard, actions: [{ do: 'unwell' }], sureness: otherwise ? 0 : 1 }
+  }
   if (sign && !heard.actions.some((a) => a.do === 'pain' || a.do === 'unwell')) return { ...heard, actions: [{ do: 'pain', part: sign }, ...heard.actions.filter((a) => a.do !== 'none')], sureness: 1 }
   return { ...heard, actions: inKilos(heard.actions, text, units) }
 }
 
-/** Whether to ask before doing it. Stopping for pain or feeling unwell is never held up by a question. */
+/**
+ * Whether to ask before doing it. Stopping for pain is never held up by a question. For a possible
+ * "I feel unwell" the workout is held while the question stands.
+ */
 export const needsAsking = (h: Heard): boolean =>
-  h.by === 'model' && h.sureness < SURE && !h.actions.some((a) => a.do === 'pain' || a.do === 'unwell' || a.do === 'none' || a.do === 'ask' || a.do === 'pause')
+  h.by === 'model' && h.sureness < SURE && !h.actions.some((a) => a.do === 'pain' || a.do === 'none' || a.do === 'ask' || a.do === 'pause')

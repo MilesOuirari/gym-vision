@@ -163,7 +163,7 @@ function Floor({ training, w, onLeave, onTalk }: { training: Training; w: W; onL
         <div className={`train-big num ${stage === 'rest' ? 'time' : stage === 'set' && !workout.rep ? 'word' : ''}`} aria-live={stage === 'rest' ? 'off' : 'polite'} aria-atomic="true">
           <AnimatePresence mode="popLayout" initial={false}>
             {big && (
-              <motion.b key={stage === 'rest' ? 'rest' : `${stage}${big}`} initial={reduced ? { opacity: 0 } : { opacity: 0, scale: stage === 'count' ? 1.25 : 0.94 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, transition: { duration: 0.1 } }} transition={SPRING.count}>{big}</motion.b>
+              <motion.b key={stage === 'rest' ? 'rest' : `${stage}${big}`} className={stage === 'rest' ? 'time' : stage === 'set' && !workout.rep ? 'word' : undefined} initial={reduced ? { opacity: 0 } : { opacity: 0, scale: stage === 'count' ? 1.25 : 0.94 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, transition: { duration: 0.1 } }} transition={SPRING.count}>{big}</motion.b>
             )}
           </AnimatePresence>
         </div>
@@ -301,6 +301,7 @@ function TalkPanel({ training, w, onClose }: { training: Training; w: W; onClose
     ['chip_pain', () => setMore('pain')], ['chip_time', () => setMore('time')], ['chip_unwell', () => tap([{ do: 'unwell' }])],
   ]
   const head = (t: Talk): ReactNode => {
+    if (t.unsure?.actions.some((a) => a.do === 'unwell')) return w('say_ask_unwell')
     if (t.unsure) return w('did_you_mean', { what: t.unsure.actions.map((a) => meaning(a, lang, units)).join(lang === 'ar' ? '، ' : ', ') })
     if (t.ears === 'denied') return w('mic_denied')
     if (t.ears === 'failed') return w('mic_failed')
@@ -313,7 +314,7 @@ function TalkPanel({ training, w, onClose }: { training: Training; w: W; onClose
     <div className="talk">
       <div className={`talk-ear ${talk.ears}`} aria-hidden="true"><i /><i /><i /><i /><i /></div>
       <p className={`talk-text ${talk.text && !talk.unsure ? 'said' : ''}`} aria-live="polite">{head(talk)}</p>
-      {!talk.text && !talk.unsure && talk.ears !== 'denied' && <ul className="talk-eg">{(['eg_1', 'eg_2', 'eg_3', 'eg_4'] as const).map((k) => <li key={k}><button type="button" onClick={() => tell(w(k))}>{w(k)}</button></li>)}</ul>}
+      {!talk.text && !talk.unsure && !askFirst && talk.ears !== 'denied' && <ul className="talk-eg">{(['eg_1', 'eg_2', 'eg_3', 'eg_4'] as const).map((k) => <li key={k}><button type="button" onClick={() => tell(w(k))}>{w(k)}</button></li>)}</ul>}
       {talk.unsure && (
         <div className="train-two"><GhostButton onClick={() => confirm(false)}>{w('no')}</GhostButton><Pill small onClick={() => { confirm(true); onClose() }}>{w('yes')}</Pill></div>
       )}

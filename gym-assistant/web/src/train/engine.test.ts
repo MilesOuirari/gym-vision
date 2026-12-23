@@ -79,6 +79,38 @@ describe('a set', () => {
   })
 })
 
+describe('asking whether the person feels unwell', () => {
+  it('holds the clock until there is an answer', () => {
+    const { w, set, keys } = start()
+    set()
+    expect(w.stage).toBe('rest')
+    w.hold()
+    expect(keys()).toContain('say_ask_unwell')
+    const left = w.left
+    w.tick(5000)
+    expect(w.left).toBe(left)
+    w.release()
+    w.tick(1000)
+    expect(w.left).toBe(left - 1000)
+  })
+})
+
+describe('pain after the last set of a machine', () => {
+  for (const wish of ['swap', 'skip'] as const) {
+    it(`goes to the next machine and leaves it in place (${wish})`, () => {
+      const { w, set, keys } = start()
+      const next = w.items[1].id
+      for (let i = w.now.sets; i > 0; i--) { set(); if (i > 1) { w.act([{ do: 'resume' }]); if (w.stage === 'rest') w.go() } }
+      expect(w.stage).toBe('rest')
+      keys()
+      w.act([{ do: 'pain', part: 'knee' }, wish === 'swap' ? { do: 'swap', why: 'other' } : { do: 'skip' }])
+      expect(w.stage).toBe('ready')
+      expect(w.now.id).toBe(next)
+      expect(keys()).not.toContain('say_instead')
+    })
+  }
+})
+
 describe('the whole workout', () => {
   it('goes through all five machines and remembers the weights', () => {
     const { w, run, set, keys } = start()

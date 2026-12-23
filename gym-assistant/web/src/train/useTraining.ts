@@ -56,10 +56,14 @@ export function useTraining(bodyKg: number | undefined) {
   const act = useCallback((actions: readonly Action[]): void => { workout.act(actions); redraw() }, [workout])
 
   const settle = useCallback((heard: Heard, text: string): void => {
-    if (needsAsking(heard)) { setTalk({ ears: 'off', text, unsure: heard }); return }
+    if (needsAsking(heard)) {
+      if (heard.actions.some((a) => a.do === 'unwell')) { workout.hold(); redraw() }
+      setTalk({ ears: 'off', text, unsure: heard })
+      return
+    }
     setTalk({ ears: 'off', text, unsure: null })
     act(heard.actions)
-  }, [act])
+  }, [act, workout])
 
   /** Takes a sentence, spoken or typed. */
   const tell = useCallback((text: string): void => {
@@ -147,6 +151,7 @@ export function useTraining(bodyKg: number | undefined) {
     const heard = talk.unsure
     setTalk(SILENT)
     if (yes && heard) act(heard.actions)
+    else { workout.release(); redraw() }
   }
   const setVoice = (on: boolean): void => { memory.set((m) => ({ ...m, voice: on })); if (!on) link.current?.hush() }
 

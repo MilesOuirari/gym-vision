@@ -23,14 +23,15 @@ it('finds a good third of what is meant with key words alone', () => {
 // COACH_MODEL: what the model said, from `evaluate.py --save`. Scores what the person gets: both together.
 it.runIf(!!process.env.COACH_MODEL)('scores model and key words together', () => {
   const rows = readFileSync(process.env.COACH_MODEL!, 'utf8').trimEnd().split('\n').map((l) => ({ sureness: Number(l.slice(0, l.indexOf(' '))), text: l.slice(l.indexOf(' ') + 1) }))
-  let good = 0, asked = 0, wrong = 0, missed = 0, signs = 0
+  let good = 0, asked = 0, wrong = 0, missed = 0, signs = 0, scares = 0
   items.forEach((i, n) => {
     const heard = understand(i.text, i.asked, 'kg', rows[n])
     const right = same(written(heard.actions), i.out)
     if (right) good++
     if (needsAsking(heard)) asked++
     else if (!right) wrong++
+    if (!/unwell/.test(i.out) && !needsAsking(heard) && heard.actions.some((a) => a.do === 'unwell')) scares++
     if (/unwell/.test(i.out)) { signs++; if (!heard.actions.some((a) => a.do === 'unwell')) { missed++; console.log('MISSED', i.text) } }
   })
-  console.log(`together: right ${good}/${items.length}, asked first ${asked}, wrong and unasked ${wrong}, unwell missed ${missed} of ${signs}`)
+  console.log(`together: right ${good}/${items.length}, asked first ${asked}, wrong and unasked ${wrong}, unwell missed ${missed} of ${signs}, stopped for nothing ${scares}`)
 })

@@ -163,7 +163,7 @@ demonstration, not medical or training advice.
 3. Open **Gym Assistant**, allow the camera, prop the phone up 2–3 m away so your whole body is
    in the picture, and pick an exercise.
 
-Android 8.0 or newer, 64-bit ARM. The APK is large (about 118 MB) because it carries Qualcomm's
+Android 8.0 or newer, 64-bit ARM. The APK is large (about 579 MB) because it carries the models and Qualcomm's
 NPU runtime for every supported Hexagon generation.
 
 ## Build
@@ -282,12 +282,19 @@ Measured for the camera search and the calorie estimate, on a computer, with the
   less. Look-alike weight machines could not be measured: there is no open set of labelled photos.
 - **Understanding the person during a guided workout.** 800 sentences written separately from the
   training data, 200 in each language, among them slang, dialects, slips and two wishes at once:
-  the actions were exactly right in 85 % (English 92 %, French 87 %, German 84 %, Arabic 79 %); key
+  the actions were exactly right in 85 % (English 90 %, French 88 %, German 86 %, Arabic 78 %); key
   words alone manage 38 %. In the app, with the warning words and the question "Did you mean …?",
-  86 % were understood rightly. It asks first on 12 % of all sentences, which catches some of the
-  mistakes; 8 % of all sentences were done wrongly without asking.
+  it asks first on 12 % of all sentences, and 8 % of all sentences were done wrongly without asking.
   The sentences were written by an AI, not recorded in a gym, and speech recognition adds slips of
-  its own, so expect less in practice. SAFETY_LINE
+  its own, so expect less in practice.
+- **Noticing that somebody feels unwell.** 160 separate sentences, many of them indirect or joking:
+  153 were noticed (146 stop the workout at once, 7 hold it and ask "Are you feeling unwell?"), and
+  four of the other seven stopped or paused it for another reason. So a spoken warning can be missed; the button
+  "I feel unwell" always works. Of 80 look-alikes written to be tricky ("my friend felt dizzy"),
+  half raised a false alarm, 15 of them only the question; of 753 ordinary sentences, 10 stopped the
+  workout for nothing. The first score on this set (117 of 160) is what prompted the third training
+  round; its sentences were not used for that, but four of them also occur in the training data. This is not a
+  medical device.
 - **Calories.** 507 weighed meals of Nutrition5k that were kept out of training, framed as the app
   frames them and with varied light and sharpness: off by 55 kcal on average (22 %); always
   guessing the average meal is off by 167. Half the estimates were within 20 %. Weight was off by

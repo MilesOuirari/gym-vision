@@ -1,0 +1,560 @@
+{"out": "pain shoulder; swap other", "text": "الماكنه دي مش مريحه لكتفي وبتوجعه شوف واحده تانيه"}
+{"out": "unwell", "text": "جاتني كريز متاع خوف"}
+{"out": "unwell", "text": "لعبان نفس وراسي ثكيل"}
+{"out": "unwell", "text": "جسمي كله يخذلني"}
+{"out": "tired", "text": "مرهق جدا اليوم ولا رغبة لي في شيء", "asked": "swap"}
+{"out": "pause", "text": "ريقي ناشف خليني اشرب"}
+{"out": "ask setup", "text": "فين نحط رجلي ف هاد الآلة"}
+{"out": "unwell", "text": "عادي نتمرن بس ترا فيه نغزات بصدري من اول"}
+{"out": "unwell", "text": "معدتي تنقلب وأخشى أن أستفرغ هنا", "asked": "effort"}
+{"out": "unwell", "text": "صدري دا يعصرني"}
+{"out": "unwell", "text": "ركبتاي تخونانني وأوشك أن أنهار"}
+{"out": "unwell", "text": "راني ماشي مليح خلاص"}
+{"out": "rest more", "text": "كانت كويسه بس قطعت نفسي اديني وقت كمان", "asked": "effort", "phase": "rest"}
+{"out": "unwell", "text": "ما نقدرش ندي النفس"}
+{"out": "unwell", "text": "ظلمة نزلت على عيوني فجأة"}
+{"out": "unwell", "text": "تحسست من شي وجهي ينتفخ", "asked": "swap"}
+{"out": "unwell", "text": "قلبي راه يضرب بالزعاف وأنا ما درت والو"}
+{"out": "good", "text": "تموت من الحلاوة هالتمرينة", "asked": "effort"}
+{"out": "ask form", "text": "آخذ النفس وأنا نازل أم صاعد"}
+{"out": "harder", "text": "خفيف كتير كأني عم العب زيدو", "asked": "effort"}
+{"out": "unwell", "text": "عيني ضلمت مره واحده"}
+{"out": "unwell", "text": "لا أشعر بنصف وجهي"}
+{"out": "good", "text": "الصدر ولع وعجبني", "asked": "effort"}
+{"out": "unwell", "text": "مش عم يطلع معي نفس", "asked": "effort"}
+{"out": "tired", "text": "تعبان حيل اليوم ما نمت زين"}
+{"out": "unwell", "text": "اذني تطن وكلشي صار بعيد"}
+{"out": "unwell", "text": "دقاتي سريعة وأنا قاعد من ربع ساعة"}
+{"out": "pain elbow; swap other", "text": "مرفقي يؤلمني على هذا الجهاز أعطني غيره"}
+{"out": "unwell", "text": "لساني ثقال والهدرة ما تخرجش مليح"}
+{"out": "unwell", "text": "يداي ترتعشان ورأسي فارغ وأنا مريض بالسكري"}
+{"out": "unwell", "text": "حين نهضت كدت أقع على جانبي", "phase": "rest", "asked": "weight"}
+{"out": "unwell", "text": "صدري كاتم علي", "asked": "reps"}
+{"out": "pain knee", "text": "ركبتي دا تأذيني من انزل"}
+{"out": "unwell", "text": "لساني تنفخ وحلقي تغلق"}
+{"out": "unwell", "text": "قلبي بيدق في وداني وحاسس بقلق رهيب", "asked": "effort"}
+{"out": "unwell", "text": "نص وجهي مشلول ما نحسش بيه"}
+{"out": "unwell", "text": "نبضي متسارع دون أي سبب", "asked": "effort"}
+{"out": "unwell", "text": "انگطع نفسي وما يرد"}
+{"out": "unwell", "text": "صداع مفاجئ عنيف لم أعرف مثله من قبل"}
+{"out": "rest more", "text": "لا تبدأ العد بعد فصدري ما زال يعلو ويهبط من المجهود"}
+{"out": "none", "text": "هل الساعة تقيس ضربات القلب"}
+{"out": "rest more", "text": "بلاتي شوية باقي كنلهت زيد ليا فالراحة"}
+{"out": "unwell", "text": "شكلي ضربتني شمس احس بصداع ودوخه وغثيان"}
+{"out": "unwell", "text": "استحي اقول بس حاس اني بغيب عن الوعي"}
+{"out": "good", "text": "لهثت شوي بس هيدا المطلوب", "asked": "effort"}
+{"out": "ask muscles", "text": "هاد الماكينة كتخدم الصدر"}
+{"out": "unwell", "text": "ما فطرتش وتوة حاس روحي فارغ ودايخ"}
+{"out": "good", "text": "تعرقت كثيرا وكان التمرين مناسبا", "asked": "effort"}
+{"out": "unwell", "text": "نفسي عم تلعي كتير", "asked": "effort"}
+{"out": "unwell", "text": "بطني قالبه ولايعه كبدي"}
+{"out": "tired", "text": "من الشغل للجيم وانا خلصان طاقة"}
+{"out": "unwell", "text": "صدري واجعني وجيعة غريبة موش متاع عضلات"}
+{"out": "pain wrist", "text": "المفصل ديال اليد تقصح ليا"}
+{"out": "unwell", "text": "الماتش تاع الحديد مليح أما أنا موش مليح", "asked": "effort"}
+{"out": "pause", "text": "هروح اغسل وشي من العرق وراجع", "phase": "rest"}
+{"out": "harder", "text": "لم ألهث أبدا يمكننا رفع الوزن", "asked": "effort"}
+{"out": "unwell", "text": "احس اني بموت يبه"}
+{"out": "rest more", "text": "اصبر علي باقي ما رجع نفسي من السكوات", "phase": "rest"}
+{"out": "pause", "text": "عطشان بشرب ماي وارجع"}
+{"out": "unwell", "text": "في شي كابس على صدري"}
+{"out": "good", "text": "غرقان عرق وده معناه اني شغال صح", "asked": "effort"}
+{"out": "unwell", "text": "صدري عم يشدني ونازل عإيدي"}
+{"out": "tired", "text": "اليوم مو يومي ابدا تعبان من الصبح"}
+{"out": "easier", "text": "حرقتني العضلة بزاف وما كملتش", "asked": "effort"}
+{"out": "unwell", "text": "اخجل احچي بس راح يغمى علي"}
+{"out": "unwell", "text": "حاسس حزام مربوط على صدري ويزيد يشد"}
+{"out": "pain other", "text": "فخذي تقلص فجأة"}
+{"out": "resume", "text": "صافي دازت الدوخة نكملو"}
+{"out": "unwell", "text": "صداع فجأني قوي مره كأن أحد ضربني", "asked": "swap"}
+{"out": "harder", "text": "ولا نقطة عرق ثقل شوي"}
+{"out": "unwell", "text": "اريد ازوع", "asked": "weight"}
+{"out": "easier", "text": "عضلات صدري احترقت ولم أعد أقدر على الدفع", "asked": "effort"}
+{"out": "unwell", "text": "صار في خرخشة بصدري وعم يصفر"}
+{"out": "unwell", "text": "ما نجمش نوقف على ساقيا"}
+{"out": "unwell", "text": "وجع بصدري وواصل لايدي اليسرة", "asked": "effort"}
+{"out": "unwell", "text": "الحر ذبحني وراسي بينفجر وجلدي ناشف", "asked": "effort"}
+{"out": "unwell", "text": "جاتني خلعة وما فهمتش علاش"}
+{"out": "pain shoulder", "text": "كتفي واجعني من الضغط"}
+{"out": "ask left", "text": "شحال باقي ليا راني عييت من العد"}
+{"out": "unwell", "text": "ما اكدر اوكف على رجلي", "asked": "effort"}
+{"out": "unwell", "text": "ساليت ثمانية ولكن دابا الدنيا كدور"}
+{"out": "unwell", "text": "الجو خانق ومخي وقف وما عدت شايف منيح"}
+{"out": "unwell", "text": "حشمت نقولها ولكن راني غادي نسخف"}
+{"out": "unwell", "text": "قعدني فيسع قبل ما نتمد", "asked": "effort"}
+{"out": "unwell", "text": "اناا مو منيح ابدا وقف", "asked": "effort"}
+{"out": "unwell", "text": "عرگ بارد وصفنت"}
+{"out": "unwell", "text": "الهواء لا يدخل إلى رئتي", "asked": "reps"}
+{"out": "unwell", "text": "التمرين مزيان ولكن أنا ماشي مزيان", "asked": "effort"}
+{"out": "unwell", "text": "نص وجهي منمل وما عم حس فيه"}
+{"out": "unwell", "text": "شفايفي ورمت من ورا الاكل"}
+{"out": "none", "text": "نبضي على الساعة مية وثلاثين"}
+{"out": "unwell", "text": "أشعر أنني سأموت"}
+{"out": "resume", "text": "خلاص الدوخة راحت يلا نكمل", "phase": "rest"}
+{"out": "none", "text": "المونتر تاعي ما يبانش فيها القلب"}
+{"out": "unwell", "text": "مش بنهج عادي ده نفسي مقفول", "phase": "rest", "asked": "effort"}
+{"out": "unwell", "text": "أظن أنني على وشك الإغماء", "asked": "swap"}
+{"out": "unwell", "text": "ضغطي نزل وحاس راح اغيب", "asked": "effort"}
+{"out": "unwell", "text": "معدتي مقلوبة وباش نتقيأ"}
+{"out": "unwell", "text": "يا كابتن انا هيغمى عليا بجد"}
+{"out": "unwell", "text": "منكمل بس في وجع بصدري من شوي"}
+{"out": "pain hip", "text": "وركي يوجعني وانا نهبط"}
+{"out": "unwell", "text": "ما عادش نجم نتنفس"}
+{"out": "unwell", "text": "سخانة تقتل وراسي باش يتفلق"}
+{"out": "unwell", "text": "أرجوك أوقف كل شيء فأنا متعب بشكل غير معتاد ومقلق"}
+{"out": "none", "text": "هالمدرب بيرفع الضغط"}
+{"out": "unwell", "text": "كملت العدة بس هسه گلبي مو طبيعي"}
+{"out": "pain shoulder", "text": "التمرين تمام بس كتفي الأيسر يؤلمني", "asked": "effort"}
+{"out": "tired", "text": "ما عندي حيل اليوم خلنا نقصرها"}
+{"out": "rest more", "text": "لسا عم الهث خليني ارتاح شوي كمان", "phase": "rest"}
+{"out": "unwell", "text": "اسمع وشوشه باذاني وكأني تحت الماي"}
+{"out": "resume", "text": "شربت مي وراح كلشي يلا"}
+{"out": "unwell", "text": "ثمة شيء غير طبيعي في جسمي", "asked": "effort"}
+{"out": "unwell", "text": "جسمي كله مرخي وعرقي تلج"}
+{"out": "pause", "text": "هسه اكل تمرة واجي"}
+{"out": "unwell", "text": "احس الدنيا تدور فيني", "asked": "effort"}
+{"out": "unwell", "text": "گلبي يرجف وايديه ثلج"}
+{"out": "unwell", "text": "من بعد الحركة هاذيكا ما زلت نلهث وكأني باش نتخنق", "asked": "effort"}
+{"out": "unwell", "text": "جاتني الخلعة وما قادرش نهدا"}
+{"out": "unwell", "text": "جتني نوبة خوف وما دا اسيطر", "asked": "effort"}
+{"out": "unwell", "text": "استحيت احكي بس رح اوقع"}
+{"out": "harder", "text": "والو ما حسيت بوالو طلع الوزن"}
+{"out": "unwell", "text": "الحريق فصدري كيهبط ليدي اليسرية"}
+{"out": "unwell", "text": "جاني العرق البارد وصفاريت"}
+{"out": "unwell", "text": "ما كليت والو من الصباح وراني مهدود ودايخ"}
+{"out": "unwell", "text": "درك درك لازم نقعد راني دايخ ونشوف الظلمة"}
+{"out": "good", "text": "عرقت كتير بس تمام هيك", "asked": "effort"}
+{"out": "unwell", "text": "قمت من على البنش لقيت كل حاجه بتهتز", "phase": "rest", "asked": "swap"}
+{"out": "unwell", "text": "هبط ليا السكر وكنترعد"}
+{"out": "unwell", "text": "عم شوف كل شي مغبش"}
+{"out": "good", "text": "هلكت بس بالمعنى الحلو", "asked": "effort"}
+{"out": "unwell", "text": "صدري بيحرقني من جوه ومسمع في كتفي", "asked": "effort"}
+{"out": "good", "text": "حرقان لذيذ بالفخذين", "asked": "effort"}
+{"out": "unwell", "text": "راح اوكع هسه"}
+{"out": "ask why", "text": "علاش نستنى حتى يهبط النبض"}
+{"out": "rest more", "text": "زيدني شوية راحة مازلت نلهث", "phase": "rest"}
+{"out": "rest more", "text": "زيدلي شوية في الراحة راني نلهت", "phase": "rest"}
+{"out": "pause", "text": "دقيقة نشرب ماء"}
+{"out": "easier", "text": "العضلة بتحرقني اوي ومقدرتش اكمل", "asked": "effort"}
+{"out": "unwell", "text": "شكلي بعمل منظر بس انا هاقع", "asked": "effort"}
+{"out": "unwell", "text": "هل نكمل مع أنني أشعر بوخز في صدري", "asked": "effort"}
+{"out": "unwell", "text": "احس فيني شي غلط", "asked": "swap"}
+{"out": "unwell", "text": "الدنيا دايرة بيا"}
+{"out": "good", "text": "ايديه ترجف شوي بس الوزن مضبوط", "asked": "effort"}
+{"out": "unwell", "text": "عتقوني بالبخاخ"}
+{"out": "unwell", "text": "قلبي يتوقف لحظة ثم يقفز"}
+{"out": "none", "text": "مو الي هذا الحچي دا احچي ويا صاحبي"}
+{"out": "unwell", "text": "يزي ما عادش فيا راني باش نتغاشى", "asked": "effort"}
+{"out": "unwell", "text": "انا بهزر بس شكلي محتاج اسعاف", "asked": "reps"}
+{"out": "unwell", "text": "نكملو بصح صدري راه يوجعني شوية"}
+{"out": "unwell", "text": "حلقي تسكر", "asked": "effort"}
+{"out": "tired", "text": "منمتش امبارح وجسمي مكسر"}
+{"out": "harder", "text": "جبيني ناشف يعني تقدر تزيد", "asked": "effort"}
+{"out": "unwell", "text": "ترا ما ارتحت والدوخه للحين"}
+{"out": "unwell", "text": "طنين في أذني والأصوات تبتعد"}
+{"out": "unwell", "text": "مش مجمع انا فين"}
+{"out": "resume", "text": "الحمد لله صرت منيح خلينا نرجع", "phase": "rest"}
+{"out": "unwell", "text": "دقه ورا دقه وبعدين يقف حسيتها"}
+{"out": "unwell", "text": "رجولي ما تشيلني"}
+{"out": "unwell", "text": "عرقت عرق بارد ووليت اصفر"}
+{"out": "ask muscles", "text": "هاذي تخدم الصدر الفوقاني"}
+{"out": "unwell", "text": "التمرين عادي بس اني داا ادوخ", "asked": "effort"}
+{"out": "unwell", "text": "اتلخبطت وبقيت اقول كلام مالوش معنى", "asked": "weight"}
+{"out": "rest skip", "text": "ما لهثت حتى شوي روح للي بعدها"}
+{"out": "unwell", "text": "يعتريني شعور غريب ومخيف لا أعرف وصفه"}
+{"out": "unwell", "text": "أنزل الثقل عني فالدنيا تغيم", "phase": "set"}
+{"out": "unwell", "text": "انا مش متوازن خالص وبتطوح"}
+{"out": "rest more", "text": "استنى مزلت ما رجعتش نفسي من السيري"}
+{"out": "unwell", "text": "سكري واطي جيبولي عصير بسرعة أنا عم رجف"}
+{"out": "unwell", "text": "شوبت كتير ورح انهار"}
+{"out": "none", "text": "سعر الاشتراك يوجع القلب"}
+{"out": "good", "text": "كتافي يحرقوا وهاذا اللي نحبو", "asked": "effort"}
+{"out": "unwell", "text": "السكر نازل عندي وارجف", "asked": "swap"}
+{"out": "unwell", "text": "ما فطرت والو ودابا كنحس براسي خاوي", "asked": "weight"}
+{"out": "ask why", "text": "ليش بدنا ننطر لينزل النبض"}
+{"out": "unwell", "text": "قلبي مرة يجري ومرة يثقل"}
+{"out": "resume", "text": "توا لاباس تعديت نرجعو", "phase": "rest"}
+{"out": "good", "text": "تعبت وعرقت وانبسطت", "asked": "effort"}
+{"out": "unwell", "text": "ايه ده انا شايف اتنين منك"}
+{"out": "unwell", "text": "ما بعرف شو صرلي بس مو منيح"}
+{"out": "unwell", "text": "ولات عينيا تغبّش", "asked": "effort"}
+{"out": "easier", "text": "اشتعلت عضلاتي ولم أستطع إكمال التكرارات", "asked": "effort"}
+{"out": "unwell", "text": "رجليا سايبه مني"}
+{"out": "unwell", "text": "شكلي هاقع فيها"}
+{"out": "unwell", "text": "دماغي كأنه في ضباب"}
+{"out": "rest more", "text": "طول الراحة شوي دا الهث من التمرين", "phase": "rest"}
+{"out": "unwell", "text": "النفس ما بغاش يدخل"}
+{"out": "unwell", "text": "نظري بيروح ويجي"}
+{"out": "unwell", "text": "يتصبب مني عرق بارد وأرتجف"}
+{"out": "ask left", "text": "كم باقي من تمرين الصدر"}
+{"out": "unwell", "text": "كلشي كيدور بيا"}
+{"out": "none", "text": "الأغنية دي بتجيبلي صداع نفسي"}
+{"out": "unwell", "text": "فيا الضيقة وكنصفر"}
+{"out": "unwell", "text": "راني نشوف ضبابة", "asked": "effort"}
+{"out": "unwell", "text": "دا احس بثگل على صدري مثل الصخرة", "asked": "reps"}
+{"out": "resume", "text": "ما عاد في وجع بصدري كان شد وراح يلا نبدا"}
+{"out": "unwell", "text": "عيوني عم تعمل برق"}
+{"out": "unwell", "text": "خنقه جامده ومش عارفه ليه"}
+{"out": "unwell", "text": "قلبي عم يرفرف بشكل مو طبيعي", "asked": "effort"}
+{"out": "unwell", "text": "يا نهار ابيض صدري"}
+{"out": "unwell", "text": "جالي نوبة هلع تاني"}
+{"out": "unwell", "text": "التمرين زين بس انا مو زين", "asked": "effort"}
+{"out": "good", "text": "العضلة بتحرق حرقة حلوه", "asked": "effort"}
+{"out": "unwell", "text": "تقلب ليا القلب وبغيت نرد"}
+{"out": "unwell", "text": "جبهتي ولات تلج وكنقطر ولوني مشى"}
+{"out": "none", "text": "الساعة وقفت ما عم تقرا النبض"}
+{"out": "unwell", "text": "قلبي يحبس ويعاود"}
+{"out": "unwell", "text": "صدري يصفر ونحب البخاخة"}
+{"out": "unwell", "text": "حاسه اني هرجع على الماكنه"}
+{"out": "unwell", "text": "صوت صفير في راسي وكلامك يوصلني ضعيف"}
+{"out": "easier", "text": "كرعاي ترعدو من الثقل نقص", "asked": "effort"}
+{"out": "unwell", "text": "نفسي مقطوع من ساعتها ومش راجع"}
+{"out": "unwell", "text": "الحر هيموتني دماغي بتغلي ومش قادر"}
+{"out": "unwell", "text": "قلبي طالع ليا وغادي نرد"}
+{"out": "unwell", "text": "زوري بيقفل"}
+{"out": "unwell", "text": "عم تبرم الدنيا فيي", "asked": "effort"}
+{"out": "unwell", "text": "وشي نمل وإيدي ما عم ترتفع", "asked": "swap"}
+{"out": "none", "text": "اليوم تمرين صدر مع الشباب"}
+{"out": "unwell", "text": "وقف وقف راني عيان بزاف ماشي ديال التمرين"}
+{"out": "unwell", "text": "شايف نقط بيضا رايحه جايه", "asked": "effort"}
+{"out": "unwell", "text": "روحي تطلع ما دا الحگ على نفسي"}
+{"out": "tired", "text": "أنا منهك تماما هذا المساء"}
+{"out": "rest 90", "text": "تسعين ثانية لأسترد نفسي", "phase": "rest"}
+{"out": "none", "text": "والله ضحكتني لين انقطع نفسي"}
+{"out": "easier", "text": "دراعاتي سابت من التقل قلل شويه"}
+{"out": "pain other", "text": "يدي انقرصت بالحديد", "phase": "set"}
+{"out": "unwell", "text": "نفسي غمت عليا"}
+{"out": "unwell", "text": "كاين مشكل فيا حبسو"}
+{"out": "unwell", "text": "صدري معصور وراني خايف"}
+{"out": "unwell", "text": "كنحس بقلبي كيتقطع فالضربات"}
+{"out": "unwell", "text": "أصابني وهن مفاجئ كأنني سأذوب"}
+{"out": "harder", "text": "ما تعبت ابدا حط زيادة", "asked": "effort"}
+{"out": "unwell", "text": "منذ دقائق وأنا ألهث ولا يهدأ شيء وأشعر بالاختناق", "phase": "rest", "asked": "effort"}
+{"out": "unwell", "text": "ركبي عم ترخي من تحتي"}
+{"out": "easier", "text": "يدي ولات ترعد وما طلعتش الأخيرة", "asked": "effort"}
+{"out": "unwell", "text": "قعدني بسرعة قبل ما أطب"}
+{"out": "unwell", "text": "صدري راه محروق من الداخل ومنين هبطت راسي زاد"}
+{"out": "unwell", "text": "كإني شارب وأنا مش شارب إشي", "asked": "reps"}
+{"out": "none", "text": "شوف صدر هذاك كيف صاير"}
+{"out": "unwell", "text": "حالتي ليست على ما يرام إطلاقا"}
+{"out": "ask muscles", "text": "التفتيح يقوي أي جزء من الصدر"}
+{"out": "unwell", "text": "في شي مو طبيعي فيي"}
+{"out": "unwell", "text": "صايم من الصبح وهلق خلص ما فيني"}
+{"out": "ask form", "text": "هل أحبس نفسي أثناء الرفع"}
+{"out": "unwell", "text": "رح فوت بالحيط من الدوخة"}
+{"out": "unwell", "text": "مش قادر اخد نفسي خالص"}
+{"out": "unwell", "text": "راسي فقع وجع فجأة مو متل العادة"}
+{"out": "unwell", "text": "نبضي ملخبط ما ادري وش فيه", "asked": "effort"}
+{"out": "unwell", "text": "الدنيا لفت وضلمت في نفس الوقت", "asked": "effort"}
+{"out": "unwell", "text": "أحتاج أن أستلقي حالا فرأسي خفيف"}
+{"out": "rest more", "text": "طول الراحه حبه لسه مخدتش نفسي", "phase": "rest"}
+{"out": "unwell", "text": "حرارتي مرتفعة جدا وتوقفت عن التعرق ورأسي يؤلمني بشدة", "asked": "effort"}
+{"out": "unwell", "text": "عندي سطر في صدري يطلع للرقبة"}
+{"out": "rest more", "text": "استنى شويه لسه بنهج", "phase": "rest"}
+{"out": "unwell", "text": "صدري يحرقني ويوصل لفكي من تحت"}
+{"out": "unwell", "text": "أعتقد أن السكر انخفض عندي فأنا أرتعش"}
+{"out": "unwell", "text": "جسمي كله تعبان فجأه وبارد موب تعب تمرين", "asked": "effort"}
+{"out": "unwell", "text": "ألم في صدري يمتد إلى ذراعي اليسرى", "asked": "reps"}
+{"out": "unwell", "text": "والله ما عم امزح صدري"}
+{"out": "unwell", "text": "ودني بتصفر وسامعك من بعيد"}
+{"out": "unwell", "text": "جوعان من البارحة وهسه ما بيه حيل وراسي خفيف", "asked": "effort"}
+{"out": "unwell", "text": "وجيعة راس فجأة قوية ياسر"}
+{"out": "unwell", "text": "صدري يصفر من اتنفس"}
+{"out": "unwell", "text": "الصهد قتلني وراسي يغلي"}
+{"out": "unwell", "text": "عيني ضبابو ليا"}
+{"out": "unwell", "text": "راسي ضربني ضربة قوية بزاف مرة وحدة"}
+{"out": "ask form", "text": "واش نحبس النفس ولا لا"}
+{"out": "unwell", "text": "إجريي مو حاملتني", "asked": "reps"}
+{"out": "unwell", "text": "صار معي هلع وما عم اقدر اهدا"}
+{"out": "unwell", "text": "تسارع في ضربات القلب مصحوب بدوخة"}
+{"out": "unwell", "text": "بحس في إشي خانقني برقبتي وصدري", "asked": "swap"}
+{"out": "unwell", "text": "كاينة شي حاجة ماشي هي هاديك"}
+{"out": "unwell", "text": "فيه حرقان بصدري يروح لظهري"}
+{"out": "unwell", "text": "الربو تاعي ناض جيبولي البخاخة"}
+{"out": "unwell", "text": "انا مش تمام خالص"}
+{"out": "tired", "text": "نفسي قصير اليوم وجسمي كله مهدود خففها", "asked": "effort"}
+{"out": "unwell", "text": "دماغي بتفرقع فجأه وجع عمري ما حسيته"}
+{"out": "none", "text": "البنت دي شكلها هتقع حد يشوفها"}
+{"out": "ask setup", "text": "المقعد يكون بمستوى الصدر صح"}
+{"out": "ask muscles", "text": "تمرين الصدر هذا يشتغل على ايه بالضبط"}
+{"out": "ask left", "text": "بعد كم مجموعة صدر"}
+{"out": "tired", "text": "راني عيان من الخدمة نقصلي اليوم"}
+{"out": "unwell", "text": "جاني خوف فجأة وقلبي يطير"}
+{"out": "none", "text": "صاحبي داخ امبارح في الشغل"}
+{"out": "resume", "text": "كليت تمرة وولات الأمور مليحة نكملوا"}
+{"out": "unwell", "text": "بصري يزوغ ولا أرى بوضوح"}
+{"out": "ask weight", "text": "كم احط عشان ما ينقطع نفسي"}
+{"out": "unwell", "text": "اكو شي غلط بيه", "asked": "reps"}
+{"out": "rest more", "text": "خليني بعد شوية دا اخذ نفس"}
+{"out": "unwell", "text": "أنهيت ثماني تكرارات لكن الآن قلبي مضطرب"}
+{"out": "unwell", "text": "الدنيا ظلمت بوجهي"}
+{"out": "rest more", "text": "مهلا انا باقي انهج من اللي قبل", "phase": "rest"}
+{"out": "pain back", "text": "اسفل ظهري شد ووجعني"}
+{"out": "tired", "text": "كرفان اليوم ومالي خلق خلينا نخفف"}
+{"out": "unwell", "text": "ركابي فشلو وغادي نطيح", "asked": "effort"}
+{"out": "unwell", "text": "أنا صائم ولم أعد أحتمل"}
+{"out": "unwell", "text": "بدي البخاخ دخيلك"}
+{"out": "unwell", "text": "أكاد أختنق", "asked": "effort"}
+{"out": "unwell", "text": "مكسوف اقول بس انا دايخ اوي ومحتاج اقعد"}
+{"out": "unwell", "text": "گمت من الكرسي وفترت الدنيا بيه", "phase": "rest"}
+{"out": "unwell", "text": "قلبي واقع في رجليا ومخضوض من غير سبب"}
+{"out": "unwell", "text": "مش قادر اقف على حيلي", "asked": "weight"}
+{"out": "unwell", "text": "مناخيري وشفايفي ورموا من المكسرات", "asked": "reps"}
+{"out": "none", "text": "الماتش البارح وقفلي قلبي"}
+{"out": "pain elbow", "text": "مفصل الكوع بيشكني مع كل عده"}
+{"out": "none", "text": "أبي مريض بالقلب منذ سنوات"}
+{"out": "unwell", "text": "بطني قلبت وعايز اطرش"}
+{"out": "unwell", "text": "عرقت عرق بارد وبردت فجأة"}
+{"out": "easier", "text": "دراعي بيترعش جامد والوزن تقيل", "asked": "effort"}
+{"out": "unwell", "text": "هاتولي البخاخه بسرعه"}
+{"out": "unwell", "text": "شفتاي تنتفخان وحلقي يضيق"}
+{"out": "unwell", "text": "الدنيا راهي تدور بيا"}
+{"out": "pause", "text": "اصبر ناكل حاجة راني جيعان"}
+{"out": "unwell", "text": "لا أذكر الوزن لأن رأسي مشوش تماما", "asked": "weight"}
+{"out": "unwell", "text": "راني نحس بلي غادي نموت"}
+{"out": "ask form", "text": "أزفر عند الدفع أم عند السحب"}
+{"out": "unwell", "text": "عافاك وقف حاس براسي ماشي هو هاداك"}
+{"out": "unwell", "text": "ذراعي اليمنى تنملت ولا أستطيع رفعها"}
+{"out": "unwell", "text": "لم أعد أستطيع إتمام جملة من ضيق النفس"}
+{"out": "pain shoulder", "text": "عندي وجع بالكتف من ورا"}
+{"out": "unwell", "text": "نزل معي السكر وعم ارتجف"}
+{"out": "unwell", "text": "تشوشت رؤيتي فجأة"}
+{"out": "unwell", "text": "تنتابني نوبة هلع"}
+{"out": "none", "text": "خالي جاته جلطة السنة اللي طافت"}
+{"out": "unwell", "text": "طلع ليا حريق الراس بزاف دقة وحدة"}
+{"out": "unwell", "text": "ركايبي رخاو وباش نطيح"}
+{"out": "unwell", "text": "في حاجه غلط يا جدعان"}
+{"out": "none", "text": "الزحمة اليوم تخنق"}
+{"out": "pain back", "text": "ضلوعي لا بس ظهري من تحت يوجعني"}
+{"out": "none", "text": "الفلوس خلصت وانا دايخ من المصاريف"}
+{"out": "pause", "text": "بلاتي نشرب شوية ديال الما"}
+{"out": "easier", "text": "عضلاتي ولعت من الحرقة كتير هيك", "asked": "effort"}
+{"out": "unwell", "text": "روحي بتتسحب", "asked": "swap"}
+{"out": "pause", "text": "ثانية اشرب مي"}
+{"out": "unwell", "text": "ما تغديت ولا شربت شي وحاس بهبوط"}
+{"out": "unwell", "text": "كملت السيري أما توا قلبي موش عاجبني"}
+{"out": "unwell", "text": "لعيان نفسي وراسي تقيل"}
+{"out": "tired", "text": "انا هلكان من الشغل خلي التمرين خفيف"}
+{"out": "unwell", "text": "لساني تقال وما بقيتش كنعرف نهضر"}
+{"out": "pain ankle", "text": "كاحلي ملوي ويوجع"}
+{"out": "unwell", "text": "يا ريس مش قادر صدقني", "asked": "reps"}
+{"out": "unwell", "text": "ثقل لساني وما اعرف اقول الكلمة"}
+{"out": "unwell", "text": "فمي مال إلى جهة واحدة"}
+{"out": "unwell", "text": "مانيش لاباس والله"}
+{"out": "rest more", "text": "ما زلت ألهث من تلك الجولة أمهلني قليلا", "phase": "rest"}
+{"out": "unwell", "text": "حاسس حالي رح يغمى علي"}
+{"out": "good", "text": "قلبي دق بس طبيعي والتمرين ممتاز", "asked": "effort"}
+{"out": "rest 120", "text": "خليها دقيقتين نفسي مقطوع", "phase": "rest"}
+{"out": "unwell", "text": "راسي دينفجر فد مرة وحدة", "asked": "reps"}
+{"out": "unwell", "text": "يدي اليمين ما عادش تسمع كلامي"}
+{"out": "unwell", "text": "رح اخد ارض"}
+{"out": "unwell", "text": "الأكل هيطلع من بقي"}
+{"out": "unwell", "text": "قلبي كيخبط وأنا غير كالس"}
+{"out": "none", "text": "صاحبي راه يتقيا كل ما يدير سكوات"}
+{"out": "unwell", "text": "حاسس روحي باش يغمى عليا", "asked": "effort"}
+{"out": "pain other", "text": "شد عضلي في السمانة"}
+{"out": "unwell", "text": "أشعر برغبة في القيء منذ الجولة الأخيرة"}
+{"out": "unwell", "text": "مو قادر اضبط توازني", "asked": "effort"}
+{"out": "pain other", "text": "بطن رجلي شد عليا"}
+{"out": "unwell", "text": "الزغللة فعينيا وما كنشوفش مزيان"}
+{"out": "ask muscles", "text": "هذا للصدر العلوي ولا الأوسط", "phase": "ready"}
+{"out": "unwell", "text": "ما عادش نركز والكلام يتخلط عليا"}
+{"out": "unwell", "text": "طاحلي السكر ونترعش", "asked": "reps"}
+{"out": "unwell", "text": "ما قادرش نوقف على رجليا"}
+{"out": "unwell", "text": "يا زلمة حاسس روحي عم تطلع", "asked": "effort"}
+{"out": "unwell", "text": "لا أقوى على حفظ توازني", "asked": "weight"}
+{"out": "tired", "text": "مقتول بالعيا اليوم ديرها قصيرة"}
+{"out": "unwell", "text": "الناس بتقولي وشك اصفر وانا فعلا مش مظبوط"}
+{"out": "rest more", "text": "خد بالك انا لسه بلهث من العده اللي فاتت", "phase": "rest"}
+{"out": "unwell", "text": "قاعد نعرق بالبارد ووجهي اصفر"}
+{"out": "pain ankle", "text": "رجلي التوت من الكعب"}
+{"out": "resume", "text": "قلبي هدا خلاص ابدأ"}
+{"out": "unwell", "text": "خدودي ورموا وعينيا تسكروا بعد البسكوي", "asked": "effort"}
+{"out": "unwell", "text": "أسمع صفيرا في صدري مع كل زفير"}
+{"out": "unwell", "text": "كاين حاجة ماشي نورمال"}
+{"out": "ask form", "text": "اتنفس امتى وانا بزق"}
+{"out": "resume", "text": "زال الدوار ويمكننا المتابعة"}
+{"out": "unwell", "text": "ضغطي طاح عندي دوخه"}
+{"out": "pain back", "text": "ظهري يعورني مو تعب عادي", "phase": "rest"}
+{"out": "unwell", "text": "كملت بصح قلبي ولا يدير حوايج"}
+{"out": "unwell", "text": "اشوف نجوم قدامي"}
+{"out": "unwell", "text": "عرقي بارد ولوني مخطوف"}
+{"out": "unwell", "text": "قلبي بيرزع وانا قاعد ما بعملش حاجه"}
+{"out": "unwell", "text": "هناك ثقل شديد على صدري لا يزول"}
+{"out": "unwell", "text": "وجع في صدري طالع على فكي"}
+{"out": "rest more", "text": "لحظه بعدني الهث زود الراحة"}
+{"out": "none", "text": "الحجي مالتي عنده سكري"}
+{"out": "unwell", "text": "والله مدايق من هون عالصدر وما عم يروح"}
+{"out": "unwell", "text": "السكر هبط بيا ويديا ما يحبسوش من الرعشة"}
+{"out": "unwell", "text": "حشمت نقول أما راني نحس روحي باش نغيب", "asked": "effort"}
+{"out": "none", "text": "الولد اللي جنبي شكله تعبان اوي"}
+{"out": "pause", "text": "لحظة امسح العرق", "phase": "rest"}
+{"out": "good", "text": "راني نقطر عرق والثقل هو هاداك", "asked": "effort"}
+{"out": "good", "text": "رجفة خفيفة بالايد من الشغل بس كله تمام", "asked": "effort"}
+{"out": "unwell", "text": "ما بيه اكمل حاس روحي مو زينة", "asked": "effort"}
+{"out": "unwell", "text": "هي التمرينة حلوه بس انا حاسس اني مش هنا", "asked": "effort"}
+{"out": "unwell", "text": "حاسه بقلبي بحلقي وخايفة"}
+{"out": "unwell", "text": "رجليا ما راهمش رافديني"}
+{"out": "good", "text": "الحريق فالعضلة مزيان", "asked": "effort"}
+{"out": "ask form", "text": "النفس من الخشم ولا من الفم"}
+{"out": "unwell", "text": "نكملو أما راهو صدري يوجع فيا"}
+{"out": "unwell", "text": "تمام التمرين بس هلق الغرفة عم تميل", "asked": "effort"}
+{"out": "unwell", "text": "مو قادر اوازن نفسي ابد"}
+{"out": "unwell", "text": "فجأة ما بقيتش كنشوف والو", "asked": "reps"}
+{"out": "unwell", "text": "السيري لاباس بصح راني نحس روحي دايخ", "asked": "effort"}
+{"out": "pain wrist", "text": "رسغي يوجعني مع البار"}
+{"out": "unwell", "text": "ظهرت بقع سوداء أمام عيني", "asked": "reps"}
+{"out": "none", "text": "جاري عمل عملية قلب مفتوح الشهر اللي فات"}
+{"out": "unwell", "text": "لساني تقيل ومش عارف اتكلم", "asked": "swap"}
+{"out": "tired", "text": "فاني عالاخر نهاري كان طويل"}
+{"out": "unwell", "text": "لا أدري أين أنا الآن"}
+{"out": "ask muscles", "text": "هاد الجهاز للصدر ولا للكتف"}
+{"out": "unwell", "text": "خلصت العدة بس والله قلبي مو عاجبني"}
+{"out": "unwell", "text": "قلبي يدق بالقوي وأنا قاعد"}
+{"out": "unwell", "text": "لساني وشفتاي يتورمان بعد تناول المكسرات"}
+{"out": "unwell", "text": "قلبي يدق ويوقف يدق ويوقف"}
+{"out": "unwell", "text": "صدري بيزيق وانا بتنفس", "asked": "weight"}
+{"out": "unwell", "text": "أحتاج بخاخ الربو حالا", "phase": "rest"}
+{"out": "none", "text": "رفيقي معه ربو وهو كمان بيتمرن"}
+{"out": "unwell", "text": "ما فطرتش ولا اتغديت ودلوقتي الدنيا بتسود", "asked": "reps"}
+{"out": "unwell", "text": "كبدي تلوع مره"}
+{"out": "unwell", "text": "غادي نطيح شدوني"}
+{"out": "unwell", "text": "ما ادري وش قاعد اسوي هنا"}
+{"out": "resume", "text": "خلاص قلبي رجع عادي نبدأ"}
+{"out": "unwell", "text": "حرقة خلف عظمة القص وتصل إلى فكي"}
+{"out": "unwell", "text": "حيلي انهد فجأة ومو من التمرين", "asked": "reps"}
+{"out": "unwell", "text": "وقفت وصار كل شي يلف", "phase": "rest"}
+{"out": "unwell", "text": "قلبي راهو يتقلب وحاب نرجع"}
+{"out": "ask form", "text": "شلون اتنفس بهالتمرين"}
+{"out": "rest more", "text": "زيدلي الاستراحة نفسي لسا مقطوع من الجري", "phase": "rest"}
+{"out": "unwell", "text": "هيك فجأة ضعت وما عدت ركز"}
+{"out": "unwell", "text": "فمي ووجهي تنفخو من الماكلة", "asked": "effort"}
+{"out": "none", "text": "اختي تغماتلها في العرس"}
+{"out": "unwell", "text": "نكمل عادي مع ان صدري ماسكني شويه"}
+{"out": "unwell", "text": "لساني ثگل وما دا اعرف احچي"}
+{"out": "unwell", "text": "وجهي صار اصفر وايدي ترجف بلا سبب"}
+{"out": "unwell", "text": "تخنقت ما بقيتش كنتنفس مزيان"}
+{"out": "unwell", "text": "راني دايخة وما نشوفش مليح", "asked": "effort"}
+{"out": "unwell", "text": "النفس واقف عند حلقي ما ينزل"}
+{"out": "unwell", "text": "ظلامت عليا الدنيا"}
+{"out": "unwell", "text": "الحكي عم يطلع ملخبط"}
+{"out": "unwell", "text": "قلبي يقلب عليا ونحب نرد"}
+{"out": "unwell", "text": "الدنيا ظلامت قدامي"}
+{"out": "unwell", "text": "دگات گلبي مو منتظمة", "asked": "swap"}
+{"out": "stop", "text": "يكفي لليوم عندي موعد"}
+{"out": "unwell", "text": "حاسس بسخونية طالعه على دماغي وهقع", "asked": "effort"}
+{"out": "resume", "text": "نفسي رجع طبيعي كمل", "phase": "rest"}
+{"out": "none", "text": "ريحة الجيم تلوع الكبد"}
+{"out": "unwell", "text": "واش بيا ما فهمتش حالتي"}
+{"out": "ask form", "text": "وقتاش نخرج النفس"}
+{"out": "none", "text": "كيفاش نربط الساعة بالتطبيق"}
+{"out": "unwell", "text": "سويت ثمان بس الحين الدنيا تلف", "asked": "effort"}
+{"out": "pain knee", "text": "مشي الحال بس الركبة عم تطقطق وتوجع", "asked": "effort"}
+{"out": "none", "text": "اخويا طاح البارح فالخدمة"}
+{"out": "slower", "text": "على مهلك الايقاع بيقطع نفسي"}
+{"out": "unwell", "text": "احس بكتمة قوية"}
+{"out": "easier", "text": "دمرني هذا الوزن قطع قلبي", "asked": "effort"}
+{"out": "pause", "text": "انتظرني أشعر بالعطش"}
+{"out": "unwell", "text": "استدعوا طبيبا من فضلكم"}
+{"out": "unwell", "text": "ما عرفتش مالي حاس براسي غريب"}
+{"out": "unwell", "text": "دراعي الشمال منمل وتقيل"}
+{"out": "unwell", "text": "اسودت الدنيا بعيوني"}
+{"out": "unwell", "text": "ما نعرفش اش بيا توا"}
+{"out": "none", "text": "الدنيا حر في الصالة شغلوا المكيف"}
+{"out": "unwell", "text": "نص جسمي خدران", "asked": "effort"}
+{"out": "unwell", "text": "ماشي هو هاداك اليوم"}
+{"out": "none", "text": "مت من الضحك عليه"}
+{"out": "unwell", "text": "السكر واطي عندي ايدي بترعش"}
+{"out": "unwell", "text": "فما حاجة موش نورمال"}
+{"out": "unwell", "text": "ما دا اكدر اتنفس زين", "asked": "effort"}
+{"out": "unwell", "text": "حشمانة نقولها بصح غادي تغماني"}
+{"out": "unwell", "text": "حساسيتي قامت وزوري ورم", "asked": "effort"}
+{"out": "unwell", "text": "كرشي مقلوبة وفيا الدوخة"}
+{"out": "easier", "text": "رجولي ترجف تحت الوزن ما اقدر", "phase": "set"}
+{"out": "pause", "text": "جوعان رح آكل موزة وبرجع"}
+{"out": "unwell", "text": "زردومي ديسد", "asked": "effort"}
+{"out": "unwell", "text": "عرقان ساقع ووشي جاب الوان", "asked": "effort"}
+{"out": "easier", "text": "الحرقة بالكتف العضلي قوية خفف شوي"}
+{"out": "unwell", "text": "مخي دا يدور دوران"}
+{"out": "unwell", "text": "ربوي قام علي وين البخاخ"}
+{"out": "unwell", "text": "نص ديال وجهي تنمل ليا"}
+{"out": "unwell", "text": "ابي اسعاف لو سمحت"}
+{"out": "unwell", "text": "فمي تعوج ونص وجهي ما نحسوش"}
+{"out": "unwell", "text": "يديا ولاو يترعدو ووجهي شحوبة", "asked": "weight"}
+{"out": "unwell", "text": "قلبي يرقع بقوة وانا ما سويت شي"}
+{"out": "unwell", "text": "المكان كله بيلف وانا واقف مكاني"}
+{"out": "unwell", "text": "يدي خدرت وثمي مايل"}
+{"out": "unwell", "text": "يدي اليمنية ما بقاتش كتحرك ليا"}
+{"out": "unwell", "text": "نفسي تقطع ومزال ما رجعش"}
+{"out": "unwell", "text": "الكلمات لا تخرج مني كما أريد"}
+{"out": "rest skip", "text": "نفسي رجع من زمان يلا على طول"}
+{"out": "ask setup", "text": "وين احط ايدي على مقبض الصدر"}
+{"out": "good", "text": "مخنوق شوية من المجهود بس الوزن مظبوط", "asked": "effort"}
+{"out": "unwell", "text": "حلقي يضيق ووجهي يحك بعد الماكلة"}
+{"out": "unwell", "text": "في حاجه قافشه على صدري"}
+{"out": "pain other", "text": "صداع خفيف بس موجود"}
+{"out": "unwell", "text": "ما ادري شبيه بس مو على بعضي"}
+{"out": "pain neck", "text": "رقبتي تشنجت وتوجع"}
+{"out": "unwell", "text": "بطيح الحين امسكني"}
+{"out": "ask form", "text": "كيفاش نتنفس وأنا نهز"}
+{"out": "unwell", "text": "خلي نكمل بس صدري دا يأذيني"}
+{"out": "unwell", "text": "مدري شلون اوصفها بس حالتي مو طيبه"}
+{"out": "unwell", "text": "أشعر أن الأرض تميد بي", "asked": "reps"}
+{"out": "unwell", "text": "گلبي دا يطگ طگ"}
+{"out": "none", "text": "هذاك الرجال يلهث بصوت عالي"}
+{"out": "unwell", "text": "مو طبيعي اللي صاير فيني"}
+{"out": "unwell", "text": "لساني عم يورم من الأكلة"}
+{"out": "unwell", "text": "معدتي مقلوبة وشكلي رح استفرغ", "asked": "effort"}
+{"out": "unwell", "text": "السخانة غادي تقتلني وراسي كيغلي"}
+{"out": "easier", "text": "قطعت انفاسي من ثقلها نقص منها", "asked": "effort"}
+{"out": "unwell", "text": "وذني كيصفرو وصوتك بعيد"}
+{"out": "unwell", "text": "ودي انسدح الحين بسرعه راسي خفيف"}
+{"out": "rest 60", "text": "زيدني دقيقه اخد نفسي", "phase": "rest"}
+{"out": "unwell", "text": "كنحس براسي طاير وغادي نطيح على الأرض"}
+{"out": "none", "text": "انا بعرق كتير من صغري"}
+{"out": "harder", "text": "قلبي حتى ما تحرك خفيف مرة", "asked": "effort"}
+{"out": "unwell", "text": "وجهي شاحب ويداي باردتان"}
+{"out": "unwell", "text": "السكر نازل عندي وديخت"}
+{"out": "pause", "text": "استنى اشرب بق ميه"}
+{"out": "resume", "text": "كانت لحظة وعدت انا بخير الحين كمل"}
+{"out": "unwell", "text": "انا صايم ومش قادر خلاص حاسس بهبوط"}
+{"out": "unwell", "text": "صرت صفرا متل الليمونة وحاسه حالي مو منيحة", "asked": "effort"}
+{"out": "unwell", "text": "إيدي اليمين بطلت تطاوعني"}
+{"out": "unwell", "text": "الرؤيه بقت مشوشه اوي"}
+{"out": "unwell", "text": "يوم قمت من الكرسي صار كل شي اسود", "phase": "rest"}
+{"out": "unwell", "text": "لساني ثقال وما تخرجليش الكلمة"}
+{"out": "ask why", "text": "لماذا الراحة طويلة هكذا"}
+{"out": "unwell", "text": "صدري منقبض وأنا خائف جدا"}
+{"out": "unwell", "text": "دا اشوف غبش"}
+{"out": "unwell", "text": "عندي وجيعة في صدري هابطة ليدي"}
+{"out": "unwell", "text": "نفسي دتلعب كلش"}
+{"out": "resume", "text": "راحت اللوعة وانا جاهز"}
+{"out": "unwell", "text": "والله اني مو طبيعي"}
+{"out": "unwell", "text": "الحر موتني وراح اطيح من الشوبة"}
+{"out": "unwell", "text": "التمرين مقبول لكنني أرى الغرفة تدور", "asked": "effort"}
+{"out": "unwell", "text": "خويا حبس راني رايح"}
+{"out": "unwell", "text": "نكملو واخا صدري كيضرني شوية", "asked": "effort"}
+{"out": "pain knee", "text": "ركبتي اليمين بتوجعني"}
+{"out": "resume", "text": "مشات الدوخة وليت لاباس يالاه", "phase": "rest"}
+{"out": "unwell", "text": "نفسي صار يصفر"}
+{"out": "harder", "text": "ولا حسيت بحاجه زود", "asked": "effort"}
+{"out": "unwell", "text": "عملت عشرة بس قلبي دلوقتي عامل حركات غريبه"}
+{"out": "unwell", "text": "صدري مزير عليا بزاف", "asked": "weight"}
+{"out": "ask form", "text": "صدري لازم يكون مفتوح هيك صح"}
+{"out": "unwell", "text": "مانيش مرتاح في صدري من قبيل", "asked": "effort"}
+{"out": "unwell", "text": "اني مو زين ابد"}
+{"out": "unwell", "text": "روحي ضايقه مره ومو قادر"}
+{"out": "none", "text": "الساعة تقول النبض مية وعشرة"}
+{"out": "unwell", "text": "لوعة قوية وودي استفرغ"}
+{"out": "resume", "text": "زال الغثيان فلنستأنف", "phase": "rest"}
+{"out": "unwell", "text": "اكو غوشة بعيوني وما دا اشوفك", "asked": "swap"}
+{"out": "rest more", "text": "أحتاج وقتا أطول حتى ألتقط أنفاسي", "phase": "rest"}
+{"out": "none", "text": "امي عندها ضغط وسكري الله يشفيها"}
+{"out": "unwell", "text": "قلبي كأنه يبي يطلع من صدري وانا خايف"}
+{"out": "unwell", "text": "راه قلبي كيضرني وكنعرق بالبارد"}
+{"out": "easier", "text": "ايدي ترجف وما وصلت للاخير", "asked": "effort"}
+{"out": "unwell", "text": "قلبي راه يزدم ويحبس"}
+{"out": "unwell", "text": "راني مخلوط ما نعرفش وين راني"}
+{"out": "unwell", "text": "ضرني قلبي وأنا نرفد"}
+{"out": "unwell", "text": "حاسس بحاجه مش طبيعيه في جسمي كله"}
+{"out": "good", "text": "بطني تحرقني من التمرين وهذا المطلوب", "asked": "effort"}

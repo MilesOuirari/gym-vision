@@ -24,7 +24,15 @@ describe('understanding a sentence', () => {
     }
   })
   it('never lets the model talk away a warning sign', () => {
-    expect(understand('I have chest pain', 'none', 'kg', model('harder')).actions).toEqual([{ do: 'unwell' }])
+    const doubt = understand('I have chest pain', 'none', 'kg', model('harder'))
+    expect(doubt.actions).toEqual([{ do: 'unwell' }])
+    expect(needsAsking(doubt)).toBe(true)
+    // Stops at once when the model agrees, is unsure itself, or is not there.
+    for (const answer of [model('unwell', 0.5), model('harder', 0.5), null]) {
+      const h = understand('I have chest pain', 'none', 'kg', answer)
+      expect(h.actions).toEqual([{ do: 'unwell' }])
+      expect(needsAsking(h)).toBe(false)
+    }
     expect(understand('my knee hurts', 'none', 'kg', model('good')).actions[0]).toEqual({ do: 'pain', part: 'knee' })
   })
   it('takes numbers in the unit of the person, unless they say kilos', () => {
@@ -37,7 +45,9 @@ describe('understanding a sentence', () => {
     expect(needsAsking(understand('hm the other', 'none', 'kg', model('swap other', low)))).toBe(true)
     expect(needsAsking(understand('hm the other', 'none', 'kg', model('swap other', SURE)))).toBe(false)
     expect(needsAsking(understand('es zieht so', 'none', 'kg', model('pain back', low)))).toBe(false)
-    expect(needsAsking(understand('mir ist komisch', 'none', 'kg', model('unwell', low)))).toBe(false)
+    // Without a word of warning, an unsure "unwell" holds the workout and asks.
+    expect(needsAsking(understand('hm na ja', 'none', 'kg', model('unwell', low)))).toBe(true)
+    expect(needsAsking(understand('hm na ja', 'none', 'kg', model('unwell', SURE)))).toBe(false)
   })
 })
 

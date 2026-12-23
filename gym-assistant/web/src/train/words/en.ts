@@ -136,6 +136,7 @@ export const en = {
   say_sets_now: 'Okay, {n} sets.',
   say_slower: 'Okay, slower.',
   say_faster: 'Okay, a bit faster. Stay in control.',
+  say_ask_unwell: 'Are you feeling unwell?',
   say_paused: 'Paused. Tell me when to go on.',
   say_go_on: 'Go on',
   say_take_your_time: 'Take your time.',

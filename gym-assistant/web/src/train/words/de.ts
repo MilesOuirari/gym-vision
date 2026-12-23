@@ -137,6 +137,7 @@ export const de: Words = {
   say_sets_now: 'Okay, {n} Sätze.',
   say_slower: 'Okay, langsamer.',
   say_faster: 'Okay, etwas schneller. Bleib dabei kontrolliert.',
+  say_ask_unwell: 'Geht es dir gerade nicht gut?',
   say_paused: 'Pause. Sag mir, wenn es weitergehen soll.',
   say_go_on: 'Weiter geht’s',
   say_take_your_time: 'Lass dir Zeit.',
