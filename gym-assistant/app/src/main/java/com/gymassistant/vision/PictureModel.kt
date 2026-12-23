@@ -92,7 +92,7 @@ class PictureModel private constructor(private val model: VisionModel) : AutoClo
             Canvas(picture).drawPath(outside, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = OUTSIDE })
         }
 
-        fun isIncluded(context: Context): Boolean = runCatching { context.assets.openFd(ASSET).close() }.isSuccess
+        fun isIncluded(context: Context): Boolean = runCatching { VisionModel.open(context, ASSET).close() }.isSuccess
 
         /** Takes seconds the first time; never call it on the main thread. */
         fun load(context: Context): PictureModel = PictureModel(

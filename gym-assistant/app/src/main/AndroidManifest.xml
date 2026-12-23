@@ -57,6 +57,8 @@
 
     <!-- Lets the app find the device's text-to-speech engine and its speech recognition. -->
     <queries>
+        <!-- The camera search model, when it is installed as a package of its own. -->
+        <package android:name="com.gymassistant.camera" />
         <intent>
             <action android:name="android.intent.action.TTS_SERVICE" />
         </intent>

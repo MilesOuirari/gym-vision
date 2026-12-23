@@ -182,7 +182,8 @@ cd gym-assistant
 The first build downloads the models and verifies their SHA-256 checksums (`app/models.gradle.kts`):
 four MoveNet models (27 MB, TensorFlow Hub), MediaPipe's pose model (Google) and the image half of
 SigLIP 2 (185 MB, Hugging Face). `-PskipLens` leaves the last one out; the app is then 185 MB
-smaller and has no camera search and no meal photos. Granite 4.0 350M (237 MB, Hugging Face) is the
+smaller and has no camera search and no meal photos. `-PcameraPack` puts it into an APK of its own
+(`:camera:assembleRelease`) that the app finds once both are installed. Granite 4.0 350M (237 MB, Hugging Face) is the
 coach's language model; `-PskipCoach` leaves it out and key words take over. The source of llama.cpp
 is fetched and checked the same way and built with CMake 3.31.5 (SDK Manager). The release build is signed with the debug key
 so that it installs directly; use your own key before publishing anywhere.

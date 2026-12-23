@@ -35,6 +35,9 @@ tasks.register("downloadModels") {
     val pictureFile = "siglip2_base_224_fp16.tflite"
     val pictureSha = "a30ebb7b3ee15eaa68a18f9ab6a2ed740c15c343d25d898dc482317473320854"
     val withLens = !project.hasProperty("skipLens")
+    // `-PcameraPack` puts it into the camera module, an APK of its own.
+    val packDir = rootProject.layout.projectDirectory.dir("camera/src/main/assets/models")
+    val inPack = project.hasProperty("cameraPack")
 
     // Understands what is said during a guided workout (Granite 4.0 350M, IBM, Apache 2.0), together with
     // the adapter in the talk module. 237 MB; `-PskipCoach` builds without it, and key words take over.
@@ -43,8 +46,9 @@ tasks.register("downloadModels") {
     val coachSha = "771c588a49607f274a2bba3185733607ebe6f74b996ab90e2d6bee0d98bcec52"
     val withCoach = !project.hasProperty("skipCoach")
 
-    inputs.property("models", models.toString() + outlineBundle + outlineSha + pictureUrl + pictureSha + withLens + coachUrl + coachSha + withCoach)
+    inputs.property("models", models.toString() + outlineBundle + outlineSha + pictureUrl + pictureSha + withLens + inPack + coachUrl + coachSha + withCoach)
     outputs.dir(targetDir)
+    if (inPack) outputs.dir(packDir)
 
     doLast {
         fun sha256Of(file: File): String {
@@ -84,7 +88,7 @@ tasks.register("downloadModels") {
         }
 
         val dir = targetDir.asFile.apply { mkdirs() }
-        fun fetch(url: String, fileName: String, expected: String) {
+        fun fetch(url: String, fileName: String, expected: String, dir: File = targetDir.asFile) {
             val target = File(dir, fileName)
             if (target.exists() && sha256Of(target) == expected) return
             logger.lifecycle("Downloading $fileName")
@@ -100,7 +104,14 @@ tasks.register("downloadModels") {
         }
 
         for ((fileName, source) in models) fetch("$hub/${source.first}?lite-format=tflite", fileName, source.second)
-        if (withLens) fetch(pictureUrl, pictureFile, pictureSha) else File(dir, pictureFile).delete()
+        val (home, elsewhere) = if (inPack) packDir.asFile.apply { mkdirs() } to dir else dir to packDir.asFile
+        if (withLens) {
+            val before = File(elsewhere, pictureFile)
+            if (before.exists() && !File(home, pictureFile).exists()) before.renameTo(File(home, pictureFile))
+            fetch(pictureUrl, pictureFile, pictureSha, home)
+        }
+        // Whatever this build does not want in the app would be packed all the same.
+        if (!withLens || inPack) File(dir, pictureFile).delete()
         if (withCoach) fetch(coachUrl, coachFile, coachSha) else File(dir, coachFile).delete()
 
         val outline = File(dir, outlineFile)

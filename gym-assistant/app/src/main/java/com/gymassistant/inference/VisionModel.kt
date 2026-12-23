@@ -1,9 +1,12 @@
 package com.gymassistant.inference
 
 import android.content.Context
+import android.content.pm.PackageManager
+import android.content.res.AssetFileDescriptor
 import android.util.Log
 import com.qualcomm.qti.QnnDelegate
 import java.io.FileInputStream
+import java.io.IOException
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import java.nio.channels.FileChannel
@@ -160,8 +163,19 @@ class VisionModel private constructor(
 
         private fun buffer(bytes: Int): ByteBuffer = ByteBuffer.allocateDirect(bytes).order(ByteOrder.nativeOrder())
 
+        /** The package that carries the largest model when it does not come with the app (`-PcameraPack`). */
+        private const val PACK = "com.gymassistant.camera"
+
+        /** Opens a model from the app or, failing that, from the package beside it, which has to be signed with the same key. */
+        fun open(context: Context, path: String): AssetFileDescriptor = try {
+            context.assets.openFd(path)
+        } catch (missing: IOException) {
+            if (context.packageManager.checkSignatures(context.packageName, PACK) != PackageManager.SIGNATURE_MATCH) throw missing
+            context.createPackageContext(PACK, 0).assets.openFd(path)
+        }
+
         private fun mapAsset(context: Context, path: String): ByteBuffer =
-            context.assets.openFd(path).use { descriptor ->
+            open(context, path).use { descriptor ->
                 FileInputStream(descriptor.fileDescriptor).channel.use { channel ->
                     channel.map(FileChannel.MapMode.READ_ONLY, descriptor.startOffset, descriptor.declaredLength)
                 }
