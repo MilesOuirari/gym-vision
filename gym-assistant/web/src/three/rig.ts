@@ -130,6 +130,8 @@ export interface HandHint {
   close?: number
   /** Which way along `axis` the hand sits, +1 or −1. Without it `palm` decides at each moment by itself. */
   thumb?: 1 | -1
+  /** The hand holds nothing but lies flat on a surface, bearing weight: where its fingers point. `palm` faces the surface. */
+  flat?: V3
 }
 
 /** Where a shoulder has gone on the ribcage: the world offset, and the same as lift and pull-back in metres. */

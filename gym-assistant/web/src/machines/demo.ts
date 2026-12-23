@@ -42,6 +42,11 @@ export interface HandOn {
   flex?: number
   /** Fingers from 0 open to 1 closed, for a hand that opens and closes; overrides `curl`. */
   close?: number
+  /**
+   * The hand bears weight flat on a surface instead of holding a handle: where the fingers point.
+   * `hand` is then the point of the surface under the palm and `palm` faces the surface.
+   */
+  flat?: V3
   /** Set by defineDemo: a hand keeps its side of the handle through the whole rep. */
   thumb?: 1 | -1
 }
@@ -152,7 +157,7 @@ export type DemoSolve = RigSolve & { misses: Miss[] }
 const isHand = (a: Arm): a is HandOn => 'hand' in a
 const isFoot = (l: Leg): l is FootOn => 'foot' in l
 const flipArm = (a: Arm): Arm => isHand(a)
-  ? { ...a, hand: mirrorX(a.hand), axis: mirrorX(a.axis), palm: mirrorX(a.palm), elbow: a.elbow && mirrorX(a.elbow) }
+  ? { ...a, hand: mirrorX(a.hand), axis: mirrorX(a.axis), palm: mirrorX(a.palm), elbow: a.elbow && mirrorX(a.elbow), flat: a.flat && mirrorX(a.flat) }
   : { ...a, axis: a.axis && mirrorX(a.axis), palm: a.palm && mirrorX(a.palm) }
 const flipLeg = (l: Leg): Leg => isFoot(l)
   ? { ...l, foot: mirrorX(l.foot), up: l.up && mirrorX(l.up), forward: l.forward && mirrorX(l.forward), knee: l.knee && mirrorX(l.knee) }
@@ -165,6 +170,9 @@ const BALL_UP = 0.02
 /** How far an ankle bends (degrees) before a free heel leaves the floor. */
 const ANKLE_FREE = 32
 const SOLE = { mid: (FOOT.ball - FOOT.heelBack * 0.6) / 2, ball: FOOT.ball, heel: -FOOT.heelBack * 0.6 } as const
+
+/** Height of the wrist joint over a surface the hand lies flat on. */
+const FLAT_WRIST = 0.025
 
 type Joints = Record<JointName, V3>
 
@@ -214,7 +222,10 @@ export function solveDemoPose(p: DemoPose): DemoSolve {
       const off = HAND_REACH[S]
       let wrist = addScaled(a.hand, normalize(sub(a.hand, shoulder)), -BODY.grip)
       let r = reach(shoulder, pole, wrist, BODY.upperArm, BODY.forearm)
-      for (let i = 0; i < 14; i++) {
+      if (a.flat) {
+        wrist = addScaled(addScaled(a.hand, palm, -FLAT_WRIST), perpendicular(a.flat, palm, [0, 0, 1]), -off.fingers)
+        r = reach(shoulder, pole, wrist, BODY.upperArm, BODY.forearm)
+      } else for (let i = 0; i < 14; i++) {
         const h = handAxes(S, normalize(sub(r.end, r.mid)), a.axis, palm, a.flex, a.thumb)
         const next = addScaled(addScaled(addScaled(a.hand, h.fingers, -off.fingers), h.normal, -(off.normal + (a.r ?? 0.016) - 0.012)), h.across, -off.across)
         wrist = [(wrist[0] + next[0]) / 2, (wrist[1] + next[1]) / 2, (wrist[2] + next[2]) / 2]
@@ -227,7 +238,7 @@ export function solveDemoPose(p: DemoPose): DemoSolve {
       const upper = sub(r.mid, shoulder)
       const hinge = cross(upper, sub(r.end, r.mid))
       elbowAxis[side] = length(hinge) > 2e-3 ? normalize(hinge) : perpendicular(cross(upper, sub(pole, shoulder)), normalize(upper))
-      hand[side] = { axis: normalize(a.axis), palm, curl: a.curl, flex: a.flex, close: a.close, thumb: a.thumb }
+      hand[side] = { axis: normalize(a.axis), palm, curl: a.curl, flex: a.flex, close: a.close, thumb: a.thumb, flat: a.flat }
     } else if (a.palm) {
       hand[side] = { axis: normalize(a.axis ?? [0, 0, 1]), palm: normalize(a.palm), curl: a.curl ?? 'relaxed', thumb: a.thumb }
     }
@@ -414,7 +425,7 @@ export function defineDemo(spec: DemoSpec): MachineDemo {
       const s = solveDemoPose(spec.pose(drive(i / 16), i / 16))
       for (const side of ['left', 'right'] as const) {
         const h = s.hints.hand?.[side]
-        if (!h) continue
+        if (!h || h.flat) continue
         const fore = normalize(sub(s.joints[`${side}_wrist`] as V3, s.joints[`${side}_elbow`] as V3))
         sum[side] += dot(handAxes(side === 'left' ? 'L' : 'R', fore, h.axis, h.palm, 0, 1).normal, h.palm)
       }

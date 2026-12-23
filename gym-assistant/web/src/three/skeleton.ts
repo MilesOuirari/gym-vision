@@ -113,8 +113,12 @@ interface HandBind {
   curls: Map<number, Move[]>
 }
 
-function fingerMoves(side: 'L' | 'R', hand: HandBind, curl: number): Move[] {
-  const key = Math.round(curl * 50)
+/** Degrees the thumb turns out of the palm when the hand lies flat, and the whole hand tips back so that its fingers touch. */
+const THUMB_UP = 34
+const FLAT_TIP = 7
+
+function fingerMoves(side: 'L' | 'R', hand: HandBind, curl: number, flat = false): Move[] {
+  const key = Math.round(curl * 50) + (flat ? 1000 : 0)
   const hit = hand.curls.get(key)
   if (hit) return hit
   const out: Move[] = []
@@ -134,7 +138,13 @@ function fingerMoves(side: 'L' | 'R', hand: HandBind, curl: number): Move[] {
     let R: M3 = [1, 0, 0, 0, 1, 0, 0, 0, 1]
     let t: V3 = [0, 0, 0]
     for (let k = 0; k < 3; k++) {
-      const local = rotation(axis, angles[k] * curl * DEG)
+      let local = rotation(axis, angles[k] * curl * DEG)
+      if (flat && k === 0) {
+        // On a surface the fingers fan out a little and the thumb lies beside the hand, not under it.
+        const lift = f === 0 ? THUMB_UP : 0
+        const away = (sign: 1 | -1): V3 => apply(rotation(hand.fingers, sign * lift * DEG), dir)
+        local = mulM(rotation(hand.fingers, (dot(away(1), hand.normal) < dot(away(-1), hand.normal) ? 1 : -1) * lift * DEG), local)
+      }
       // previous ∘ (rotate about joint k)
       const tk = sub(j[k], apply(local, j[k]))
       t = add(apply(R, tk), t)
@@ -286,6 +296,16 @@ export function handAxes(S: 'L' | 'R', foreDir: V3, axis: V3, palm: V3, flex = 0
   }
 }
 
+/** A hand lying flat on a surface, whatever the forearm does: the palm faces it, the fingers point along `to`. */
+export function flatAxes(S: 'L' | 'R', palm: V3, to: V3): { across: V3; normal: V3; fingers: V3 } {
+  const down = normalize(palm)
+  const ahead = perpendicular(to, down, [0, 0, 1])
+  const c = Math.cos(FLAT_TIP * DEG), n = Math.sin(FLAT_TIP * DEG)
+  const fingers = addScaled(scale(ahead, c), down, -n)
+  const normal = addScaled(scale(down, c), ahead, n)
+  return { across: scale(cross(fingers, normal), bindHands[S].handed), normal, fingers }
+}
+
 const NECK_LENGTH = distance(BIND.head, BIND.neck[0])
 const SPINE_BLEND = [0.12, 0.38, 0.7] // spine04, spine03, spine02: how far from pelvis toward chest
 const NECK_BLEND = [0.2, 0.5, 0.8]
@@ -386,7 +406,7 @@ export function solveSkin(pose: Pose3D, hints: FigureHints | undefined, out: Flo
     const twistOnly = mulM(rotation(a.foreDir, (PALM[g] - hb.palmAngle) * DEG * sx), foreRot)
     let handRot = twistOnly
     if (held) {
-      const h = handAxes(S, a.foreDir, held.axis, held.palm, held.flex, held.thumb)
+      const h = held.flat ? flatAxes(S, held.palm, held.flat) : handAxes(S, a.foreDir, held.axis, held.palm, held.flex, held.thumb)
       handRot = mulM(fromAxes(h.across, h.normal, h.fingers), transpose(rest))
     } else if ((g === 'overhand' || g === 'underhand') && Math.abs(dot(a.foreDir, handLine)) < 0.9) {
       // Both hands on one bar (or a pair of handles in line): knuckles along the line between the hands.
@@ -408,7 +428,7 @@ export function solveSkin(pose: Pose3D, hints: FigureHints | undefined, out: Flo
     put(`lowerarm02.${S}`, moveAbout(mulM(rotation(a.foreDir, turn * 0.6), foreRot), elbowB, elbow, foreStretch))
     const hand = moveAbout(handRot, wristB, wrist)
     put(`hand.${S}`, hand)
-    const curls = fingerMoves(S, hb, (held?.close ?? CURL[g]) * (1 - onFloor))
+    const curls = fingerMoves(S, hb, held?.flat ? 0 : (held?.close ?? CURL[g]) * (1 - onFloor), !!held?.flat)
     for (let fi = 0; fi < 5; fi++) {
       for (let k = 0; k < 3; k++) {
         const d = curls[fi * 3 + k]

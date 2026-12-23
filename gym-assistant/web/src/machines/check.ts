@@ -72,6 +72,14 @@ export function contacts(root: Object3D, s: DemoSolve): Contact[] {
   return out
 }
 
+/** The deepest skin of each part of the body below the floor: what presses on a mat gives a little, more is a body in the ground. */
+export function underFloor(s: DemoSolve): Contact[] {
+  const { points, bone } = skinPoints(s)
+  const deep = new Map<string, number>()
+  for (let i = 0; i < points.length / 3; i++) if (points[i * 3 + 1] < 0) { const r = region(bone[i]); deep.set(r, Math.max(deep.get(r) ?? 0, -points[i * 3 + 1])) }
+  return [...deep].map(([where, d]) => ({ part: 'floor', solid: 'soft', pad: false, depth: Math.round(d * 1000) / 10, gap: 0, where }))
+}
+
 /**
  * Hands that are meant to hold or lean on something: how far (cm) that spot is from the nearest
  * surface drawn there, machine or body. More than a few centimetres is a hand in the air.

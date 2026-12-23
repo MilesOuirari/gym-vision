@@ -1,6 +1,7 @@
 // Bakes the library's pictures: every machine in use, on a transparent background.
 //   npx vite --port 5180 &   then   node scripts/bake-machine-pictures.mjs [equipment id ...]
-// Writes public/machines/<id>.webp. Run it again after changing a demonstration.
+// Writes public/machines/<id>.webp, or with --moves the movements of src/moves into public/moves.
+// Run it again after changing a demonstration.
 import { createRequire } from 'node:module'
 import { execSync } from 'node:child_process'
 import { mkdirSync, readdirSync, writeFileSync } from 'node:fs'
@@ -14,10 +15,11 @@ const args = process.argv.slice(2)
 const opt = (name, fallback) => { const i = args.indexOf(name); return i < 0 ? fallback : args.splice(i, 2)[1] }
 const base = opt('--url', 'http://localhost:5180')
 const jobs = Number(opt('--jobs', '4'))
+const moves = args.includes('--moves') && !!args.splice(args.indexOf('--moves'), 1)
 const root = new URL('..', import.meta.url).pathname
-const out = opt('--out', join(root, 'public/machines'))
+const out = opt('--out', join(root, moves ? 'public/moves' : 'public/machines'))
 mkdirSync(out, { recursive: true })
-const ids = args.length ? args : readdirSync(join(root, 'src/machines/demos')).filter((f) => f.endsWith('.tsx')).map((f) => f.slice(0, -4))
+const ids = args.length ? args : readdirSync(join(root, moves ? 'src/moves/demos' : 'src/machines/demos')).filter((f) => f.endsWith('.tsx')).map((f) => f.slice(0, -4))
 const queue = [...ids]
 const failed = []
 const browser = await playwright.chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] })
@@ -27,7 +29,7 @@ await Promise.all(Array.from({ length: Math.min(jobs, queue.length) }, async () 
   for (let id; (id = queue.shift()); ) {
     try {
       await page.goto('about:blank')
-      await page.goto(`${base}/#/dev/machine/${id}?picture=1&t=0`)
+      await page.goto(`${base}/#/dev/machine/${moves ? 'm.' : ''}${id}?picture=1&t=0`)
       await page.waitForFunction(() => window.__lab?.ready, null, { timeout: 25000 })
       await page.evaluate(() => { const l = window.__lab; l.show(l.cycle ? 0.12 : l.peakT * 0.55, l.view, 8) })
       await page.waitForTimeout(350)
