@@ -15,7 +15,37 @@ Everything runs on the phone. No picture is stored or sent anywhere.
   working muscles light up; the figure can be turned with a finger, slowed down, and dragged through
   the rep. `web/src/machines/AUTHORING.md` says how a machine is made and checked.
 
-**Train with me** (on the Today screen)
+**Your coach** (the Today screen, once six short questions are answered)
+
+- A profile: body, goals, days and time, places, what is at home, what you can do now, what hurts.
+  It is kept on the phone and nowhere else, and every answer can be changed.
+- A week planned from it, and one session for today with the reason for it in a sentence. The plan
+  looks at what was trained in the last days, moves a missed session to a day that is left, makes
+  every fourth week lighter, and listens to how you slept and feel.
+- Tell the coach in your own words, in four languages: "my knee hurts", "I only have 15 minutes
+  today", "I bought a pull-up bar". It says what it understood and changes the plan after a yes.
+- All of this is plain rules (`web/src/person`, `web/src/session`), not a language model.
+- Whoever ticks a heart, pregnancy or illness question gets gentle sessions only.
+
+**Calisthenics, at home, in the park**
+
+- 101 movements without machines, in ladders from the wall push-up to the planche and from hanging
+  to the muscle-up. A rung opens when the one before is passed: all its sets done cleanly in one session.
+- Choose a skill (muscle-up, front lever, handstand …) and see the steps to it; the sessions work
+  on the ones that are open now.
+- Sessions for home and park from the time there is, the equipment there is and, if wanted, no
+  jumping. Set by set or as a circuit.
+- The guided training of "Train with me" leads all of them: counted repetitions, timed holds, one
+  side and then the other, and an easier or harder rung when the sets say so.
+
+**Cardio**
+
+- Walking, running, bike, rower, cross trainer, stairs, rope, or a circuit without equipment, easy,
+  brisk or as intervals. Five pulse zones from age and resting pulse, drawn as the session's shape.
+- A way from walking to running in 14 steps, a timer that speaks, "too hard" at any time, and a
+  pulse taken by tapping along with it. The phone measures neither pulse nor distance by itself.
+
+**Train with me**
 
 - A guided first workout on five machines, without the camera. The 3D figure does every repetition
   with you: a count you can read from the machine, a line that shows the tempo ahead, a voice, and
@@ -273,7 +303,10 @@ Changed since then, and **not yet re-run on the phone**:
   been tried on a phone.
 
 - Everything new in 2.x (the 3D machines, the curve of the back, the camera search, meals from a
-  photo) has not been tried on a phone either.
+  photo, the coach, calisthenics and cardio) has not been tried on a phone either.
+- The coach's plans follow common training guidelines. No trainer or doctor has checked them, and
+  nobody has trained with them for weeks. Pulse zones come from a formula that can be off by 10
+  beats and more. German, French and Arabic texts have not been read by a native speaker.
 
 Measured for the camera search and the calorie estimate, on a computer, with the same model file:
 

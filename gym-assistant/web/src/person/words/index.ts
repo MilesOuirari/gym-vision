@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import type { Lang } from '../../contracts/catalogue'
 import { useI18n } from '../../i18n'
+import { arabicCount } from '../../i18n/arabicCount'
 import { machineName } from '../../train/words'
 import type { Line } from '../../train/engine'
 import { ar } from './ar'
@@ -12,8 +13,10 @@ export type { PKey } from './en'
 const TABLES: Record<Lang, Partial<PWords>> = { en, de, fr, ar }
 export type P = (key: PKey, vars?: Record<string, string | number>) => string
 
-export const personWords = (lang: Lang): P => (key, vars = {}) =>
-  (TABLES[lang][key] ?? en[key]).replace(/\{(\w+)\}/g, (m, name: string) => (name in vars ? String(vars[name]) : m))
+export const personWords = (lang: Lang): P => (key, vars = {}) => {
+  const text = (TABLES[lang][key] ?? en[key]).replace(/\{(\w+)\}/g, (m, name: string) => (name in vars ? String(vars[name]) : m))
+  return lang === 'ar' ? arabicCount(text) : text
+}
 
 export function usePersonWords(): P {
   const { lang } = useI18n()

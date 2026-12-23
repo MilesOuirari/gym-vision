@@ -1,4 +1,5 @@
 /** The coach's sentences, ready to show or to say. */
+import { arabicCount } from '../../i18n/arabicCount'
 import { equipmentById } from '../../app/catalogue'
 import type { Units } from '../../app/settings'
 import type { Lang } from '../../contracts/catalogue'
@@ -13,13 +14,14 @@ import { de } from './de'
 import { en, type WordKey, type Words } from './en'
 import { fr } from './fr'
 
+const inArabic = (lang: Lang, text: string): string => (lang === 'ar' ? arabicCount(text) : text)
 const TABLES: Record<Lang, Words> = { en, de, fr, ar }
 export const KG_PER_LB = 0.45359237
 
 export type W = (key: WordKey, vars?: Record<string, string | number>) => string
 
 export const wordsIn = (lang: Lang): W => (key, vars = {}) =>
-  TABLES[lang][key].replace(/\{(\w+)\}/g, (m, name: string) => (name in vars ? String(vars[name]) : m))
+  inArabic(lang, TABLES[lang][key].replace(/\{(\w+)\}/g, (m, name: string) => (name in vars ? String(vars[name]) : m)))
 
 /** A weight in the person's unit as the number on the machine: kilograms with halves, pounds in fives. */
 export const loadNumber = (kg: number, units: Units): string =>
