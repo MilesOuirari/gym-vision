@@ -63,3 +63,8 @@ Rules
 - "Done" or "finished" in the middle of a set, or a number after "I managed", is `reps N` if a
   number is given; "I can't do any more" in a set is `easier`.
 - Speaking to somebody else ("no mate, I'm using it") is `none`.
+- "Five on each side" is ten altogether: N is always the whole change, or the whole weight.
+- Cramps, headaches and pain anywhere else (calf, thigh, hand, stomach) are `pain other`.
+- Pain or dizziness that has gone is `resume`. Somebody else's pain is `none`.
+- Muscle burn that is welcome is `good`; when it is too much, `easier`.
+- Someone who corrects themselves means the last number.

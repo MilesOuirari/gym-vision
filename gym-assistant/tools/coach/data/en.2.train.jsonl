@@ -1,0 +1,1000 @@
+{"out": "easier", "text": "my muscles packed up before the set did", "asked": "effort"}
+{"out": "easier", "text": "that was well dodgy i nearly didnt get it back", "asked": "effort"}
+{"out": "easier", "text": "rather more than id bargained for", "asked": "effort"}
+{"out": "easier", "text": "sheesh that was a lot", "asked": "effort"}
+{"out": "harder", "text": "meh it was nothing to write home about weight wise", "asked": "effort"}
+{"out": "harder", "text": "i was bored if anything", "asked": "effort"}
+{"out": "harder", "text": "could have done that with one hand", "asked": "effort"}
+{"out": "harder", "text": "that didnt even touch the sides", "asked": "effort"}
+{"out": "good", "text": "yeah thats about where i want to be", "asked": "effort"}
+{"out": "good", "text": "proper workout but i coped", "asked": "effort"}
+{"out": "good", "text": "no more no less thats the ticket", "asked": "effort"}
+{"out": "good", "text": "smashing just smashing", "asked": "effort"}
+{"out": "good", "text": "i cant moan about that", "asked": "effort"}
+{"out": "harder", "text": "far from heavy", "asked": "effort"}
+{"out": "easier", "text": "far from easy that", "asked": "effort"}
+{"out": "good", "text": "not too light and not too heavy either", "asked": "effort"}
+{"out": "easier", "text": "wasnt enjoying that one bit way too much on it"}
+{"out": "easier", "text": "let up a little the load is daft"}
+{"out": "harder", "text": "add some meat to it"}
+{"out": "harder", "text": "give me summat heavier this is pointless"}
+{"out": "good", "text": "whatever this is its the right one dont mess"}
+{"out": "good", "text": "magic number that keep it there"}
+{"out": "easier", "text": "strewth thats a weighty one too weighty"}
+{"out": "yes", "text": "right o swap me over", "asked": "swap"}
+{"out": "yes", "text": "cant hurt to try", "asked": "swap"}
+{"out": "yes", "text": "please and thank you find me the other", "asked": "swap"}
+{"out": "no", "text": "lets leave things be", "asked": "swap"}
+{"out": "no", "text": "yeah no", "asked": "swap"}
+{"out": "yes", "text": "no yeah go on", "asked": "swap"}
+{"out": "no", "text": "hes just finished look so no need", "asked": "swap"}
+{"out": "yes; time {n}", "text": "fine but be quick ive {n} minutes", "asked": "swap"}
+{"out": "no; rest {n}", "text": "i would rather wait give me {n} secs", "asked": "swap"}
+{"out": "yes; ask why", "text": "ok but why that one instead", "asked": "swap"}
+{"out": "reps 8", "text": "nine take away one", "asked": "reps"}
+{"out": "reps 12", "text": "ten plus a couple so twelve", "asked": "reps"}
+{"out": "reps 11", "text": "scratch that eleven not ten", "asked": "reps"}
+{"out": "reps 9", "text": "i make that nine altogether", "asked": "reps"}
+{"out": "reps 6", "text": "just six today im ashamed", "asked": "reps"}
+{"out": "reps 13", "text": "managed thirteen which is a first", "asked": "reps"}
+{"out": "reps 7; easier", "text": "short of ten only seven that weight is a joke", "asked": "reps"}
+{"out": "reps 10; harder", "text": "all ten and yawned through it", "asked": "reps"}
+{"out": "reps {n}", "text": "{n} if memory serves", "asked": "reps"}
+{"out": "reps {n}", "text": "by my reckoning {n}", "asked": "reps"}
+{"out": "reps {n}; good", "text": "{n} and no complaints", "asked": "reps"}
+{"out": "reps {n}", "text": "think it was {n} dont quote me", "asked": "reps"}
+{"out": "weight 26", "text": "twenty six on the cable", "asked": "weight"}
+{"out": "weight 67.5", "text": "sixty seven and a half i think it was", "asked": "weight"}
+{"out": "weight 95", "text": "just under a hundred ninety five", "asked": "weight"}
+{"out": "weight -5", "text": "lose five of those kilos"}
+{"out": "weight +2.5", "text": "bung a two and a half on top"}
+{"out": "harder; rest more", "text": "heavier next but let me recover first"}
+{"out": "easier; rest skip", "text": "less on the bar and straight back in"}
+{"out": "good; time {n}", "text": "weight suits me but theres only {n} minutes to go"}
+{"out": "weight +5; slower", "text": "five more and ill go slow with it"}
+{"out": "weight -5; reps 10", "text": "five off and keep me to ten"}
+{"out": "reps 6; sets 5", "text": "six reps over five sets"}
+{"out": "sets 4; rest 90", "text": "four sets with ninety seconds in between"}
+{"out": "rest 60; sets {n}", "text": "sixty seconds rests and {n} sets total"}
+{"out": "swap taken; time {n}", "text": "bloke wont get off it and i leave in {n}"}
+{"out": "swap other; slower", "text": "change machine and can we go slower on the new one"}
+{"out": "pain knee; rest more", "text": "knee needs a longer sit down"}
+{"out": "pain back; easier; ask form", "text": "back twinged drop the weight and check how im bending"}
+{"out": "pain wrist; easier", "text": "wrist hurts with this much go lighter"}
+{"out": "pain elbow; skip", "text": "elbows grinding so scrap this exercise"}
+{"out": "tired; sets 2", "text": "im whacked just give me two sets"}
+{"out": "tired; ask left", "text": "flagging badly how much have i still got"}
+{"out": "skip; ask why", "text": "not doing it whats it in the plan for anyway"}
+{"out": "skip; harder", "text": "leave that and make the next thing tougher"}
+{"out": "pause; easier", "text": "hang on get some of this weight off me"}
+{"out": "pause; time {n}", "text": "wait a sec also ive got to go in {n} minutes"}
+{"out": "resume; ask left", "text": "im back how many sets have i got to go"}
+{"out": "resume; rest skip", "text": "done resting lets have it now"}
+{"out": "repeat; slower", "text": "say again and count slower while youre at it"}
+{"out": "ask form; ask left", "text": "am i doing it right and how many left"}
+{"out": "ask muscles; harder", "text": "is this chest if so give me more on it"}
+{"out": "ask weight; reps 8", "text": "whats the load if im doing eight"}
+{"out": "ask setup; ask muscles", "text": "how do i get into this thing and what does it train"}
+{"out": "ask why; rest skip", "text": "why the long rest im going now"}
+{"out": "stop; tired", "text": "call it a day ive hit a wall"}
+{"out": "faster; harder", "text": "less dawdling more weight"}
+{"out": "slower; ask why", "text": "go slower for me and why was it so quick"}
+{"out": "time 20; easier", "text": "twenty minutes left and keep it light"}
+{"out": "good; resume", "text": "that loads right lets begin"}
+{"out": "harder; sets 4", "text": "make it heavier and do four sets"}
+{"out": "easier; ask weight", "text": "thats too much what would be sensible instead"}
+{"out": "rest 45; faster", "text": "forty five off then quicker reps"}
+{"out": "weight {n}; harder", "text": "i had {n} on and it was far too light"}
+{"out": "weight {n}; easier", "text": "{n} on there and i couldnt shift it"}
+{"out": "rest 90", "text": "make it a minute thirty"}
+{"out": "rest 120", "text": "stretch the rest to two minutes"}
+{"out": "rest 35", "text": "thirty five seconds sit"}
+{"out": "time 50", "text": "fifty minutes and then im out the door"}
+{"out": "time 22", "text": "twenty two minutes on the clock for me"}
+{"out": "rest skip", "text": "forget resting today"}
+{"out": "rest more", "text": "that gap went by too fast extend it"}
+{"out": "sets 1", "text": "just the one round of this"}
+{"out": "sets {n}", "text": "would {n} sets do it lets say that"}
+{"out": "reps {n}", "text": "shoot for {n} a set"}
+{"out": "faster", "text": "double time"}
+{"out": "unwell", "text": "everything sounds far away and i feel weird"}
+{"out": "unwell", "text": "my vision just went funny"}
+{"out": "pain shoulder", "text": "my delt joint pinches sharp when i raise it"}
+{"out": "pain ankle", "text": "ankle gave way and now it throbs"}
+{"out": "none", "text": "the old man on the rower says his hips are shot"}
+{"out": "resume", "text": "cramp has eased off im fine to go"}
+{"out": "pause", "text": "hang about a minute nature calls"}
+{"out": "pause", "text": "one second sweat in my eyes"}
+{"out": "resume", "text": "alright hit it"}
+{"out": "resume", "text": "chalked up lets do this"}
+{"out": "repeat", "text": "say what now"}
+{"out": "repeat", "text": "could you go over that again"}
+{"out": "repeat", "text": "missed it mumble less"}
+{"out": "stop", "text": "im going for my shower"}
+{"out": "stop", "text": "pull the plug on todays workout"}
+{"out": "skip", "text": "give this one a miss"}
+{"out": "skip", "text": "sack this exercise off"}
+{"out": "tired", "text": "my batteries are flat"}
+{"out": "tired", "text": "one of those days where everything is heavy and i want a gentle one"}
+{"out": "ask muscles", "text": "abs or what"}
+{"out": "ask muscles", "text": "which part does this tone"}
+{"out": "ask setup", "text": "what notch does the bench angle want"}
+{"out": "ask setup", "text": "strap round the ankle or hold it"}
+{"out": "ask setup", "text": "how close should i stand to the machine"}
+{"out": "ask form", "text": "chin up or chest up on these"}
+{"out": "ask form", "text": "bar to my chest or stop short"}
+{"out": "ask form", "text": "any tips so i dont do this wrong"}
+{"out": "ask form", "text": "is my back supposed to arch like that"}
+{"out": "ask left", "text": "give me the tally of whats to come"}
+{"out": "ask why", "text": "whys there no bench press today"}
+{"out": "ask why", "text": "explain why i need to wait so long"}
+{"out": "ask weight", "text": "suggest me a load"}
+{"out": "ask weight", "text": "light or heavy what number we talking"}
+{"out": "none", "text": "have you finished with the mat"}
+{"out": "none", "text": "grandma turned ninety on sunday"}
+{"out": "none", "text": "pick me up at half six"}
+{"out": "none", "text": "that lad grunts like a walrus"}
+{"out": "none", "text": "right so the invoice needs to go out"}
+{"out": "none", "text": "i could eat a horse"}
+{"out": "easier", "text": "that one nearly had me in tears", "asked": "effort"}
+{"out": "easier", "text": "i was shaking like a leaf by the end", "asked": "effort"}
+{"out": "easier", "text": "oof that was a grind", "asked": "effort"}
+{"out": "easier", "text": "bit much for me that love", "asked": "effort"}
+{"out": "easier", "text": "my arms turned to jelly halfway through", "asked": "effort"}
+{"out": "easier", "text": "couldnt have done another if you paid me", "asked": "effort"}
+{"out": "easier", "text": "thats well beyond my pay grade", "asked": "effort"}
+{"out": "easier", "text": "brutal absolutely brutal", "asked": "effort"}
+{"out": "easier", "text": "i had to cheat the last couple up", "asked": "effort"}
+{"out": "easier", "text": "that took everything and then some", "asked": "effort"}
+{"out": "easier", "text": "yeah no that was too spicy", "asked": "effort"}
+{"out": "easier", "text": "my form went out the window near the end", "asked": "effort"}
+{"out": "easier", "text": "not gonna lie that was rough going", "asked": "effort"}
+{"out": "easier", "text": "felt like pushing a parked car", "asked": "effort"}
+{"out": "easier", "text": "i was pulling faces like a gargoyle by the last one", "asked": "effort"}
+{"out": "easier", "text": "a touch ambitious wasnt it", "asked": "effort"}
+{"out": "easier", "text": "the last few just would not go up", "asked": "effort"}
+{"out": "easier", "text": "hardly what id call comfortable", "asked": "effort"}
+{"out": "easier", "text": "i wouldnt want to do that twice", "asked": "effort"}
+{"out": "easier", "text": "it was a real fight from about halfway", "asked": "effort"}
+{"out": "easier", "text": "mate that was a killer", "asked": "effort"}
+{"out": "easier", "text": "not doable at that load honestly", "asked": "effort"}
+{"out": "easier", "text": "i bit off more than i could chew there", "asked": "effort"}
+{"out": "easier", "text": "that thing barely budged", "asked": "effort"}
+{"out": "harder", "text": "i could have chatted the whole way through", "asked": "effort"}
+{"out": "harder", "text": "barely woke me up", "asked": "effort"}
+{"out": "harder", "text": "that was a warm up surely", "asked": "effort"}
+{"out": "harder", "text": "felt like lifting a bag of crisps", "asked": "effort"}
+{"out": "harder", "text": "my nan could do that one", "asked": "effort"}
+{"out": "harder", "text": "not much of a challenge if im honest", "asked": "effort"}
+{"out": "harder", "text": "piece of cake", "asked": "effort"}
+{"out": "harder", "text": "didnt even break a sweat", "asked": "effort"}
+{"out": "harder", "text": "i had loads left in the tank", "asked": "effort"}
+{"out": "harder", "text": "could have gone all day with that", "asked": "effort"}
+{"out": "harder", "text": "yawn", "asked": "effort"}
+{"out": "harder", "text": "too comfortable by half", "asked": "effort"}
+{"out": "harder", "text": "that hardly registered", "asked": "effort"}
+{"out": "harder", "text": "child's play really", "asked": "effort"}
+{"out": "harder", "text": "i barely noticed there was any weight on it", "asked": "effort"}
+{"out": "harder", "text": "not hard enough not by a long way", "asked": "effort"}
+{"out": "harder", "text": "flew up like it was nothing", "asked": "effort"}
+{"out": "harder", "text": "i was waiting for it to get difficult and it never did", "asked": "effort"}
+{"out": "harder", "text": "ive carried heavier shopping", "asked": "effort"}
+{"out": "harder", "text": "honestly a bit of a doddle", "asked": "effort"}
+{"out": "harder", "text": "wasnt exactly taxing", "asked": "effort"}
+{"out": "harder", "text": "we can do better than that can't we", "asked": "effort"}
+{"out": "good", "text": "bang on that was", "asked": "effort"}
+{"out": "good", "text": "right in the sweet spot", "asked": "effort"}
+{"out": "good", "text": "tough but i got through it nicely", "asked": "effort"}
+{"out": "good", "text": "challenging in a good way", "asked": "effort"}
+{"out": "good", "text": "neither here nor there just right really", "asked": "effort"}
+{"out": "good", "text": "yeah that'll do nicely", "asked": "effort"}
+{"out": "good", "text": "i worked for it but nothing crazy", "asked": "effort"}
+{"out": "good", "text": "spot on no notes", "asked": "effort"}
+{"out": "good", "text": "not too shabby that leave it be", "asked": "effort"}
+{"out": "good", "text": "goldilocks would be happy", "asked": "effort"}
+{"out": "good", "text": "i wouldnt change a thing", "asked": "effort"}
+{"out": "good", "text": "hard enough without being silly", "asked": "effort"}
+{"out": "good", "text": "no complaints from me on that one", "asked": "effort"}
+{"out": "good", "text": "that hit the mark", "asked": "effort"}
+{"out": "good", "text": "not easy not impossible perfect", "asked": "effort"}
+{"out": "good", "text": "sweet as", "asked": "effort"}
+{"out": "good", "text": "decent burn and finished them all fine", "asked": "effort"}
+{"out": "good", "text": "yeah im happy with where thats at", "asked": "effort"}
+{"out": "easier", "text": "not exactly a walk in the park", "asked": "effort"}
+{"out": "harder", "text": "nowhere near difficult", "asked": "effort"}
+{"out": "good", "text": "wouldnt call it easy but it wasnt too much either", "asked": "effort"}
+{"out": "easier", "text": "not great not great at all that was way up there", "asked": "effort"}
+{"out": "harder", "text": "no struggle whatsoever", "asked": "effort"}
+{"out": "good", "text": "no it was fine honestly stop fussing with it", "asked": "effort"}
+{"out": "harder", "text": "not heavy at all if anything the opposite", "asked": "effort"}
+{"out": "easier", "text": "i cant say that was manageable", "asked": "effort"}
+{"out": "easier", "text": "this is crushing me"}
+{"out": "easier", "text": "blimey who put this much on"}
+{"out": "easier", "text": "im not built for this sort of load"}
+{"out": "easier", "text": "can we not go so mad with the plates"}
+{"out": "easier", "text": "dial it down a notch would you"}
+{"out": "easier", "text": "be gentle with me its been a while"}
+{"out": "easier", "text": "im fighting for my life over here"}
+{"out": "easier", "text": "tone it down a bit"}
+{"out": "easier", "text": "ugh this is a slog"}
+{"out": "easier", "text": "this stack is taking the mick"}
+{"out": "easier", "text": "lets not be heroes"}
+{"out": "easier", "text": "shed some of that load for me"}
+{"out": "easier", "text": "i need something kinder"}
+{"out": "easier", "text": "yo this is hella heavy"}
+{"out": "easier", "text": "i aint moving this nowhere"}
+{"out": "easier", "text": "could we ease off a smidge"}
+{"out": "easier", "text": "my thighs are on fire and i cant finish it"}
+{"out": "easier", "text": "im wrecking myself with this much"}
+{"out": "easier", "text": "lower the bar for me and i mean the weight"}
+{"out": "harder", "text": "is this thing even loaded"}
+{"out": "harder", "text": "come on give me a proper challenge"}
+{"out": "harder", "text": "bump it up i want to feel something"}
+{"out": "harder", "text": "im coasting here"}
+{"out": "harder", "text": "turn it up a notch"}
+{"out": "harder", "text": "this wouldnt tire a toddler"}
+{"out": "harder", "text": "you're being way too nice to me"}
+{"out": "harder", "text": "stop going easy on me"}
+{"out": "harder", "text": "i came here to work not to wave my arms about"}
+{"out": "harder", "text": "feels empty"}
+{"out": "harder", "text": "more iron please"}
+{"out": "harder", "text": "make me earn it"}
+{"out": "harder", "text": "i reckon im ready for a step up"}
+{"out": "harder", "text": "this is baby stuff now"}
+{"out": "harder", "text": "not enough resistance on here"}
+{"out": "harder", "text": "load me up coach"}
+{"out": "harder", "text": "im not even out of breath, pile it on"}
+{"out": "good", "text": "this is just what i needed"}
+{"out": "good", "text": "yep thats the one stick with it"}
+{"out": "good", "text": "leave the load alone its ideal"}
+{"out": "good", "text": "dont touch a thing"}
+{"out": "good", "text": "hmm no not too light its proper"}
+{"out": "good", "text": "happy days that weight suits me"}
+{"out": "good", "text": "keep me on this one its lovely"}
+{"out": "good", "text": "its not heavy its just right for me"}
+{"out": "good", "text": "weights cool innit"}
+{"out": "good", "text": "that's my kind of heavy"}
+{"out": "harder", "text": "not too heavy at all could take more"}
+{"out": "easier", "text": "i wouldnt say its light put it that way i want less"}
+{"out": "good", "text": "its not as bad as i feared this is fine"}
+{"out": "easier", "text": "no more like this please it was too much"}
+{"out": "harder", "text": "the weight isnt doing anything for me"}
+{"out": "good", "text": "neither up nor down on the weight"}
+{"out": "easier", "text": "its not a lot but its too much for me today"}
+{"out": "harder", "text": "dont make it lighter whatever you do make it heavier"}
+{"out": "easier", "text": "dont you dare add more take some away"}
+{"out": "good", "text": "no need to go heavier or lighter"}
+{"out": "reps 9; easier", "text": "nine and that was me done for too heavy", "asked": "reps"}
+{"out": "reps 8", "text": "eight", "asked": "reps"}
+{"out": "reps 11", "text": "one short of twelve", "asked": "reps"}
+{"out": "reps 8", "text": "two short of ten", "asked": "reps"}
+{"out": "reps 9", "text": "ten no sorry nine", "asked": "reps"}
+{"out": "reps 12", "text": "eleven wait no twelve", "asked": "reps"}
+{"out": "reps 7", "text": "seven i reckon maybe not even", "asked": "reps"}
+{"out": "reps 6", "text": "half a dozen", "asked": "reps"}
+{"out": "reps 12", "text": "a full dozen", "asked": "reps"}
+{"out": "reps 13", "text": "a bakers dozen", "asked": "reps"}
+{"out": "reps 14", "text": "fourteen of the little devils", "asked": "reps"}
+{"out": "reps 15", "text": "managed fifteen somehow", "asked": "reps"}
+{"out": "reps 5", "text": "only five im afraid", "asked": "reps"}
+{"out": "reps 4", "text": "four and a half but call it four", "asked": "reps"}
+{"out": "reps 10; good", "text": "ten and it felt right", "asked": "reps"}
+{"out": "reps 15; harder", "text": "fifteen and i could have kept going forever", "asked": "reps"}
+{"out": "reps 6; easier", "text": "six that was murder", "asked": "reps"}
+{"out": "reps 12; good", "text": "the full twelve nice and steady", "asked": "reps"}
+{"out": "reps 3; easier", "text": "three lol thats way too much", "asked": "reps"}
+{"out": "reps 20; harder", "text": "twenty no bother pile more on", "asked": "reps"}
+{"out": "reps 10", "text": "ten on the nose", "asked": "reps"}
+{"out": "reps 9", "text": "nine and a bit", "asked": "reps"}
+{"out": "reps 11", "text": "eleven if you count the wobbly one", "asked": "reps"}
+{"out": "reps 8", "text": "i said ten but it was eight really", "asked": "reps"}
+{"out": "reps 7", "text": "six actually no seven", "asked": "reps"}
+{"out": "reps 10", "text": "uh let me think ten", "asked": "reps"}
+{"out": "reps 12", "text": "twelve yeah twelve", "asked": "reps"}
+{"out": "reps 14", "text": "was aiming for fifteen stopped at fourteen", "asked": "reps"}
+{"out": "reps 9", "text": "just shy of ten so nine", "asked": "reps"}
+{"out": "reps 17", "text": "seventeen believe it or not", "asked": "reps"}
+{"out": "reps 16", "text": "sixteen all told", "asked": "reps"}
+{"out": "reps 18", "text": "eighteen i kept counting", "asked": "reps"}
+{"out": "reps 2", "text": "a measly two", "asked": "reps"}
+{"out": "reps 1", "text": "just the one", "asked": "reps"}
+{"out": "reps 6", "text": "i only squeezed out six", "asked": "reps"}
+{"out": "reps 8", "text": "got to eight then my grip went", "asked": "reps"}
+{"out": "reps 10", "text": "made it to double figures ten", "asked": "reps"}
+{"out": "reps {n}", "text": "{n} i counted every one", "asked": "reps"}
+{"out": "reps {n}", "text": "{n} or thereabouts", "asked": "reps"}
+{"out": "reps {n}", "text": "hit {n}", "asked": "reps"}
+{"out": "reps {n}", "text": "reckon that was {n}", "asked": "reps"}
+{"out": "reps {n}", "text": "{n} before i gave up", "asked": "reps"}
+{"out": "reps {n}", "text": "should be {n} unless i cant count", "asked": "reps"}
+{"out": "reps {n}", "text": "my best guess is {n}", "asked": "reps"}
+{"out": "reps {n}", "text": "all {n} of them in the bag", "asked": "reps"}
+{"out": "reps {n}; easier", "text": "{n} and the last one nearly killed me", "asked": "reps"}
+{"out": "reps {n}; easier", "text": "only {n} its far too much weight", "asked": "reps"}
+{"out": "reps {n}; harder", "text": "{n} and it was a breeze", "asked": "reps"}
+{"out": "reps {n}; harder", "text": "banged out {n} too light", "asked": "reps"}
+{"out": "reps {n}; good", "text": "{n} and happy with that", "asked": "reps"}
+{"out": "reps {n}; good", "text": "{n} just about right that", "asked": "reps"}
+{"out": "reps 10; easier", "text": "ten but the last three were ugly make it lighter", "asked": "reps"}
+{"out": "reps 12; harder", "text": "twelve could have doubled it easy", "asked": "reps"}
+{"out": "reps 8; good", "text": "eight which is what i was after", "asked": "reps"}
+{"out": "reps 7; easier", "text": "seven couldnt lock out the eighth", "asked": "reps"}
+{"out": "reps 11; good", "text": "eleven solid effort weights fine", "asked": "reps"}
+{"out": "reps 5; easier", "text": "fell apart after five", "asked": "reps"}
+{"out": "reps 13; harder", "text": "thirteen and not even puffed", "asked": "reps"}
+{"out": "reps 9; easier", "text": "i got nine then it just wouldnt move", "asked": "reps"}
+{"out": "reps 15; good", "text": "fifteen comfortable but not easy just right", "asked": "reps"}
+{"out": "reps 4; easier", "text": "four and i had to drop it its massive", "asked": "reps"}
+{"out": "reps 10; harder", "text": "ten dead easy", "asked": "reps"}
+{"out": "reps 6; easier", "text": "i thought id get ten got six too heavy", "asked": "reps"}
+{"out": "reps 12; good", "text": "a dozen and the load was spot on", "asked": "reps"}
+{"out": "reps 8", "text": "eight ish", "asked": "reps"}
+{"out": "reps 9", "text": "nine proper ones", "asked": "reps"}
+{"out": "reps 10", "text": "ten including the dodgy one at the end", "asked": "reps"}
+{"out": "reps 12", "text": "did the lot twelve", "asked": "reps"}
+{"out": "reps 7", "text": "lucky seven", "asked": "reps"}
+{"out": "reps 11", "text": "eleven thats one better than last time", "asked": "reps"}
+{"out": "reps 3", "text": "three thats your lot", "asked": "reps"}
+{"out": "reps 14", "text": "erm fourteen not forty", "asked": "reps"}
+{"out": "reps 15", "text": "fifteen not fifty obviously", "asked": "reps"}
+{"out": "reps 19", "text": "nineteen one off twenty", "asked": "reps"}
+{"out": "reps 17", "text": "three short of twenty", "asked": "reps"}
+{"out": "reps 7", "text": "three off a set of ten", "asked": "reps"}
+{"out": "reps 25", "text": "twenty five reps done", "asked": "reps"}
+{"out": "reps 30", "text": "a solid thirty", "asked": "reps"}
+{"out": "reps 22", "text": "twenty two i got carried away", "asked": "reps"}
+{"out": "reps 10", "text": "i wanna say ten", "asked": "reps"}
+{"out": "reps 9", "text": "no hang on it was nine not eight", "asked": "reps"}
+{"out": "reps 8", "text": "not nine, eight", "asked": "reps"}
+{"out": "reps 12", "text": "not quite fifteen twelve", "asked": "reps"}
+{"out": "reps 6", "text": "scraped six", "asked": "reps"}
+{"out": "reps 5", "text": "five then nothing", "asked": "reps"}
+{"out": "reps 16", "text": "went past the target got sixteen", "asked": "reps"}
+{"out": "reps 13", "text": "thirteen one for luck", "asked": "reps"}
+{"out": "reps {n}", "text": "oh gosh {n} i think dear", "asked": "reps"}
+{"out": "reps {n}", "text": "{n} bruv", "asked": "reps"}
+{"out": "reps {n}", "text": "yeah so like {n}", "asked": "reps"}
+{"out": "reps {n}", "text": "{n} no more no less", "asked": "reps"}
+{"out": "reps {n}", "text": "final answer {n}", "asked": "reps"}
+{"out": "reps {n}", "text": "sorry {n} is what i did", "asked": "reps"}
+{"out": "reps {n}", "text": "put me down as doing {n}", "asked": "reps"}
+{"out": "reps {n}", "text": "that was {n} by my count love", "asked": "reps"}
+{"out": "reps 10; weight -5", "text": "ten but take five off next time", "asked": "reps"}
+{"out": "reps 12; weight +2.5", "text": "twelve go up two and a half", "asked": "reps"}
+{"out": "reps 8; rest more", "text": "eight and i want longer to recover", "asked": "reps"}
+{"out": "reps 10; ask left", "text": "ten whats still to go", "asked": "reps"}
+{"out": "reps 9; pain elbow", "text": "nine and my elbow started aching", "asked": "reps"}
+{"out": "reps 6; pain wrist", "text": "stopped at six my wrist hurts", "asked": "reps"}
+{"out": "reps 11; rest skip", "text": "eleven crack straight on", "asked": "reps"}
+{"out": "unwell", "text": "seven and now ive come over all faint", "asked": "reps"}
+{"out": "unwell", "text": "eight but the room is spinning", "asked": "reps"}
+{"out": "reps 14", "text": "fourteen full ones", "asked": "reps"}
+{"out": "reps 12", "text": "oh it was twelve", "asked": "reps"}
+{"out": "reps 10", "text": "ten thanks", "asked": "reps"}
+{"out": "reps 9", "text": "made nine of them", "asked": "reps"}
+{"out": "reps 11", "text": "i got up to eleven", "asked": "reps"}
+{"out": "reps 4", "text": "barely four", "asked": "reps"}
+{"out": "reps 16", "text": "a good sixteen", "asked": "reps"}
+{"out": "reps 18", "text": "eighteen who'd have thought", "asked": "reps"}
+{"out": "reps 2", "text": "two and id had it", "asked": "reps"}
+{"out": "reps 15", "text": "quarter of an hour it felt like but fifteen", "asked": "reps"}
+{"out": "reps 8", "text": "ate", "asked": "reps"}
+{"out": "reps 8", "text": "did a eight", "asked": "reps"}
+{"out": "reps 2", "text": "too maybe two yeah", "asked": "reps"}
+{"out": "reps 10", "text": "tin reps i mean ten", "asked": "reps"}
+{"out": "reps 20", "text": "a score", "asked": "reps"}
+{"out": "reps 12", "text": "twelve count em", "asked": "reps"}
+{"out": "weight 45", "text": "forty five", "asked": "weight"}
+{"out": "weight 22.5", "text": "twenty two and a half", "asked": "weight"}
+{"out": "weight 17.5", "text": "seventeen point five", "asked": "weight"}
+{"out": "weight 60", "text": "sixty kilos on the stack", "asked": "weight"}
+{"out": "weight 35", "text": "thirty no thirty five", "asked": "weight"}
+{"out": "weight 55", "text": "fifteen sorry fifty five", "asked": "weight"}
+{"out": "weight 15", "text": "fifteen not fifty", "asked": "weight"}
+{"out": "weight 100", "text": "a round hundred", "asked": "weight"}
+{"out": "weight 110", "text": "a hundred and ten", "asked": "weight"}
+{"out": "weight 72.5", "text": "seventy two and a half kg", "asked": "weight"}
+{"out": "weight 12.5", "text": "twelve and a half", "asked": "weight"}
+{"out": "weight 7.5", "text": "seven and a half little ones", "asked": "weight"}
+{"out": "weight 2.5", "text": "just the two and a half", "asked": "weight"}
+{"out": "weight 5", "text": "the baby weight five", "asked": "weight"}
+{"out": "weight 80", "text": "eighty i believe", "asked": "weight"}
+{"out": "weight 25", "text": "quarter of a hundred", "asked": "weight"}
+{"out": "weight 30", "text": "the pins sat at thirty", "asked": "weight"}
+{"out": "weight 55", "text": "fifty five on the dial", "asked": "weight"}
+{"out": "weight 65", "text": "i had it on sixty five", "asked": "weight"}
+{"out": "weight 27.5", "text": "twenty seven and a half that was", "asked": "weight"}
+{"out": "weight 90", "text": "ninety big ones", "asked": "weight"}
+{"out": "weight 120", "text": "one twenty", "asked": "weight"}
+{"out": "weight 105", "text": "one oh five", "asked": "weight"}
+{"out": "weight 42.5", "text": "forty two point five kilos", "asked": "weight"}
+{"out": "weight 20", "text": "empty bar so twenty", "asked": "weight"}
+{"out": "weight 18", "text": "eighteen kilo dumbbells", "asked": "weight"}
+{"out": "weight 14", "text": "the fourteens", "asked": "weight"}
+{"out": "weight 24", "text": "i picked up the twenty fours", "asked": "weight"}
+{"out": "weight 32", "text": "the thirty two kettlebell", "asked": "weight"}
+{"out": "weight 70", "text": "set it to seventy did i say sixty no seventy", "asked": "weight"}
+{"out": "weight 37.5", "text": "thirty seven and a half", "asked": "weight"}
+{"out": "weight 62.5", "text": "sixty two and a half or so", "asked": "weight"}
+{"out": "weight {n}", "text": "whatever {n} is that's what i had", "asked": "weight"}
+{"out": "weight {n}", "text": "{n} was on there", "asked": "weight"}
+{"out": "weight {n}", "text": "i went with {n} in the end", "asked": "weight"}
+{"out": "weight {n}", "text": "should say {n} on the side", "asked": "weight"}
+{"out": "weight {n}", "text": "{n} i double checked", "asked": "weight"}
+{"out": "weight {n}", "text": "pretty sure i selected {n}", "asked": "weight"}
+{"out": "weight {n}", "text": "oh um {n} kilos sweetheart", "asked": "weight"}
+{"out": "weight {n}", "text": "{n} mate", "asked": "weight"}
+{"out": "weight 45; good", "text": "forty five and it felt great", "asked": "weight"}
+{"out": "weight 30; easier", "text": "thirty which was a bit much", "asked": "weight"}
+{"out": "weight 20; harder", "text": "only twenty and that was nothing", "asked": "weight"}
+{"out": "weight 52.5", "text": "fifty two and a half i nudged it up", "asked": "weight"}
+{"out": "weight 33", "text": "thirty three i think it says", "asked": "weight"}
+{"out": "weight 40", "text": "the fourth plate down which says forty", "asked": "weight"}
+{"out": "weight 85", "text": "eighty five no messing", "asked": "weight"}
+{"out": "weight 16", "text": "sixteen not sixty god no", "asked": "weight"}
+{"out": "weight 50", "text": "make it a nice round fifty"}
+{"out": "weight 45", "text": "change the number to forty five"}
+{"out": "weight 17.5", "text": "drop me to seventeen and a half"}
+{"out": "weight 60", "text": "i want sixty on there"}
+{"out": "weight 25", "text": "go down to twenty five"}
+{"out": "weight 70", "text": "take it up to seventy"}
+{"out": "weight 32.5", "text": "correction its thirty two and a half"}
+{"out": "weight 80", "text": "ive actually got eighty on"}
+{"out": "weight 22", "text": "can it be twenty two"}
+{"out": "weight 100", "text": "let me have a crack at a hundred"}
+{"out": "weight +2.5", "text": "stick another two and a half on"}
+{"out": "weight +5", "text": "shove five more on there"}
+{"out": "weight -5", "text": "knock five off would ya"}
+{"out": "weight -10", "text": "ten kilos lighter please"}
+{"out": "weight +10", "text": "whack an extra ten on"}
+{"out": "weight -2.5", "text": "shave off two and a half"}
+{"out": "weight +1.25", "text": "just a cheeky one and a quarter more"}
+{"out": "weight +20", "text": "throw another twenty on the bar"}
+{"out": "weight -20", "text": "strip twenty off the bar"}
+{"out": "weight -15", "text": "fifteen less than that"}
+{"out": "weight +7.5", "text": "seven and a half up from there"}
+{"out": "weight -7.5", "text": "come down by seven and a half"}
+{"out": "weight +1", "text": "a single kilo extra"}
+{"out": "weight -1", "text": "one kilo less if it does that"}
+{"out": "weight +5", "text": "i added five to what you said"}
+{"out": "weight -5", "text": "i took five off what you told me"}
+{"out": "weight +{n}", "text": "up it by {n}"}
+{"out": "weight -{n}", "text": "minus {n} next time round"}
+{"out": "weight +{n}", "text": "{n} more on the stack ta"}
+{"out": "weight -{n}", "text": "reduce by {n} kg"}
+{"out": "weight +{n}", "text": "sneak {n} on top"}
+{"out": "weight -{n}", "text": "peel {n} kilos off it"}
+{"out": "weight +{n}", "text": "i stuck an extra {n} on myself"}
+{"out": "weight -{n}", "text": "i had to remove {n}"}
+{"out": "weight {n}", "text": "make the total {n}"}
+{"out": "weight {n}", "text": "dont add it on top i mean {n} altogether"}
+{"out": "weight +5", "text": "no not fifteen just five more"}
+{"out": "weight -10", "text": "off with ten of them kilos"}
+{"out": "weight 35", "text": "i want it at thirty five not thirty five more"}
+{"out": "weight +35", "text": "thirty five more on top of whats there"}
+{"out": "weight -2", "text": "couple of kilos lighter"}
+{"out": "weight +2", "text": "a couple more kilos"}
+{"out": "weight 48", "text": "weight forty eight"}
+{"out": "weight 57.5", "text": "fifty seven and a half going forward"}
+{"out": "weight 75", "text": "bump it to seventy five"}
+{"out": "weight +5", "text": "five kay up"}
+{"out": "weight -5", "text": "five kay down"}
+{"out": "weight 130", "text": "were loading one thirty"}
+{"out": "yes", "text": "oh go on then", "asked": "swap"}
+{"out": "yes", "text": "i suppose that makes sense", "asked": "swap"}
+{"out": "yes", "text": "yeah why not", "asked": "swap"}
+{"out": "yes", "text": "brilliant do that", "asked": "swap"}
+{"out": "yes", "text": "if you think its best", "asked": "swap"}
+{"out": "yes", "text": "yes please id much rather", "asked": "swap"}
+{"out": "yes", "text": "fine by me chuck", "asked": "swap"}
+{"out": "yes", "text": "im game", "asked": "swap"}
+{"out": "yes", "text": "lead the way", "asked": "swap"}
+{"out": "yes", "text": "aye alright", "asked": "swap"}
+{"out": "yes", "text": "bet", "asked": "swap"}
+{"out": "yes", "text": "sure thing boss", "asked": "swap"}
+{"out": "yes", "text": "mm hm lets", "asked": "swap"}
+{"out": "yes", "text": "you twisted my arm", "asked": "swap"}
+{"out": "yes", "text": "suits me down to the ground", "asked": "swap"}
+{"out": "yes", "text": "yep this ones been bugging me anyway", "asked": "swap"}
+{"out": "yes", "text": "that would be grand", "asked": "swap"}
+{"out": "yes", "text": "oh yes definitely", "asked": "swap"}
+{"out": "no", "text": "nah youre alright", "asked": "swap"}
+{"out": "no", "text": "id sooner not", "asked": "swap"}
+{"out": "no", "text": "not today thanks", "asked": "swap"}
+{"out": "no", "text": "no way i love this one", "asked": "swap"}
+{"out": "no", "text": "ill hang on a minute for it", "asked": "swap"}
+{"out": "no", "text": "the guy says hes nearly done so no", "asked": "swap"}
+{"out": "no", "text": "im good where i am", "asked": "swap"}
+{"out": "no", "text": "rather stick to the plan", "asked": "swap"}
+{"out": "no", "text": "hmm better not", "asked": "swap"}
+{"out": "no", "text": "why would i no", "asked": "swap"}
+{"out": "no", "text": "not bothered ill carry on with this", "asked": "swap"}
+{"out": "no", "text": "pass on that", "asked": "swap"}
+{"out": "no", "text": "not on your nelly", "asked": "swap"}
+{"out": "no", "text": "it can wait i can wait", "asked": "swap"}
+{"out": "no", "text": "nah this ones fine for me", "asked": "swap"}
+{"out": "no", "text": "no lets not mess about", "asked": "swap"}
+{"out": "yes; ask muscles", "text": "yeah but will it still hit my chest", "asked": "swap"}
+{"out": "yes; ask setup", "text": "go on but you'll have to show me how to adjust it", "asked": "swap"}
+{"out": "yes; ask form", "text": "alright though ive never done it whats the technique", "asked": "swap"}
+{"out": "yes; rest more", "text": "yes but let me breathe a bit longer first", "asked": "swap"}
+{"out": "yes; easier", "text": "sure just start me lighter on it", "asked": "swap"}
+{"out": "yes; ask weight", "text": "ok and how much should i put on it", "asked": "swap"}
+{"out": "yes; time {n}", "text": "yeah but ive only got {n} minutes", "asked": "swap"}
+{"out": "no; rest {n}", "text": "no ill just sit for {n} seconds", "asked": "swap"}
+{"out": "no; resume", "text": "no its free now lets go", "asked": "swap"}
+{"out": "no; skip", "text": "no dont bother just drop it", "asked": "swap"}
+{"out": "no; ask why", "text": "no why would you suggest that", "asked": "swap"}
+{"out": "no; pause", "text": "no hold on a moment", "asked": "swap"}
+{"out": "no; stop", "text": "no actually im going home", "asked": "swap"}
+{"out": "no; harder", "text": "nah keep it here but make it heavier", "asked": "swap"}
+{"out": "no; easier", "text": "no same machine only lighter", "asked": "swap"}
+{"out": "yes; pain shoulder", "text": "yes please this one bothers my shoulder", "asked": "swap"}
+{"out": "no; rest skip", "text": "nah and dont wait about next set", "asked": "swap"}
+{"out": "yes", "text": "yeah yeah alright", "asked": "swap"}
+{"out": "no", "text": "erm no i dont think so", "asked": "swap"}
+{"out": "yes", "text": "okey dokey", "asked": "swap"}
+{"out": "no", "text": "not necessary", "asked": "swap"}
+{"out": "yes", "text": "mate please yes", "asked": "swap"}
+{"out": "no", "text": "keep me here", "asked": "swap"}
+{"out": "yes", "text": "i'll try the other one", "asked": "swap"}
+{"out": "no", "text": "forget the other one", "asked": "swap"}
+{"out": "yes; rest skip", "text": "yes and straight onto it", "asked": "swap"}
+{"out": "no; repeat", "text": "no wait what was the question again", "asked": "swap"}
+{"out": "yes", "text": "makes no difference to me so yes", "asked": "swap"}
+{"out": "no", "text": "i wouldnt no", "asked": "swap"}
+{"out": "harder; rest skip", "text": "too light and im not hanging about"}
+{"out": "easier; rest more", "text": "that flattened me give me longer"}
+{"out": "good; rest {n}", "text": "lovely weight now {n} seconds off"}
+{"out": "weight +5; rest 90", "text": "add five then ninety seconds break"}
+{"out": "weight -10; reps 12", "text": "drop ten kilos and ill do twelve"}
+{"out": "sets 3; reps 10", "text": "three sets of ten today"}
+{"out": "reps 8; sets 4", "text": "eight reps and four rounds of it"}
+{"out": "slower; reps 8", "text": "take it slow eight per set"}
+{"out": "pain shoulder; easier", "text": "shoulders twinging so go lighter"}
+{"out": "pain knee; skip", "text": "knee is playing up leave this one out"}
+{"out": "pain back; stop", "text": "my backs gone im calling it"}
+{"out": "pain wrist; swap other", "text": "wrists are sore find me something kinder"}
+{"out": "pain elbow; pause", "text": "hang fire elbow just pinged"}
+{"out": "pain neck; ask form", "text": "got a crick in my neck am i holding my head wrong"}
+{"out": "pain ankle; skip", "text": "done my ankle cant do this one"}
+{"out": "pain hip; ask why", "text": "hip hurts why am i even doing this"}
+{"out": "time 15; rest skip", "text": "quarter of an hour left so no breaks"}
+{"out": "time 30; ask left", "text": "half an hour is all ive got how much is there to do"}
+{"out": "tired; time 20", "text": "knackered and only twenty minutes"}
+{"out": "tired; easier", "text": "long shift today take it down"}
+{"out": "tired; stop", "text": "im shattered lets wrap it up"}
+{"out": "tired; skip", "text": "got no energy for this one bin it"}
+{"out": "swap taken; ask muscles", "text": "someones on it what else hits the same bit"}
+{"out": "swap taken; rest {n}", "text": "theres a queue ill take {n} seconds while you think"}
+{"out": "swap taken; weight {n}", "text": "this ones broken i was going to do {n}"}
+{"out": "swap other; ask why", "text": "i hate this machine why did you pick it"}
+{"out": "harder; reps 6", "text": "go heavy and only six"}
+{"out": "easier; reps 15", "text": "lighter but more reps say fifteen"}
+{"out": "weight {n}; reps 5", "text": "{n} kilos for five"}
+{"out": "weight 60; sets 3", "text": "put sixty on and ill do three sets"}
+{"out": "weight 40; resume", "text": "forty loaded and off we go"}
+{"out": "rest skip; harder", "text": "no break needed and up the load"}
+{"out": "rest more; ask why", "text": "i need longer and whys the rest so short anyway"}
+{"out": "pause; ask setup", "text": "hold up how does this seat move"}
+{"out": "pause; repeat", "text": "one tick say that last bit again"}
+{"out": "repeat; ask weight", "text": "pardon how much did you want me to lift"}
+{"out": "ask form; slower", "text": "am i rushing this tell me how and lets ease the tempo"}
+{"out": "ask muscles; ask form", "text": "what does this work and how do i do it right"}
+{"out": "ask left; time {n}", "text": "how many more ive got to leave in {n}"}
+{"out": "ask weight; ask setup", "text": "what do i load and where do my feet go"}
+{"out": "good; ask left", "text": "that felt right how much more to go"}
+{"out": "good; faster", "text": "weights fine but lets pick up the pace"}
+{"out": "good; slower", "text": "happy with the load ill just go slower"}
+{"out": "good; rest skip; ask left", "text": "feels fine skip the break how many left"}
+{"out": "easier; slower; rest more", "text": "lighter slower and a bit more rest please"}
+{"out": "harder; faster", "text": "heavier and quicker lets have it"}
+{"out": "skip; rest skip", "text": "miss this out and go straight to the next set"}
+{"out": "skip; time 10", "text": "forget this exercise ive got ten minutes"}
+{"out": "resume; harder", "text": "right im back and i want it heavier"}
+{"out": "resume; slower", "text": "ok ready and nice and controlled this time"}
+{"out": "rest 60; ask left", "text": "one minute breather and whats remaining"}
+{"out": "rest 45; weight +2.5", "text": "forty five seconds then two and a half more"}
+{"out": "rest 180; easier", "text": "three minutes and then less weight"}
+{"out": "rest 120; ask why", "text": "two mins fine but why so long"}
+{"out": "sets 2; time 25", "text": "make it two sets ive only twenty five minutes"}
+{"out": "sets {n}; weight -5", "text": "{n} sets and take five off"}
+{"out": "reps 20; easier", "text": "i fancy twenty reps so lighten it"}
+{"out": "reps 10; slower", "text": "ten slow ones"}
+{"out": "pain knee; easier; slower", "text": "my knees grumbling less weight and go steady"}
+{"out": "pain shoulder; swap other; ask why", "text": "shoulder hurts change it and what was that one for anyway"}
+{"out": "weight +5; reps 8; rest 90", "text": "up five eight reps and ninety seconds between"}
+{"out": "weight {n}; ask form", "text": "ive put {n} on now talk me through it"}
+{"out": "ask setup; resume", "text": "wheres the handle go oh got it start"}
+{"out": "pause; resume", "text": "hold it hold it right carry on"}
+{"out": "rest {n}; harder", "text": "{n} seconds then make it nastier"}
+{"out": "easier; ask form", "text": "too much for me or am i doing it wrong"}
+{"out": "stop; pain back", "text": "im done for today my spine is complaining"}
+{"out": "good; sets 4", "text": "like that weight lets do four sets"}
+{"out": "good; reps 12", "text": "keep the weight make it twelve reps"}
+{"out": "faster; rest skip", "text": "speed it up and no sitting down"}
+{"out": "reps 9; easier", "text": "managed nine knock it back a bit", "asked": "reps"}
+{"out": "reps 12; rest {n}", "text": "twelve now give me {n} seconds", "asked": "reps"}
+{"out": "reps 10; ask weight", "text": "ten what should i stick on next", "asked": "reps"}
+{"out": "reps {n}; pain back", "text": "{n} then my lower back grabbed", "asked": "reps"}
+{"out": "reps {n}; rest skip", "text": "{n} done lets not wait", "asked": "reps"}
+{"out": "reps 8; ask form", "text": "eight but were they even right", "asked": "reps"}
+{"out": "good; rest skip", "text": "fine carry straight on", "asked": "effort"}
+{"out": "easier; pain elbow", "text": "too much and my elbow didnt like it", "asked": "effort"}
+{"out": "harder; ask left", "text": "light as anything how many of these remain", "asked": "effort"}
+{"out": "good; ask muscles", "text": "yeah nice what was that working", "asked": "effort"}
+{"out": "harder; weight +10", "text": "too easy stick ten on", "asked": "effort"}
+{"out": "easier; weight -5", "text": "that was grim come down five", "asked": "effort"}
+{"out": "good; time {n}", "text": "that was ok but ive got {n} minutes left now", "asked": "effort"}
+{"out": "easier; rest {n}", "text": "savage give me {n} seconds", "asked": "effort"}
+{"out": "harder; reps 15", "text": "easy peasy make it fifteen reps", "asked": "effort"}
+{"out": "swap taken; time 20", "text": "some lads camped on it and i only have twenty minutes"}
+{"out": "swap taken; skip", "text": "not free and i cant be bothered waiting just drop it"}
+{"out": "swap other; harder", "text": "different machine and a tougher one"}
+{"out": "swap other; pain neck", "text": "give me another one this does my neck in"}
+{"out": "weight 25; reps 12; sets 3", "text": "twenty five kilos twelve reps three sets"}
+{"out": "time {n}; tired", "text": "only {n} minutes and im running on empty"}
+{"out": "time 45; harder", "text": "got a good forty five minutes so push me"}
+{"out": "rest skip; ask weight", "text": "ready for the next one what weight"}
+{"out": "rest more; swap other", "text": "let me recover longer and pick something else after"}
+{"out": "slower; ask form", "text": "lets go gentler on the tempo how should the lowering feel"}
+{"out": "faster; good", "text": "quicken up the weight is sound"}
+{"out": "skip; ask left", "text": "bin this one what have we got after"}
+{"out": "skip; pain wrist", "text": "skipping these my wrist wont take it"}
+{"out": "repeat; pause", "text": "sorry what also give me a mo"}
+{"out": "ask why; easier", "text": "why is it so heavy bring it down"}
+{"out": "ask left; stop", "text": "is there much left because actually im finishing now"}
+{"out": "resume; reps 8", "text": "crack on ill go for eight"}
+{"out": "resume; time {n}", "text": "off we go but i must be out in {n} minutes"}
+{"out": "weight -{n}; resume", "text": "taken {n} off im ready when you are"}
+{"out": "weight +{n}; ask why", "text": "go up {n} and tell me why we werent already"}
+{"out": "harder; rest 30", "text": "beef it up and just half a minute off"}
+{"out": "easier; sets 2", "text": "lighter and only the two sets"}
+{"out": "sets 5; harder", "text": "five sets and dont go soft on me"}
+{"out": "pain other; stop", "text": "pulled something in my thigh thats me finished"}
+{"out": "pain hip; pause; ask form", "text": "hip twinge stop a sec am i going too deep"}
+{"out": "tired; slower", "text": "wiped out lets take these slow"}
+{"out": "tired; rest 120", "text": "im flagging couple of minutes please"}
+{"out": "good; rest 75", "text": "seventy five seconds and keep the weight"}
+{"out": "harder; ask why", "text": "why so light make it heavier"}
+{"out": "ask setup; pause", "text": "how high should the bench be hang on"}
+{"out": "reps 6; weight +5", "text": "six reps with five more on"}
+{"out": "reps {n}; sets 3", "text": "{n} reps across three sets"}
+{"out": "time 10; faster", "text": "ten minutes to go hurry the reps"}
+{"out": "good; ask why", "text": "perfect amount but why that exercise next to it"}
+{"out": "pain shoulder; rest more", "text": "let my shoulder settle longer between these"}
+{"out": "rest 30", "text": "thirty secs"}
+{"out": "rest 30", "text": "half a minute will do"}
+{"out": "rest 45", "text": "three quarters of a minute"}
+{"out": "rest 60", "text": "gimme sixty"}
+{"out": "rest 60", "text": "a minute to get my breath"}
+{"out": "rest 75", "text": "a minute fifteen off"}
+{"out": "rest 90", "text": "one and a half minutes please"}
+{"out": "rest 90", "text": "ninety sec rest"}
+{"out": "rest 120", "text": "couple of minutes sit down"}
+{"out": "rest 150", "text": "two minutes thirty between sets"}
+{"out": "rest 180", "text": "lets have three whole minutes"}
+{"out": "rest 240", "text": "four minutes this is heavy squatting"}
+{"out": "rest 300", "text": "five minute breather"}
+{"out": "rest 20", "text": "just twenty seconds and im back"}
+{"out": "rest 15", "text": "fifteen seconds tops"}
+{"out": "rest 100", "text": "a hundred seconds"}
+{"out": "rest {n}", "text": "timer for {n} seconds"}
+{"out": "rest {n}", "text": "wake me in {n} secs"}
+{"out": "rest {n}", "text": "{n} seconds then poke me"}
+{"out": "rest {n}", "text": "i only need {n} seconds off"}
+{"out": "rest more", "text": "not ready yet"}
+{"out": "rest more", "text": "hang about im still puffing let the break run"}
+{"out": "rest more", "text": "stretch that break out a bit"}
+{"out": "rest more", "text": "im going to need a bigger gap"}
+{"out": "rest more", "text": "whoa too soon"}
+{"out": "rest more", "text": "let me get my wind back a while longer"}
+{"out": "rest more", "text": "dont rush me between these"}
+{"out": "rest more", "text": "longer pause between sets from now on"}
+{"out": "rest skip", "text": "no need to sit about"}
+{"out": "rest skip", "text": "bin the countdown"}
+{"out": "rest skip", "text": "i dont want the break"}
+{"out": "rest skip", "text": "who needs a rest not me"}
+{"out": "rest skip", "text": "cut the break short and lets do the next set"}
+{"out": "rest skip", "text": "back to it no waiting"}
+{"out": "rest skip", "text": "kill the timer"}
+{"out": "time 5", "text": "five minutes and i have to run"}
+{"out": "time 10", "text": "bus is in ten minutes"}
+{"out": "time 12", "text": "i got twelve minutes mate"}
+{"out": "time 15", "text": "ive a quarter hour max"}
+{"out": "time 20", "text": "need to be done in twenty"}
+{"out": "time 25", "text": "parking runs out in twenty five minutes"}
+{"out": "time 30", "text": "only half an hour today"}
+{"out": "time 35", "text": "thirty five minutes is all there is"}
+{"out": "time 40", "text": "forty mins then school pick up"}
+{"out": "time 45", "text": "three quarters of an hour and thats it"}
+{"out": "time 60", "text": "ive got an hour no more"}
+{"out": "time 90", "text": "an hour and a half at the very most"}
+{"out": "time {n}", "text": "the kids need collecting in {n} minutes"}
+{"out": "time {n}", "text": "have to shoot off in {n} mins"}
+{"out": "time {n}", "text": "squeeze the whole thing into {n} minutes"}
+{"out": "time {n}", "text": "my window is {n} minutes"}
+{"out": "rest more", "text": "a smidge more downtime"}
+{"out": "rest 60", "text": "make the breaks a minute each"}
+{"out": "rest {n}", "text": "change rest to {n} seconds"}
+{"out": "rest 120", "text": "rest for two"}
+{"out": "rest 90", "text": "make that ninety on the rest timer"}
+{"out": "rest skip", "text": "skip skip the waiting bit"}
+{"out": "rest more", "text": "these breaks are too stingy"}
+{"out": "rest 30", "text": "half a min rest then hit me"}
+{"out": "rest 40", "text": "forty seconds recovery"}
+{"out": "rest 50", "text": "fifty seconds no longer"}
+{"out": "time 8", "text": "eight minutes left in my day basically"}
+{"out": "time 18", "text": "eighteen minutes before my lift arrives"}
+{"out": "rest 180", "text": "three mins like the pros"}
+{"out": "rest more", "text": "i could do with a bit longer sat here"}
+{"out": "rest skip", "text": "go go go next one now"}
+{"out": "sets 1", "text": "one and done today just a single set"}
+{"out": "sets 2", "text": "cut it to a couple of sets"}
+{"out": "sets 3", "text": "id like to do three rounds"}
+{"out": "sets 4", "text": "can we make it four goes"}
+{"out": "sets 5", "text": "five by whatever i want five sets"}
+{"out": "sets 6", "text": "half a dozen sets im feeling mad"}
+{"out": "sets 3", "text": "three sets not four"}
+{"out": "sets {n}", "text": "change it so i do {n} sets"}
+{"out": "sets {n}", "text": "{n} rounds on this one"}
+{"out": "sets {n}", "text": "i only fancy {n} sets"}
+{"out": "sets {n}", "text": "set count {n} please"}
+{"out": "reps 5", "text": "fives from now on"}
+{"out": "reps 8", "text": "id prefer sets of eight"}
+{"out": "reps 10", "text": "switch me to tens"}
+{"out": "reps 12", "text": "aim me at a dozen each time"}
+{"out": "reps 15", "text": "fifteen a go id like"}
+{"out": "reps 6", "text": "six per set not ten"}
+{"out": "reps {n}", "text": "change the target to {n} reps"}
+{"out": "reps {n}", "text": "id rather do {n} each set"}
+{"out": "reps {n}", "text": "make each set {n} long"}
+{"out": "reps {n}", "text": "{n} repetitions is what i want"}
+{"out": "reps 3", "text": "heavy triples"}
+{"out": "reps 25", "text": "i want high reps like twenty five"}
+{"out": "slower", "text": "youre counting way too quick"}
+{"out": "slower", "text": "let me lower it properly"}
+{"out": "slower", "text": "less of a rush on each one"}
+{"out": "slower", "text": "draw them out more"}
+{"out": "slower", "text": "whoa slow ur roll"}
+{"out": "slower", "text": "a more leisurely pace if you please"}
+{"out": "slower", "text": "count like you've got all day"}
+{"out": "faster", "text": "chop chop on the count"}
+{"out": "faster", "text": "this counting is putting me to sleep"}
+{"out": "faster", "text": "pick up the tempo"}
+{"out": "faster", "text": "quicker beat"}
+{"out": "faster", "text": "i move quicker than your counting"}
+{"out": "faster", "text": "shorten the gap between counts"}
+{"out": "faster", "text": "less slow motion more action"}
+{"out": "faster", "text": "give it some pace"}
+{"out": "faster", "text": "i like em snappy"}
+{"out": "faster", "text": "youre dragging"}
+{"out": "slower", "text": "not so fast grandad here"}
+{"out": "faster", "text": "not slow enough no i mean the opposite go quicker"}
+{"out": "slower", "text": "dont speed up slow down"}
+{"out": "unwell", "text": "everythings gone a bit swimmy"}
+{"out": "unwell", "text": "i think im going to chuck up"}
+{"out": "unwell", "text": "my chest feels like its being squeezed"}
+{"out": "unwell", "text": "ive come over all peculiar"}
+{"out": "unwell", "text": "theres black spots in front of my eyes"}
+{"out": "unwell", "text": "my heart is doing somersaults"}
+{"out": "unwell", "text": "i need to lie down before i fall down"}
+{"out": "unwell", "text": "cant seem to catch my breath and its not normal"}
+{"out": "unwell", "text": "feeling green around the gills"}
+{"out": "unwell", "text": "my legs have gone and my heads all fuzzy"}
+{"out": "unwell", "text": "ive got a funny turn coming on"}
+{"out": "unwell", "text": "the lights are going dim on me"}
+{"out": "unwell", "text": "heart wont stop racing and ive sat down ages"}
+{"out": "unwell", "text": "feel like ill keel over"}
+{"out": "unwell", "text": "theres a weight on my chest and it isnt the bar"}
+{"out": "unwell", "text": "i just broke out in a cold sweat and feel awful"}
+{"out": "unwell", "text": "my head is spinning like mad"}
+{"out": "unwell", "text": "im proper queasy"}
+{"out": "unwell", "text": "woozy very woozy"}
+{"out": "unwell", "text": "i cant breathe right"}
+{"out": "unwell", "text": "something in my chest is fluttering weirdly"}
+{"out": "unwell", "text": "im about to black out"}
+{"out": "unwell", "text": "i dont feel right at all i feel wobbly and sick"}
+{"out": "unwell", "text": "my left arm and chest feel odd and tight"}
+{"out": "pain knee", "text": "me knees giving me gyp"}
+{"out": "pain knee", "text": "something clicked in my kneecap and it stings"}
+{"out": "pain back", "text": "ive tweaked my lower back"}
+{"out": "pain back", "text": "theres a stabbing between my shoulder blades"}
+{"out": "pain back", "text": "my back has seized up"}
+{"out": "pain shoulder", "text": "rotator cuff is complaining"}
+{"out": "pain shoulder", "text": "sharp catch at the top of my shoulder when i press"}
+{"out": "pain elbow", "text": "tennis elbow has flared up"}
+{"out": "pain elbow", "text": "funny bone area is properly sore every rep"}
+{"out": "pain wrist", "text": "my wrists dont like that grip they hurt"}
+{"out": "pain wrist", "text": "jarred my wrist there"}
+{"out": "pain neck", "text": "strained something in my neck"}
+{"out": "pain neck", "text": "neck went twang"}
+{"out": "pain hip", "text": "the hip flexor hurts when i lift my leg"}
+{"out": "pain hip", "text": "my dodgy hip is acting up again"}
+{"out": "pain ankle", "text": "rolled my ankle off the step"}
+{"out": "pain ankle", "text": "achilles side of my ankle is killing me"}
+{"out": "pain other", "text": "hamstring just popped"}
+{"out": "pain other", "text": "jammed my finger in the plates"}
+{"out": "pain other", "text": "ive got a stitch like pain in my groin thats not going"}
+{"out": "pain other", "text": "shin splints are screaming"}
+{"out": "pain other", "text": "pulled a muscle in my side i think its sore to touch"}
+{"out": "pain other", "text": "got a splitting headache from this"}
+{"out": "pain other", "text": "dropped a plate on my foot"}
+{"out": "pain knee", "text": "the left knee isnt happy going that deep it hurts"}
+{"out": "pain back", "text": "sciatica is back with a vengeance"}
+{"out": "pain shoulder", "text": "owww shoulder shoulder"}
+{"out": "pain elbow", "text": "ooh that went right through my elbow"}
+{"out": "pain neck", "text": "cant turn my head without it hurting"}
+{"out": "pain other", "text": "torn callus and my palm is bleeding"}
+{"out": "pain knee", "text": "knackered knee is sore today"}
+{"out": "pain back", "text": "i hurt me back love"}
+{"out": "easier", "text": "my biceps are absolutely burning"}
+{"out": "easier", "text": "the lactic acid is unreal i cant finish these"}
+{"out": "easier", "text": "quads are cooked its too much"}
+{"out": "easier", "text": "forearms pumped to bursting cant hold that much"}
+{"out": "none", "text": "her knee has been bad since the marathon"}
+{"out": "none", "text": "my dad had his hip done last spring"}
+{"out": "none", "text": "he reckons he hurt his back shovelling snow"}
+{"out": "none", "text": "did you hear sam did their shoulder in"}
+{"out": "none", "text": "my coach at school always had a sore neck"}
+{"out": "none", "text": "the dog hurt its paw this morning"}
+{"out": "none", "text": "you alright mate looks like your elbow hurts"}
+{"out": "none", "text": "oh no is your wrist ok"}
+{"out": "resume", "text": "the twinge has gone lets carry on"}
+{"out": "resume", "text": "back feels fine now im ready"}
+{"out": "resume", "text": "that knee thing passed so go"}
+{"out": "resume", "text": "not dizzy any more lets crack on"}
+{"out": "resume", "text": "no pain now honest start me up"}
+{"out": "good", "text": "shoulder felt completely fine that time and the weight was right"}
+{"out": "none", "text": "leg day is such a pain in the neck to schedule"}
+{"out": "none", "text": "this traffic was a proper headache"}
+{"out": "harder", "text": "my old elbow niggle is gone so go heavier"}
+{"out": "rest skip", "text": "feeling better already no need to wait"}
+{"out": "easier", "text": "its a nice burn but too strong to get through them"}
+{"out": "easier", "text": "glutes on fire i need less on there"}
+{"out": "resume", "text": "false alarm it was just my shoe im set"}
+{"out": "none", "text": "the music in here is making me feel sick of this song"}
+{"out": "good", "text": "muscles are working hard nothing hurts keep it"}
+{"out": "resume", "text": "the dizziness passed ages ago im good to go"}
+{"out": "resume", "text": "nah doesnt hurt i was just being dramatic continue"}
+{"out": "pause", "text": "one tick my laces are undone"}
+{"out": "pause", "text": "freeze it a sec"}
+{"out": "pause", "text": "give us a mo the phones ringing"}
+{"out": "pause", "text": "i need a wee hang on"}
+{"out": "pause", "text": "not yet not yet let me get sorted"}
+{"out": "pause", "text": "stop the count my hair is in my face"}
+{"out": "resume", "text": "ok shoot"}
+{"out": "resume", "text": "as you were"}
+{"out": "resume", "text": "right where were we carry on"}
+{"out": "resume", "text": "ready when you are captain"}
+{"out": "resume", "text": "sorted now crack on"}
+{"out": "resume", "text": "im good to go now"}
+{"out": "repeat", "text": "you what"}
+{"out": "repeat", "text": "sorry i missed that the music was loud"}
+{"out": "repeat", "text": "eh speak up"}
+{"out": "repeat", "text": "what was that number"}
+{"out": "repeat", "text": "i didnt catch a word"}
+{"out": "repeat", "text": "once more with feeling"}
+{"out": "repeat", "text": "my headphones cut out what did you say"}
+{"out": "stop", "text": "im off home now"}
+{"out": "stop", "text": "end of session please"}
+{"out": "stop", "text": "thats enough gym for one lifetime"}
+{"out": "stop", "text": "shut it down i have to leave"}
+{"out": "stop", "text": "finish the whole thing here"}
+{"out": "stop", "text": "im packing up"}
+{"out": "stop", "text": "no more today ta ra"}
+{"out": "skip", "text": "not doing that one"}
+{"out": "skip", "text": "next exercise please"}
+{"out": "skip", "text": "cross that one off"}
+{"out": "skip", "text": "i cant be doing with this one today move on"}
+{"out": "skip", "text": "hard pass on lunges"}
+{"out": "skip", "text": "jump past this"}
+{"out": "skip", "text": "we can forget about these"}
+{"out": "tired", "text": "i slept about two hours"}
+{"out": "tired", "text": "running on fumes"}
+{"out": "tired", "text": "today is just not my day"}
+{"out": "tired", "text": "im cream crackered"}
+{"out": "tired", "text": "proper wiped before i even started"}
+{"out": "tired", "text": "body says no to the lot today can we go gentle overall"}
+{"out": "tired", "text": "ive got nothing today honestly go easy on the session"}
+{"out": "tired", "text": "drained mentally and physically"}
+{"out": "tired", "text": "i feel a hundred years old this evening"}
+{"out": "tired", "text": "feeling flat as a pancake"}
+{"out": "tired", "text": "shorter one today im pooped"}
+{"out": "ask muscles", "text": "whats this meant to be building"}
+{"out": "ask muscles", "text": "which bit of me should feel it"}
+{"out": "ask muscles", "text": "is this one for the triceps"}
+{"out": "ask muscles", "text": "what am i actually training here"}
+{"out": "ask muscles", "text": "back or chest this one"}
+{"out": "ask setup", "text": "how high does the seat go for someone my size"}
+{"out": "ask setup", "text": "where do i plonk my feet"}
+{"out": "ask setup", "text": "which handle do i grab"}
+{"out": "ask setup", "text": "whats the pulley height supposed to be"}
+{"out": "ask setup", "text": "do i sit facing in or out"}
+{"out": "ask setup", "text": "how do i adjust this blasted thing"}
+{"out": "ask setup", "text": "should the pad be on my shins or ankles"}
+{"out": "ask setup", "text": "wide grip or narrow where do the hands sit"}
+{"out": "ask form", "text": "talk me through the movement"}
+{"out": "ask form", "text": "do i breathe out on the way up"}
+{"out": "ask form", "text": "how far down should i go"}
+{"out": "ask form", "text": "was that rep done properly"}
+{"out": "ask form", "text": "am i meant to lock my elbows"}
+{"out": "ask form", "text": "my technique look alright to you"}
+{"out": "ask form", "text": "elbows tucked or flared"}
+{"out": "ask form", "text": "whens the right moment to inhale"}
+{"out": "ask form", "text": "how not to make a fool of myself doing this"}
+{"out": "ask left", "text": "are we nearly there yet"}
+{"out": "ask left", "text": "how much more of this"}
+{"out": "ask left", "text": "what set am i on out of how many"}
+{"out": "ask left", "text": "whats remaining in the session"}
+{"out": "ask left", "text": "how many more reps have i got"}
+{"out": "ask left", "text": "much longer"}
+{"out": "ask why", "text": "why are we doing legs again"}
+{"out": "ask why", "text": "how come the weight went down"}
+{"out": "ask why", "text": "whys it got me resting that long"}
+{"out": "ask why", "text": "what made you choose that load"}
+{"out": "ask why", "text": "can i ask why this and not a barbell"}
+{"out": "ask why", "text": "whats your reasoning there"}
+{"out": "ask weight", "text": "what should i put on"}
+{"out": "ask weight", "text": "how heavy are we going"}
+{"out": "ask weight", "text": "whats the number for this one"}
+{"out": "ask weight", "text": "remind me of the load"}
+{"out": "ask weight", "text": "how many kilos am i meant to be lifting"}
+{"out": "ask weight", "text": "which dumbbells do i fetch"}
+{"out": "ask weight", "text": "where should the pin go"}
+{"out": "ask weight", "text": "what did you want on the bar"}
+{"out": "none", "text": "yeah ill ring you after"}
+{"out": "none", "text": "can i get a protein shake please"}
+{"out": "none", "text": "sorry didnt see you there"}
+{"out": "none", "text": "two more weeks till christmas"}
+{"out": "none", "text": "the thing is i was going to"}
+{"out": "none", "text": "so anyway what i said to her was"}
+{"out": "none", "text": "mmm"}
+{"out": "none", "text": "la la la dum"}
+{"out": "none", "text": "turn that radio down"}
+{"out": "none", "text": "three pounds fifty for a water"}
+{"out": "none", "text": "my locker number is forty two"}
+{"out": "none", "text": "he benches a hundred and twenty apparently"}
+{"out": "none", "text": "hes on his fifth set and still hogging it mate"}
+{"out": "none", "text": "you go first im still stretching"}
+{"out": "none", "text": "watch your back coming through"}
+{"out": "none", "text": "that dumbbell goes on the bottom rack son"}
+{"out": "none", "text": "shall we get a takeaway after"}
+{"out": "none", "text": "i weigh eighty kilos you know"}
+{"out": "none", "text": "she said ten out of ten"}
+{"out": "none", "text": "the bus was twenty minutes late"}
+{"out": "none", "text": "purple elephant marmalade"}
+{"out": "none", "text": "the wait is the"}
+{"out": "none", "text": "and then the"}
+{"out": "none", "text": "wreck sand wheats"}
+{"out": "none", "text": "light up the barbecue on saturday"}
+{"out": "none", "text": "heavy rain forecast later"}
+{"out": "none", "text": "easier said than done he told me"}
+{"out": "none", "text": "no worries take your time mate"}
+{"out": "none", "text": "yeah theres one spare over there go for it"}
+{"out": "none", "text": "how many sets have you got left pal"}
+{"out": "none", "text": "mum says dinners at seven"}
+{"out": "none", "text": "hold the door would you"}
+{"out": "none", "text": "reps at work want another meeting"}
+{"out": "none", "text": "set an alarm for tomorrow morning"}
+{"out": "none", "text": "play my gym playlist"}
+{"out": "none", "text": "nice trainers where are they from"}
+{"out": "none", "text": "i used to deadlift loads back in the day"}
+{"out": "none", "text": "atchoo excuse me"}
+{"out": "none", "text": "good boy sit"}
+{"out": "none", "text": "we rest our case your honour"}
+{"out": "none", "text": "skip the advert"}
+{"out": "none", "text": "the lift is broken again use the stairs"}
+{"out": "none", "text": "seventy percent off at the shop"}
+{"out": "none", "text": "lovely weather for it"}
+{"out": "none", "text": "cheers see you thursday linda"}
+{"out": "none", "text": "no love the changing room is that way"}
+{"out": "none", "text": "um so basically yeah"}
+{"out": "none", "text": "its the one with the"}
+{"out": "none", "text": "tell him ill be out in five"}
+{"out": "none", "text": "stop it you two"}
+{"out": "none", "text": "wait till i tell you about my weekend karen"}
+{"out": "none", "text": "the pain au chocolat here is lovely"}
+{"out": "none", "text": "my sets of keys are missing"}
+{"out": "none", "text": "push the pull door genius"}
+{"out": "none", "text": "one two one two testing"}

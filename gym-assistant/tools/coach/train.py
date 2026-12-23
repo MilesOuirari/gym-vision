@@ -15,7 +15,7 @@ import time
 from pathlib import Path
 
 import torch
-from peft import LoraConfig, get_peft_model
+from peft import LoraConfig, PeftModel, get_peft_model
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
 from common import prompt, read, valid
@@ -108,21 +108,23 @@ def main():
     p.add_argument("--lr", type=float, default=5e-4)
     p.add_argument("--rank", type=int, default=16)
     p.add_argument("--threads", type=int, default=4)
+    p.add_argument("--resume", type=int, default=0, metavar="STEP", help="go on from the adapter in --out, saved at this step (0: start anew)")
     a = p.parse_args()
     torch.manual_seed(1)
     torch.set_num_threads(a.threads)
     r = random.Random(1)
 
-    lines = []
+    # The first batch (en.train.jsonl …) gives the held-back sentences; later ones (en.2.train.jsonl …) only train.
+    lines, later = [], []
     for path in sorted(glob.glob(str(HERE / "data" / "*.train.jsonl"))):
         for x in read(path):
             x["lang"] = Path(path).name[:2]
             if valid(x["out"].replace("{n}", "5")):
-                lines.append(x)
+                (lines if Path(path).name.count(".") == 2 else later).append(x)
             else:
                 print("left out:", x)
     r.shuffle(lines)
-    held, lines = lines[: len(lines) // 12], lines[len(lines) // 12:]
+    held, lines = lines[: len(lines) // 12], lines[len(lines) // 12:] + later
     # Rare actions are seen as often as common ones, up to a point.
     count = {}
     key = lambda x: " ".join(w for w in x["out"].split("; ")[0].split()[:2] if not any(c.isdigit() or c == "{" for c in w)) if ";" not in x["out"] else "several"
@@ -133,7 +135,10 @@ def main():
 
     tok = AutoTokenizer.from_pretrained(a.base)
     model = AutoModelForCausalLM.from_pretrained(a.base, dtype=torch.bfloat16)
-    model = get_peft_model(model, LoraConfig(r=a.rank, lora_alpha=2 * a.rank, target_modules=["input_linear", "output_linear", "q_proj", "k_proj", "v_proj", "o_proj"]))
+    if a.resume:
+        model = PeftModel.from_pretrained(model, a.out, is_trainable=True)
+    else:
+        model = get_peft_model(model, LoraConfig(r=a.rank, lora_alpha=2 * a.rank, target_modules=["input_linear", "output_linear", "q_proj", "k_proj", "v_proj", "o_proj"]))
     core = model.base_model.model
     # In 16 bits the way back through the vocabulary takes ten times as long on some CPUs.
     head = core.lm_head.weight.detach().float().T
@@ -168,22 +173,30 @@ def main():
             r.shuffle(queue)
         return queue.pop()
 
+    state = Path(a.out) / "optimizer.pt"
+    if a.resume:
+        r.seed(1000 + a.resume)
+        if state.exists():
+            opt.load_state_dict(torch.load(state, weights_only=True))
     start = time.time()
-    seen = 0.0
-    for step in range(1, a.steps + 1):
+    seen = None
+    for step in range(a.resume + 1, a.steps + 1):
         for g in opt.param_groups:
-            g["lr"] = a.lr * min(1, step / 40) * 0.5 * (1 + math.cos(math.pi * step / a.steps))
+            g["lr"] = a.lr * min(1, (step - a.resume) / 40) * 0.5 * (1 + math.cos(math.pi * step / a.steps))
         loss = loss_of(batch())
         loss.backward()
         torch.nn.utils.clip_grad_norm_(weights, 1.0)
         opt.step()
         opt.zero_grad()
-        seen = loss.item() if step == 1 else 0.95 * seen + 0.05 * loss.item()
+        seen = loss.item() if seen is None else 0.95 * seen + 0.05 * loss.item()
         if step in (25, 50) or step % 100 == 0 or step == a.steps:
             with torch.no_grad():
                 val = sum(loss_of(check[i: i + 64]).item() for i in range(0, len(check), 64)) / math.ceil(len(check) / 64)
             print(f"{step:5d}  loss {seen:.3f}  held back {val:.3f}  {time.time() - start:.0f} s", flush=True)
+        if step % 25 == 0:
             model.save_pretrained(a.out)
+            torch.save(opt.state_dict(), state)
+            (Path(a.out) / "step").write_text(str(step))
     model.save_pretrained(a.out)
 
 

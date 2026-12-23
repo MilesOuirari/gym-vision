@@ -23,6 +23,12 @@ if(ANDROID)
   if(ANDROID_ABI STREQUAL "arm64-v8a")
     # Dot products came with the CPUs of 2018. LanguageModel.kt checks for them before loading this.
     set(GGML_CPU_ARM_ARCH "armv8.2-a+dotprod+fp16" CACHE STRING "" FORCE)
+  else()
+    # x86_64 is for emulators: only what every Android device of that kind has.
+    foreach(extra AVX AVX2 AVX512 AVX_VNNI BMI2 FMA F16C)
+      set(GGML_${extra} OFF CACHE BOOL "" FORCE)
+    endforeach()
+    set(GGML_SSE42 ON CACHE BOOL "" FORCE)
   endif()
 endif()
 add_subdirectory(${LLAMA_DIR} llama EXCLUDE_FROM_ALL)

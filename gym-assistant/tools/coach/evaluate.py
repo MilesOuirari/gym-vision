@@ -68,7 +68,7 @@ def main():
     p.add_argument("--save", help="write '<sureness> <actions>' per test sentence")
     a = p.parse_args()
 
-    seen = {plain(x["text"]) for lang in ("en", "de", "fr", "ar") for x in read(HERE / f"data/{lang}.train.jsonl")}
+    seen = {plain(x["text"]) for path in (HERE / "data").glob("*.train.jsonl") for x in read(path)}
     if a.held:
         items = read(a.held)
         rows = ask(a, items)
