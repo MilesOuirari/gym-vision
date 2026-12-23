@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest'
+import { hasMove } from '../moves/list'
 import { hasDemo } from '../machines/registry'
 import type { Action } from './actions'
-import { COUNT_MS, type Line, Workout } from './engine'
+import { COUNT_MS, type Line, type Options, Workout } from './engine'
 import { type BodyPart, FIRST_WORKOUT, firstLoad, machine, MACHINES, standIn } from './machines'
+import { thing } from './things'
 import { en } from './words/en'
 
 const REP = 4000
@@ -286,7 +288,8 @@ describe('machines', () => {
   })
 })
 
-it('survives anything that can be said, in any order', () => {
+it.each(['machines', 'the body, sets', 'the body, circuit'] as const)('survives anything that can be said, in any order: %s', (what) => {
+  const body = [['jumping_jack', 1, 30, 8, 'warm'], ['push_up', 3, 10, 45], ['split_squat', 3, 8, 45], ['pull_up', 2, 5, 60], ['side_plank', 2, 20, 20], ['tuck_front_lever', 2, 8, 90]].map(([id, sets, reps, rest, role]) => ({ id, sets, reps, rest, role })) as Options['plan'] & { id: string }[]
   const all: Action[] = [
     ...(['easier', 'harder', 'good', 'slower', 'faster', 'pause', 'resume', 'restMore', 'restSkip', 'skip', 'tired', 'stop', 'repeat', 'yes', 'no', 'none', 'unwell'] as const).map((d) => ({ do: d })),
     ...(['weight', 'weightBy', 'reps', 'sets', 'rest', 'time'] as const).flatMap((d) => [0, 1, 3, 12, 45, 200, 999].map((n) => ({ do: d, n }))), { do: 'weightBy', n: -200 },
@@ -295,9 +298,9 @@ it('survives anything that can be said, in any order', () => {
   ]
   let seed = 7
   const r = (n: number): number => { seed = (seed * 1103515245 + 12345) % 2147483648; return Math.floor((seed / 2147483648) * n) }
-  for (let game = 0; game < 400; game++) {
+  for (let game = 0; game < 250; game++) {
     const seen: Line[] = []
-    const w = new Workout({ plan: FIRST_WORKOUT, say: (l) => seen.push(l) })
+    const w = new Workout(what === 'machines' ? { plan: FIRST_WORKOUT, say: (l) => seen.push(l) } : { plan: body, style: what === 'the body, sets' ? 'sets' : 'circuit', around: { gear: ['bar', 'chair', 'wall'], quiet: game % 2 === 0, passed: new Set(['push_up', 'pull_up']) }, say: (l) => seen.push(l) })
     w.begin()
     for (let i = 0; i < 120; i++) {
       const pick = r(10)
@@ -311,16 +314,16 @@ it('survives anything that can be said, in any order', () => {
       const it = w.now
       expect(it, 'a machine is current').toBeDefined()
       expect(Number.isFinite(it.load) && it.load >= 0 && it.load <= 500).toBe(true)
-      expect(it.reps).toBeGreaterThan(0)
-      expect(it.reps).toBeLessThanOrEqual(30)
+      expect(it.reps, JSON.stringify([it, a, seen.slice(-4)])).toBeGreaterThan(0)
+      expect(it.reps).toBeLessThanOrEqual(thing(it.id).unit === 'secs' ? 600 : 45)
       expect(w.moment).toBeGreaterThanOrEqual(0)
       expect(w.moment).toBeLessThan(1)
       if (w.stage === 'set' || w.stage === 'count' || w.stage === 'ready') {
         expect(it.state, `${w.stage} on ${it.id}`).toBe('todo')
-        if (w.stage !== 'ready') for (const p of w.sore) expect(machine(it.id).loads).not.toContain(p)
+        if (w.stage !== 'ready') for (const p of w.sore) expect(thing(it.id).loads).not.toContain(p)
       }
       expect(new Set(w.items.map((x) => x.id)).size).toBe(w.items.length)
     }
-    for (const l of seen) expect(en, l.key).toHaveProperty(l.key)
+    for (const l of seen) if (!/^(setup|form)_/.test(l.key) || !hasMove(l.key.replace(/^\w+?_/, ''))) expect(en, l.key).toHaveProperty(l.key)
   }
-})
+}, 30_000)

@@ -9,19 +9,24 @@
  * depends on a language.
  */
 import type { Action, Asked, Phase } from './actions'
-import { type BodyPart, firstLoad, machine, roundTo, standIn } from './machines'
+import { type BodyPart, firstLoad, machine, roundTo } from './machines'
+import { ANYWHERE, type Around, instead, neighbour, thing } from './things'
 
 export type Stage = 'plan' | 'ready' | 'count' | 'set' | 'rest' | 'done' | 'unwell'
 export type Feel = 'easy' | 'good' | 'hard'
 /** Where a weight comes from, for "why this weight?". */
 export type LoadWhy = 'first' | 'last' | 'easy' | 'hard' | 'yours' | 'tired'
+export type Role = 'warm' | 'main'
 
+/** `reps`: repetitions, or seconds of a hold; per side where there are two. */
 export interface SetDone { reps: number; load: number; feel?: Feel }
 export interface Item {
   id: string
+  role: Role
   sets: number
+  /** Repetitions, or seconds. */
   reps: number
-  /** Kilograms. */
+  /** Kilograms; 0 when there is no weight to choose. */
   load: number
   why: LoadWhy
   /** Seconds. */
@@ -32,23 +37,34 @@ export interface Item {
   fresh: boolean
   /** Moved to the end once because it was taken. */
   waited?: boolean
+  /** Fewer repetitions already once because it was too hard: next time the easier movement. */
+  eased?: boolean
 }
 
-export interface Line { key: string; vars?: Record<string, string | number>; /** A short cue in the rhythm of the rep: dropped if it would come late. */ cue?: boolean }
+export interface Line { key: string; vars?: Record<string, string | number>; /** A short cue in the rhythm of the rep: dropped if it would come late. */ cue?: boolean; /** About a movement of the body, not a machine: some sentences differ. */ move?: boolean }
 
 /** How long the figure takes for a repetition, and when it turns round; from the 3D demonstration. */
-export interface Timing { repMs: number; peak: number }
+export interface Timing { repMs: number; peak: number; /** It starts by going down, so the way back is up. */ lowers?: boolean }
 
 /** What is remembered about a machine from one workout to the next. */
 export interface Memory { load: number; reps: number }
 
 export const COUNT_MS = 3000
+/** Time to change sides. */
+export const SWITCH_MS = 6000
 const REST_MIN = 15
+/** A usual repetition of a movement of the body, before the figure has told its own. */
+const REP_MS = 3700
 const REST_MAX = 300
 const SETUP_MS = 45_000
+/** With less rest than this the coach does not also ask out loud how it was. */
+const TALK_REST = 40
 
 export interface Options {
-  plan: ReadonlyArray<{ id: string; sets: number; reps: number; rest: number }>
+  plan: ReadonlyArray<{ id: string; sets: number; reps: number; rest: number; role?: Role }>
+  /** 'circuit': one set of each in turn, round after round. */
+  style?: 'sets' | 'circuit'
+  around?: Around
   memory?: Readonly<Record<string, Memory>>
   bodyKg?: number
   say?: (line: Line) => void
@@ -64,6 +80,11 @@ export class Workout {
   rep = 0
   /** Where the figure is in the repetition, 0..1. */
   moment = 0
+  /** The second side of a one-sided set. */
+  otherSide = false
+  /** Done on the first side. */
+  private first = 0
+  private heldMs = 0
   /** Milliseconds left of the count-in or the rest. */
   left = 0
   /** How long this rest is in all, ms. */
@@ -84,25 +105,40 @@ export class Workout {
   private turned = false
   private warned = false
   private readonly bodyKg: number
+  private readonly circuit: boolean
+  private readonly around: Around
   private readonly memory: Readonly<Record<string, Memory>>
   private readonly out: (line: Line) => void
 
-  constructor({ plan, memory = {}, bodyKg = 70, say = () => {} }: Options) {
+  constructor({ plan, memory = {}, bodyKg = 70, style = 'sets', around = ANYWHERE, say = () => {} }: Options) {
+    this.circuit = style === 'circuit'
+    this.around = around
     this.bodyKg = bodyKg
     this.memory = memory
     this.out = say
-    this.items = plan.map((p) => this.item(p.id, p.sets, p.reps, p.rest))
+    this.items = plan.map((p) => this.item(p.id, p.sets, p.reps, p.rest, p.role))
   }
 
   get now(): Item { return this.items[this.at] }
   /** The machine the person goes to next: the current one, or during the last rest the one after. */
   get next(): Item | null {
-    if (this.stage !== 'rest' || this.now.state === 'todo') return this.now
-    return this.items[this.following()] ?? null
+    if (this.stage !== 'rest') return this.now
+    return this.items[this.upcoming()] ?? null
   }
+  /** After this rest it is the turn of something else. */
+  get changing(): boolean { return this.stage === 'rest' && this.next !== this.now }
   get phase(): Phase { return this.stage === 'set' || this.stage === 'count' ? 'set' : this.stage === 'rest' ? 'rest' : 'ready' }
   /** The set being done or coming up, from 1. */
   get setNo(): number { return Math.min(this.now.done.length + (this.stage === 'rest' && this.now.state === 'done' ? 0 : 1), this.now.sets) }
+  get timed(): boolean { return thing(this.now.id).unit === 'secs' }
+  /** Rounds of a circuit: the one being done, and how many. Null when sets are done one after another. */
+  get round(): { n: number; of: number } | null {
+    if (!this.circuit) return null
+    const main = this.items.filter((x) => x.role === 'main')
+    const of = Math.max(1, ...main.map((x) => x.sets))
+    const it = this.next ?? this.now
+    return { n: it.role === 'warm' ? 1 : Math.min(of, it.done.length + 1), of }
+  }
 
   // ---------------------------------------------------------------- what the screen calls
 
@@ -126,8 +162,16 @@ export class Workout {
   /** Starts the count-in: "3, 2, 1, go". */
   go(): void {
     if (this.stage !== 'ready' && this.stage !== 'rest') return
-    if (this.stage === 'rest' && this.now.state !== 'todo') { this.arrive(this.following()); return }
-    const hurts = this.sore.filter((p) => machine(this.now.id).loads.includes(p))
+    if (this.stage === 'rest') {
+      const to = this.upcoming()
+      // A machine has to be walked to and set up. Movements of the body follow each other on the spot.
+      if (to !== this.at) {
+        if (thing(this.items[to].id).kind === 'machine') { this.arrive(to); return }
+        this.at = to
+        this.warned = false
+      }
+    }
+    const hurts = this.sore.filter((p) => thing(this.now.id).loads.includes(p))
     if (hurts.length) {
       // Going on where it hurt takes saying so twice; then it is the person's decision.
       if (!this.warned) { this.warned = true; this.stage = 'ready'; this.asked = 'swap'; this.say('say_swap_offer_part', { part: `#${hurts[0]}` }); this.changed(); return }
@@ -140,6 +184,9 @@ export class Workout {
     this.left = COUNT_MS
     this.rep = 0
     this.moment = 0
+    this.heldMs = 0
+    this.otherSide = false
+    this.first = 0
     this.turned = false
     this.say('say_3', undefined, true)
     this.changed()
@@ -149,21 +196,51 @@ export class Workout {
   endSet(reps = this.rep): void {
     if (this.stage !== 'set' && this.stage !== 'count') return
     const it = this.now
+    const t = thing(it.id)
     this.paused = false
     this.moment = 0
+    this.heldMs = 0
+    if (t.sides && !this.otherSide && this.stage === 'set' && reps > 0) { this.changeSides(reps); return }
+    // What counts is what both sides managed.
+    if (this.otherSide) reps = this.stage === 'count' || reps <= 0 ? this.first : Math.min(this.first, reps)
+    this.otherSide = false
     if (reps <= 0) { this.stage = 'ready'; this.changed(); return }
     it.done.push({ reps, load: it.load })
     const last = it.done.length >= it.sets
     if (last) it.state = 'done'
-    if (last && this.following() < 0) { this.finish(); return }
+    if (this.upcoming() < 0) { this.finish(); return }
     this.stage = 'rest'
     this.restMs = this.left = it.rest * 1000
-    this.asked = 'effort'
-    if (last) this.say('say_machine_done', { machine: `@${it.id}` })
-    else this.say(reps >= it.reps ? 'say_set_done' : 'say_set_short', { n: reps })
-    this.say('say_rest', { s: it.rest })
-    this.say('say_how')
+    const talk = it.rest >= TALK_REST
+    this.asked = it.role === 'main' ? 'effort' : 'none'
+    if (it.role === 'warm') this.say('say_good')
+    else if (last && !this.circuit) this.say('say_machine_done', { machine: `@${it.id}` })
+    else this.say(reps >= it.reps ? 'say_set_done' : t.unit === 'secs' ? 'say_hold_short' : 'say_set_short', { n: reps })
+    if (this.changing && t.kind === 'move') this.introduce()
+    if (talk) {
+      this.say('say_rest', { s: it.rest })
+      if (this.asked === 'effort') this.say('say_how')
+    }
     this.changed()
+  }
+
+  private changeSides(reps: number): void {
+    this.first = reps
+    this.otherSide = true
+    this.stage = 'count'
+    this.left = SWITCH_MS
+    this.rep = 0
+    this.turned = false
+    this.say('say_other_side')
+    this.changed()
+  }
+
+  /** Says what comes after the rest, with how to get into place the first time. */
+  private introduce(): void {
+    const next = this.next
+    if (!next) return
+    this.say('say_next_machine', { machine: `@${next.id}` })
+    if (next.fresh && !next.done.length) this.say(`setup_${next.id}`)
   }
 
   finish(): void {
@@ -226,18 +303,37 @@ export class Workout {
       this.say('say_go', undefined, true)
       this.changed()
     } else if (now !== before) {
-      this.say(`say_${now}`, undefined, true)
+      if (now <= 3) this.say(`say_${now}`, undefined, true)
       this.changed()
     }
   }
 
+  /** Seconds count, the figure goes round at its own pace. */
+  private holding(ms: number): void {
+    const it = this.now
+    this.moment = (this.moment + (ms * this.pace) / this.timing.repMs) % 1
+    const before = Math.floor(this.heldMs / 1000)
+    this.heldMs += ms
+    const now = Math.floor(this.heldMs / 1000)
+    this.left = Math.max(0, it.reps * 1000 - this.heldMs)
+    if (now === before) return
+    this.rep = Math.min(now, it.reps)
+    if (this.rep >= it.reps) { this.endSet(it.reps); return }
+    const left = it.reps - this.rep
+    if (left <= 3) this.say(`say_${left}`, undefined, true)
+    else if (left === 10 && it.reps >= 20) this.say('say_ten_left', undefined, true)
+    else if (it.reps >= 40 && this.rep === Math.floor(it.reps / 2)) this.say('say_half', undefined, true)
+    this.changed()
+  }
+
   private move(ms: number): void {
     const it = this.now
+    if (thing(it.id).unit === 'secs') { this.holding(ms); return }
     this.moment += (ms * this.pace) / this.timing.repMs
     if (!this.turned && this.moment >= this.timing.peak) {
       this.turned = true
       // Words for the first two repetitions; after that the numbers and the figure are enough.
-      if (this.rep < 2) this.say('say_back', undefined, true)
+      if (this.rep < 2) this.say(this.timing.lowers ? 'say_up' : 'say_back', undefined, true)
       this.changed()
     }
     if (this.moment < 1) return
@@ -253,10 +349,10 @@ export class Workout {
   private resting(ms: number): void {
     const before = this.left
     this.left -= ms
-    const ahead = this.now.state === 'todo'
-    if (before > 10_000 && this.left <= 10_000) {
-      this.say(ahead ? 'say_ten_seconds' : 'say_walk_over', { machine: `@${this.next?.id ?? ''}` })
-      if (ahead) this.asked = 'none'
+    const walk = this.changing && !!this.next && thing(this.next.id).kind === 'machine'
+    if (before > 10_000 && this.left <= 10_000 && this.restMs > 14_000) {
+      this.say(walk ? 'say_walk_over' : 'say_ten_seconds', { machine: `@${this.next?.id ?? ''}` })
+      if (!walk) this.asked = 'none'
       this.changed()
     }
     if (this.left <= 0) {
@@ -303,11 +399,12 @@ export class Workout {
         this.feel('hard')
         if (resting && it.state !== 'todo') { this.say('say_noted_next_time'); return }
         this.ease()
-        if (resting && asked === 'effort') { this.asked = 'reps'; this.say('say_how_many') }
+        if (resting && asked === 'effort' && thing(it.id).unit === 'reps' && this.restMs >= TALK_REST * 1000) { this.asked = 'reps'; this.say('say_how_many') }
         return
       case 'harder': {
         this.feel('easy')
         if (resting && it.state !== 'todo') { this.say('say_noted_next_time'); return }
+        if (!thing(it.id).step) { this.stretch(); return }
         // The first sets on a new machine look for the weight, so they may take a bigger step.
         const more = it.fresh && it.done.length <= 1 ? 1.25 : 1.1
         const m = machine(it.id)
@@ -317,20 +414,21 @@ export class Workout {
       }
       case 'good':
         this.feel('good')
-        this.say(resting && it.state === 'todo' ? 'say_good_stays' : 'say_good', { load: this.now.load })
+        this.say(resting && it.state === 'todo' && thing(it.id).step ? 'say_good_stays' : 'say_good', { load: this.now.load })
         return
       case 'weight': this.ownLoad(a.n); return
       case 'weightBy': this.ownLoad(it.load + a.n); return
 
       case 'reps': {
-        const n = Math.min(50, Math.round(a.n))
+        const secs = thing(it.id).unit === 'secs'
+        const n = Math.min(secs ? 600 : 50, Math.round(a.n))
         if (n < 1) return
         const lastSet = it.done[it.done.length - 1]
         if (asked === 'reps' && lastSet) { lastSet.reps = n; this.say('say_reps_noted', { n }); return }
         // "I did 8" ends the set; "make it 8" while the count is at 4 is a wish for this set.
-        if (this.stage === 'set' && n <= this.rep + 1) { this.endSet(n); return }
-        it.reps = Math.min(30, n)
-        this.say('say_reps_now', { n: it.reps })
+        if (this.stage === 'set' && !secs && n <= this.rep + 1) { this.endSet(n); return }
+        it.reps = Math.min(secs ? 600 : 30, n)
+        this.say(secs ? 'say_secs_now' : 'say_reps_now', { n: it.reps })
         return
       }
       case 'sets': {
@@ -395,6 +493,7 @@ export class Workout {
 
   private ease(): void {
     const it = this.now
+    if (!thing(it.id).step) { this.relax(); return }
     const m = machine(it.id)
     const lighter = Math.min(it.load - m.step, roundTo(it.load * (it.fresh ? 0.8 : 0.9), m.step))
     if (lighter < m.step) { it.reps = Math.max(5, it.reps - 2); this.say('say_fewer_instead', { n: it.reps }); return }
@@ -402,7 +501,43 @@ export class Workout {
     this.sayLoad('say_lighter')
   }
 
+  /** Too hard, with nothing but the body: first a shorter set, then the easier movement. */
+  private relax(): void {
+    const it = this.now
+    const t = thing(it.id)
+    const down = neighbour(it.id, 'easier', this.around, this.sore, this.items.map((x) => x.id))
+    const fewer = Math.max(t.unit === 'secs' ? 5 : 1, Math.round(it.reps * 0.75))
+    if (down && (it.eased || fewer < t.range[0])) { this.replaceBy(down, 'say_easier_move'); return }
+    it.reps = Math.min(it.reps, fewer)
+    it.eased = true
+    this.say(t.unit === 'secs' ? 'say_secs_now' : 'say_fewer', { n: it.reps })
+  }
+
+  /** Too easy: a longer set, and when that is at its end the harder movement. */
+  private stretch(): void {
+    const it = this.now
+    const t = thing(it.id)
+    const more = t.unit === 'secs' ? (it.reps < 15 ? it.reps + 2 : Math.round((it.reps * 1.25) / 5) * 5) : Math.max(it.reps + 1, Math.round(it.reps * 1.2))
+    const up = more > t.range[1] ? neighbour(it.id, 'harder', this.around, this.sore, this.items.map((x) => x.id)) : null
+    if (up && this.stage !== 'set') { this.replaceBy(up, 'say_harder_move'); return }
+    it.reps = Math.min(more, Math.round(t.range[1] * 1.5))
+    this.say(t.unit === 'secs' ? 'say_secs_now' : 'say_reps_now', { n: it.reps })
+  }
+
+  /** The sets still to do become another movement; what was done stays noted. */
+  private replaceBy(id: string, key: string): void {
+    const it = this.now
+    const t = thing(id)
+    const left = Math.max(1, it.sets - it.done.length)
+    const fresh = this.item(id, left, key === 'say_harder_move' ? t.range[0] : Math.round((t.range[0] + t.range[1]) / 2), it.rest, it.role)
+    if (it.done.length) { it.sets = it.done.length; it.state = 'done'; this.items.splice(this.at + 1, 0, fresh); if (this.stage !== 'rest') this.at++ }
+    else this.items[this.at] = fresh
+    this.say(key, { machine: `@${id}` })
+    if (fresh.fresh) this.say(`setup_${id}`)
+  }
+
   private ownLoad(kg: number): void {
+    if (!thing(this.now.id).step) { this.say('say_no_weight'); return }
     if (!Number.isFinite(kg) || kg < 0 || kg > 500) { this.say('say_not_understood'); return }
     const it = this.now
     // A slip of the tongue or of the speech recognition can turn 15 into 50.
@@ -429,9 +564,20 @@ export class Workout {
 
   // ---------------------------------------------------------------- the plan
 
-  private item(id: string, sets: number, reps: number, rest: number): Item {
+  private item(id: string, sets: number, reps: number, rest: number, role: Role = 'main'): Item {
     const known = this.memory[id]
-    return { id, sets, reps: known?.reps ?? reps, load: known?.load ?? firstLoad(machine(id), this.bodyKg), why: known ? 'last' : 'first', rest, done: [], state: 'todo', fresh: !known }
+    // For the body's own movements the plan has already looked at what was managed last time.
+    if (!thing(id).step) return { id, role, sets, reps, load: 0, why: known ? 'last' : 'first', rest, done: [], state: 'todo', fresh: !known }
+    return { id, role, sets, reps: known?.reps ?? reps, load: known?.load ?? firstLoad(machine(id), this.bodyKg), why: known ? 'last' : 'first', rest, done: [], state: 'todo', fresh: !known }
+  }
+
+  /** What is done after this rest: the next set of the same, or in a circuit the next in turn. −1 when all is done. */
+  private upcoming(): number {
+    if (!this.circuit) return this.now.state === 'todo' ? this.at : this.following()
+    const n = this.items.length
+    // One that is behind the others in rounds comes first, so that a movement put in later keeps the turn.
+    for (let i = 1; i <= n; i++) { const j = (this.at + i) % n; if (this.items[j].state === 'todo') return j }
+    return -1
   }
 
   /** The next machine still to do, wherever it stands in the list; −1 when there is none. */
@@ -447,13 +593,17 @@ export class Workout {
     this.paused = false
     this.rep = 0
     this.moment = 0
+    this.heldMs = 0
+    this.otherSide = false
     this.left = 0
     this.doubt = null
     const it = this.now
-    this.asked = it.fresh ? 'weight' : 'none'
+    const t = thing(it.id)
+    this.asked = it.fresh && t.step ? 'weight' : 'none'
     this.say(greeting, { machine: `@${it.id}` })
-    this.say('say_plan', { sets: it.sets, reps: it.reps, load: it.load })
-    this.say(it.fresh ? 'say_first_time' : 'say_when_ready')
+    if (t.step) this.say('say_plan', { sets: it.sets, reps: it.reps, load: it.load })
+    else if (it.fresh) this.say(`setup_${it.id}`)
+    this.say(it.fresh && t.step ? 'say_first_time' : 'say_when_ready')
     this.changed()
   }
 
@@ -476,19 +626,19 @@ export class Workout {
 
   private swap(): void {
     // Between machines it is the coming one that is not wanted.
-    if (this.stage === 'rest' && this.now.state !== 'todo') { const to = this.following(); if (to < 0) return; this.at = to }
+    if (this.changing) { const to = this.upcoming(); if (to < 0) return; this.at = to }
     const it = this.now
-    const other = standIn(it.id, this.items.map((x) => x.id), this.sore)
+    const other = instead(it.id, this.items.map((x) => x.id), this.sore, this.around)
     if (!other) { this.say('say_no_other'); this.moveOn('skipped'); return }
     const left = Math.max(1, it.sets - it.done.length)
-    const fresh = this.item(other.id, left, it.reps, it.rest)
+    const fresh = this.item(other, left, setFor(it, other), it.rest, it.role)
     if (it.done.length) { it.state = 'done'; this.items.splice(this.at + 1, 0, fresh); this.arrive(this.at + 1, 'say_instead') }
     else { this.items[this.at] = fresh; this.arrive(this.at, 'say_instead') }
   }
 
   /** The machine is taken: do the others first. False when that does not help. */
   private comeBackLater(): boolean {
-    if (this.stage === 'rest' && this.now.state !== 'todo') { const to = this.following(); if (to < 0) return false; this.at = to }
+    if (this.changing) { const to = this.upcoming(); if (to < 0) return false; this.at = to }
     const it = this.now
     if (it.waited || it.done.length || this.following() < 0) return false
     it.waited = true
@@ -519,9 +669,9 @@ export class Workout {
     if (!this.sore.includes(part)) this.sore.push(part)
     this.items = this.items.flatMap((x, i) => {
       const current = i === this.at && this.stage !== 'plan'
-      if (x.state !== 'todo' || current || !machine(x.id).loads.includes(part)) return [x]
-      const other = standIn(x.id, this.items.map((y) => y.id), this.sore)
-      return other ? [this.item(other.id, x.sets, x.reps, x.rest)] : [{ ...x, state: 'skipped' as const }]
+      if (x.state !== 'todo' || current || !thing(x.id).loads.includes(part)) return [x]
+      const other = instead(x.id, this.items.map((y) => y.id), this.sore, this.around)
+      return other ? [this.item(other, x.sets - x.done.length, setFor(x, other), x.rest, x.role)] : [{ ...x, state: x.done.length ? 'done' as const : 'skipped' as const }]
     })
   }
 
@@ -539,10 +689,12 @@ export class Workout {
     const it = this.now
     if (reps > 0) it.done.push({ reps, load: it.load, feel: 'hard' })
     this.moment = 0
+    this.heldMs = 0
+    this.otherSide = false
     this.paused = false
     this.asked = 'none'
     if (it.done.length >= it.sets) it.state = 'done'
-    if (it.state === 'done' && this.following() < 0) { this.finish(); return }
+    if (this.upcoming() < 0) { this.finish(); return }
     this.stage = 'rest'
     this.restMs = this.left = it.rest * 1000
     this.changed()
@@ -554,10 +706,13 @@ export class Workout {
     items.forEach((x) => {
       if (x.state !== 'todo') return
       const sets = Math.max(0, x.sets - x.done.length)
-      if (!x.done.length) ms += SETUP_MS
-      ms += sets * ((x.reps * this.timing.repMs) / this.pace + COUNT_MS) + Math.max(0, sets - 1) * x.rest * 1000
+      const t = thing(x.id)
+      const machine = t.kind === 'machine'
+      if (!x.done.length && machine) ms += SETUP_MS
+      const once = t.unit === 'secs' ? x.reps * 1000 : (x.reps * (machine ? this.timing.repMs : REP_MS)) / this.pace
+      ms += sets * ((t.sides ? 2 * once + SWITCH_MS : once) + COUNT_MS) + Math.max(0, machine ? sets - 1 : sets) * x.rest * 1000
     })
-    const open = items.filter((x) => x.state === 'todo').length
+    const open = items.filter((x) => x.state === 'todo' && thing(x.id).kind === 'machine').length
     return ms + Math.max(0, open - 1) * 45_000
   }
 
@@ -572,12 +727,16 @@ export class Workout {
     for (const most of [2, 1]) {
       if (fits()) break
       for (const x of open().reverse()) { if (!fits()) x.sets = Math.min(x.sets, Math.max(most, x.done.length + (x === this.now ? 1 : 0))) }
-      if (most === 2) while (!fits() && open().length > 3) open().reverse()[0].state = 'skipped'
+      if (most === 2) while (!fits() && open().length > 3) {
+        const drop = open().reverse().find((x) => x !== this.now)
+        if (!drop) break
+        drop.state = drop.done.length ? 'done' : 'skipped'
+      }
     }
     while (!fits() && open().length > 1) {
       const drop = open().reverse().find((x) => x !== this.now)
       if (!drop) break
-      drop.state = 'skipped'
+      drop.state = drop.done.length ? 'done' : 'skipped'
     }
     this.say('say_time_shorter', { n: open().length, min: minutes })
   }
@@ -585,8 +744,9 @@ export class Workout {
   private lighten(): void {
     this.items.forEach((x) => {
       if (x.state !== 'todo') return
-      const m = machine(x.id)
-      x.load = Math.min(x.load, roundTo(x.load * 0.85, m.step))
+      const { step } = thing(x.id)
+      if (step) x.load = Math.min(x.load, roundTo(x.load * 0.85, step))
+      else x.reps = Math.max(1, Math.round(x.reps * 0.8))
       x.why = 'tired'
       x.sets = Math.max(1, x.done.length + (x === this.now && this.stage !== 'rest' ? 1 : 0), x.sets - 1)
       if (x.done.length >= x.sets) x.state = 'done'
@@ -604,13 +764,14 @@ export class Workout {
       case 'muscles': this.say('say_muscles', { muscles: `*${it.id}` }); return
       case 'setup': this.say(`setup_${it.id}`); return
       case 'form': this.say(`form_${it.id}`); return
-      case 'why': this.say(`why_${machine(it.id).job}`); return
-      case 'weight': this.say(`why_load_${it.why}`, { load: it.load }); return
+      case 'why': this.say(`why_${thing(it.id).job}`); return
+      case 'weight': if (thing(it.id).step) this.say(`why_load_${it.why}`, { load: it.load }); else this.say('say_no_weight'); return
       case 'left': {
         const sets = this.now.sets - this.now.done.length
         const machines = this.items.filter((x) => x.state === 'todo' && x !== this.now).length
         const min = Math.max(1, Math.round(this.remaining() / 60_000))
-        if (this.stage === 'set') this.say('say_left_reps', { n: this.now.reps - this.rep })
+        if (this.stage === 'set' && this.timed) this.say('say_left_secs', { n: this.now.reps - this.rep })
+        else if (this.stage === 'set') this.say('say_left_reps', { n: this.now.reps - this.rep })
         else this.say('say_left', { sets, machines, min })
       }
     }
@@ -624,8 +785,9 @@ export class Workout {
     for (const it of this.items) {
       const d = it.done[it.done.length - 1]
       if (!d) continue
-      const m = machine(it.id)
       const target = it.reps
+      if (!thing(it.id).step) { if (it.role === 'main') out[it.id] = { load: 0, reps: nextSet(it) }; continue }
+      const m = machine(it.id)
       if (d.feel === 'hard' || d.reps < target - 2) out[it.id] = { load: it.load < d.load ? it.load : Math.max(m.step, Math.min(d.load - m.step, roundTo(d.load * 0.9, m.step))), reps: target }
       else if (d.feel === 'easy') out[it.id] = { load: Math.max(d.load + m.step, roundTo(d.load * 1.1, m.step)), reps: target }
       else if (d.reps >= 12) out[it.id] = { load: d.load + m.step, reps: Math.min(target, 10) }
@@ -637,13 +799,41 @@ export class Workout {
   /** Weight times repetitions over the whole workout, kg. */
   get moved(): number { return this.items.reduce((sum, x) => sum + x.done.reduce((s, d) => s + d.reps * d.load, 0), 0) }
   get setsDone(): number { return this.items.reduce((n, x) => n + x.done.length, 0) }
+  /** Repetitions and seconds of the main work, both sides counted. */
+  get amount(): { reps: number; secs: number } {
+    const out = { reps: 0, secs: 0 }
+    for (const x of this.items) if (x.role === 'main') { const t = thing(x.id); for (const d of x.done) out[t.unit] += d.reps * (t.sides ? 2 : 1) }
+    return out
+  }
 
   // ----------------------------------------------------------------
 
   private say(key: string, vars?: Line['vars'], cue = false): void {
+    const about = typeof vars?.machine === 'string' ? vars.machine.slice(1) : this.items.length ? this.now.id : ''
     const line: Line = vars ? { key, vars, cue } : { key, cue }
+    if (about && thing(about).kind === 'move') line.move = true
     if (!cue) this.last = line
     this.out(line)
   }
   private changed(): void { this.version++ }
+}
+
+/** A set of `other` that asks about as much as one of `it`. */
+function setFor(it: Item, other: string): number {
+  const a = thing(it.id), b = thing(other)
+  if (a.unit === b.unit && a.kind === b.kind && a.kind === 'machine') return it.reps
+  const share = Math.min(1, Math.max(0, (it.reps - a.range[0]) / Math.max(1, a.range[1] - a.range[0])))
+  const n = b.range[0] + share * (b.range[1] - b.range[0]) * 0.8
+  return b.unit === 'secs' ? Math.max(5, Math.round(n / 5) * 5) : Math.round(n)
+}
+
+/** The set to try next time: from the best of today and how the last one felt. */
+export function nextSet(it: Pick<Item, 'id' | 'reps' | 'done'>): number {
+  const t = thing(it.id)
+  const best = Math.max(...it.done.map((d) => d.reps))
+  const last = it.done[it.done.length - 1]
+  const secs = t.unit === 'secs'
+  const step = secs ? Math.max(2, Math.round(best * 0.1)) : 1
+  const n = last.feel === 'hard' || last.reps < it.reps * 0.75 ? Math.round(best * 0.9) : last.feel === 'easy' ? best + step * 2 : best + step
+  return Math.min(Math.round(t.range[1] * 1.5), Math.max(secs ? 3 : 1, n))
 }

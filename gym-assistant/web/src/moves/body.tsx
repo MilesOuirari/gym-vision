@@ -9,7 +9,7 @@
 import { DEG, addScaled, normalize } from '../three/vec'
 import { BODY, type Arm, type DemoPose, type FootOn, type Girdle, type HandOn, type Leg, type LegFree, type V3 } from '../machines/demo'
 import { Beam, Block, Mat, Tube } from '../machines/kit'
-import { Gallows, girdled, hipsUnder, Wall } from '../machines/shared/cables'
+import { girdled, hipsUnder, Wall } from '../machines/shared/cables'
 import { FOOT } from '../three/body/proportions'
 
 export { hipsUnder }
@@ -134,12 +134,19 @@ export const mirrorArm = (a: Arm): Arm => ('hand' in a ? { ...a, hand: [-a.hand[
 /** The mat every floor movement is done on. */
 export const Floor = ({ z = 0, long = 1.9, wide = 0.72 }: { z?: number; long?: number; wide?: number }) => <Mat at={[0, z]} size={[wide, long]} />
 
-/** The calisthenics bar: a free-standing frame. Bar along x at height `y`, z = 0. */
+/** The calisthenics bar, as in a park: two posts and a thin bar with nothing above or behind it. Bar along x at height `y`, z = 0. */
 export const BAR = { y: 2.32, r: 0.016 } as const
 export function HighBar({ y = BAR.y, half = 0.72 }: { y?: number; half?: number }) {
   return (
     <>
-      <Gallows height={y - 0.02} half={half} />
+      {[-1, 1].map((s) => (
+        <group key={s}>
+          <Tube from={[s * half, 0, 0]} to={[s * half, y + 0.05, 0]} r={0.034} segments={28} />
+          <Tube from={[s * half, y + 0.05, 0]} to={[s * half, y + 0.062, 0]} r={0.037} finish="dark" segments={28} solid="ignore" />
+          <Tube from={[s * (half - 0.07), y, 0]} to={[s * (half + 0.045), y, 0]} r={0.027} finish="dark" segments={24} solid="ignore" />
+          <Tube from={[s * half, 0, 0]} to={[s * half, 0.014, 0]} r={0.12} finish="dark" segments={32} solid="ignore" />
+        </group>
+      ))}
       <Tube from={[-half, y, 0]} to={[half, y, 0]} r={BAR.r} finish="touch" name="bar" />
     </>
   )

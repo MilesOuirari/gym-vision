@@ -5,7 +5,9 @@ import type { Lang } from '../../contracts/catalogue'
 import { loc, muscleList } from '../../i18n'
 import type { Action } from '../actions'
 import type { Line } from '../engine'
-import { machine } from '../machines'
+import { hasMove } from '../../moves/list'
+import { moveName, moveText } from '../../moves/words'
+import { thing } from '../things'
 import { ar } from './ar'
 import { de } from './de'
 import { en, type WordKey, type Words } from './en'
@@ -33,7 +35,8 @@ export const loadText = (kg: number, units: Units, lang: Lang): string => {
 const spokenLoad = (kg: number, lang: Lang, units: Units): string =>
   wordsIn(lang)(units === 'lb' ? 'pounds' : 'kilos', { n: loadText(kg, units, lang) })
 
-export const machineName = (id: string, lang: Lang): string => loc(equipmentById(id)?.name, lang)
+/** The name of a machine or a movement. */
+export const machineName = (id: string, lang: Lang): string => (hasMove(id) ? moveName(id, lang) : loc(equipmentById(id)?.name, lang))
 /** Without what stands in brackets, which nobody says. */
 const spokenName = (id: string, lang: Lang): string => machineName(id, lang).replace(/\s*\([^)]*\)/g, '').trim()
 
@@ -43,15 +46,19 @@ const spokenName = (id: string, lang: Lang): string => machineName(id, lang).rep
  */
 export function sentence(line: Line, lang: Lang, units: Units): string {
   const w = wordsIn(lang)
+  const how = /^(setup|form)_(.+)$/.exec(line.key)
+  if (how && hasMove(how[2])) return moveText(how[2], lang)[how[1] as 'setup' | 'form']
+  const own = `${line.key}_move`
+  const key = (line.move && own in en ? own : line.key) as WordKey
   const vars: Record<string, string | number> = {}
   for (const [name, value] of Object.entries(line.vars ?? {})) {
     if (name === 'load' && typeof value === 'number') vars[name] = spokenLoad(value, lang, units)
     else if (typeof value === 'string' && value[0] === '@') vars[name] = spokenName(value.slice(1), lang)
-    else if (typeof value === 'string' && value[0] === '*') vars[name] = muscleList(machine(value.slice(1)).main, lang)
+    else if (typeof value === 'string' && value[0] === '*') vars[name] = muscleList([...thing(value.slice(1)).main], lang)
     else if (typeof value === 'string' && value[0] === '#') vars[name] = w(`part_${value.slice(1)}` as WordKey)
     else vars[name] = value
   }
-  return w(line.key as WordKey, vars)
+  return w(key, vars)
 }
 
 /** An action in words, for "Did you mean: …?". */
