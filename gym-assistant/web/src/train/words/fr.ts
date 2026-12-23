@@ -97,6 +97,16 @@ export const fr: Words = {
   pounds: '{n} livres',
 
   // ---- des mouvements du corps à la place des machines
+  sec_short: 's',
+  of_secs: 'sur {n} s',
+  focus_full: 'Tout le corps',
+  focus_upper: 'Haut du corps',
+  focus_lower: 'Jambes et hanches',
+  focus_push: 'Pousser',
+  focus_pull: 'Tirer',
+  focus_skill: 'Travail des figures',
+  focus_core: 'Centre solide',
+  focus_light: 'En douceur',
   n_moves: '{n} mouvements',
   rounds: '{n} tours',
   round_of: 'Tour {n} sur {total}',

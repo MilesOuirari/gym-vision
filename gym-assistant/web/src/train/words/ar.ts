@@ -98,6 +98,16 @@ export const ar: Words = {
   pounds: '{n} رطل',
 
   // ---- تمارين الجسم بدل الأجهزة
+  sec_short: 'ث',
+  of_secs: 'من {n} ث',
+  focus_full: 'الجسم كله',
+  focus_upper: 'الجزء العلوي',
+  focus_lower: 'الساقان والوركان',
+  focus_push: 'تمارين الدفع',
+  focus_pull: 'تمارين السحب',
+  focus_skill: 'تدريب المهارات',
+  focus_core: 'وسط قوي',
+  focus_light: 'تليين الجسم',
   n_moves: '{n} تمارين',
   rounds: '{n} جولات',
   round_of: 'الجولة {n} من {total}',

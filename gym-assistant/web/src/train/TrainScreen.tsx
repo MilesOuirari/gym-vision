@@ -7,10 +7,13 @@ import { type ReactNode, useCallback, useEffect, useMemo, useState } from 'react
 import { back, navigate, pushOverlay } from '../app/router'
 import { useReducedMotion, useSettings } from '../app/settings'
 import { useI18n } from '../i18n'
-import type { MachineDemo } from '../machines/demo'
 import { MachinePlayer } from '../machines/MachinePlayer'
-import { demosNow, loadDemos } from '../machines/registry'
-import { load as loadFuel } from '../screens/fuel/store'
+import { hasMove } from '../moves/list'
+import { pictureOf, preload, useDemo } from '../moves/useDemo'
+import { kcalOfItems } from '../person/log'
+import { personOr } from '../person/person'
+import { harder } from '../moves/ladders'
+import type { Session } from '../session/build'
 import { GhostButton, Pill, RoundButton, Stepper } from '../ui/controls'
 import { Icon } from '../ui/icons'
 import { DUR, EASE, rowIn, SPRING } from '../ui/motion'
@@ -18,32 +21,24 @@ import { Sheet } from '../ui/Sheet'
 import type { Item, Workout } from './engine'
 import { type BodyPart, machine } from './machines'
 import { memory, useMemory } from './memory'
-import { TempoLine } from './TempoLine'
-import { type Talk, useTraining } from './useTraining'
+import { SecondsLine, TempoLine } from './TempoLine'
+import { thing } from './things'
+import { FIRST_SESSION, type Talk, useTraining } from './useTraining'
+import { moveText } from '../moves/words'
 import { loadText, machineName, meaning, type W, wordsIn } from './words'
 import type { WordKey } from './words/en'
 import '../styles/train.css'
 
 const PARTS: readonly BodyPart[] = ['knee', 'back', 'shoulder', 'elbow', 'wrist', 'neck', 'hip', 'ankle', 'other']
 
-function useDemo(id: string): MachineDemo | undefined {
-  const [demos, setDemos] = useState(() => ({ id, list: demosNow(id) }))
-  useEffect(() => {
-    let here = true
-    void loadDemos(id).then((list) => { if (here) setDemos({ id, list }) })
-    return () => { here = false }
-  }, [id])
-  return demos.id === id ? demos.list?.[0] : demosNow(id)?.[0]
-}
-
 const clock = (ms: number): string => {
   const s = Math.max(0, Math.ceil(ms / 1000))
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
 }
 
-export function TrainScreen() {
-  const bodyKg = useMemo(() => loadFuel().profile?.weightKg, [])
-  const training = useTraining(bodyKg)
+/** Without a session: the first workout on machines. */
+export function TrainScreen({ session = FIRST_SESSION }: { session?: Session }) {
+  const training = useTraining(session)
   const { workout, act, talk } = training
   const { lang } = useI18n()
   const w = useMemo(() => wordsIn(lang), [lang])
@@ -65,9 +60,9 @@ export function TrainScreen() {
 
   return (
     <main className="screen fixed train" data-stage={workout.stage}>
-      {workout.stage === 'plan' && <Plan workout={workout} w={w} onStart={() => { workout.begin(); training.redraw() }} />}
+      {workout.stage === 'plan' && <Plan workout={workout} session={session} w={w} onStart={() => { workout.begin(); training.redraw() }} />}
       {running && <Floor training={training} w={w} onLeave={() => setLeaving(true)} onTalk={openTalk} />}
-      {workout.stage === 'done' && <Done workout={workout} w={w} onCarryOn={() => { workout.carryOn(); training.redraw() }} />}
+      {workout.stage === 'done' && <Done workout={workout} opened={training.opened} w={w} onCarryOn={() => { workout.carryOn(); training.redraw() }} />}
       {workout.stage === 'unwell' && <Unwell workout={workout} w={w} onChange={training.redraw} />}
 
       <Sheet open={leaving && running} onClose={() => setLeaving(false)} title={w('leave_title')}>
@@ -87,7 +82,7 @@ export function TrainScreen() {
 // ---------------------------------------------------------------- before
 
 function MachinePicture({ id }: { id: string }) {
-  return <img src={`${import.meta.env.BASE_URL}machines/${id}.webp`} alt="" width={84} height={84} decoding="async" />
+  return <img src={pictureOf(id)} alt="" width={84} height={84} decoding="async" />
 }
 
 function useLoad(): (kg: number) => string {
@@ -96,32 +91,53 @@ function useLoad(): (kg: number) => string {
   return (kg) => `${loadText(kg, units, lang)} ${t(units === 'kg' ? 'kg' : 'lb')}`
 }
 
-function Plan({ workout, w, onStart }: { workout: Workout; w: W; onStart: () => void }) {
+/** "3 × 10", "3 × 30 s", with "per side" and the weight where there is one. */
+export function useAmount(): (it: Pick<Item, 'id' | 'sets' | 'reps' | 'load'>) => ReactNode {
+  const load = useLoad()
+  const { lang } = useI18n()
+  const w = wordsIn(lang)
+  return (it) => {
+    const t = thing(it.id)
+    return (
+      <>
+        <span className="ltr">{t.unit === 'secs' ? `${it.sets} × ${it.reps} ${w('sec_short')}` : w('sets_reps', { sets: it.sets, reps: it.reps })}</span>
+        {t.sides && <> {w('per_side')}</>}
+        {t.step > 0 && it.load > 0 && <> · <span className="ltr">{load(it.load)}</span></>}
+      </>
+    )
+  }
+}
+
+function Plan({ workout, session, w, onStart }: { workout: Workout; session: Session; w: W; onStart: () => void }) {
   const { lang } = useI18n()
   const reduced = useReducedMotion()
-  const load = useLoad()
+  const amount = useAmount()
   const known = useMemory().workouts.length > 0
-  const minutes = Math.round(workout.remaining() / 300_000) * 5
+  const first = session === FIRST_SESSION
+  const minutes = first ? Math.round(workout.remaining() / 300_000) * 5 : Math.max(1, Math.round(workout.remaining() / 60_000))
+  const warm = workout.items.filter((x) => x.role === 'warm')
+  const main = workout.items.filter((x) => x.role === 'main')
+  const row = (it: Item, i: number): ReactNode => (
+    <motion.li key={it.id} {...rowIn(i, reduced)}>
+      <MachinePicture id={it.id} />
+      <div><b>{machineName(it.id, lang)}</b><small className="num">{amount(it)}</small></div>
+      {it.fresh && !first && it.role === 'main' && <em><small>{w('first_time_here')}</small></em>}
+    </motion.li>
+  )
   return (
     <>
       <div className="bar"><RoundButton label={w('close')} onClick={() => back()}><Icon name="x" /></RoundButton><h2 /><div /></div>
       <div className="train-plan">
         <header className="pad">
-          <h1>{w('title')}</h1>
+          <h1>{first ? w('title') : w(`focus_${session.focus}` as WordKey)}</h1>
           <p>{w('tagline')}</p>
         </header>
         <div className="pad train-what">
-          <h2>{known ? w('next_workout_sub') : w('first_workout_sub')}</h2>
+          <h2>{first ? (known ? w('next_workout_sub') : w('first_workout_sub')) : session.style === 'circuit' ? w('rounds', { n: Math.max(...main.map((x) => x.sets)) }) : w('n_moves', { n: main.length })}</h2>
           <span className="num">{w('about_min', { min: minutes })}</span>
         </div>
-        <ol className="pad">
-          {workout.items.map((it, i) => (
-            <motion.li key={it.id} {...rowIn(i, reduced)}>
-              <MachinePicture id={it.id} />
-              <div><b>{machineName(it.id, lang)}</b><small className="num"><span className="ltr">{w('sets_reps', { sets: it.sets, reps: it.reps })}</span> · <span className="ltr">{load(it.load)}</span></small></div>
-            </motion.li>
-          ))}
-        </ol>
+        {warm.length > 0 && <><h3 className="pad train-part">{w('warm_up')}</h3><ol className="pad">{warm.map(row)}</ol><h3 className="pad train-part">{w('main_part')}</h3></>}
+        <ol className="pad">{main.map((it, i) => row(it, warm.length + i))}</ol>
         <div className="pad train-notes"><p>{w('safety_note')}</p><p>{w('no_camera')}</p></div>
       </div>
       <div className="train-foot"><Pill onClick={onStart}>{w('start')}</Pill></div>
@@ -138,15 +154,26 @@ function Floor({ training, w, onLeave, onTalk }: { training: Training; w: W; onL
   const { lang, t } = useI18n()
   const reduced = useReducedMotion()
   const load = useLoad()
-  const { stage } = workout
+  const { stage, timed } = workout
   const shown = workout.next ?? workout.now
   const demo = useDemo(shown.id)
   const working = stage === 'set' || stage === 'count'
-  useEffect(() => { if (demo) workout.setTiming({ repMs: demo.animation.durationMs, peak: demo.peakT }) }, [demo, workout])
+  useEffect(() => { if (demo) workout.setTiming({ repMs: demo.animation.durationMs, peak: demo.peakT, lowers: demo.phases[0] === 'lower' }) }, [demo, workout])
+  const after = workout.items[workout.items.indexOf(shown) + 1]?.id
+  useEffect(() => { if (after) preload([after]) }, [after])
   const moment = useCallback(() => workout.moment, [workout])
 
-  const big = stage === 'count' ? String(Math.ceil(workout.left / 1000)) : stage === 'set' ? (workout.rep ? String(workout.rep) : w('go')) : stage === 'rest' ? clock(workout.left) : ''
-  const ahead = stage === 'rest' && workout.now.state !== 'todo'
+  const big = stage === 'count' ? String(Math.ceil(workout.left / 1000)) : stage === 'set' ? (timed ? String(Math.max(0, workout.now.reps - workout.rep)) : workout.rep ? String(workout.rep) : w('go')) : stage === 'rest' ? clock(workout.left) : ''
+  const ahead = workout.changing
+  const word = stage === 'set' && !timed && !workout.rep
+  const t0 = thing(workout.now.id)
+  const { round } = workout
+  const where = round ? w('round_of', { n: round.n, total: round.of }) : w('set_of', { n: workout.setNo, total: workout.now.sets })
+  const cue = stage === 'count' ? w(workout.otherSide ? 'switch_side' : 'get_ready')
+    : !demo ? ''
+    : timed ? (hasMove(workout.now.id) && demo.phases[0] !== 'hold' ? w('keep_going') : w('hold_on'))
+    : workout.moment < demo.peakT || demo.cycle ? t(`phase_${demo.phases[0]}` as Parameters<typeof t>[0])
+    : t0.kind === 'move' && demo.phases[1] ? t(`phase_${demo.phases[1]}` as Parameters<typeof t>[0]) : w('back_slowly')
 
   return (
     <>
@@ -154,23 +181,23 @@ function Floor({ training, w, onLeave, onTalk }: { training: Training; w: W; onL
         <RoundButton label={w('leave_yes')} onClick={onLeave}><Icon name="x" /></RoundButton>
         <h2>
           {stage === 'rest' ? w('rest') : machineName(shown.id, lang)}
-          <small>{ahead ? `${w('up_next')}: ${machineName(shown.id, lang)}` : <>{w('set_of', { n: workout.setNo, total: workout.now.sets })} · <span className="ltr num">{load(workout.now.load)}</span></>}</small>
+          <small>{ahead ? `${w('up_next')}: ${machineName(shown.id, lang)}` : <>{where}{t0.sides && working ? <> · {w(workout.otherSide ? 'right_side' : 'left_side')}</> : t0.step > 0 && <> · <span className="ltr num">{load(workout.now.load)}</span></>}</>}</small>
         </h2>
         <RoundButton label={w(voice ? 'voice_on' : 'voice_off')} aria-pressed={voice} onClick={() => setVoice(!voice)}><Icon name={voice ? 'sound' : 'mute'} /></RoundButton>
       </div>
 
       <div className={`train-stage ${working ? 'working' : ''} ${workout.paused ? 'paused' : ''}`}>
-        <div className={`train-big num ${stage === 'rest' ? 'time' : stage === 'set' && !workout.rep ? 'word' : ''}`} aria-live={stage === 'rest' ? 'off' : 'polite'} aria-atomic="true">
+        <div className={`train-big num ${stage === 'rest' ? 'time' : word ? 'word' : ''}`} aria-live={stage === 'rest' ? 'off' : 'polite'} aria-atomic="true">
           <AnimatePresence mode="popLayout" initial={false}>
             {big && (
-              <motion.b key={stage === 'rest' ? 'rest' : `${stage}${big}`} className={stage === 'rest' ? 'time' : stage === 'set' && !workout.rep ? 'word' : undefined} initial={reduced ? { opacity: 0 } : { opacity: 0, scale: stage === 'count' ? 1.25 : 0.94 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, transition: { duration: 0.1 } }} transition={SPRING.count}>{big}</motion.b>
+              <motion.b key={stage === 'rest' ? 'rest' : `${stage}${big}`} className={stage === 'rest' ? 'time' : word ? 'word' : undefined} initial={reduced ? { opacity: 0 } : { opacity: 0, scale: stage === 'count' ? 1.25 : 0.94 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, transition: { duration: 0.1 } }} transition={SPRING.count}>{big}</motion.b>
             )}
           </AnimatePresence>
         </div>
         {demo && (
           <MachinePlayer
             key={demo.id}
-            className="train-figure"
+            className={`train-figure ${workout.otherSide ? 'mirror' : ''}`}
             demo={demo}
             picture
             grounded
@@ -189,10 +216,10 @@ function Floor({ training, w, onLeave, onTalk }: { training: Training; w: W; onL
         {working && demo && (
           <>
             <div className="train-cue">
-              <b>{stage === 'count' ? w('get_ready') : workout.moment < demo.peakT ? t(`phase_${demo.phases[0]}` as Parameters<typeof t>[0]) : w('back_slowly')}</b>
-              <span className="num">{w('of_n', { n: workout.now.reps })}</span>
+              <b>{cue}</b>
+              <span className="num">{timed ? w('of_secs', { n: workout.now.reps }) : w('of_n', { n: workout.now.reps })}</span>
             </div>
-            <TempoLine demo={demo} workout={workout} reps={workout.now.reps} label={w('how_to_move')} />
+            {timed ? <SecondsLine workout={workout} label={w('how_to_move')} /> : <TempoLine demo={demo} workout={workout} reps={workout.now.reps} label={w('how_to_move')} />}
           </>
         )}
         {stage === 'rest' && <Rest workout={workout} w={w} act={act} />}
@@ -231,12 +258,21 @@ function LoadStepper({ item, w, act }: { item: Item; w: W; act: Training['act'] 
 }
 
 function Ready({ item, asked, w, act }: { item: Item; asked: Workout['asked']; w: W; act: Training['act'] }) {
+  const { lang } = useI18n()
   if (asked === 'swap') {
     return (
       <div className="train-two">
         <GhostButton onClick={() => act([{ do: 'no' }])}>{w('no')}</GhostButton>
         <Pill small onClick={() => act([{ do: 'yes' }])}>{w('yes')}</Pill>
       </div>
+    )
+  }
+  if (hasMove(item.id)) {
+    return (
+      <dl className="train-how">
+        <dt>{w('how_to_start')}</dt><dd>{moveText(item.id, lang).setup}</dd>
+        <dt>{w('look_out')}</dt><dd>{moveText(item.id, lang).avoid}</dd>
+      </dl>
     )
   }
   return (
@@ -252,9 +288,10 @@ function Ready({ item, asked, w, act }: { item: Item; asked: Workout['asked']; w
 
 function Rest({ workout, w, act }: { workout: Workout; w: W; act: Training['act'] }) {
   const { lang } = useI18n()
-  const load = useLoad()
+  const amount = useAmount()
   const next = workout.next
   const done = workout.now.done[workout.now.done.length - 1]
+  const body = hasMove(workout.now.id)
   if (workout.doubt !== null) {
     return (
       <div className="train-two">
@@ -266,9 +303,9 @@ function Rest({ workout, w, act }: { workout: Workout; w: W; act: Training['act'
   if (workout.asked === 'effort') {
     return (
       <div className="train-feel" role="group" aria-label={w('how_was_it')}>
-        <button type="button" onClick={() => act([{ do: 'harder' }])}>{w('easy')}</button>
+        <button type="button" onClick={() => act([{ do: 'harder' }])}>{w(body ? 'chip_easy' : 'easy')}</button>
         <button type="button" onClick={() => act([{ do: 'good' }])}>{w('right')}</button>
-        <button type="button" onClick={() => act([{ do: 'easier' }])}>{w('hard')}</button>
+        <button type="button" onClick={() => act([{ do: 'easier' }])}>{w(body ? 'chip_hard' : 'hard')}</button>
       </div>
     )
   }
@@ -281,9 +318,9 @@ function Rest({ workout, w, act }: { workout: Workout; w: W; act: Training['act'
     )
   }
   if (!next) return null
-  return workout.now.state === 'todo'
+  return !workout.changing && !body
     ? <LoadStepper item={workout.now} w={w} act={act} />
-    : <div className="train-next"><MachinePicture id={next.id} /><div><small>{w('up_next')}</small><b>{machineName(next.id, lang)}</b><span className="num ltr">{w('sets_reps', { sets: next.sets, reps: next.reps })} · {load(next.load)}</span></div></div>
+    : <div className="train-next"><MachinePicture id={next.id} /><div><small>{w('up_next')}</small><b>{machineName(next.id, lang)}</b><span className="num">{amount({ ...next, sets: next.sets - next.done.length })}</span></div></div>
 }
 
 // ---------------------------------------------------------------- talking
@@ -296,8 +333,10 @@ function TalkPanel({ training, w, onClose }: { training: Training; w: W; onClose
   const [typed, setTyped] = useState('')
   const [more, setMore] = useState<'pain' | 'time' | null>(null)
   const tap = (actions: Parameters<typeof act>[0]): void => { act(actions); onClose() }
+  const body = hasMove((training.workout.next ?? training.workout.now).id)
   const quick: ReadonlyArray<[WordKey, () => void]> = [
-    ['chip_heavy', () => tap([{ do: 'easier' }])], ['chip_light', () => tap([{ do: 'harder' }])], ['chip_taken', () => tap([{ do: 'swap', why: 'taken' }])],
+    ...(body ? [['chip_hard', () => tap([{ do: 'easier' }])], ['chip_easy', () => tap([{ do: 'harder' }])], ['chip_other', () => tap([{ do: 'swap', why: 'other' }])]] as [WordKey, () => void][] : []),
+    ...(body ? [] : [['chip_heavy', () => tap([{ do: 'easier' }])], ['chip_light', () => tap([{ do: 'harder' }])], ['chip_taken', () => tap([{ do: 'swap', why: 'taken' }])]] as [WordKey, () => void][]),
     ['chip_pain', () => setMore('pain')], ['chip_time', () => setMore('time')], ['chip_unwell', () => tap([{ do: 'unwell' }])],
   ]
   const head = (t: Talk): ReactNode => {
@@ -314,7 +353,7 @@ function TalkPanel({ training, w, onClose }: { training: Training; w: W; onClose
     <div className="talk">
       <div className={`talk-ear ${talk.ears}`} aria-hidden="true"><i /><i /><i /><i /><i /></div>
       <p className={`talk-text ${talk.text && !talk.unsure ? 'said' : ''}`} aria-live="polite">{head(talk)}</p>
-      {!talk.text && !talk.unsure && !askFirst && talk.ears !== 'denied' && <ul className="talk-eg">{(['eg_1', 'eg_2', 'eg_3', 'eg_4'] as const).map((k) => <li key={k}><button type="button" onClick={() => tell(w(k))}>{w(k)}</button></li>)}</ul>}
+      {!talk.text && !talk.unsure && !askFirst && talk.ears !== 'denied' && <ul className="talk-eg">{(body ? ['eg_m_1', 'eg_m_2', 'eg_m_3', 'eg_m_4'] as const : ['eg_1', 'eg_2', 'eg_3', 'eg_4'] as const).map((k) => <li key={k}><button type="button" onClick={() => tell(w(k))}>{w(k)}</button></li>)}</ul>}
       {talk.unsure && (
         <div className="train-two"><GhostButton onClick={() => confirm(false)}>{w('no')}</GhostButton><Pill small onClick={() => { confirm(true); onClose() }}>{w('yes')}</Pill></div>
       )}
@@ -335,7 +374,7 @@ function TalkPanel({ training, w, onClose }: { training: Training; w: W; onClose
 
 // ---------------------------------------------------------------- after
 
-function Done({ workout, w, onCarryOn }: { workout: Workout; w: W; onCarryOn: () => void }) {
+function Done({ workout, opened, w, onCarryOn }: { workout: Workout; opened: readonly string[]; w: W; onCarryOn: () => void }) {
   const { lang, t } = useI18n()
   const { units } = useSettings()
   const reduced = useReducedMotion()
@@ -344,27 +383,38 @@ function Done({ workout, w, onCarryOn }: { workout: Workout; w: W; onCarryOn: ()
   const trained = workout.items.filter((x) => x.done.length)
   const left = workout.items.filter((x) => !x.done.length || x.state === 'todo')
   const moved = units === 'lb' ? Math.round(workout.moved / 0.45359237) : Math.round(workout.moved)
+  const { reps, secs } = workout.amount
+  const kcal = useMemo(() => kcalOfItems(trained.map((x) => ({ id: x.id, sets: x.done.map((d) => ({ n: d.reps, kg: d.load })) })), workout.elapsed / 60_000, personOr().basics.weightKg), [trained, workout.elapsed])
+  // The one big number: what was lifted, or without weights how often the body was.
+  const [big, unit, label] = moved > 0 ? [moved, t(units === 'kg' ? 'kg' : 'lb'), w('stat_moved')] : reps > 0 ? [reps, '', w('stat_reps')] : [secs, w('sec_short'), w('stat_secs')]
   const number = new Intl.NumberFormat(lang === 'ar' ? 'ar-TN-u-nu-latn' : lang)
   return (
     <>
       <div className="train-done">
         <h1 className="pad">{w(left.length ? 'done_part' : 'done_title')}</h1>
         <motion.div className="pad train-moved" initial={reduced ? { opacity: 0 } : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: DUR.sheet, ease: EASE.out }}>
-          <b className="num ltr">{number.format(moved)}<small>{t(units === 'kg' ? 'kg' : 'lb')}</small></b><span>{w('stat_moved')}</span>
+          <b className="num ltr">{number.format(big)}{unit && <small>{unit}</small>}</b><span>{label}</span>
         </motion.div>
         <dl className="pad train-stats">
           <div><dt>{w('stat_time')}</dt><dd className="num ltr">{clock(workout.elapsed)}</dd></div>
           <div><dt>{w('stat_sets')}</dt><dd className="num">{workout.setsDone}</dd></div>
+          {!moved && reps > 0 && secs > 0 && <div><dt>{w('stat_secs')}</dt><dd className="num">{secs}</dd></div>}
+          {kcal > 0 && <div><dt>{w('stat_kcal')}</dt><dd className="num">{kcal}</dd></div>}
         </dl>
+        {opened.length > 0 && (
+          <div className="pad train-opened">
+            {opened.map((id) => <p key={id}><Icon name="check" /><b>{machineName(id, lang)}</b>{harder(id) && <span>{w('opened')}: {machineName(harder(id)!, lang)}</span>}</p>)}
+          </div>
+        )}
         <ol className="pad train-list">
           {trained.map((it, i) => (
             <motion.li key={it.id} {...rowIn(i, reduced)}>
               <MachinePicture id={it.id} />
               <div>
                 <b>{machineName(it.id, lang)}</b>
-                <small className="num ltr">{it.done.map((d) => d.reps).join(' · ')} × {load(it.done[it.done.length - 1].load)}</small>
+                <small className="num ltr">{it.done.map((d) => d.reps).join(' · ')}{thing(it.id).unit === 'secs' ? ` ${w('sec_short')}` : ''}{thing(it.id).step ? <> × {load(it.done[it.done.length - 1].load)}</> : null}</small>
               </div>
-              {next[it.id] && <em><small>{w('next_time')}</small><span className="num ltr">{next[it.id].reps} × {load(next[it.id].load)}</span></em>}
+              {next[it.id] && <em><small>{w('next_time')}</small><span className="num ltr">{next[it.id].reps}{thing(it.id).unit === 'secs' ? ` ${w('sec_short')}` : ''}{thing(it.id).step ? <> × {load(next[it.id].load)}</> : null}</span></em>}
             </motion.li>
           ))}
         </ol>

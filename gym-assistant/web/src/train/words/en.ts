@@ -95,6 +95,16 @@ export const en = {
   pounds: '{n} pounds',
 
   // ---- movements of the body instead of machines
+  sec_short: 's',
+  of_secs: 'of {n} s',
+  focus_full: 'Whole body',
+  focus_upper: 'Upper body',
+  focus_lower: 'Legs and hips',
+  focus_push: 'Push day',
+  focus_pull: 'Pull day',
+  focus_skill: 'Skill training',
+  focus_core: 'Strong middle',
+  focus_light: 'Loosen up',
   n_moves: '{n} movements',
   rounds: '{n} rounds',
   round_of: 'Round {n} of {total}',

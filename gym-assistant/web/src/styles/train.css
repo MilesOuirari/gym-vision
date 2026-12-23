@@ -131,3 +131,16 @@
 @media (max-height: 700px) { .train-how dt:nth-of-type(2), .train-how dd:nth-of-type(2) { display: none; } }
 .train-list li small { white-space: nowrap; font-size: 15px; }
 .train-list em small { white-space: nowrap; }
+
+/* ---------- movements of the body ---------- */
+.train-figure.mirror { transform: scaleX(-1); }
+.train-part { margin-top: 18px; font-size: var(--fs-small); font-weight: var(--fw-medium); color: var(--c-text-3); }
+.train-part + ol { margin-top: 4px; }
+.train-part + ol li:first-child { border-top: 0; }
+.train-plan li em { font-style: normal; }
+.train-plan li em small { color: var(--c-ideal); font-size: var(--fs-small); }
+.train-opened { margin: 4px 0 22px; display: grid; gap: 8px; }
+.train-opened p { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 2px 12px; }
+.train-opened svg { color: var(--c-grade-on); }
+.train-opened b { font-weight: var(--fw-semibold); font-size: 18px; }
+.train-opened span { grid-column: 2; color: var(--c-text-2); font-size: 15px; }

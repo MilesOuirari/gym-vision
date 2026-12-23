@@ -150,7 +150,7 @@ export const bridge = {
   },
 
   /** Opens the coach for one workout: loads the model and keeps the screen on until `close`. */
-  openCoach(listener: (e: CoachEvent) => void): CoachLink {
+  openCoach(listener: (e: CoachEvent) => void, model = true): CoachLink {
     const n = native()
     if (!n) return sampleCoach(listener)
     const handler = (json: string): void => {
@@ -158,7 +158,7 @@ export const bridge = {
       if (e && typeof e.type === 'string') listener(e)
     }
     window.onNativeCoach = handler
-    const hasModel = n.coachReady() === '1'
+    const hasModel = model && n.coachReady() === '1'
     const mic = n.micReady()
     n.keepAwake('1')
     if (hasModel) n.coachOpen()
@@ -174,6 +174,20 @@ export const bridge = {
         if (window.onNativeCoach === handler) window.onNativeCoach = undefined
         n.hush(); n.micClose(); n.coachClose(); n.keepAwake('')
       },
+    }
+  },
+
+  /** Speech in and out without loading the language model. */
+  openEars(listener: (e: CoachEvent) => void): CoachLink { return bridge.openCoach(listener, false) },
+
+  /** Only the voice, with the screen kept on: for cardio, which has nobody to listen to. */
+  openVoice(): Pick<CoachLink, 'say' | 'hush' | 'close'> {
+    const n = native()
+    n?.keepAwake('1')
+    return {
+      say: (text, lang, now) => n?.speakIn(text, lang, now ? '1' : ''),
+      hush: () => n?.hush(),
+      close: () => { n?.hush(); n?.keepAwake('') },
     }
   },
 

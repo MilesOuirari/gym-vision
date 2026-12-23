@@ -50,6 +50,8 @@ export interface Person {
   /** Where the walk-to-run ladder stands, 0 … (cardio/plan.ts). */
   runStep: number
   since_at: number
+  /** The questions have been answered; until then these are only assumptions. */
+  asked: boolean
 }
 
 /** A home has walls, a chair and a table; the rest is asked. */
@@ -62,7 +64,7 @@ export const gearAt = (p: Person, place: Place): Need[] =>
 export const FRESH: Person = {
   v: 1, name: '', basics: { sex: 'male', age: 30, heightCm: 175, weightKg: 75 }, aims: ['health'], skill: null, since: 'new',
   days: [1, 3, 5], minutes: 30, places: ['home'], gear: [], quiet: false, sore: [], care: false, pulse: null,
-  best: { push: 5, pull: 0, squat: 15, plank: 20 }, passed: [], runStep: 0, since_at: 0,
+  best: { push: 5, pull: 0, squat: 15, plank: 20 }, passed: [], runStep: 0, since_at: 0, asked: false,
 }
 
 const PARTS: readonly BodyPart[] = ['knee', 'back', 'shoulder', 'elbow', 'wrist', 'neck', 'hip', 'ankle']
@@ -98,6 +100,7 @@ export function validPerson(v: unknown): Person | null {
     passed: Array.isArray(o.passed) ? [...new Set(o.passed.filter((x) => typeof x === 'string' && hasMove(x)))] : [],
     runStep: Math.round(num(o.runStep, 0, 40, 0)),
     since_at: num(o.since_at, 0, 1e14, 0),
+    asked: o.asked === true,
   }
 }
 
@@ -126,7 +129,10 @@ export function savePerson(next: Person): void {
   const profile: Profile = { ...fuel.profile, ...next.basics, trainingDays: next.days.length }
   if (JSON.stringify(profile) !== JSON.stringify(fuel.profile)) saveFuel({ ...fuel, profile, plan: null })
 }
-export const change = (part: Partial<Person>): void => { const p = person(); if (p) savePerson({ ...p, ...part }) }
+/** The person, or sensible assumptions about someone who has not said anything yet. */
+export const personOr = (): Person => person() ?? FRESH
+export const usePersonOr = (): Person => usePerson() ?? FRESH
+export const change = (part: Partial<Person>): void => savePerson({ ...(person() ?? { ...FRESH, since_at: Date.now() }), ...part })
 
 // ---------------------------------------------------------------- what they can do
 

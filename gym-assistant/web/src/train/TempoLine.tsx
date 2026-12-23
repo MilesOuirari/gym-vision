@@ -52,3 +52,41 @@ export function TempoLine({ demo, workout, reps, label }: { demo: MachineDemo; w
     </svg>
   )
 }
+
+const PER_SECOND = 24
+/** For what is done by the clock: the same road, flat, with a mark every five seconds and a post at the end. */
+export function SecondsLine({ workout, label }: { workout: Workout; label: string }) {
+  const id = useId()
+  const road = useRef<SVGGElement>(null)
+  const roadDone = useRef<SVGGElement>(null)
+  const secs = workout.now.reps
+  const y = 34
+  const path = useMemo(() => {
+    let d = `M -400 ${y} H ${secs * PER_SECOND}`
+    for (let s = 5; s < secs; s += 5) d += ` M ${s * PER_SECOND} ${y - (s % 10 ? 5 : 10)} V ${y + (s % 10 ? 5 : 10)}`
+    return `${d} M ${secs * PER_SECOND} ${y - 20} V ${y + 20}`
+  }, [secs])
+  useEffect(() => {
+    let frame = 0
+    const run = (): void => {
+      frame = requestAnimationFrame(run)
+      const done = workout.stage === 'set' ? workout.now.reps - workout.left / 1000 : 0
+      const x = BEAD - done * PER_SECOND
+      road.current?.setAttribute('transform', `translate(${x.toFixed(1)} 0)`)
+      roadDone.current?.setAttribute('transform', `translate(${x.toFixed(1)} 0)`)
+    }
+    run()
+    return () => cancelAnimationFrame(frame)
+  }, [workout])
+  return (
+    <svg className="tempo" height="68" role="img" aria-label={label}>
+      <defs>
+        <clipPath id={`${id}a`}><rect x="0" y="0" width={BEAD} height="68" /></clipPath>
+        <clipPath id={`${id}b`}><rect x={BEAD} y="0" width="2000" height="68" /></clipPath>
+      </defs>
+      <g clipPath={`url(#${id}b)`}><g ref={road}><path d={path} className="ahead" /></g></g>
+      <g clipPath={`url(#${id}a)`}><g ref={roadDone}><path d={path} className="behind" /></g></g>
+      <circle cx={BEAD} cy={y} r="8.5" className="bead" />
+    </svg>
+  )
+}

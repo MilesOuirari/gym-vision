@@ -96,6 +96,16 @@ export const de: Words = {
   pounds: '{n} Pfund',
 
   // ---- Übungen mit dem Körper statt an Geräten
+  sec_short: 's',
+  of_secs: 'von {n} s',
+  focus_full: 'Ganzer Körper',
+  focus_upper: 'Oberkörper',
+  focus_lower: 'Beine und Hüfte',
+  focus_push: 'Drücken',
+  focus_pull: 'Ziehen',
+  focus_skill: 'Skill-Training',
+  focus_core: 'Starke Mitte',
+  focus_light: 'Locker machen',
   n_moves: '{n} Übungen',
   rounds: '{n} Runden',
   round_of: 'Runde {n} von {total}',

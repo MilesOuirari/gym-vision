@@ -5,6 +5,9 @@ import type { CoachEvent } from '../contracts/bridge'
 import { bridge, type CoachLink } from '../native/bridge'
 import type { Action } from './actions'
 import { type Line, Workout } from './engine'
+import { change, personOr } from '../person/person'
+import { type Kind, kcalOfItems, note } from '../person/log'
+import { aroundOf, newlyPassed, type Session, validSession } from '../session/build'
 import { FIRST_WORKOUT } from './machines'
 import { memory, useMemory } from './memory'
 import { type Heard, needsAsking, promptFor, understand } from './understand'
@@ -17,7 +20,10 @@ export type Ears = 'off' | 'listening' | 'thinking' | 'denied' | 'failed'
 export interface Talk { ears: Ears; /** What was heard or typed. */ text: string; /** Understood, but not surely: waits for yes or no. */ unsure: Heard | null }
 const SILENT: Talk = { ears: 'off', text: '', unsure: null }
 
-export function useTraining(bodyKg: number | undefined) {
+/** The first workout on machines, for someone who has not planned anything. */
+export const FIRST_SESSION: Session = validSession({ v: 1, kind: 'gym', focus: 'full', place: 'gym', style: 'sets', steps: FIRST_WORKOUT.map((x) => ({ ...x, role: 'main' })) })!
+
+export function useTraining(session: Session) {
   const { lang, units } = useSettings()
   const { voice } = useMemory()
   const [, redraw] = useReducer((n: number) => n + 1, 0)
@@ -51,7 +57,12 @@ export function useTraining(bodyKg: number | undefined) {
     if (line.key === 'say_unwell' || line.key === 'say_pain') bridge.haptic('warning')
   }, [])
 
-  const workout = useMemo(() => new Workout({ plan: FIRST_WORKOUT, memory: memory.get().machines, bodyKg, say }), [bodyKg, say])
+  const workout = useMemo(() => {
+    const p = personOr()
+    return new Workout({ plan: session.steps, style: session.style, around: aroundOf(p, { place: session.place }), memory: memory.get().machines, bodyKg: p.basics.weightKg, say })
+  }, [session, say])
+  /** What this workout has opened on the way to a skill. */
+  const [opened, setOpened] = useState<string[]>([])
   if (import.meta.env.DEV) (window as unknown as { __workout: Workout }).__workout = workout
   const act = useCallback((actions: readonly Action[]): void => { workout.act(actions); redraw() }, [workout])
 
@@ -138,6 +149,18 @@ export function useTraining(bodyKg: number | undefined) {
   // What was learned is kept after every set, so nothing is lost if the app is closed.
   const { setsDone } = workout
   useEffect(() => { if (setsDone) memory.set((m) => ({ ...m, machines: { ...m.machines, ...workout.learned() } })) }, [setsDone, workout.stage, workout])
+  // The long list the coach looks back on; carrying on after the end corrects the same entry.
+  const entry = useRef(0)
+  useEffect(() => {
+    if (workout.stage !== 'done' || !setsDone) return
+    entry.current ||= Date.now()
+    const items = workout.items.filter((x) => x.done.length).map((x) => ({ id: x.id, sets: x.done.map((d) => ({ n: d.reps, kg: d.load })), feel: x.done.at(-1)?.feel }))
+    const minutes = Math.max(1, Math.round(workout.elapsed / 60_000))
+    const p = personOr()
+    note({ at: entry.current, kind: session.kind as Kind, focus: session.focus, minutes, kcal: kcalOfItems(items, minutes, p.basics.weightKg), items })
+    const passed = newlyPassed(workout.items, p.passed)
+    if (passed.length) { change({ passed: [...p.passed, ...passed] }); setOpened((o) => [...o, ...passed]) }
+  }, [setsDone, workout.stage, workout, session])
   const noted = useRef(false)
   useEffect(() => {
     if (workout.stage !== 'done' || noted.current || !setsDone) return
@@ -155,5 +178,5 @@ export function useTraining(bodyKg: number | undefined) {
   }
   const setVoice = (on: boolean): void => { memory.set((m) => ({ ...m, voice: on })); if (!on) link.current?.hush() }
 
-  return { workout, act, caption, talk, tell, listen, stopListening, confirm, forget: () => setTalk(SILENT), brain, mic, voice, setVoice, redraw }
+  return { workout, act, caption, talk, tell, listen, stopListening, confirm, forget: () => setTalk(SILENT), brain, mic, voice, setVoice, redraw, opened }
 }
