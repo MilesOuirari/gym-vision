@@ -164,7 +164,8 @@ demonstration, not medical or training advice.
    in the picture, and pick an exercise.
 
 Android 8.0 or newer, 64-bit ARM. The APK is large (about 579 MB) because it carries the models and Qualcomm's
-NPU runtime for every supported Hexagon generation.
+NPU runtime for every supported Hexagon generation. `-PonlyHexagon=79` builds it for the Snapdragon 8 Elite
+alone (542 MB).
 
 ## Build
 

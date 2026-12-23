@@ -69,6 +69,13 @@ android {
                 "lib/*/libQnnDspV66Skel.so",
                 "lib/*/libQnnDspV66Stub.so",
             )
+            // -PonlyHexagon=79 builds for phones with that NPU alone (79: Snapdragon 8 Elite), 37 MB smaller.
+            providers.gradleProperty("onlyHexagon").orNull?.let { wanted ->
+                val others = listOf("68", "69", "73", "75", "79", "81", "85") - wanted
+                require(others.size == 6) { "onlyHexagon: there are no NPU libraries for V$wanted" }
+                excludes += "lib/x86_64/**"
+                excludes += others.flatMap { listOf("lib/*/libQnnHtpV${it}Skel.so", "lib/*/libQnnHtpV${it}Stub.so") }
+            }
         }
     }
 
