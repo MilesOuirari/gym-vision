@@ -1,0 +1,800 @@
+{"lang": "en", "phase": "rest", "asked": "effort", "text": "way too heavy mate", "out": "easier"}
+{"lang": "en", "phase": "rest", "asked": "effort", "text": "honestly I could've done ten more of those", "out": "harder"}
+{"lang": "en", "phase": "rest", "asked": "effort", "text": "yeah spot on that", "out": "good"}
+{"lang": "en", "phase": "rest", "asked": "effort", "text": "not too hard not too easy just about right", "out": "good"}
+{"lang": "en", "phase": "rest", "asked": "effort", "text": "brutal the last two wouldn't go up", "out": "easier"}
+{"lang": "en", "phase": "rest", "asked": "effort", "text": "piece of cake", "out": "harder"}
+{"lang": "en", "phase": "rest", "asked": "effort", "text": "it wasn't exactly a challenge", "out": "harder"}
+{"lang": "en", "phase": "rest", "asked": "effort", "text": "I got through it but only just take it down a notch", "out": "easier"}
+{"lang": "en", "phase": "rest", "asked": "effort", "text": "nice and solid happy with that", "out": "good"}
+{"lang": "en", "phase": "rest", "asked": "effort", "text": "felt like nothing", "out": "harder"}
+{"lang": "en", "phase": "rest", "asked": "effort", "text": "I wouldn't go any heavier but I wouldn't go lighter either", "out": "good"}
+{"lang": "en", "phase": "rest", "asked": "effort", "text": "sorry what was the question", "out": "repeat"}
+{"lang": "en", "phase": "rest", "asked": "effort", "text": "my elbow's clicking and it really hurts", "out": "pain elbow"}
+{"lang": "en", "phase": "rest", "asked": "effort", "text": "good but I need a longer break now", "out": "good; rest more"}
+{"lang": "en", "phase": "rest", "asked": "effort", "text": "legs are burning like hell no actual pain though it's just too much", "out": "easier"}
+{"lang": "en", "phase": "rest", "asked": "effort", "text": "perfect what's left", "out": "good; ask left"}
+{"lang": "en", "phase": "rest", "asked": "effort", "text": "ugh I feel sick", "out": "unwell"}
+{"lang": "en", "phase": "ready", "asked": "weight", "text": "forty", "out": "weight 40"}
+{"lang": "en", "phase": "ready", "asked": "weight", "text": "it's on 35 now", "out": "weight 35"}
+{"lang": "en", "phase": "ready", "asked": "weight", "text": "sixty no hang on sixty five", "out": "weight 65"}
+{"lang": "en", "phase": "ready", "asked": "weight", "text": "twenty two and a half", "out": "weight 22.5"}
+{"lang": "en", "phase": "ready", "asked": "weight", "text": "one hundred and ten kilos", "out": "weight 110"}
+{"lang": "en", "phase": "ready", "asked": "weight", "text": "erm 27", "out": "weight 27"}
+{"lang": "en", "phase": "ready", "asked": "weight", "text": "no idea what should I take", "out": "ask weight"}
+{"lang": "en", "phase": "ready", "asked": "weight", "text": "I was going to do 80 but I've gone with 70", "out": "weight 70"}
+{"lang": "en", "phase": "rest", "asked": "weight", "text": "seventy five and that was too easy", "out": "weight 75; harder"}
+{"lang": "en", "phase": "ready", "asked": "weight", "text": "set it to fifteen ready when you are", "out": "weight 15; resume"}
+{"lang": "en", "phase": "ready", "asked": "weight", "text": "ninety and how do I adjust the seat", "out": "weight 90; ask setup"}
+{"lang": "en", "phase": "ready", "asked": "weight", "text": "didn't catch that", "out": "repeat"}
+{"lang": "en", "phase": "rest", "asked": "reps", "text": "twelve", "out": "reps 12"}
+{"lang": "en", "phase": "rest", "asked": "reps", "text": "only managed 7", "out": "reps 7"}
+{"lang": "en", "phase": "rest", "asked": "reps", "text": "ten well the last one didn't count so nine", "out": "reps 9"}
+{"lang": "en", "phase": "rest", "asked": "reps", "text": "I got to eight and then it was too heavy", "out": "reps 8; easier"}
+{"lang": "en", "phase": "rest", "asked": "reps", "text": "all fifteen", "out": "reps 15"}
+{"lang": "en", "phase": "rest", "asked": "reps", "text": "supposed to be 12 but I stopped at 10", "out": "reps 10"}
+{"lang": "en", "phase": "rest", "asked": "reps", "text": "eleven and it felt just right", "out": "reps 11; good"}
+{"lang": "en", "phase": "rest", "asked": "reps", "text": "six then my shoulder started hurting", "out": "reps 6; pain shoulder"}
+{"lang": "en", "phase": "rest", "asked": "reps", "text": "twenty could have kept going forever", "out": "reps 20; harder"}
+{"lang": "en", "phase": "rest", "asked": "reps", "text": "I was one short of fourteen so thirteen", "out": "reps 13"}
+{"lang": "en", "phase": "rest", "asked": "reps", "text": "I did five and now I'm seeing stars", "out": "unwell"}
+{"lang": "en", "phase": "ready", "asked": "swap", "text": "yeah go on then", "out": "yes"}
+{"lang": "en", "phase": "ready", "asked": "swap", "text": "nah I'll wait for this one", "out": "no"}
+{"lang": "en", "phase": "ready", "asked": "swap", "text": "no thanks", "out": "no"}
+{"lang": "en", "phase": "ready", "asked": "swap", "text": "oh go on you've twisted my arm", "out": "yes"}
+{"lang": "en", "phase": "ready", "asked": "swap", "text": "I'd rather stick with what we've got", "out": "no"}
+{"lang": "en", "phase": "ready", "asked": "swap", "text": "okay but what muscles does it work", "out": "yes; ask muscles"}
+{"lang": "en", "phase": "ready", "asked": "swap", "text": "no just skip it altogether", "out": "no; skip"}
+{"lang": "en", "phase": "ready", "asked": "swap", "text": "absolutely", "out": "yes"}
+{"lang": "en", "phase": "set", "asked": "none", "text": "I can't do any more", "out": "easier"}
+{"lang": "en", "phase": "ready", "asked": "none", "text": "can we do a lighter wait today", "out": "easier"}
+{"lang": "en", "phase": "set", "asked": "none", "text": "my quads are on fire", "out": "easier"}
+{"lang": "en", "phase": "set", "asked": "none", "text": "this is way too light", "out": "harder"}
+{"lang": "en", "phase": "ready", "asked": "none", "text": "bump the weight up a bit", "out": "harder"}
+{"lang": "en", "phase": "set", "asked": "none", "text": "this weight feels just right", "out": "good"}
+{"lang": "en", "phase": "rest", "asked": "none", "text": "it's not too heavy it's perfect", "out": "good"}
+{"lang": "en", "phase": "ready", "asked": "none", "text": "put it on twenty five no wait make that 30", "out": "weight 30"}
+{"lang": "en", "phase": "rest", "asked": "none", "text": "drop it down to 40", "out": "weight 40"}
+{"lang": "en", "phase": "ready", "asked": "none", "text": "I'll take the eighteen kilo dumbbells", "out": "weight 18"}
+{"lang": "en", "phase": "rest", "asked": "none", "text": "add five kilos", "out": "weight +5"}
+{"lang": "en", "phase": "ready", "asked": "none", "text": "two and a half kilos more please", "out": "weight +2.5"}
+{"lang": "en", "phase": "rest", "asked": "none", "text": "take ten kilos off", "out": "weight -10"}
+{"lang": "en", "phase": "ready", "asked": "none", "text": "five kilos less please", "out": "weight -5"}
+{"lang": "en", "phase": "rest", "asked": "none", "text": "knock four kilos off for me", "out": "weight -4"}
+{"lang": "en", "phase": "ready", "asked": "none", "text": "can I do fifteen reps instead", "out": "reps 15"}
+{"lang": "en", "phase": "ready", "asked": "none", "text": "let's go for 8 a set", "out": "reps 8"}
+{"lang": "en", "phase": "ready", "asked": "none", "text": "I want to do four sets of this", "out": "sets 4"}
+{"lang": "en", "phase": "ready", "asked": "none", "text": "just two sets today", "out": "sets 2"}
+{"lang": "en", "phase": "ready", "asked": "none", "text": "3 sets of 12", "out": "sets 3; reps 12"}
+{"lang": "en", "phase": "rest", "asked": "none", "text": "not three sets five", "out": "sets 5"}
+{"lang": "en", "phase": "set", "asked": "none", "text": "slow down a bit I can't keep up", "out": "slower"}
+{"lang": "en", "phase": "set", "asked": "none", "text": "you're rushing me", "out": "slower"}
+{"lang": "en", "phase": "set", "asked": "none", "text": "bit quicker", "out": "faster"}
+{"lang": "en", "phase": "set", "asked": "none", "text": "I'm falling asleep at this tempo", "out": "faster"}
+{"lang": "en", "phase": "set", "asked": "none", "text": "hold on a sec", "out": "pause"}
+{"lang": "en", "phase": "set", "asked": "none", "text": "wait wait my shoelace is undone", "out": "pause"}
+{"lang": "en", "phase": "ready", "asked": "none", "text": "stop for a second my phone's ringing", "out": "pause"}
+{"lang": "en", "phase": "ready", "asked": "none", "text": "one moment I need to fix my ear buds", "out": "pause"}
+{"lang": "en", "phase": "ready", "asked": "none", "text": "ready", "out": "resume"}
+{"lang": "en", "phase": "ready", "asked": "none", "text": "okay start", "out": "resume"}
+{"lang": "en", "phase": "set", "asked": "none", "text": "right carry on", "out": "resume"}
+{"lang": "en", "phase": "set", "asked": "none", "text": "my shoulder doesn't hurt any more let's keep going", "out": "resume"}
+{"lang": "en", "phase": "rest", "asked": "none", "text": "give me 90 seconds", "out": "rest 90"}
+{"lang": "en", "phase": "rest", "asked": "none", "text": "I need a two minute rest", "out": "rest 120"}
+{"lang": "en", "phase": "rest", "asked": "none", "text": "three minute brake please", "out": "rest 180"}
+{"lang": "en", "phase": "rest", "asked": "none", "text": "one minute no make it a minute and a half", "out": "rest 90"}
+{"lang": "en", "phase": "rest", "asked": "none", "text": "I need a bit longer", "out": "rest more"}
+{"lang": "en", "phase": "rest", "asked": "none", "text": "not ready yet give me some more time", "out": "rest more"}
+{"lang": "en", "phase": "rest", "asked": "none", "text": "I know the timer's nearly up but I'm still puffing", "out": "rest more"}
+{"lang": "en", "phase": "rest", "asked": "none", "text": "don't need a rest next set", "out": "rest skip"}
+{"lang": "en", "phase": "rest", "asked": "none", "text": "cut the rest short I want to go now", "out": "rest skip"}
+{"lang": "en", "phase": "rest", "asked": "none", "text": "I've sat around long enough", "out": "rest skip"}
+{"lang": "en", "phase": "ready", "asked": "none", "text": "next exercise please", "out": "skip"}
+{"lang": "en", "phase": "rest", "asked": "none", "text": "let's leave this exercise out and move on", "out": "skip"}
+{"lang": "en", "phase": "ready", "asked": "none", "text": "there's a sign on it says out of order", "out": "swap taken"}
+{"lang": "en", "phase": "ready", "asked": "none", "text": "my gym doesn't have that one", "out": "swap taken"}
+{"lang": "en", "phase": "ready", "asked": "none", "text": "there are three people queueing for it", "out": "swap taken"}
+{"lang": "en", "phase": "ready", "asked": "none", "text": "I can't find this machine anywhere in here", "out": "swap taken"}
+{"lang": "en", "phase": "ready", "asked": "none", "text": "I hate this machine give me another one", "out": "swap other"}
+{"lang": "en", "phase": "ready", "asked": "none", "text": "is there anything else I can do for the same muscles", "out": "swap other"}
+{"lang": "en", "phase": "ready", "asked": "none", "text": "could we do that with dumbbells instead", "out": "swap other"}
+{"lang": "en", "phase": "rest", "asked": "none", "text": "this thing feels awkward got a different one", "out": "swap other"}
+{"lang": "en", "phase": "set", "asked": "none", "text": "ow my knee", "out": "pain knee"}
+{"lang": "en", "phase": "set", "asked": "none", "text": "there's a sharp pain in my lower back", "out": "pain back"}
+{"lang": "en", "phase": "set", "asked": "none", "text": "wrist hurts", "out": "pain wrist"}
+{"lang": "en", "phase": "ready", "asked": "none", "text": "I tweaked my neck yesterday and it still hurts", "out": "pain neck"}
+{"lang": "en", "phase": "set", "asked": "none", "text": "hip's killing me", "out": "pain hip"}
+{"lang": "en", "phase": "ready", "asked": "none", "text": "I twisted my ankle last week", "out": "pain ankle"}
+{"lang": "en", "phase": "set", "asked": "none", "text": "something just popped in my calf and it hurts", "out": "pain other"}
+{"lang": "en", "phase": "ready", "asked": "none", "text": "got tennis elbow and it's playing up", "out": "pain elbow"}
+{"lang": "en", "phase": "rest", "asked": "none", "text": "my wrist is sore can we do another machine", "out": "pain wrist; swap other"}
+{"lang": "en", "phase": "ready", "asked": "none", "text": "I've got a bad knee give me something else", "out": "pain knee; swap other"}
+{"lang": "en", "phase": "set", "asked": "none", "text": "I think I pulled my groin", "out": "pain other"}
+{"lang": "en", "phase": "rest", "asked": "none", "text": "my neck's gone stiff and it hurts to turn my head", "out": "pain neck"}
+{"lang": "en", "phase": "ready", "asked": "none", "text": "ankle's swollen and it hurts", "out": "pain ankle"}
+{"lang": "en", "phase": "rest", "asked": "none", "text": "my hip hurts make it lighter", "out": "pain hip; easier"}
+{"lang": "en", "phase": "rest", "asked": "none", "text": "between my shoulder blades it really stings", "out": "pain back"}
+{"lang": "en", "phase": "set", "asked": "none", "text": "that's not the muscle burning that's the joint in my shoulder", "out": "pain shoulder"}
+{"lang": "en", "phase": "set", "asked": "none", "text": "I feel dizzy", "out": "unwell"}
+{"lang": "en", "phase": "set", "asked": "none", "text": "my chest feels tight", "out": "unwell"}
+{"lang": "en", "phase": "set", "asked": "none", "text": "I can't breathe properly", "out": "unwell"}
+{"lang": "en", "phase": "rest", "asked": "none", "text": "I think I'm gonna throw up", "out": "unwell"}
+{"lang": "en", "phase": "rest", "asked": "none", "text": "my heart's doing something weird", "out": "unwell"}
+{"lang": "en", "phase": "set", "asked": "none", "text": "nothing hurts but everything's going black", "out": "unwell"}
+{"lang": "en", "phase": "rest", "asked": "none", "text": "feeling a bit light headed should I keep going", "out": "unwell"}
+{"lang": "en", "phase": "rest", "asked": "none", "text": "there's this pressure on my chest and it goes down my arm", "out": "unwell"}
+{"lang": "en", "phase": "ready", "asked": "none", "text": "I nearly passed out just now", "out": "unwell"}
+{"lang": "en", "phase": "ready", "asked": "none", "text": "I've only got 20 minutes", "out": "time 20"}
+{"lang": "en", "phase": "rest", "asked": "none", "text": "got to be out of here in a quarter of an hour", "out": "time 15"}
+{"lang": "en", "phase": "rest", "asked": "none", "text": "my bus goes in 25 minutes that's all I've got", "out": "time 25"}
+{"lang": "en", "phase": "ready", "asked": "none", "text": "I'm absolutely knackered today", "out": "tired"}
+{"lang": "en", "phase": "ready", "asked": "none", "text": "slept like three hours can we keep it short", "out": "tired"}
+{"lang": "en", "phase": "rest", "asked": "none", "text": "that's it I'm done for today", "out": "stop"}
+{"lang": "en", "phase": "set", "asked": "none", "text": "I've had enough I'm going home", "out": "stop"}
+{"lang": "en", "phase": "rest", "asked": "none", "text": "I'd love to keep going but I'm calling it a day", "out": "stop"}
+{"lang": "en", "phase": "ready", "asked": "none", "text": "what does this one work", "out": "ask muscles"}
+{"lang": "en", "phase": "set", "asked": "none", "text": "which muscles should I be feeling here", "out": "ask muscles"}
+{"lang": "en", "phase": "ready", "asked": "none", "text": "where do my feet go", "out": "ask setup"}
+{"lang": "en", "phase": "ready", "asked": "none", "text": "which hole do I put the backrest in", "out": "ask setup"}
+{"lang": "en", "phase": "set", "asked": "none", "text": "am I doing this right", "out": "ask form"}
+{"lang": "en", "phase": "set", "asked": "none", "text": "do I breathe out going up", "out": "ask form"}
+{"lang": "en", "phase": "ready", "asked": "none", "text": "how do you do this exercise", "out": "ask form"}
+{"lang": "en", "phase": "set", "asked": "none", "text": "how many more", "out": "ask left"}
+{"lang": "en", "phase": "rest", "asked": "none", "text": "how much longer is this workout", "out": "ask left"}
+{"lang": "en", "phase": "rest", "asked": "none", "text": "why do I have to rest so long", "out": "ask why"}
+{"lang": "en", "phase": "ready", "asked": "none", "text": "why this one and not squats", "out": "ask why"}
+{"lang": "en", "phase": "rest", "asked": "none", "text": "why have you lowered the weight", "out": "ask why"}
+{"lang": "en", "phase": "ready", "asked": "none", "text": "how heavy should I go", "out": "ask weight"}
+{"lang": "en", "phase": "ready", "asked": "none", "text": "sorry the music's too loud what did you say", "out": "repeat"}
+{"lang": "en", "phase": "rest", "asked": "none", "text": "yep", "out": "yes"}
+{"lang": "en", "phase": "ready", "asked": "none", "text": "nope", "out": "no"}
+{"lang": "en", "phase": "set", "asked": "none", "text": "no mate I'm using it", "out": "none"}
+{"lang": "en", "phase": "rest", "asked": "none", "text": "three sets left mate then it's yours", "out": "none"}
+{"lang": "en", "phase": "rest", "asked": "none", "text": "yeah mum I'll be home at seven", "out": "none"}
+{"lang": "en", "phase": "rest", "asked": "none", "text": "hey Lisa how was your weekend", "out": "none"}
+{"lang": "en", "phase": "ready", "asked": "none", "text": "Jack can you pass me that towel", "out": "none"}
+{"lang": "en", "phase": "rest", "asked": "none", "text": "and now the weather for the south west", "out": "none"}
+{"lang": "en", "phase": "set", "asked": "none", "text": "oh baby I'm yours tonight yeah yeah", "out": "none"}
+{"lang": "en", "phase": "rest", "asked": "none", "text": "the bar of the left under walk Tuesday", "out": "none"}
+{"lang": "en", "phase": "ready", "asked": "none", "text": "excuse me is that your bottle on the floor", "out": "none"}
+{"lang": "en", "phase": "rest", "asked": "none", "text": "he said his knee was hurting so he went home", "out": "none"}
+{"lang": "en", "phase": "rest", "asked": "none", "text": "no the meeting's on Thursday send it to Karen", "out": "none"}
+{"lang": "en", "phase": "ready", "asked": "none", "text": "excuse me are you finished with that bench", "out": "none"}
+{"lang": "en", "phase": "rest", "asked": "none", "text": "two flat whites please", "out": "none"}
+{"lang": "en", "phase": "rest", "asked": "none", "text": "Dave your bar's too light put more on it bro", "out": "none"}
+{"lang": "en", "phase": "rest", "asked": "none", "text": "do you come here every Monday", "out": "none"}
+{"lang": "en", "phase": "rest", "asked": "none", "text": "babe I'm at the gym another twenty minutes order the pizza", "out": "none"}
+{"lang": "en", "phase": "rest", "asked": "none", "text": "did you watch the match last night", "out": "none"}
+{"lang": "en", "phase": "set", "asked": "none", "text": "fridge the seven of a cup", "out": "none"}
+{"lang": "en", "phase": "rest", "asked": "none", "text": "cheers Tom see you Friday", "out": "none"}
+{"lang": "en", "phase": "rest", "asked": "none", "text": "that was good two minutes rest please", "out": "good; rest 120"}
+{"lang": "en", "phase": "rest", "asked": "none", "text": "too easy skip the break", "out": "harder; rest skip"}
+{"lang": "en", "phase": "rest", "asked": "none", "text": "five more kilos and a longer break", "out": "weight +5; rest more"}
+{"lang": "en", "phase": "ready", "asked": "none", "text": "what muscles is this and how do I set the seat", "out": "ask muscles; ask setup"}
+{"lang": "en", "phase": "ready", "asked": "none", "text": "four sets of six at 80 kilos", "out": "sets 4; reps 6; weight 80"}
+{"lang": "en", "phase": "rest", "asked": "none", "text": "way too heavy and I need more rest", "out": "easier; rest more"}
+{"lang": "en", "phase": "set", "asked": "none", "text": "wait my wrist hurts", "out": "pause; pain wrist"}
+{"lang": "en", "phase": "ready", "asked": "none", "text": "I've got 15 minutes left and I'm shattered today", "out": "time 15; tired"}
+{"lang": "en", "phase": "ready", "asked": "none", "text": "there's somebody on it and how many exercises have I got after this", "out": "swap taken; ask left"}
+{"lang": "en", "phase": "rest", "asked": "none", "text": "my back hurts I'm stopping for today", "out": "pain back; stop"}
+{"lang": "en", "phase": "rest", "asked": "none", "text": "take five kilos off and do ten reps", "out": "weight -5; reps 10"}
+{"lang": "en", "phase": "ready", "asked": "none", "text": "how many exercises are left I've only got half an hour", "out": "ask left; time 30"}
+{"lang": "en", "phase": "rest", "asked": "none", "text": "go up by 4 kilos and rest one minute", "out": "weight +4; rest 60"}
+{"lang": "en", "phase": "ready", "asked": "none", "text": "say again and where do my hands go", "out": "repeat; ask setup"}
+{"lang": "en", "phase": "set", "asked": "none", "text": "slower please am I going down far enough", "out": "slower; ask form"}
+{"lang": "en", "phase": "ready", "asked": "none", "text": "why three sets I'd rather do two", "out": "ask why; sets 2"}
+{"lang": "en", "phase": "ready", "asked": "none", "text": "20 kilos 12 reps okay go", "out": "weight 20; reps 12; resume"}
+{"lang": "en", "phase": "rest", "asked": "none", "text": "that felt right how long till we're finished", "out": "good; ask left"}
+{"lang": "en", "phase": "rest", "asked": "none", "text": "no more rest and put ten more kilos on", "out": "rest skip; weight +10"}
+{"lang": "en", "phase": "ready", "asked": "none", "text": "someone's on it and I haven't got long 20 minutes max", "out": "swap taken; time 20"}
+{"lang": "en", "phase": "set", "asked": "none", "text": "quicker and heavier please", "out": "faster; harder"}
+{"lang": "en", "phase": "ready", "asked": "none", "text": "don't like this one what else is there and what does it train", "out": "swap other; ask muscles"}
+{"lang": "en", "phase": "rest", "asked": "none", "text": "I'm worn out today let's do two sets only", "out": "tired; sets 2"}
+{"lang": "en", "phase": "ready", "asked": "none", "text": "skip this and tell me how long is left", "out": "skip; ask left"}
+{"lang": "en", "phase": "rest", "asked": "none", "text": "my hip's aching give me three minutes rest", "out": "pain hip; rest 180"}
+{"lang": "en", "phase": "rest", "asked": "none", "text": "8 reps next time and a 90 second break", "out": "reps 8; rest 90"}
+{"lang": "en", "phase": "ready", "asked": "none", "text": "what wait do I take and which muscles is it for", "out": "ask weight; ask muscles"}
+{"lang": "en", "phase": "ready", "asked": "none", "text": "my neck hurts from the last one and I'm exhausted today", "out": "pain neck; tired"}
+{"lang": "en", "phase": "set", "asked": "none", "text": "faster and tell me how many are left", "out": "faster; ask left"}
+{"lang": "en", "phase": "ready", "asked": "none", "text": "what weight should I take and why", "out": "ask weight; ask why"}
+{"lang": "en", "phase": "set", "asked": "none", "text": "too heavy and too fast", "out": "easier; slower"}
+{"lang": "de", "phase": "rest", "asked": "effort", "text": "boah das war viel zu schwer", "out": "easier"}
+{"lang": "de", "phase": "rest", "asked": "effort", "text": "ging locker da geht noch einiges", "out": "harder"}
+{"lang": "de", "phase": "rest", "asked": "effort", "text": "passt genau so", "out": "good"}
+{"lang": "de", "phase": "rest", "asked": "effort", "text": "schwer schon aber genau richtig schwer lass so", "out": "good"}
+{"lang": "de", "phase": "rest", "asked": "effort", "text": "die letzten drei hab ich nimmer hochgekriegt", "out": "easier"}
+{"lang": "de", "phase": "rest", "asked": "effort", "text": "des war ja gar nix", "out": "harder"}
+{"lang": "de", "phase": "rest", "asked": "effort", "text": "ich bin nicht mal ins schwitzen gekommen", "out": "harder"}
+{"lang": "de", "phase": "rest", "asked": "effort", "text": "also besonders leicht war das nicht eher zu heftig", "out": "easier"}
+{"lang": "de", "phase": "rest", "asked": "effort", "text": "super gelaufen", "out": "good"}
+{"lang": "de", "phase": "rest", "asked": "effort", "text": "meine arme brennen wie sau das war zu viel", "out": "easier"}
+{"lang": "de", "phase": "rest", "asked": "effort", "text": "zu schwer nee überhaupt nicht hat genau gepasst", "out": "good"}
+{"lang": "de", "phase": "rest", "asked": "effort", "text": "wie bitte", "out": "repeat"}
+{"lang": "de", "phase": "rest", "asked": "effort", "text": "a bissl z'schwer war's scho", "out": "easier"}
+{"lang": "de", "phase": "rest", "asked": "effort", "text": "viel zu leicht jetzt keine pause gleich weiter zum nächsten satz", "out": "harder; rest skip"}
+{"lang": "de", "phase": "rest", "asked": "effort", "text": "gut aber mir tut jetzt der nacken weh", "out": "good; pain neck"}
+{"lang": "de", "phase": "rest", "asked": "effort", "text": "mir is schwindelig", "out": "unwell"}
+{"lang": "de", "phase": "ready", "asked": "weight", "text": "fünfunddreißig", "out": "weight 35"}
+{"lang": "de", "phase": "ready", "asked": "weight", "text": "sind jetzt 60 kilo drauf", "out": "weight 60"}
+{"lang": "de", "phase": "ready", "asked": "weight", "text": "vierzig äh quatsch fünfzig", "out": "weight 50"}
+{"lang": "de", "phase": "ready", "asked": "weight", "text": "siebzehneinhalb", "out": "weight 17.5"}
+{"lang": "de", "phase": "ready", "asked": "weight", "text": "hab achtzig eingestellt kann losgehen", "out": "weight 80; resume"}
+{"lang": "de", "phase": "ready", "asked": "weight", "text": "zwölf kilo hanteln hab ich", "out": "weight 12"}
+{"lang": "de", "phase": "ready", "asked": "weight", "text": "keine ahnung was soll ich denn nehmen", "out": "ask weight"}
+{"lang": "de", "phase": "ready", "asked": "weight", "text": "fünfundfünfzig war belegt deswegen hab ich jetzt fünfzig genommen", "out": "weight 50"}
+{"lang": "de", "phase": "rest", "asked": "weight", "text": "45 und das war mir viel zu leicht", "out": "weight 45; harder"}
+{"lang": "de", "phase": "rest", "asked": "reps", "text": "zehn", "out": "reps 10"}
+{"lang": "de", "phase": "rest", "asked": "reps", "text": "elf hab ich geschafft", "out": "reps 11"}
+{"lang": "de", "phase": "rest", "asked": "reps", "text": "fünfzehn hätten's sein sollen dreizehn sind's geworden", "out": "reps 13"}
+{"lang": "de", "phase": "rest", "asked": "reps", "text": "acht und da war's mir schon viel zu schwer", "out": "reps 8; easier"}
+{"lang": "de", "phase": "rest", "asked": "reps", "text": "zwölfe", "out": "reps 12"}
+{"lang": "de", "phase": "rest", "asked": "reps", "text": "neun oder nee warte zehn waren's", "out": "reps 10"}
+{"lang": "de", "phase": "rest", "asked": "reps", "text": "sechs mein handgelenk hat dann wehgetan", "out": "reps 6; pain wrist"}
+{"lang": "de", "phase": "rest", "asked": "reps", "text": "sechzehn und hätt noch ewig weitermachen können", "out": "reps 16; harder"}
+{"lang": "de", "phase": "rest", "asked": "reps", "text": "sieben stück", "out": "reps 7"}
+{"lang": "de", "phase": "rest", "asked": "reps", "text": "vierzehn hat gut gepasst vom gewicht", "out": "reps 14; good"}
+{"lang": "de", "phase": "rest", "asked": "reps", "text": "weiß nicht mir ist gerade total übel geworden", "out": "unwell"}
+{"lang": "de", "phase": "ready", "asked": "swap", "text": "ja gerne", "out": "yes"}
+{"lang": "de", "phase": "ready", "asked": "swap", "text": "nö ich wart lieber", "out": "no"}
+{"lang": "de", "phase": "ready", "asked": "swap", "text": "jo mach ma", "out": "yes"}
+{"lang": "de", "phase": "ready", "asked": "swap", "text": "ne lass mal", "out": "no"}
+{"lang": "de", "phase": "ready", "asked": "swap", "text": "ach warum eigentlich nicht", "out": "yes"}
+{"lang": "de", "phase": "ready", "asked": "swap", "text": "na gut meinetwegen", "out": "yes"}
+{"lang": "de", "phase": "ready", "asked": "swap", "text": "ich bleib lieber bei dem hier", "out": "no"}
+{"lang": "de", "phase": "ready", "asked": "swap", "text": "ja aber welche muskeln macht das dann", "out": "yes; ask muscles"}
+{"lang": "de", "phase": "ready", "asked": "swap", "text": "nein ich mag die übung heute gar nicht machen lass sie weg", "out": "no; skip"}
+{"lang": "de", "phase": "set", "asked": "none", "text": "ich pack's nicht mehr", "out": "easier"}
+{"lang": "de", "phase": "ready", "asked": "none", "text": "mach mal bisschen weniger gewicht", "out": "easier"}
+{"lang": "de", "phase": "set", "asked": "none", "text": "die oberschenkel brennen voll", "out": "easier"}
+{"lang": "de", "phase": "set", "asked": "none", "text": "viel zu leicht das ding", "out": "harder"}
+{"lang": "de", "phase": "ready", "asked": "none", "text": "da darf ruhig mehr drauf", "out": "harder"}
+{"lang": "de", "phase": "rest", "asked": "none", "text": "nicht ändern das gewicht ist genau richtig", "out": "good"}
+{"lang": "de", "phase": "set", "asked": "none", "text": "so passt das gewicht", "out": "good"}
+{"lang": "de", "phase": "rest", "asked": "none", "text": "nimm dreißig nein doch lieber fünfundzwanzig", "out": "weight 25"}
+{"lang": "de", "phase": "rest", "asked": "none", "text": "geh runter auf 60", "out": "weight 60"}
+{"lang": "de", "phase": "ready", "asked": "none", "text": "ich nehm die 14 kilo hanteln", "out": "weight 14"}
+{"lang": "de", "phase": "rest", "asked": "none", "text": "pack noch fünf kilo drauf", "out": "weight +5"}
+{"lang": "de", "phase": "ready", "asked": "none", "text": "zweieinhalb kilo mehr", "out": "weight +2.5"}
+{"lang": "de", "phase": "rest", "asked": "none", "text": "ich will zehn kilo mehr", "out": "weight +10"}
+{"lang": "de", "phase": "rest", "asked": "none", "text": "zehn kilo runter bitte", "out": "weight -10"}
+{"lang": "de", "phase": "ready", "asked": "none", "text": "fünf kilo weniger", "out": "weight -5"}
+{"lang": "de", "phase": "rest", "asked": "none", "text": "tu mal zwei kilo weg", "out": "weight -2"}
+{"lang": "de", "phase": "ready", "asked": "none", "text": "ich will lieber zwanzig wiederholungen machen", "out": "reps 20"}
+{"lang": "de", "phase": "ready", "asked": "none", "text": "mach ma acht wiederholungen pro satz", "out": "reps 8"}
+{"lang": "de", "phase": "ready", "asked": "none", "text": "fünf sätze davon à sechs", "out": "sets 5; reps 6"}
+{"lang": "de", "phase": "ready", "asked": "none", "text": "nur zwei sätze reichen mir", "out": "sets 2"}
+{"lang": "de", "phase": "ready", "asked": "none", "text": "vier mal zehn bitte", "out": "sets 4; reps 10"}
+{"lang": "de", "phase": "rest", "asked": "none", "text": "vier sätze das ist mir einer zu viel mach drei", "out": "sets 3"}
+{"lang": "de", "phase": "set", "asked": "none", "text": "langsamer bitte", "out": "slower"}
+{"lang": "de", "phase": "set", "asked": "none", "text": "nicht so schnell ich komm nicht hinterher", "out": "slower"}
+{"lang": "de", "phase": "set", "asked": "none", "text": "mei hetz mich doch nicht so", "out": "slower"}
+{"lang": "de", "phase": "set", "asked": "none", "text": "bisschen flotter und schau mal ob ich das richtig mach", "out": "faster; ask form"}
+{"lang": "de", "phase": "set", "asked": "none", "text": "geht das auch schneller", "out": "faster"}
+{"lang": "de", "phase": "set", "asked": "none", "text": "bei dem tempo schlaf ich ja ein", "out": "faster"}
+{"lang": "de", "phase": "set", "asked": "none", "text": "wart mal kurz", "out": "pause"}
+{"lang": "de", "phase": "set", "asked": "none", "text": "moment meine hose rutscht", "out": "pause"}
+{"lang": "de", "phase": "ready", "asked": "none", "text": "stopp mal eben meine kopfhörer sind rausgefallen", "out": "pause"}
+{"lang": "de", "phase": "ready", "asked": "none", "text": "so kann losgehen", "out": "resume"}
+{"lang": "de", "phase": "set", "asked": "none", "text": "knie tut nicht mehr weh wir können weitermachen", "out": "resume"}
+{"lang": "de", "phase": "ready", "asked": "none", "text": "auf geht's pack mas", "out": "resume"}
+{"lang": "de", "phase": "rest", "asked": "none", "text": "gib mir sechzig sekunden pause", "out": "rest 60"}
+{"lang": "de", "phase": "rest", "asked": "none", "text": "zwei minuten pause brauch ich", "out": "rest 120"}
+{"lang": "de", "phase": "rest", "asked": "none", "text": "anderthalb minuten pause", "out": "rest 90"}
+{"lang": "de", "phase": "rest", "asked": "none", "text": "mach dreißig sekunden pause ach nee lieber fünfundvierzig", "out": "rest 45"}
+{"lang": "de", "phase": "rest", "asked": "none", "text": "ich brauch noch a bissl länger", "out": "rest more"}
+{"lang": "de", "phase": "rest", "asked": "none", "text": "noch nicht ich schnauf noch lass mir mehr zeit", "out": "rest more"}
+{"lang": "de", "phase": "rest", "asked": "none", "text": "die minute hat mir net glangt", "out": "rest more"}
+{"lang": "de", "phase": "rest", "asked": "none", "text": "brauch keine pause", "out": "rest skip"}
+{"lang": "de", "phase": "rest", "asked": "none", "text": "kürz die pause ab ich will jetzt gleich den nächsten satz", "out": "rest skip"}
+{"lang": "de", "phase": "rest", "asked": "none", "text": "ich steh mir hier die beine in den bauch vom vielen pausieren", "out": "rest skip"}
+{"lang": "de", "phase": "ready", "asked": "none", "text": "die übung lass ich aus", "out": "skip"}
+{"lang": "de", "phase": "ready", "asked": "none", "text": "nächste übung bitte", "out": "skip"}
+{"lang": "de", "phase": "ready", "asked": "none", "text": "da hockt schon einer drauf", "out": "swap taken"}
+{"lang": "de", "phase": "ready", "asked": "none", "text": "das gerät is kaputt", "out": "swap taken"}
+{"lang": "de", "phase": "ready", "asked": "none", "text": "gibt's bei uns im studio nicht", "out": "swap taken"}
+{"lang": "de", "phase": "ready", "asked": "none", "text": "der typ macht auf der maschine grad mittagspause", "out": "swap taken"}
+{"lang": "de", "phase": "ready", "asked": "none", "text": "die maschine mag ich nicht gib mir ne andere", "out": "swap other"}
+{"lang": "de", "phase": "ready", "asked": "none", "text": "kann ich das auch mit kurzhanteln machen statt an der maschine", "out": "swap other"}
+{"lang": "de", "phase": "ready", "asked": "none", "text": "hast du was anderes für die gleichen muskeln", "out": "swap other"}
+{"lang": "de", "phase": "set", "asked": "none", "text": "aua mein knie", "out": "pain knee"}
+{"lang": "de", "phase": "set", "asked": "none", "text": "zieht voll im unteren rücken das tut weh", "out": "pain back"}
+{"lang": "de", "phase": "ready", "asked": "none", "text": "hab's im kreuz seit gestern", "out": "pain back"}
+{"lang": "de", "phase": "rest", "asked": "none", "text": "mein ellenbogen tut weh", "out": "pain elbow"}
+{"lang": "de", "phase": "ready", "asked": "none", "text": "ich hab so nen tennisarm der ellenbogen macht aua", "out": "pain elbow"}
+{"lang": "de", "phase": "set", "asked": "none", "text": "handgelenk schmerzt", "out": "pain wrist"}
+{"lang": "de", "phase": "ready", "asked": "none", "text": "ich hab mir den nacken verrissen", "out": "pain neck"}
+{"lang": "de", "phase": "set", "asked": "none", "text": "au die hüfte", "out": "pain hip"}
+{"lang": "de", "phase": "ready", "asked": "none", "text": "bin letzte woche mit dem knöchel umgeknickt tut noch weh", "out": "pain ankle"}
+{"lang": "de", "phase": "rest", "asked": "none", "text": "mein sprunggelenk ist geschwollen und schmerzt", "out": "pain ankle"}
+{"lang": "de", "phase": "set", "asked": "none", "text": "ich glaub ich hab mir die wade gezerrt", "out": "pain other"}
+{"lang": "de", "phase": "set", "asked": "none", "text": "meine leiste tut weh", "out": "pain other"}
+{"lang": "de", "phase": "rest", "asked": "none", "text": "mein rechtes knie zwickt gibt's da ne andere maschine", "out": "pain knee; swap other"}
+{"lang": "de", "phase": "rest", "asked": "none", "text": "schulter tut weh ich nehm lieber 20 kilo", "out": "pain shoulder; weight 20"}
+{"lang": "de", "phase": "rest", "asked": "none", "text": "die hüfte tut weh gib mir zwei minuten pause", "out": "pain hip; rest 120"}
+{"lang": "de", "phase": "set", "asked": "none", "text": "das brennt nicht nur das sticht richtig im schultergelenk", "out": "pain shoulder"}
+{"lang": "de", "phase": "set", "asked": "none", "text": "mir wird schwarz vor augen", "out": "unwell"}
+{"lang": "de", "phase": "rest", "asked": "none", "text": "mir ist kotzübel", "out": "unwell"}
+{"lang": "de", "phase": "set", "asked": "none", "text": "ich krieg keine luft", "out": "unwell"}
+{"lang": "de", "phase": "rest", "asked": "none", "text": "ich hab so'n druck auf der brust", "out": "unwell"}
+{"lang": "de", "phase": "rest", "asked": "none", "text": "mein herz stolpert irgendwie komisch", "out": "unwell"}
+{"lang": "de", "phase": "set", "asked": "none", "text": "alles dreht sich", "out": "unwell"}
+{"lang": "de", "phase": "rest", "asked": "none", "text": "ich glaub ich kipp gleich um können wir aufhören", "out": "unwell"}
+{"lang": "de", "phase": "set", "asked": "none", "text": "weh tut nix aber ich seh sternchen", "out": "unwell"}
+{"lang": "de", "phase": "rest", "asked": "none", "text": "mir ist ganz flau und kaltschweißig", "out": "unwell"}
+{"lang": "de", "phase": "set", "asked": "none", "text": "in meiner brust sticht's", "out": "unwell"}
+{"lang": "de", "phase": "ready", "asked": "none", "text": "hab nur noch zwanzig minuten", "out": "time 20"}
+{"lang": "de", "phase": "rest", "asked": "none", "text": "in ner viertelstunde muss ich los", "out": "time 15"}
+{"lang": "de", "phase": "ready", "asked": "none", "text": "ich bin heut total platt", "out": "tired"}
+{"lang": "de", "phase": "ready", "asked": "none", "text": "hab kaum geschlafen mach heute ein kürzeres training", "out": "tired"}
+{"lang": "de", "phase": "rest", "asked": "none", "text": "ich bin heut fix und foxi irgendwie nicht mein tag", "out": "tired"}
+{"lang": "de", "phase": "rest", "asked": "none", "text": "feierabend für heute", "out": "stop"}
+{"lang": "de", "phase": "rest", "asked": "none", "text": "training beenden", "out": "stop"}
+{"lang": "de", "phase": "set", "asked": "none", "text": "ich hör auf ich geh heim", "out": "stop"}
+{"lang": "de", "phase": "rest", "asked": "none", "text": "eigentlich wollt ich noch weitermachen aber für heut lass ich's gut sein", "out": "stop"}
+{"lang": "de", "phase": "ready", "asked": "none", "text": "welche muskeln trainiert das", "out": "ask muscles"}
+{"lang": "de", "phase": "set", "asked": "none", "text": "was soll ich da spüren bauch oder rücken", "out": "ask muscles"}
+{"lang": "de", "phase": "ready", "asked": "none", "text": "wie stell ich den sitz ein", "out": "ask setup"}
+{"lang": "de", "phase": "ready", "asked": "none", "text": "wo kommen die füße hin", "out": "ask setup"}
+{"lang": "de", "phase": "set", "asked": "none", "text": "mach ich das so richtig", "out": "ask form"}
+{"lang": "de", "phase": "set", "asked": "none", "text": "wann muss ich ausatmen", "out": "ask form"}
+{"lang": "de", "phase": "ready", "asked": "none", "text": "wie geht die übung nochmal", "out": "ask form"}
+{"lang": "de", "phase": "set", "asked": "none", "text": "wie viele noch", "out": "ask left"}
+{"lang": "de", "phase": "rest", "asked": "none", "text": "wie viele übungen kommen noch", "out": "ask left"}
+{"lang": "de", "phase": "ready", "asked": "none", "text": "warum ausgerechnet die übung", "out": "ask why"}
+{"lang": "de", "phase": "rest", "asked": "none", "text": "wieso so lange pause", "out": "ask why"}
+{"lang": "de", "phase": "ready", "asked": "none", "text": "warum denn nur zwanzig kilo", "out": "ask why"}
+{"lang": "de", "phase": "ready", "asked": "none", "text": "wie viel gewicht soll ich nehmen", "out": "ask weight"}
+{"lang": "de", "phase": "ready", "asked": "none", "text": "was leg ich denn da auf", "out": "ask weight"}
+{"lang": "de", "phase": "ready", "asked": "none", "text": "hä was hast du gesagt", "out": "repeat"}
+{"lang": "de", "phase": "rest", "asked": "none", "text": "sag das nochmal hab dich nicht gehört", "out": "repeat"}
+{"lang": "de", "phase": "rest", "asked": "none", "text": "ja", "out": "yes"}
+{"lang": "de", "phase": "ready", "asked": "none", "text": "nee", "out": "no"}
+{"lang": "de", "phase": "set", "asked": "none", "text": "ne du ich bin hier noch dran", "out": "none"}
+{"lang": "de", "phase": "rest", "asked": "none", "text": "zwei sätze noch dann kannst du ran", "out": "none"}
+{"lang": "de", "phase": "rest", "asked": "none", "text": "schatz ich bin noch im studio bin um acht daheim", "out": "none"}
+{"lang": "de", "phase": "rest", "asked": "none", "text": "hast du gestern das spiel gesehen", "out": "none"}
+{"lang": "de", "phase": "ready", "asked": "none", "text": "tschuldigung ist das dein handtuch", "out": "none"}
+{"lang": "de", "phase": "rest", "asked": "none", "text": "und jetzt die nachrichten mit susanne", "out": "none"}
+{"lang": "de", "phase": "set", "asked": "none", "text": "atemlos durch die nacht", "out": "none"}
+{"lang": "de", "phase": "rest", "asked": "none", "text": "der gabel zum mittwoch unter kanne", "out": "none"}
+{"lang": "de", "phase": "ready", "asked": "none", "text": "servus sepp lang nimmer gesehen", "out": "none"}
+{"lang": "de", "phase": "rest", "asked": "none", "text": "meine frau hat's im rücken die liegt seit montag flach", "out": "none"}
+{"lang": "de", "phase": "rest", "asked": "none", "text": "nein der termin ist am donnerstag um drei", "out": "none"}
+{"lang": "de", "phase": "ready", "asked": "none", "text": "gehört die trinkflasche dir", "out": "none"}
+{"lang": "de", "phase": "rest", "asked": "none", "text": "einen cappuccino und eine apfelschorle bitte", "out": "none"}
+{"lang": "de", "phase": "rest", "asked": "none", "text": "kevin du musst da mehr gewicht drauf machen alter", "out": "none"}
+{"lang": "de", "phase": "ready", "asked": "none", "text": "mama nein ich hab das auto nicht frag den papa", "out": "none"}
+{"lang": "de", "phase": "set", "asked": "none", "text": "tür grün sieben machen wir der", "out": "none"}
+{"lang": "de", "phase": "rest", "asked": "none", "text": "sag dem markus wenn ihm schwindlig ist soll er sich hinsetzen", "out": "none"}
+{"lang": "de", "phase": "rest", "asked": "none", "text": "weißt du wann die sauna aufmacht jenny", "out": "none"}
+{"lang": "de", "phase": "rest", "asked": "none", "text": "der handwerker kommt um halb neun", "out": "none"}
+{"lang": "de", "phase": "rest", "asked": "none", "text": "ciao bis morgen michi", "out": "none"}
+{"lang": "de", "phase": "ready", "asked": "none", "text": "stell auf 70 kilo und dann los", "out": "weight 70; resume"}
+{"lang": "de", "phase": "rest", "asked": "effort", "text": "hat gepasst jetzt lass mich neunzig sekunden pause machen", "out": "good; rest 90"}
+{"lang": "de", "phase": "rest", "asked": "effort", "text": "viel zu schwer nächstes mal nur acht stück", "out": "easier; reps 8"}
+{"lang": "de", "phase": "ready", "asked": "none", "text": "wie stell ich die beinauflage ein und wie viel leg ich auf", "out": "ask setup; ask weight"}
+{"lang": "de", "phase": "ready", "asked": "none", "text": "drei sätze à zwölf mit 30 kilo", "out": "sets 3; reps 12; weight 30"}
+{"lang": "de", "phase": "set", "asked": "none", "text": "aua der knöchel tut weh mach langsamer", "out": "pain ankle; slower"}
+{"lang": "de", "phase": "ready", "asked": "none", "text": "bin voll im eimer heut warum muss ich die übung überhaupt machen", "out": "tired; ask why"}
+{"lang": "de", "phase": "ready", "asked": "none", "text": "is besetzt und wie schwer soll ich da eigentlich nehmen", "out": "swap taken; ask weight"}
+{"lang": "de", "phase": "ready", "asked": "none", "text": "mein rücken tut weh wo gehört das polster hin", "out": "pain back; ask setup"}
+{"lang": "de", "phase": "rest", "asked": "none", "text": "sechs kilo runter und dann gleich weiter ohne pause", "out": "weight -6; rest skip"}
+{"lang": "de", "phase": "set", "asked": "none", "text": "mach langsamer und wie viele muss ich noch", "out": "slower; ask left"}
+{"lang": "de", "phase": "ready", "asked": "none", "text": "hab noch vierzig minuten was trainieren wir denn hier für muskeln", "out": "time 40; ask muscles"}
+{"lang": "de", "phase": "rest", "asked": "none", "text": "drei kilo mehr und diesmal zehn stück", "out": "weight +3; reps 10"}
+{"lang": "de", "phase": "rest", "asked": "none", "text": "wie viele setze kommen noch ich hab noch genau eine halbe stunde", "out": "ask left; time 30"}
+{"lang": "de", "phase": "rest", "asked": "none", "text": "wie war das und warum so lange warten", "out": "repeat; ask why"}
+{"lang": "de", "phase": "rest", "asked": "none", "text": "zwei sätze reichen dafür bitte mehr gewicht", "out": "sets 2; harder"}
+{"lang": "de", "phase": "rest", "asked": "none", "text": "pause brauch ich keine und stell auf 35 kilo", "out": "rest skip; weight 35"}
+{"lang": "de", "phase": "ready", "asked": "none", "text": "die maschine ist kaputt und außerdem tut mir die schulter weh", "out": "swap taken; pain shoulder"}
+{"lang": "de", "phase": "set", "asked": "none", "text": "moment mal und danach zähl schneller", "out": "pause; faster"}
+{"lang": "de", "phase": "ready", "asked": "none", "text": "bin heut echt schlapp mach mal nur acht wiederholungen", "out": "tired; reps 8"}
+{"lang": "de", "phase": "ready", "asked": "none", "text": "überspring das und dann eine minute pause", "out": "skip; rest 60"}
+{"lang": "de", "phase": "rest", "asked": "effort", "text": "zu schwer warum hast du so viel draufgepackt", "out": "easier; ask why"}
+{"lang": "de", "phase": "set", "asked": "none", "text": "halt kurz atme ich da richtig", "out": "pause; ask form"}
+{"lang": "de", "phase": "ready", "asked": "none", "text": "welches gewicht und wie viele kommen heute noch an übungen", "out": "ask weight; ask left"}
+{"lang": "de", "phase": "ready", "asked": "none", "text": "die maschine ist doof gib mir ne andere und auf welche muskeln geht das überhaupt", "out": "swap other; ask muscles"}
+{"lang": "de", "phase": "rest", "asked": "none", "text": "passt so wie lang dauert's noch", "out": "good; ask left"}
+{"lang": "de", "phase": "rest", "asked": "none", "text": "der nacken tut weh ich brauch ne längere pause", "out": "pain neck; rest more"}
+{"lang": "de", "phase": "rest", "asked": "reps", "text": "neun und jetzt zwei minuten pause bitte", "out": "reps 9; rest 120"}
+{"lang": "de", "phase": "ready", "asked": "none", "text": "mit 36 kilo zwei sätze à fünfzehn", "out": "weight 36; sets 2; reps 15"}
+{"lang": "fr", "phase": "rest", "asked": "effort", "text": "franchement trop lourd", "out": "easier"}
+{"lang": "fr", "phase": "rest", "asked": "effort", "text": "tranquille j'aurais pu en faire le double", "out": "harder"}
+{"lang": "fr", "phase": "rest", "asked": "effort", "text": "nickel", "out": "good"}
+{"lang": "fr", "phase": "rest", "asked": "effort", "text": "c'était pas de la tarte mais le poids est bon on garde", "out": "good"}
+{"lang": "fr", "phase": "rest", "asked": "effort", "text": "j'ai galéré sur les trois dernières c'est pas monté", "out": "easier"}
+{"lang": "fr", "phase": "rest", "asked": "effort", "text": "les doigts dans le nez", "out": "harder"}
+{"lang": "fr", "phase": "rest", "asked": "effort", "text": "surtout tu changes rien", "out": "good"}
+{"lang": "fr", "phase": "rest", "asked": "effort", "text": "impeccable", "out": "good"}
+{"lang": "fr", "phase": "rest", "asked": "effort", "text": "disons que j'ai même pas transpiré", "out": "harder"}
+{"lang": "fr", "phase": "rest", "asked": "effort", "text": "j'ai failli lâcher la barre faut se calmer sur les kilos", "out": "easier"}
+{"lang": "fr", "phase": "rest", "asked": "effort", "text": "pff beaucoup trop dur", "out": "easier"}
+{"lang": "fr", "phase": "rest", "asked": "effort", "text": "trop facile on peut enchaîner sans pause", "out": "harder; rest skip"}
+{"lang": "fr", "phase": "rest", "asked": "effort", "text": "bien mais laisse moi souffler plus longtemps", "out": "good; rest more"}
+{"lang": "fr", "phase": "rest", "asked": "effort", "text": "hein quoi", "out": "repeat"}
+{"lang": "fr", "phase": "rest", "asked": "effort", "text": "j'ai mal au poignet depuis cette série", "out": "pain wrist"}
+{"lang": "fr", "phase": "rest", "asked": "effort", "text": "la série ça va mais là j'ai la tête qui tourne", "out": "unwell"}
+{"lang": "fr", "phase": "ready", "asked": "weight", "text": "quarante", "out": "weight 40"}
+{"lang": "fr", "phase": "ready", "asked": "weight", "text": "j'ai mis cinquante cinq", "out": "weight 55"}
+{"lang": "fr", "phase": "ready", "asked": "weight", "text": "trente euh non trente cinq", "out": "weight 35"}
+{"lang": "fr", "phase": "ready", "asked": "weight", "text": "douze et demi", "out": "weight 12.5"}
+{"lang": "fr", "phase": "ready", "asked": "weight", "text": "c'est réglé sur 70 kilos", "out": "weight 70"}
+{"lang": "fr", "phase": "ready", "asked": "weight", "text": "quatre vingt dix", "out": "weight 90"}
+{"lang": "fr", "phase": "ready", "asked": "weight", "text": "soixante quinze c'est bon je suis prêt", "out": "weight 75; resume"}
+{"lang": "fr", "phase": "ready", "asked": "weight", "text": "aucune idée je mets combien moi", "out": "ask weight"}
+{"lang": "fr", "phase": "ready", "asked": "weight", "text": "c'est pas cinquante c'est quarante cinq", "out": "weight 45"}
+{"lang": "fr", "phase": "ready", "asked": "weight", "text": "vingt et comment je règle le dossier", "out": "weight 20; ask setup"}
+{"lang": "fr", "phase": "rest", "asked": "weight", "text": "quatre vingts et c'était trop lourd", "out": "weight 80; easier"}
+{"lang": "fr", "phase": "rest", "asked": "reps", "text": "j'en ai fait neuf", "out": "reps 9"}
+{"lang": "fr", "phase": "rest", "asked": "reps", "text": "douze non attends onze la dernière est pas passée", "out": "reps 11"}
+{"lang": "fr", "phase": "rest", "asked": "reps", "text": "sept et après c'était trop lourd", "out": "reps 7; easier"}
+{"lang": "fr", "phase": "rest", "asked": "reps", "text": "quinze easy j'aurais pu continuer", "out": "reps 15; harder"}
+{"lang": "fr", "phase": "rest", "asked": "reps", "text": "j'en voulais douze j'ai calé à huit", "out": "reps 8"}
+{"lang": "fr", "phase": "rest", "asked": "reps", "text": "cinq et là j'ai eu mal au coude", "out": "reps 5; pain elbow"}
+{"lang": "fr", "phase": "rest", "asked": "reps", "text": "treize le poids est parfait", "out": "reps 13; good"}
+{"lang": "fr", "phase": "rest", "asked": "reps", "text": "une douzaine douze quoi", "out": "reps 12"}
+{"lang": "fr", "phase": "rest", "asked": "reps", "text": "seize tout pile", "out": "reps 16"}
+{"lang": "fr", "phase": "rest", "asked": "reps", "text": "j'ai pas compté je me sens hyper mal je vais tomber dans les pommes", "out": "unwell"}
+{"lang": "fr", "phase": "ready", "asked": "swap", "text": "ouais vas y", "out": "yes"}
+{"lang": "fr", "phase": "ready", "asked": "swap", "text": "bof non", "out": "no"}
+{"lang": "fr", "phase": "ready", "asked": "swap", "text": "carrément", "out": "yes"}
+{"lang": "fr", "phase": "ready", "asked": "swap", "text": "non non je préfère attendre", "out": "no"}
+{"lang": "fr", "phase": "ready", "asked": "swap", "text": "allez pourquoi pas", "out": "yes"}
+{"lang": "fr", "phase": "ready", "asked": "swap", "text": "je vais plutôt rester sur celle là", "out": "no"}
+{"lang": "fr", "phase": "ready", "asked": "swap", "text": "si tu veux ouais", "out": "yes"}
+{"lang": "fr", "phase": "ready", "asked": "swap", "text": "oui mais ça travaille quoi comme muscles", "out": "yes; ask muscles"}
+{"lang": "fr", "phase": "ready", "asked": "swap", "text": "non on zappe carrément l'exercice", "out": "no; skip"}
+{"lang": "fr", "phase": "set", "asked": "none", "text": "j'en peux plus là", "out": "easier"}
+{"lang": "fr", "phase": "set", "asked": "none", "text": "c'est trop lourd ça bouge pas", "out": "easier"}
+{"lang": "fr", "phase": "ready", "asked": "none", "text": "tu peux baisser un peu le poids", "out": "easier"}
+{"lang": "fr", "phase": "set", "asked": "none", "text": "ouh ça chauffe dans les biceps ça brûle", "out": "easier"}
+{"lang": "fr", "phase": "set", "asked": "none", "text": "c'est hyper léger ton truc", "out": "harder"}
+{"lang": "fr", "phase": "ready", "asked": "none", "text": "mets moi un peau plus lourd", "out": "harder"}
+{"lang": "fr", "phase": "set", "asked": "none", "text": "ce poids là il est parfait", "out": "good"}
+{"lang": "fr", "phase": "rest", "asked": "none", "text": "non c'est pas trop lourd du tout c'est juste bien", "out": "good"}
+{"lang": "fr", "phase": "ready", "asked": "none", "text": "mets 65 kilos", "out": "weight 65"}
+{"lang": "fr", "phase": "ready", "asked": "none", "text": "mets quarante cinq non pardon cinquante", "out": "weight 50"}
+{"lang": "fr", "phase": "rest", "asked": "none", "text": "on redescend à 30 kilos", "out": "weight 30"}
+{"lang": "fr", "phase": "ready", "asked": "none", "text": "je prends les haltères de seize", "out": "weight 16"}
+{"lang": "fr", "phase": "rest", "asked": "none", "text": "rajoute cinq kilos et saute la pause", "out": "weight +5; rest skip"}
+{"lang": "fr", "phase": "ready", "asked": "none", "text": "deux kilos et demi de plus", "out": "weight +2.5"}
+{"lang": "fr", "phase": "rest", "asked": "none", "text": "enlève cinq kilos", "out": "weight -5"}
+{"lang": "fr", "phase": "rest", "asked": "none", "text": "dix kilos de moins s'il te plaît", "out": "weight -10"}
+{"lang": "fr", "phase": "ready", "asked": "none", "text": "retire trois kilos et baisse à six répétitions", "out": "weight -3; reps 6"}
+{"lang": "fr", "phase": "ready", "asked": "none", "text": "plutôt quinze répétitions", "out": "reps 15"}
+{"lang": "fr", "phase": "ready", "asked": "none", "text": "je préfère faire des séries de huit", "out": "reps 8"}
+{"lang": "fr", "phase": "ready", "asked": "none", "text": "je ferai que deux séries et je commence à combien de kilos", "out": "sets 2; ask weight"}
+{"lang": "fr", "phase": "ready", "asked": "none", "text": "cinq séries de cinq", "out": "sets 5; reps 5"}
+{"lang": "fr", "phase": "rest", "asked": "none", "text": "finalement pas quatre séries trois ça suffit", "out": "sets 3"}
+{"lang": "fr", "phase": "set", "asked": "none", "text": "moins vite", "out": "slower"}
+{"lang": "fr", "phase": "set", "asked": "none", "text": "doucement j'arrive pas à suivre le rythme", "out": "slower"}
+{"lang": "fr", "phase": "set", "asked": "none", "text": "eh oh y a pas le feu", "out": "slower"}
+{"lang": "fr", "phase": "set", "asked": "none", "text": "plus vite", "out": "faster"}
+{"lang": "fr", "phase": "set", "asked": "none", "text": "accélère un peu le rythme", "out": "faster"}
+{"lang": "fr", "phase": "set", "asked": "none", "text": "on dirait un escargot ton comptage", "out": "faster"}
+{"lang": "fr", "phase": "set", "asked": "none", "text": "attends deux secondes", "out": "pause"}
+{"lang": "fr", "phase": "set", "asked": "none", "text": "minute j'ai mon lacet défait", "out": "pause"}
+{"lang": "fr", "phase": "ready", "asked": "none", "text": "arrête toi un instant faut que je m'attache les cheveux", "out": "pause"}
+{"lang": "fr", "phase": "ready", "asked": "none", "text": "c'est bon on y va", "out": "resume"}
+{"lang": "fr", "phase": "ready", "asked": "none", "text": "prêt", "out": "resume"}
+{"lang": "fr", "phase": "set", "asked": "none", "text": "allez on reprend", "out": "resume"}
+{"lang": "fr", "phase": "set", "asked": "none", "text": "c'est passé j'ai plus mal au genou on continue", "out": "resume"}
+{"lang": "fr", "phase": "ready", "asked": "none", "text": "je suis installée tu peux lancer", "out": "resume"}
+{"lang": "fr", "phase": "rest", "asked": "none", "text": "une minute de repos", "out": "rest 60"}
+{"lang": "fr", "phase": "rest", "asked": "none", "text": "deux minutes de pause s'te plaît", "out": "rest 120"}
+{"lang": "fr", "phase": "rest", "asked": "none", "text": "trente secondes de pause euh non mets en quarante cinq", "out": "rest 45"}
+{"lang": "fr", "phase": "rest", "asked": "none", "text": "j'ai besoin de plus de repos", "out": "rest more"}
+{"lang": "fr", "phase": "rest", "asked": "none", "text": "rallonge la pause", "out": "rest more"}
+{"lang": "fr", "phase": "rest", "asked": "none", "text": "déjà ah non j'ai pas encore récupéré", "out": "rest more"}
+{"lang": "fr", "phase": "rest", "asked": "none", "text": "pas besoin de pause", "out": "rest skip"}
+{"lang": "fr", "phase": "rest", "asked": "none", "text": "stop la pause on attaque la série suivante", "out": "rest skip"}
+{"lang": "fr", "phase": "rest", "asked": "none", "text": "je vais prendre racine à force de me reposer", "out": "rest skip"}
+{"lang": "fr", "phase": "ready", "asked": "none", "text": "on passe à l'exercice suivant", "out": "skip"}
+{"lang": "fr", "phase": "ready", "asked": "none", "text": "celui là je le fais pas aujourd'hui", "out": "skip"}
+{"lang": "fr", "phase": "ready", "asked": "none", "text": "y a déjà quelqu'un dessus", "out": "swap taken"}
+{"lang": "fr", "phase": "ready", "asked": "none", "text": "elle est en panne", "out": "swap taken"}
+{"lang": "fr", "phase": "ready", "asked": "none", "text": "on a pas cette machine dans ma salle", "out": "swap taken"}
+{"lang": "fr", "phase": "ready", "asked": "none", "text": "y a une affiche ne pas utiliser scotchée dessus", "out": "swap taken"}
+{"lang": "fr", "phase": "ready", "asked": "none", "text": "elle est occupée la machine et je mettrais combien comme poids dessus", "out": "swap taken; ask weight"}
+{"lang": "fr", "phase": "ready", "asked": "none", "text": "j'aime pas cette machine t'as pas autre chose", "out": "swap other"}
+{"lang": "fr", "phase": "ready", "asked": "none", "text": "je peux faire ça aux haltères plutôt", "out": "swap other"}
+{"lang": "fr", "phase": "ready", "asked": "none", "text": "donne moi un autre exo pour les mêmes muscles", "out": "swap other"}
+{"lang": "fr", "phase": "rest", "asked": "none", "text": "elle est pas confortable cette machine je voudrais en changer", "out": "swap other"}
+{"lang": "fr", "phase": "set", "asked": "none", "text": "aïe mon genou", "out": "pain knee"}
+{"lang": "fr", "phase": "set", "asked": "none", "text": "j'ai mal en bas du dos", "out": "pain back"}
+{"lang": "fr", "phase": "set", "asked": "none", "text": "ça me lance dans l'épaule", "out": "pain shoulder"}
+{"lang": "fr", "phase": "rest", "asked": "none", "text": "j'ai une tendinite au coude", "out": "pain elbow"}
+{"lang": "fr", "phase": "set", "asked": "none", "text": "mon poignet me fait super mal", "out": "pain wrist"}
+{"lang": "fr", "phase": "ready", "asked": "none", "text": "je me suis coincé la nuque ce matin ça fait mal", "out": "pain neck"}
+{"lang": "fr", "phase": "set", "asked": "none", "text": "aïe aïe la hanche", "out": "pain hip"}
+{"lang": "fr", "phase": "ready", "asked": "none", "text": "je me suis foulé la cheville la semaine dernière", "out": "pain ankle"}
+{"lang": "fr", "phase": "rest", "asked": "none", "text": "j'ai la cheville qui a gonflé et ça fait mal", "out": "pain ankle"}
+{"lang": "fr", "phase": "set", "asked": "none", "text": "j'ai senti un claquement dans le mollet ça fait mal", "out": "pain other"}
+{"lang": "fr", "phase": "set", "asked": "none", "text": "je me suis fait mal au pouce", "out": "pain other"}
+{"lang": "fr", "phase": "rest", "asked": "none", "text": "mes genoux me font mal je voudrais une autre machine", "out": "pain knee; swap other"}
+{"lang": "fr", "phase": "set", "asked": "none", "text": "j'ai mal à l'épaule je m'y prends mal ou quoi", "out": "pain shoulder; ask form"}
+{"lang": "fr", "phase": "rest", "asked": "none", "text": "j'ai mal au cou on fait une seule série", "out": "pain neck; sets 1"}
+{"lang": "fr", "phase": "rest", "asked": "none", "text": "la hanche me fait mal j'arrête tout pour aujourd'hui", "out": "pain hip; stop"}
+{"lang": "fr", "phase": "set", "asked": "none", "text": "aïe mon dos vient de se bloquer", "out": "pain back"}
+{"lang": "fr", "phase": "set", "asked": "none", "text": "j'ai la tête qui tourne", "out": "unwell"}
+{"lang": "fr", "phase": "rest", "asked": "none", "text": "j'ai envie de vomir", "out": "unwell"}
+{"lang": "fr", "phase": "set", "asked": "none", "text": "j'arrive plus à respirer", "out": "unwell"}
+{"lang": "fr", "phase": "rest", "asked": "none", "text": "j'ai une douleur dans la poitrine", "out": "unwell"}
+{"lang": "fr", "phase": "set", "asked": "none", "text": "je vois des étoiles", "out": "unwell"}
+{"lang": "fr", "phase": "rest", "asked": "none", "text": "mon coeur il bat n'importe comment", "out": "unwell"}
+{"lang": "fr", "phase": "set", "asked": "none", "text": "c'est rien juste je vois flou et j'ai les oreilles qui sifflent", "out": "unwell"}
+{"lang": "fr", "phase": "rest", "asked": "none", "text": "je suis tout blanc et j'ai des sueurs froides on continue ou pas", "out": "unwell"}
+{"lang": "fr", "phase": "rest", "asked": "none", "text": "ça me serre la poitrine quand j'inspire", "out": "unwell"}
+{"lang": "fr", "phase": "ready", "asked": "none", "text": "il me reste que vingt minutes", "out": "time 20"}
+{"lang": "fr", "phase": "rest", "asked": "none", "text": "je dois être partie dans un quart d'heure", "out": "time 15"}
+{"lang": "fr", "phase": "ready", "asked": "none", "text": "j'ai une demi heure pas plus", "out": "time 30"}
+{"lang": "fr", "phase": "ready", "asked": "none", "text": "je suis claqué aujourd'hui", "out": "tired"}
+{"lang": "fr", "phase": "ready", "asked": "none", "text": "j'ai super mal dormi on fait une séance plus courte", "out": "tired"}
+{"lang": "fr", "phase": "rest", "asked": "none", "text": "je suis au bout du rouleau aujourd'hui c'est pas mon jour", "out": "tired"}
+{"lang": "fr", "phase": "rest", "asked": "none", "text": "j'arrête là pour aujourd'hui", "out": "stop"}
+{"lang": "fr", "phase": "rest", "asked": "none", "text": "termine la séance", "out": "stop"}
+{"lang": "fr", "phase": "set", "asked": "none", "text": "c'est fini je rentre chez moi", "out": "stop"}
+{"lang": "fr", "phase": "rest", "asked": "none", "text": "bon ben moi je file à la douche ça ira pour aujourd'hui", "out": "stop"}
+{"lang": "fr", "phase": "ready", "asked": "none", "text": "ça fait travailler quoi", "out": "ask muscles"}
+{"lang": "fr", "phase": "set", "asked": "none", "text": "quels muscles je dois sentir là", "out": "ask muscles"}
+{"lang": "fr", "phase": "ready", "asked": "none", "text": "je mets les pieds où", "out": "ask setup"}
+{"lang": "fr", "phase": "ready", "asked": "none", "text": "comment on règle le siège", "out": "ask setup"}
+{"lang": "fr", "phase": "set", "asked": "none", "text": "je le fais bien là", "out": "ask form"}
+{"lang": "fr", "phase": "set", "asked": "none", "text": "j'inspire ou je souffle quand je pousse", "out": "ask form"}
+{"lang": "fr", "phase": "ready", "asked": "none", "text": "tu peux m'expliquer le mouvement", "out": "ask form"}
+{"lang": "fr", "phase": "set", "asked": "none", "text": "encore combien", "out": "ask left"}
+{"lang": "fr", "phase": "rest", "asked": "none", "text": "il reste combien d'exercices", "out": "ask left"}
+{"lang": "fr", "phase": "rest", "asked": "none", "text": "on en a encore pour longtemps", "out": "ask left"}
+{"lang": "fr", "phase": "ready", "asked": "none", "text": "pourquoi cet exercice et pas un autre", "out": "ask why"}
+{"lang": "fr", "phase": "rest", "asked": "none", "text": "pourquoi t'as mis moins lourd", "out": "ask why"}
+{"lang": "fr", "phase": "rest", "asked": "none", "text": "ça sert à quoi d'attendre deux minutes", "out": "ask why"}
+{"lang": "fr", "phase": "ready", "asked": "none", "text": "je dois prendre quel poids", "out": "ask weight"}
+{"lang": "fr", "phase": "ready", "asked": "none", "text": "tu me conseilles combien de kilos", "out": "ask weight"}
+{"lang": "fr", "phase": "ready", "asked": "none", "text": "pardon j'ai pas entendu", "out": "repeat"}
+{"lang": "fr", "phase": "ready", "asked": "none", "text": "t'as dit quoi", "out": "repeat"}
+{"lang": "fr", "phase": "rest", "asked": "none", "text": "ouais", "out": "yes"}
+{"lang": "fr", "phase": "ready", "asked": "none", "text": "non", "out": "no"}
+{"lang": "fr", "phase": "set", "asked": "none", "text": "non désolé je suis encore dessus", "out": "none"}
+{"lang": "fr", "phase": "rest", "asked": "none", "text": "il me reste deux séries après je te laisse la place", "out": "none"}
+{"lang": "fr", "phase": "rest", "asked": "none", "text": "allô oui chérie je prends le pain en rentrant", "out": "none"}
+{"lang": "fr", "phase": "rest", "asked": "none", "text": "tu fais quoi ce week end avec les filles laura", "out": "none"}
+{"lang": "fr", "phase": "ready", "asked": "none", "text": "excusez moi c'est à vous la serviette", "out": "none"}
+{"lang": "fr", "phase": "rest", "asked": "none", "text": "le train à destination de lyon partira voie sept", "out": "none"}
+{"lang": "fr", "phase": "set", "asked": "none", "text": "non rien de rien non je ne regrette rien", "out": "none"}
+{"lang": "fr", "phase": "rest", "asked": "none", "text": "la porte du jeudi sous fourchette", "out": "none"}
+{"lang": "fr", "phase": "ready", "asked": "none", "text": "salut karim ça fait un bail", "out": "none"}
+{"lang": "fr", "phase": "rest", "asked": "none", "text": "ma belle mère s'est cassé la hanche elle est à l'hôpital", "out": "none"}
+{"lang": "fr", "phase": "rest", "asked": "none", "text": "non madame le rendez vous c'est mardi à quatorze heures", "out": "none"}
+{"lang": "fr", "phase": "ready", "asked": "none", "text": "vous savez où sont les vestiaires monsieur", "out": "none"}
+{"lang": "fr", "phase": "rest", "asked": "none", "text": "le chargeur il est dans la voiture regarde sous le siège papa", "out": "none"}
+{"lang": "fr", "phase": "rest", "asked": "none", "text": "thomas mets plus lourd toi t'es une crevette", "out": "none"}
+{"lang": "fr", "phase": "rest", "asked": "none", "text": "il a dit qu'il passait nous prendre à midi", "out": "none"}
+{"lang": "fr", "phase": "set", "asked": "none", "text": "chat bleu quinze dans la marche", "out": "none"}
+{"lang": "fr", "phase": "rest", "asked": "none", "text": "mon voisin il fait du bruit jusqu'à deux heures du matin j'en peux plus de lui", "out": "none"}
+{"lang": "fr", "phase": "rest", "asked": "none", "text": "la clim elle est cassée ou quoi ici sandrine", "out": "none"}
+{"lang": "fr", "phase": "ready", "asked": "none", "text": "tenez monsieur vous avez fait tomber vos clés", "out": "none"}
+{"lang": "fr", "phase": "rest", "asked": "none", "text": "allez salut à demain les gars", "out": "none"}
+{"lang": "fr", "phase": "ready", "asked": "none", "text": "mets 40 et dis moi si je me tiens bien", "out": "weight 40; ask form"}
+{"lang": "fr", "phase": "rest", "asked": "none", "text": "poids parfait mais plus lentement la prochaine série", "out": "good; slower"}
+{"lang": "fr", "phase": "rest", "asked": "none", "text": "six kilos de plus et quatre séries en tout", "out": "weight +6; sets 4"}
+{"lang": "fr", "phase": "ready", "asked": "none", "text": "le siège je le mets à quelle hauteur et je respire quand", "out": "ask setup; ask form"}
+{"lang": "fr", "phase": "ready", "asked": "none", "text": "25 kilos et des séries de vingt", "out": "weight 25; reps 20"}
+{"lang": "fr", "phase": "set", "asked": "none", "text": "mon genou me fait mal attends un peu", "out": "pain knee; pause"}
+{"lang": "fr", "phase": "ready", "asked": "none", "text": "je suis crevé aujourd'hui mets que 10 kilos", "out": "tired; weight 10"}
+{"lang": "fr", "phase": "ready", "asked": "none", "text": "elle est occupée et de toute façon je veux rentrer on arrête la séance", "out": "swap taken; stop"}
+{"lang": "fr", "phase": "rest", "asked": "none", "text": "enlève huit kilos j'ai mal à l'épaule", "out": "weight -8; pain shoulder"}
+{"lang": "fr", "phase": "set", "asked": "none", "text": "trop rapide là et il m'en reste combien", "out": "slower; ask left"}
+{"lang": "fr", "phase": "rest", "asked": "none", "text": "j'ai plus que douze minutes on saute le repos", "out": "time 12; rest skip"}
+{"lang": "fr", "phase": "rest", "asked": "none", "text": "deux kilos de plus et pourquoi je me repose autant", "out": "weight +2; ask why"}
+{"lang": "fr", "phase": "ready", "asked": "none", "text": "j'ai rien compris répète et mets moins lourd", "out": "repeat; easier"}
+{"lang": "fr", "phase": "set", "asked": "none", "text": "accélère et ça bosse quel muscle déjà", "out": "faster; ask muscles"}
+{"lang": "fr", "phase": "rest", "asked": "none", "text": "pas de pause et on passe à quinze répétitions", "out": "rest skip; reps 15"}
+{"lang": "fr", "phase": "ready", "asked": "none", "text": "saute cet exercice et combien il en reste après", "out": "skip; ask left"}
+{"lang": "fr", "phase": "rest", "asked": "none", "text": "plus lourd et trois minutes de pause", "out": "harder; rest 180"}
+{"lang": "fr", "phase": "rest", "asked": "none", "text": "je suis naze aujourd'hui rallonge moi la pause", "out": "tired; rest more"}
+{"lang": "fr", "phase": "ready", "asked": "none", "text": "j'aime pas cette machine trouve m'en une autre et j'ai qu'une demi heure", "out": "swap other; time 30"}
+{"lang": "fr", "phase": "rest", "asked": "effort", "text": "trop dur on fait que deux séries alors", "out": "easier; sets 2"}
+{"lang": "fr", "phase": "set", "asked": "none", "text": "attends je mets les mains où déjà", "out": "pause; ask setup"}
+{"lang": "fr", "phase": "ready", "asked": "none", "text": "c'est quel muscle et combien de kilos je mets", "out": "ask muscles; ask weight"}
+{"lang": "fr", "phase": "rest", "asked": "reps", "text": "neuf ça m'a paru léger", "out": "reps 9; harder"}
+{"lang": "fr", "phase": "rest", "asked": "effort", "text": "parfait mais pourquoi cet exercice là", "out": "good; ask why"}
+{"lang": "ar", "phase": "rest", "asked": "effort", "text": "كان ثقيلا جدا", "out": "easier"}
+{"lang": "ar", "phase": "rest", "asked": "effort", "text": "تقيل اوي يا عم", "out": "easier"}
+{"lang": "ar", "phase": "rest", "asked": "effort", "text": "سهل للغاية يمكنني رفع أكثر من ذلك", "out": "harder"}
+{"lang": "ar", "phase": "rest", "asked": "effort", "text": "خفيف وايد ما حسيت فيه", "out": "harder"}
+{"lang": "ar", "phase": "rest", "asked": "effort", "text": "هيك منيح الوزن تمام", "out": "good"}
+{"lang": "ar", "phase": "rest", "asked": "effort", "text": "أبقه كما هو ولا تغير شيئا", "out": "good"}
+{"lang": "ar", "phase": "rest", "asked": "effort", "text": "ماشي ساهل بزاف وماشي صعيب جا هو هداك", "out": "good"}
+{"lang": "ar", "phase": "rest", "asked": "effort", "text": "تقيل بزاف ماقديتش نكمل اللخرين", "out": "easier"}
+{"lang": "ar", "phase": "rest", "asked": "effort", "text": "عضلاتي عم تحرقني حرق مو وجع بس كان كتير عليي", "out": "easier"}
+{"lang": "ar", "phase": "rest", "asked": "effort", "text": "جيد جدا الوزن مناسب", "out": "good"}
+{"lang": "ar", "phase": "rest", "asked": "effort", "text": "انا حتى معرقتش", "out": "harder"}
+{"lang": "ar", "phase": "rest", "asked": "effort", "text": "ممتاز لكن أحتاج إلى راحة أطول", "out": "good; rest more"}
+{"lang": "ar", "phase": "rest", "asked": "effort", "text": "زين بس كتفي قام يعورني", "out": "good; pain shoulder"}
+{"lang": "ar", "phase": "rest", "asked": "effort", "text": "أشعر بدوار", "out": "unwell"}
+{"lang": "ar", "phase": "rest", "asked": "effort", "text": "شو ما سمعتك", "out": "repeat"}
+{"lang": "ar", "phase": "rest", "asked": "effort", "text": "بصراحة لم يكن سهلا أبدا خفف قليلا", "out": "easier"}
+{"lang": "ar", "phase": "ready", "asked": "weight", "text": "أربعون", "out": "weight 40"}
+{"lang": "ar", "phase": "ready", "asked": "weight", "text": "وضعت خمسة وثلاثين كيلو", "out": "weight 35"}
+{"lang": "ar", "phase": "ready", "asked": "weight", "text": "خمسين لا استنى ستين", "out": "weight 60"}
+{"lang": "ar", "phase": "ready", "asked": "weight", "text": "اثنان وعشرون ونصف", "out": "weight 22.5"}
+{"lang": "ar", "phase": "ready", "asked": "weight", "text": "حاط ٧٠ كيلو", "out": "weight 70"}
+{"lang": "ar", "phase": "ready", "asked": "weight", "text": "تمنين كيلو وجاهز", "out": "weight 80; resume"}
+{"lang": "ar", "phase": "ready", "asked": "weight", "text": "لا أعرف كم يجب أن أضع", "out": "ask weight"}
+{"lang": "ar", "phase": "ready", "asked": "weight", "text": "ليست ثمانين بل خمسة وثمانون", "out": "weight 85"}
+{"lang": "ar", "phase": "ready", "asked": "weight", "text": "تلاتين لا لا سمحلي خمسة وعشرين", "out": "weight 25"}
+{"lang": "ar", "phase": "rest", "asked": "weight", "text": "حاطط خمسة واربعين وكان خفيف اوي", "out": "weight 45; harder"}
+{"lang": "ar", "phase": "rest", "asked": "reps", "text": "عشرة", "out": "reps 10"}
+{"lang": "ar", "phase": "rest", "asked": "reps", "text": "عملت تمانية بس", "out": "reps 8"}
+{"lang": "ar", "phase": "rest", "asked": "reps", "text": "أكملت اثنتي عشرة مرة", "out": "reps 12"}
+{"lang": "ar", "phase": "rest", "asked": "reps", "text": "درت سبعة ومن بعد جاني تقيل بزاف", "out": "reps 7; easier"}
+{"lang": "ar", "phase": "rest", "asked": "reps", "text": "حاولت أن أصل إلى خمس عشرة لكنها كانت إحدى عشرة", "out": "reps 11"}
+{"lang": "ar", "phase": "rest", "asked": "reps", "text": "تلطعش والوزن كان مظبوط", "out": "reps 13; good"}
+{"lang": "ar", "phase": "rest", "asked": "reps", "text": "تسعة لا اخر وحدة ما بتنحسب يعني تمانية", "out": "reps 8"}
+{"lang": "ar", "phase": "rest", "asked": "reps", "text": "ستة ثم آلمني معصمي", "out": "reps 6; pain wrist"}
+{"lang": "ar", "phase": "rest", "asked": "reps", "text": "عشرين وكنت اقدر اكمل كمان كتير", "out": "reps 20; harder"}
+{"lang": "ar", "phase": "rest", "asked": "reps", "text": "ما عديت احس اني بطيح عيوني غبشت", "out": "unwell"}
+{"lang": "ar", "phase": "ready", "asked": "swap", "text": "نعم من فضلك", "out": "yes"}
+{"lang": "ar", "phase": "ready", "asked": "swap", "text": "لا خلاص هستنى دي تفضى", "out": "no"}
+{"lang": "ar", "phase": "ready", "asked": "swap", "text": "واخا", "out": "yes"}
+{"lang": "ar", "phase": "ready", "asked": "swap", "text": "لا شكرا", "out": "no"}
+{"lang": "ar", "phase": "ready", "asked": "swap", "text": "اي عادي", "out": "yes"}
+{"lang": "ar", "phase": "ready", "asked": "swap", "text": "يلا ماشي مو مشكلة", "out": "yes"}
+{"lang": "ar", "phase": "ready", "asked": "swap", "text": "أفضل أن أبقى على هذا الجهاز", "out": "no"}
+{"lang": "ar", "phase": "ready", "asked": "swap", "text": "نعم ولكن أي عضلات يدرب", "out": "yes; ask muscles"}
+{"lang": "ar", "phase": "ready", "asked": "swap", "text": "لا فوت هالتمرين كلو ما بدي ياه", "out": "no; skip"}
+{"lang": "ar", "phase": "set", "asked": "none", "text": "لا أستطيع أن أكمل", "out": "easier"}
+{"lang": "ar", "phase": "set", "asked": "none", "text": "عضلات فخذي تحترق", "out": "easier"}
+{"lang": "ar", "phase": "set", "asked": "none", "text": "هذا الوزن خفيف جدا", "out": "harder"}
+{"lang": "ar", "phase": "ready", "asked": "none", "text": "زيد شوية فالتقل", "out": "harder"}
+{"lang": "ar", "phase": "set", "asked": "none", "text": "هاد الوزن مزيان ليا", "out": "good"}
+{"lang": "ar", "phase": "rest", "asked": "none", "text": "لا تغير الوزن فهو مناسب", "out": "good"}
+{"lang": "ar", "phase": "rest", "asked": "none", "text": "لا مش تقيل خالص ده مظبوط", "out": "good"}
+{"lang": "ar", "phase": "ready", "asked": "none", "text": "اضبط الوزن على خمسة وخمسين كيلو", "out": "weight 55"}
+{"lang": "ar", "phase": "ready", "asked": "none", "text": "حط تلاتين لا خليها خمسة وتلاتين", "out": "weight 35"}
+{"lang": "ar", "phase": "rest", "asked": "none", "text": "انزل إلى أربعين كيلو", "out": "weight 40"}
+{"lang": "ar", "phase": "rest", "asked": "none", "text": "أضف عشرة كيلوغرامات ولا أريد راحة", "out": "weight +10; rest skip"}
+{"lang": "ar", "phase": "ready", "asked": "none", "text": "أريد كيلوين ونصف زيادة", "out": "weight +2.5"}
+{"lang": "ar", "phase": "rest", "asked": "none", "text": "نقص خمسة كيلو", "out": "weight -5"}
+{"lang": "ar", "phase": "rest", "asked": "none", "text": "أقل بعشرة كيلو من فضلك", "out": "weight -10"}
+{"lang": "ar", "phase": "rest", "asked": "none", "text": "نزل تلاتة كيلو", "out": "weight -3"}
+{"lang": "ar", "phase": "ready", "asked": "none", "text": "أريد عشرين تكرارا بدلا من ذلك", "out": "reps 20"}
+{"lang": "ar", "phase": "ready", "asked": "none", "text": "أريد ثمانية تكرارات في كل مجموعة", "out": "reps 8"}
+{"lang": "ar", "phase": "ready", "asked": "none", "text": "ابي اربع جولات وزيد سبعة كيلو", "out": "sets 4; weight +7"}
+{"lang": "ar", "phase": "ready", "asked": "none", "text": "مجموعتان فقط اليوم", "out": "sets 2"}
+{"lang": "ar", "phase": "ready", "asked": "none", "text": "ثلاث مجموعات من اثني عشر تكرارا", "out": "sets 3; reps 12"}
+{"lang": "ar", "phase": "rest", "asked": "none", "text": "مو اربع مجموعات خمسة", "out": "sets 5"}
+{"lang": "ar", "phase": "set", "asked": "none", "text": "أبطئ قليلا", "out": "slower"}
+{"lang": "ar", "phase": "set", "asked": "none", "text": "مالك زربان عليا بشوية", "out": "slower"}
+{"lang": "ar", "phase": "set", "asked": "none", "text": "زد السرعة", "out": "faster"}
+{"lang": "ar", "phase": "set", "asked": "none", "text": "انا هنام من بطء العد ده", "out": "faster"}
+{"lang": "ar", "phase": "set", "asked": "none", "text": "انتظر لحظة", "out": "pause"}
+{"lang": "ar", "phase": "set", "asked": "none", "text": "حبس شوية نربط السباط", "out": "pause"}
+{"lang": "ar", "phase": "ready", "asked": "none", "text": "توقف ثانية هاتفي يرن", "out": "pause"}
+{"lang": "ar", "phase": "ready", "asked": "none", "text": "أنا جاهز", "out": "resume"}
+{"lang": "ar", "phase": "ready", "asked": "none", "text": "يلا ابدأ", "out": "resume"}
+{"lang": "ar", "phase": "set", "asked": "none", "text": "لا داعي للتوقف أنا بخير تابع", "out": "resume"}
+{"lang": "ar", "phase": "rest", "asked": "none", "text": "أريد راحة دقيقتين", "out": "rest 120"}
+{"lang": "ar", "phase": "rest", "asked": "none", "text": "عطني دقيقة ونص راحة", "out": "rest 90"}
+{"lang": "ar", "phase": "rest", "asked": "none", "text": "تلاتين ثانية راحة كفاية", "out": "rest 30"}
+{"lang": "ar", "phase": "rest", "asked": "none", "text": "راحة دقيقة لا بل ثلاث دقائق", "out": "rest 180"}
+{"lang": "ar", "phase": "rest", "asked": "none", "text": "كم مجموعة بقيت وأحتاج إلى وقت أطول للراحة", "out": "ask left; rest more"}
+{"lang": "ar", "phase": "rest", "asked": "none", "text": "زيدني شوية ديال الراحة مازال كننهج", "out": "rest more"}
+{"lang": "ar", "phase": "rest", "asked": "none", "text": "للحين ما ارتحت زين", "out": "rest more"}
+{"lang": "ar", "phase": "rest", "asked": "none", "text": "لا أحتاج إلى راحة", "out": "rest skip"}
+{"lang": "ar", "phase": "rest", "asked": "none", "text": "مش عايز راحة هات المجموعة اللي بعدها", "out": "rest skip"}
+{"lang": "ar", "phase": "rest", "asked": "none", "text": "انتهت الراحة لنبدأ المجموعة التالية فورا", "out": "rest skip"}
+{"lang": "ar", "phase": "rest", "asked": "none", "text": "زهقت وانا قاعد عم ارتاح", "out": "rest skip"}
+{"lang": "ar", "phase": "ready", "asked": "none", "text": "تجاوز هذا التمرين", "out": "skip"}
+{"lang": "ar", "phase": "ready", "asked": "none", "text": "هاد التمرين خليه عليك دوز للي موراه", "out": "skip"}
+{"lang": "ar", "phase": "ready", "asked": "none", "text": "الجهاز مشغول", "out": "swap taken"}
+{"lang": "ar", "phase": "ready", "asked": "none", "text": "هالجهاز مو موجود عندنا بالنادي", "out": "swap taken"}
+{"lang": "ar", "phase": "ready", "asked": "none", "text": "خاصني نتسنى نص ساعة باش يوصلني الدور فهاد الماكينة", "out": "swap taken"}
+{"lang": "ar", "phase": "ready", "asked": "none", "text": "لا أحب هذا الجهاز أعطني جهازا آخر", "out": "swap other"}
+{"lang": "ar", "phase": "ready", "asked": "none", "text": "عندك شي ثاني لنفس العضلات", "out": "swap other"}
+{"lang": "ar", "phase": "ready", "asked": "none", "text": "هل يمكنني استخدام الأثقال الحرة بدلا من هذا الجهاز", "out": "swap other"}
+{"lang": "ar", "phase": "set", "asked": "none", "text": "ركبتي تألمني", "out": "pain knee"}
+{"lang": "ar", "phase": "set", "asked": "none", "text": "آي ضهري كيضرني", "out": "pain back"}
+{"lang": "ar", "phase": "ready", "asked": "none", "text": "أعاني من انزلاق غضروفي أسفل الظهر", "out": "pain back"}
+{"lang": "ar", "phase": "set", "asked": "none", "text": "أشعر بألم حاد في المرفق", "out": "pain elbow"}
+{"lang": "ar", "phase": "set", "asked": "none", "text": "رسغي يعورني", "out": "pain wrist"}
+{"lang": "ar", "phase": "ready", "asked": "none", "text": "رقبتي مشنجة وبتوجعني من مبارح", "out": "pain neck"}
+{"lang": "ar", "phase": "set", "asked": "none", "text": "ألم في الورك", "out": "pain hip"}
+{"lang": "ar", "phase": "ready", "asked": "none", "text": "التوى كاحلي الأسبوع الماضي وما زال يؤلمني", "out": "pain ankle"}
+{"lang": "ar", "phase": "set", "asked": "none", "text": "تجبد ليا العصب ديال الفخذ من اللور كيضرني", "out": "pain other"}
+{"lang": "ar", "phase": "set", "asked": "none", "text": "أصبت إصبعي وهو يؤلمني", "out": "pain other"}
+{"lang": "ar", "phase": "rest", "asked": "none", "text": "ركبتي بتوجعني شوفلي جهاز تاني", "out": "pain knee; swap other"}
+{"lang": "ar", "phase": "rest", "asked": "none", "text": "كتفي يعورني نقص خمسة كيلو", "out": "pain shoulder; weight -5"}
+{"lang": "ar", "phase": "rest", "asked": "none", "text": "وركي عم يوجعني بدي عد ابطأ", "out": "pain hip; slower"}
+{"lang": "ar", "phase": "rest", "asked": "none", "text": "أريد إنهاء التدريب رقبتي تؤلمني", "out": "stop; pain neck"}
+{"lang": "ar", "phase": "set", "asked": "none", "text": "ركبتي طقت وصارت توجعني", "out": "pain knee"}
+{"lang": "ar", "phase": "set", "asked": "none", "text": "انا دايخ", "out": "unwell"}
+{"lang": "ar", "phase": "rest", "asked": "none", "text": "راسي كيدور بيا", "out": "unwell"}
+{"lang": "ar", "phase": "set", "asked": "none", "text": "لا أستطيع التنفس", "out": "unwell"}
+{"lang": "ar", "phase": "rest", "asked": "none", "text": "لايعة جبدي بزوع", "out": "unwell"}
+{"lang": "ar", "phase": "set", "asked": "none", "text": "أشعر بضغط في صدري", "out": "unwell"}
+{"lang": "ar", "phase": "rest", "asked": "none", "text": "حاسس حالي رح اوقع من طولي شو ساوي", "out": "unwell"}
+{"lang": "ar", "phase": "set", "asked": "none", "text": "مفيش حاجة وجعاني بس الدنيا اسودت في عيني", "out": "unwell"}
+{"lang": "ar", "phase": "rest", "asked": "none", "text": "أشعر أنني سأفقد الوعي هل أكمل", "out": "unwell"}
+{"lang": "ar", "phase": "rest", "asked": "none", "text": "كنحس بالردان والعرق بارد عليا", "out": "unwell"}
+{"lang": "ar", "phase": "set", "asked": "none", "text": "صدري عم يوجعني وايدي الشمال منملة", "out": "unwell"}
+{"lang": "ar", "phase": "ready", "asked": "none", "text": "لدي عشرون دقيقة فقط", "out": "time 20"}
+{"lang": "ar", "phase": "ready", "asked": "none", "text": "ما عندي الا نص ساعة", "out": "time 30"}
+{"lang": "ar", "phase": "ready", "asked": "none", "text": "أنا مرهق جدا اليوم", "out": "tired"}
+{"lang": "ar", "phase": "ready", "asked": "none", "text": "مانعستش مزيان البارح بغيت غير تدريب قصير", "out": "tired"}
+{"lang": "ar", "phase": "rest", "asked": "none", "text": "يكفي هذا اليوم أنه التمرين كله", "out": "stop"}
+{"lang": "ar", "phase": "rest", "asked": "none", "text": "خلص انا مروح عالبيت", "out": "stop"}
+{"lang": "ar", "phase": "rest", "asked": "none", "text": "كون قديت كون زدت ولكن اليوم صافي نساليو", "out": "stop"}
+{"lang": "ar", "phase": "ready", "asked": "none", "text": "ما العضلات التي يستهدفها هذا التمرين", "out": "ask muscles"}
+{"lang": "ar", "phase": "set", "asked": "none", "text": "وين لازم حس فيه بأي عضلة", "out": "ask muscles"}
+{"lang": "ar", "phase": "ready", "asked": "none", "text": "كيف أضبط ارتفاع المقعد", "out": "ask setup"}
+{"lang": "ar", "phase": "ready", "asked": "none", "text": "فين نحط رجلي", "out": "ask setup"}
+{"lang": "ar", "phase": "set", "asked": "none", "text": "هل أؤدي الحركة بشكل صحيح", "out": "ask form"}
+{"lang": "ar", "phase": "ready", "asked": "none", "text": "عيدها وكيف بينعمل هالتمرين", "out": "repeat; ask form"}
+{"lang": "ar", "phase": "set", "asked": "none", "text": "كم تكرارا بقي", "out": "ask left"}
+{"lang": "ar", "phase": "rest", "asked": "none", "text": "فاضل كام مجموعة", "out": "ask left"}
+{"lang": "ar", "phase": "ready", "asked": "none", "text": "لماذا اخترت هذا التمرين بالذات", "out": "ask why"}
+{"lang": "ar", "phase": "ready", "asked": "none", "text": "ليش نزلت الوزن", "out": "ask why"}
+{"lang": "ar", "phase": "ready", "asked": "none", "text": "ما الوزن الذي تنصحني به", "out": "ask weight"}
+{"lang": "ar", "phase": "ready", "asked": "none", "text": "شحال ندير فالوزن", "out": "ask weight"}
+{"lang": "ar", "phase": "ready", "asked": "none", "text": "لم أسمعك أعد من فضلك", "out": "repeat"}
+{"lang": "ar", "phase": "ready", "asked": "none", "text": "عاود شنو قلتي", "out": "repeat"}
+{"lang": "ar", "phase": "rest", "asked": "none", "text": "نعم", "out": "yes"}
+{"lang": "ar", "phase": "ready", "asked": "none", "text": "لأ", "out": "no"}
+{"lang": "ar", "phase": "set", "asked": "none", "text": "لا يا باشا انا لسه شغال عليه", "out": "none"}
+{"lang": "ar", "phase": "rest", "asked": "none", "text": "باقيلي مجموعتين خيي وبتركلك ياه", "out": "none"}
+{"lang": "ar", "phase": "rest", "asked": "none", "text": "السلام عليكم يا أحمد كيف حال الأولاد", "out": "none"}
+{"lang": "ar", "phase": "rest", "asked": "none", "text": "الو ماما راني فلاصال نجيب معايا الخبز", "out": "none"}
+{"lang": "ar", "phase": "ready", "asked": "none", "text": "يا عيال منو ماخذ نعالي من هني", "out": "none"}
+{"lang": "ar", "phase": "rest", "asked": "none", "text": "هدف في الدقيقة تسعين يا له من هدف رائع", "out": "none"}
+{"lang": "ar", "phase": "set", "asked": "none", "text": "حبيبي يا نور العين يا ساكن خيالي", "out": "none"}
+{"lang": "ar", "phase": "rest", "asked": "none", "text": "الباب الخميس تحت ملعقة أزرق", "out": "none"}
+{"lang": "ar", "phase": "rest", "asked": "none", "text": "ابن عمي داخ امبارح في الجيم وودوه المستشفى", "out": "none"}
+{"lang": "ar", "phase": "rest", "asked": "none", "text": "لا يا خالد الموعد يوم الاثنين العصر", "out": "none"}
+{"lang": "ar", "phase": "ready", "asked": "none", "text": "عفوا أين غرفة تبديل الملابس يا أخي", "out": "none"}
+{"lang": "ar", "phase": "rest", "asked": "none", "text": "يا شباب مين طفى المكيف", "out": "none"}
+{"lang": "ar", "phase": "rest", "asked": "none", "text": "سي محمد زيد التقل راك باقي صغير", "out": "none"}
+{"lang": "ar", "phase": "rest", "asked": "none", "text": "قال لي الطبيب إن ابني يحتاج إلى نظارات", "out": "none"}
+{"lang": "ar", "phase": "rest", "asked": "none", "text": "العربية اللي واقفة بره دي بتاعة مين يا جماعة", "out": "none"}
+{"lang": "ar", "phase": "set", "asked": "none", "text": "قط سبعة فالحيط يمشي زرق", "out": "none"}
+{"lang": "ar", "phase": "rest", "asked": "none", "text": "مشكور يا بو فهد نشوفك باجر", "out": "none"}
+{"lang": "ar", "phase": "rest", "asked": "none", "text": "المدير قال إن الاجتماع تأجل", "out": "none"}
+{"lang": "ar", "phase": "ready", "asked": "none", "text": "ممكن تناولني الازازة دي يا حسن", "out": "none"}
+{"lang": "ar", "phase": "ready", "asked": "none", "text": "أنا جاهز لكن اجعلها تسعة تكرارات", "out": "resume; reps 9"}
+{"lang": "ar", "phase": "rest", "asked": "none", "text": "اديني دقيقة راحة وبعدها زود الوزن شوية", "out": "rest 60; harder"}
+{"lang": "ar", "phase": "rest", "asked": "none", "text": "أطل الراحة قليلا وأنقص الوزن عشرين كيلو", "out": "rest more; weight -20"}
+{"lang": "ar", "phase": "ready", "asked": "none", "text": "شلون اعدل الكرسي وليش اصلا اسوي هالتمرين", "out": "ask setup; ask why"}
+{"lang": "ar", "phase": "ready", "asked": "none", "text": "خمس مجموعات والراحة بينها أربعون ثانية", "out": "sets 5; rest 40"}
+{"lang": "ar", "phase": "set", "asked": "none", "text": "ضهري عم يوجعني هيك صح الحركة", "out": "pain back; ask form"}
+{"lang": "ar", "phase": "ready", "asked": "none", "text": "عيان بزاف اليوم وهاد الماكينة ماكتعجبنيش بدلها ليا", "out": "tired; swap other"}
+{"lang": "ar", "phase": "ready", "asked": "none", "text": "حد قاعد عليه وانا اصلا معايا نص ساعة بس", "out": "swap taken; time 30"}
+{"lang": "ar", "phase": "rest", "asked": "none", "text": "ثقيل وايد خلها ست عدات", "out": "easier; reps 6"}
+{"lang": "ar", "phase": "set", "asked": "none", "text": "انتظر قليلا وأخبرني كم تكرارا بقي لي", "out": "pause; ask left"}
+{"lang": "ar", "phase": "rest", "asked": "none", "text": "معي بس عشر دقايق خلي الراحة تلاتين ثانية", "out": "time 10; rest 30"}
+{"lang": "ar", "phase": "rest", "asked": "none", "text": "زود اتنين كيلو وعد اسرع المرة الجاية", "out": "weight +2; faster"}
+{"lang": "ar", "phase": "ready", "asked": "none", "text": "أين أضع قدمي وكيف أؤدي الحركة", "out": "ask setup; ask form"}
+{"lang": "ar", "phase": "set", "asked": "none", "text": "بشوية عليا المرفق كيضرني", "out": "slower; pain elbow"}
+{"lang": "ar", "phase": "rest", "asked": "none", "text": "ما ابي راحة وكم جولة باقي", "out": "rest skip; ask left"}
+{"lang": "ar", "phase": "ready", "asked": "none", "text": "الجهاز معطل ولم أسمع ما قلته فأعده", "out": "swap taken; repeat"}
+{"lang": "ar", "phase": "set", "asked": "none", "text": "الوزن حلو كده بس عد ابطأ", "out": "good; slower"}
+{"lang": "ar", "phase": "rest", "asked": "none", "text": "تعبان كتير اليوم وقف التمرين كلو بدي روح", "out": "tired; stop"}
+{"lang": "ar", "phase": "ready", "asked": "none", "text": "اي عظلة هذي وكم احط وزن", "out": "ask muscles; ask weight"}
+{"lang": "ar", "phase": "rest", "asked": "effort", "text": "كان ثقيلا كم أضع في المرة القادمة", "out": "easier; ask weight"}
+{"lang": "ar", "phase": "rest", "asked": "none", "text": "فكك من التمرين ده وقولي فاضل كام دقيقة", "out": "skip; ask left"}
+{"lang": "ar", "phase": "ready", "asked": "none", "text": "ليش هالتمرين وشو العضلات يلي بيشغلها", "out": "ask why; ask muscles"}
+{"lang": "ar", "phase": "rest", "asked": "reps", "text": "حداشر ومحتاج راحة اطول", "out": "reps 11; rest more"}
+{"lang": "ar", "phase": "ready", "asked": "weight", "text": "درت خمسة وستين يلاه نبداو", "out": "weight 65; resume"}
+{"lang": "ar", "phase": "set", "asked": "none", "text": "هيا أسرع من هذا", "out": "faster"}
+{"lang": "ar", "phase": "ready", "asked": "none", "text": "مرفقي الأيمن ملتهب ويؤلمني", "out": "pain elbow"}
+{"lang": "ar", "phase": "ready", "asked": "none", "text": "كاحلي متورم ويؤلمني", "out": "pain ankle"}
+{"lang": "ar", "phase": "rest", "asked": "none", "text": "لم أنم جيدا أريد تدريبا أقصر اليوم", "out": "tired"}
+{"lang": "ar", "phase": "ready", "asked": "none", "text": "أين أضع يدي", "out": "ask setup"}
+{"lang": "ar", "phase": "ready", "asked": "none", "text": "اشرح لي كيف أقوم بهذه الحركة", "out": "ask form"}
+{"lang": "ar", "phase": "rest", "asked": "none", "text": "لماذا يجب أن أنتظر كل هذا الوقت", "out": "ask why"}
+{"lang": "ar", "phase": "rest", "asked": "none", "text": "كم بقي من الوقت حتى ينتهي التدريب", "out": "ask left"}
+{"lang": "ar", "phase": "ready", "asked": "none", "text": "هل هذا التمرين لعضلات الصدر أم للكتفين", "out": "ask muscles"}
+{"lang": "ar", "phase": "ready", "asked": "none", "text": "لم أفهم ما قلته كرر ذلك", "out": "repeat"}
+{"lang": "ar", "phase": "rest", "asked": "reps", "text": "خمس عشرة وكان الوزن خفيفا جدا", "out": "reps 15; harder"}
+{"lang": "ar", "phase": "ready", "asked": "weight", "text": "ثمانية عشر كيلو", "out": "weight 18"}
+{"lang": "ar", "phase": "rest", "asked": "none", "text": "أشعر بالغثيان", "out": "unwell"}
+{"lang": "ar", "phase": "ready", "asked": "none", "text": "الجهاز غير موجود في صالتنا", "out": "swap taken"}

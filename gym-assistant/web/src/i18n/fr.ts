@@ -269,6 +269,8 @@ export const fr: Partial<Messages> = {
   licence_fonts: 'Barlow Semi Condensed et Readex Pro, SIL Open Font Licence 1.1, incluses dans l’app.',
   licence_models_title: 'Modèles d’image et de posture',
   licence_models: 'MoveNet, MediaPipe Pose et SigLIP 2 de Google, licence Apache 2.0. L’estimation des calories a été entraînée sur Nutrition5k de Google Research, CC BY 4.0.',
+  licence_coach_title: 'Le modèle de langage du coach',
+  licence_coach: 'Granite 4.0 350M d’IBM, licence Apache 2.0, avec un adaptateur entraîné pour cette app. Il fonctionne avec llama.cpp et ggml, licence MIT.',
   licence_libs_title: 'Bibliothèques',
   licence_libs: 'React, React Three Fiber, drei, three.js et Motion, licence MIT. La règle par caméra est ARCore de Google, selon les ARCore Additional Terms of Service.',
   browser_preview: 'Aperçu navigateur (aucun téléphone connecté)',

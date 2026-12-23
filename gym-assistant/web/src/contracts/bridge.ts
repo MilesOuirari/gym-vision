@@ -18,6 +18,25 @@ export interface GymNative {
   coachedExercises(): string
   /** Speaks a short line through the phone's text-to-speech. */
   speak(text: string): void
+  /** Speaks in a language ("en", "de", "fr", "ar"). `now` "1" cuts off what is being said; "" waits for it. */
+  speakIn(text: string, lang: string, now: string): void
+  /** Stops speaking. */
+  hush(): void
+  /** "1" keeps the screen on while the page is open, "" lets it go dark again. */
+  keepAwake(on: string): void
+  /** "1" when the coach's language model is in this app and the phone can run it, else "". */
+  coachReady(): string
+  /** Loads the model in the background; answers with a CoachEvent 'model'. */
+  coachOpen(): void
+  /** Turns a sentence into actions (tools/coach/SPEC.md); answers with a CoachEvent 'answer' of this id. */
+  coachAsk(id: number, prompt: string): void
+  /** Frees the model's memory. */
+  coachClose(): void
+  /** How speech becomes text here: "device" on the phone itself, "service" through the phone's speech service, which may use the internet, "" not at all. */
+  micReady(): string
+  /** Listens once; answers with CoachEvents 'mic' and 'heard'. */
+  micOpen(lang: string): void
+  micClose(): void
   /** A short vibration: 'tick' | 'success' | 'warning'. */
   haptic(kind: string): void
   /** "1" when the app can look at machines and meals with the camera, else "". */
@@ -45,6 +64,18 @@ export interface GymNative {
   /** Opens one of the pages Google's ARCore notice links to: 'arcore' or 'privacy'. */
   openLink(name: string): void
 }
+
+/** What the coach's ears and language model tell the page, through window.onNativeCoach. */
+export type CoachEvent =
+  | { type: 'model'; state: 'ready' | 'failed'; ms: number }
+  /** `text`: the actions, or "" when there was no answer. `sureness` 0..1. */
+  | { type: 'answer'; id: number; text: string; sureness: number; ms: number }
+  /** 'elsewhere': this language is not on the phone, but its speech service, which may use the internet, has it. */
+  | { type: 'mic'; state: 'listening' | 'stopped' | 'denied' | 'failed' | 'elsewhere' }
+  /** What was heard so far; `final` for the last one. */
+  | { type: 'heard'; text: string; final: boolean }
+  /** Everything there was to say has been said. */
+  | { type: 'spoke' }
 
 /** One thing the camera may be looking at: an id of data/equipment.json or data/foods.json. */
 export interface LensMatch { id: string; confidence: number }
@@ -142,6 +173,8 @@ declare global {
     onNativeSet?: (json: string) => void
     /** Called with the JSON of a LensEvent while the camera is open. */
     onNativeLens?: (json: string) => void
+    /** Called with the JSON of a CoachEvent during a guided workout. */
+    onNativeCoach?: (json: string) => void
     /** Called for the phone's back button; return true if the interface handled it. */
     onNativeBack?: () => boolean
   }

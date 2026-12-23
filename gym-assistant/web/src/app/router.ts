@@ -7,6 +7,7 @@
  *   #/fuel/photo                                              a meal from a picture
  *   #/equipment/<id>[?from=find]  #/exercise/<id>[?k=1]       how-to screens
  *   #/report/<setId|last>  #/replay/<setId|last>/<rep>        after a set
+ *   #/train                                                   the guided workout
  *   #/settings  #/plan  #/dev/figure…                         the rest
  *
  * Pushed screens add a history entry; `back()` pops it, or, when the screen was opened
@@ -31,6 +32,7 @@ export type Route =
   | { name: 'replay'; setId: string; rep: number; check?: string }
   | { name: 'settings' }
   | { name: 'plan' }
+  | { name: 'train' }
   | { name: 'dev' }
   | { name: 'notFound' }
 
@@ -55,6 +57,7 @@ export function parse(hash: string): Route {
     case 'replay': return { name: 'replay', setId: p[1] ?? 'last', rep: Math.max(1, Number(p[2]) || 1), check: q.get('check') ?? undefined }
     case 'settings': return { name: 'settings' }
     case 'plan': return { name: 'plan' }
+    case 'train': return { name: 'train' }
     case 'dev': return { name: 'dev' }
     default: return { name: 'notFound' }
   }

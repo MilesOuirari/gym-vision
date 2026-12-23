@@ -36,7 +36,14 @@ tasks.register("downloadModels") {
     val pictureSha = "a30ebb7b3ee15eaa68a18f9ab6a2ed740c15c343d25d898dc482317473320854"
     val withLens = !project.hasProperty("skipLens")
 
-    inputs.property("models", models.toString() + outlineBundle + outlineSha + pictureUrl + pictureSha + withLens)
+    // Understands what is said during a guided workout (Granite 4.0 350M, IBM, Apache 2.0), together with
+    // the adapter in the talk module. 237 MB; `-PskipCoach` builds without it, and key words take over.
+    val coachUrl = "https://huggingface.co/ibm-granite/granite-4.0-350m-GGUF/resolve/e9eb7109c8415b16669bb0a2207c151babc4d18a/granite-4.0-350m-Q4_K_M.gguf"
+    val coachFile = "granite-4.0-350m-Q4_K_M.gguf"
+    val coachSha = "771c588a49607f274a2bba3185733607ebe6f74b996ab90e2d6bee0d98bcec52"
+    val withCoach = !project.hasProperty("skipCoach")
+
+    inputs.property("models", models.toString() + outlineBundle + outlineSha + pictureUrl + pictureSha + withLens + coachUrl + coachSha + withCoach)
     outputs.dir(targetDir)
 
     doLast {
@@ -94,6 +101,7 @@ tasks.register("downloadModels") {
 
         for ((fileName, source) in models) fetch("$hub/${source.first}?lite-format=tflite", fileName, source.second)
         if (withLens) fetch(pictureUrl, pictureFile, pictureSha) else File(dir, pictureFile).delete()
+        if (withCoach) fetch(coachUrl, coachFile, coachSha) else File(dir, coachFile).delete()
 
         val outline = File(dir, outlineFile)
         if (!outline.exists() || sha256Of(outline) != outlineSha) {

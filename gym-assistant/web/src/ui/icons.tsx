@@ -34,6 +34,9 @@ const PATHS = {
   trash: <path d="M5 7h14M10 4.5h4M7 7l1 12.5h8L17 7M10.5 10.5v6M13.5 10.5v6" />,
   check: <path d="M5.5 12.5l4 4 9-9" />,
   replay: <path d="M5 12a7 7 0 107-7c-2.3 0-4.3 1-5.6 2.7M6.2 3.8v4h4" />,
+  mic: <><rect x="9" y="3.5" width="6" height="11" rx="3" /><path d="M5.5 11.5a6.5 6.5 0 0013 0M12 18v2.5" /></>,
+  sound: <><path d="M4.5 9.5v5h3.2L12 18.5v-13L7.7 9.5z" /><path d="M15.5 9a4.2 4.2 0 010 6M18 6.5a8 8 0 010 11" /></>,
+  mute: <><path d="M4.5 9.5v5h3.2L12 18.5v-13L7.7 9.5z" /><path d="M16 9.8l4.4 4.4M20.4 9.8L16 14.2" /></>,
   body: <><circle cx="12" cy="5" r="2" /><path d="M8 9.5h8M12 9.5v5.5M12 15l-2.5 5.5M12 15l2.5 5.5M8 9.5l-1.5 5M16 9.5l1.5 5" /></>,
 } as const
 

@@ -276,6 +276,8 @@ export const ar: Partial<Messages> = {
   licence_fonts: 'Barlow Semi Condensed و Readex Pro، رخصة SIL Open Font 1.1، مضمّنة في التطبيق.',
   licence_models_title: 'نماذج الصور والوضعيات',
   licence_models: 'MoveNet و MediaPipe Pose و SigLIP 2 من Google، رخصة Apache 2.0. دُرّب تقدير السعرات على بيانات Nutrition5k من Google Research، رخصة CC BY 4.0.',
+  licence_coach_title: 'نموذج لغة المدرّب',
+  licence_coach: 'Granite 4.0 350M من IBM، رخصة Apache 2.0، مع مُهايئ مُدرَّب لهذا التطبيق. يعمل بواسطة llama.cpp وggml، رخصة MIT.',
   licence_libs_title: 'المكتبات',
   licence_libs: 'React و React Three Fiber و drei و three.js و Motion، رخصة MIT. القياس بالكاميرا يعتمد على ARCore من Google وفق شروط ARCore Additional Terms of Service.',
   browser_preview: 'معاينة في المتصفح (لا هاتف متصل)',

@@ -9,6 +9,7 @@ import { dayHeat, dayOf, isTimed, minutesOf, PROGRAMME_WEEKS, templateOf, usePro
 import { navigate } from '../../app/router'
 import { formatLoad, useReducedMotion, useSettings } from '../../app/settings'
 import { muscleList, useI18n } from '../../i18n'
+import { wordsIn } from '../../train/words'
 import { BodyStage } from '../../ui/BodyStage'
 import { Pill, RoundButton } from '../../ui/controls'
 import { Icon } from '../../ui/icons'
@@ -22,6 +23,7 @@ export function TodayScreen() {
   const focus = useMemo(() => focusFor(rtl), [rtl])
   const { units } = useSettings()
   const reduced = useReducedMotion()
+  const w = wordsIn(lang)
   const p = useProgramme()
   const day = dayOf(p)
   const tpl = templateOf(p)
@@ -92,6 +94,14 @@ export function TodayScreen() {
 
       <div className="pad start-wrap">
         <Pill disabled={!first} onClick={() => first && navigate(`/exercise/${first.exercise}?k=1&n=${day.items.length}`)}>{t('start_session')}</Pill>
+      </div>
+
+      <div className="pad">
+        <button type="button" className="with-me" onClick={() => navigate('/train')}>
+          <img src={`${import.meta.env.BASE_URL}machines/leg_press_horizontal.webp`} alt="" width={96} height={96} decoding="async" />
+          <span><b>{w('title')}</b><small>{w('first_workout_sub')}</small></span>
+          <Icon name="fwd" className="flip-rtl" />
+        </button>
       </div>
 
       <ol className="pad plan-list">

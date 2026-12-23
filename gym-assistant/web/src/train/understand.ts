@@ -1,0 +1,43 @@
+/**
+ * From what a person said to what the workout does. The language model on the phone reads the
+ * sentence; the key words watch for warning signs beside it and take over where it cannot run.
+ */
+import type { Units } from '../app/settings'
+import { type Action, type Asked, type Phase, readActions } from './actions'
+import { alarm, byRules, plain } from './rules'
+import { KG_PER_LB } from './words'
+
+export interface Heard { actions: Action[]; /** How sure the model was; 1 for the key words. */ sureness: number; by: 'model' | 'rules' }
+
+/** The same line as in tools/coach/common.py: the model was trained on exactly this. */
+export const promptFor = (phase: Phase, asked: Asked, text: string): string => `${phase} ${asked}: ${text.trim()}\n`
+
+/** Below this the coach asks "Did you mean …?" instead of doing it. Chosen on sentences held back in training. */
+export const SURE = 0.6
+
+const IN_KILOS = /kilo|kg|كيلو|كجم|كغ/u
+
+/** Numbers are meant in the person's unit; the engine counts in kilograms. */
+function inKilos(actions: Action[], text: string, units: Units): Action[] {
+  if (units === 'kg' || IN_KILOS.test(plain(text))) return actions
+  return actions.map((a) => (a.do === 'weight' || a.do === 'weightBy' ? { ...a, n: Math.round(a.n * KG_PER_LB * 100) / 100 } : a))
+}
+
+/**
+ * `answer` is what the model said, null when there is no model or it did not answer in time.
+ * A warning sign in the words is kept even if the model missed it.
+ */
+export function understand(text: string, asked: Asked, units: Units, answer: { text: string; sureness: number } | null): Heard {
+  const read = answer ? readActions(answer.text) : null
+  const heard: Heard = read && answer
+    ? { actions: read, sureness: answer.sureness, by: 'model' }
+    : { actions: byRules(text, asked), sureness: 1, by: 'rules' }
+  const sign = alarm(text)
+  if (sign === 'unwell') return { ...heard, actions: [{ do: 'unwell' }], sureness: 1 }
+  if (sign && !heard.actions.some((a) => a.do === 'pain' || a.do === 'unwell')) return { ...heard, actions: [{ do: 'pain', part: sign }, ...heard.actions.filter((a) => a.do !== 'none')], sureness: 1 }
+  return { ...heard, actions: inKilos(heard.actions, text, units) }
+}
+
+/** Whether to ask before doing it. Stopping for pain or feeling unwell is never held up by a question. */
+export const needsAsking = (h: Heard): boolean =>
+  h.by === 'model' && h.sureness < SURE && !h.actions.some((a) => a.do === 'pain' || a.do === 'unwell' || a.do === 'none' || a.do === 'ask' || a.do === 'pause')

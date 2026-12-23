@@ -27,7 +27,17 @@ class NativeBridgeTest {
         override fun appVersion() = "1.2"
         override fun openCoach(exercise: ExerciseType) { opened += exercise }
         override fun openProcessorTest() { processorTests++ }
-        override fun speak(text: String) { spoken += text }
+        override fun speak(text: String, language: String, now: Boolean) { spoken += if (language == "en" && now) text else "$language ${if (now) "now" else "then"} $text" }
+        val coach = ArrayList<String>()
+        override fun hush() { coach += "hush" }
+        override fun keepAwake(on: Boolean) { coach += "awake $on" }
+        override fun hasCoachModel() = true
+        override fun openCoachModel() { coach += "open" }
+        override fun askCoachModel(id: Int, prompt: String) { coach += "ask $id $prompt" }
+        override fun closeCoachModel() { coach += "close" }
+        override fun ears() = "device"
+        override fun openEars(language: String) { coach += "listen $language" }
+        override fun closeEars() { coach += "deaf" }
         override fun haptic(kind: NativeBridge.Haptic) { haptics += kind }
         val lens = ArrayList<String>()
         override fun hasLens() = true
@@ -64,6 +74,31 @@ class NativeBridgeTest {
         assertEquals(listOf(ExerciseType.LUNGE), host.opened)
         bridge.openProcessorTest()
         assertEquals(1, host.processorTests)
+    }
+
+    @Test
+    fun `the guided workout talks, listens and thinks through the bridge`() {
+        val host = FakeHost()
+        val bridge = NativeBridge(host)
+        bridge.speakIn(" Drei ", "de", "1")
+        bridge.speakIn("Weiter", "de", "")
+        bridge.speakIn("Hola", "es", "1")
+        bridge.speakIn(null, "de", "1")
+        assertEquals(listOf("de now Drei", "de then Weiter"), host.spoken)
+        assertEquals("1", bridge.coachReady())
+        assertEquals("device", bridge.micReady())
+        bridge.keepAwake("1")
+        bridge.coachOpen()
+        bridge.coachAsk(3, "rest effort: too heavy\n")
+        bridge.coachAsk(4, " ")
+        bridge.coachAsk(5, "x".repeat(301))
+        bridge.micOpen("ar")
+        bridge.micOpen("xx")
+        bridge.micClose()
+        bridge.hush()
+        bridge.coachClose()
+        bridge.keepAwake("")
+        assertEquals(listOf("awake true", "open", "ask 3 rest effort: too heavy\n", "listen ar", "deaf", "hush", "close", "awake false"), host.coach)
     }
 
     @Test

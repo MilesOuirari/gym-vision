@@ -23,6 +23,7 @@ import { ReplayScreen } from './screens/replay/ReplayScreen'
 import { ReportScreen } from './screens/report/ReportScreen'
 import { SettingsScreen } from './screens/settings/SettingsScreen'
 import { TodayScreen } from './screens/today/TodayScreen'
+import { TrainScreen } from './train/TrainScreen'
 import { ErrorBoundary, Toasts } from './ui/feedback'
 import { DUR, EASE } from './ui/motion'
 import { TabBar } from './ui/TabBar'
@@ -51,6 +52,7 @@ function screenFor(r: Route): ReactNode {
     case 'replay': return <ReplayScreen setId={r.setId} rep={r.rep} check={r.check} />
     case 'settings': return <SettingsScreen />
     case 'plan': return <PlanScreen />
+    case 'train': return <TrainScreen />
     default: return <NotFound />
   }
 }

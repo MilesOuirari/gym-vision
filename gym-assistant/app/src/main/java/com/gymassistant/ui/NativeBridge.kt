@@ -26,7 +26,17 @@ class NativeBridge(private val host: Host) {
         fun appVersion(): String
         fun openCoach(exercise: ExerciseType)
         fun openProcessorTest()
-        fun speak(text: String)
+        /** [now] cuts off what is being said. */
+        fun speak(text: String, language: String, now: Boolean)
+        fun hush()
+        fun keepAwake(on: Boolean)
+        fun hasCoachModel(): Boolean
+        fun openCoachModel()
+        fun askCoachModel(id: Int, prompt: String)
+        fun closeCoachModel()
+        fun ears(): String
+        fun openEars(language: String)
+        fun closeEars()
         fun haptic(kind: Haptic)
         fun hasLens(): Boolean
         fun openLens(mode: Lens.Mode, x: Float, y: Float, size: Float)
@@ -96,8 +106,53 @@ class NativeBridge(private val host: Host) {
     fun speak(text: String?) {
         val line = text?.trim().orEmpty().take(MAX_SPOKEN_CHARS)
         if (line.isEmpty()) return
-        host.onMain { host.speak(line) }
+        host.onMain { host.speak(line, "en", true) }
     }
+
+    /** Speaks in one of the app's languages; [now] "1" cuts off what is being said, "" waits for it. */
+    @JavascriptInterface
+    fun speakIn(text: String?, lang: String?, now: String?) {
+        val line = text?.trim().orEmpty().take(MAX_SPOKEN_CHARS)
+        if (line.isEmpty() || lang !in LANGUAGES) return
+        host.onMain { host.speak(line, lang!!, now == "1") }
+    }
+
+    @JavascriptInterface
+    fun hush() = host.onMain { host.hush() }
+
+    /** Keeps the screen on during a guided workout: "1" or "". */
+    @JavascriptInterface
+    fun keepAwake(on: String?) = host.onMain { host.keepAwake(on == "1") }
+
+    /** Whether the coach's language model is in this app and can run here: "1" or "". */
+    @JavascriptInterface
+    fun coachReady(): String = if (host.hasCoachModel()) "1" else ""
+
+    @JavascriptInterface
+    fun coachOpen() = host.onMain { host.openCoachModel() }
+
+    @JavascriptInterface
+    fun coachAsk(id: Int, prompt: String?) {
+        val line = prompt.orEmpty()
+        if (line.isBlank() || line.length > MAX_PROMPT_CHARS) return
+        host.onMain { host.askCoachModel(id, line) }
+    }
+
+    @JavascriptInterface
+    fun coachClose() = host.onMain { host.closeCoachModel() }
+
+    /** How speech becomes text here: "device", "service" or "". */
+    @JavascriptInterface
+    fun micReady(): String = askMain("micReady") { host.ears() }
+
+    @JavascriptInterface
+    fun micOpen(lang: String?) {
+        if (lang !in LANGUAGES) return
+        host.onMain { host.openEars(lang!!) }
+    }
+
+    @JavascriptInterface
+    fun micClose() = host.onMain { host.closeEars() }
 
     @JavascriptInterface
     fun haptic(kind: String?) {
@@ -174,6 +229,8 @@ class NativeBridge(private val host: Host) {
         private const val TAG = "GymBridge"
         private const val MAIN_TIMEOUT_S = 5L
         private const val MAX_SPOKEN_CHARS = 400
+        private const val MAX_PROMPT_CHARS = 300
+        private val LANGUAGES = setOf("en", "de", "fr", "ar")
 
         /** The exercise of a NativeExercise name such as "SQUAT" or "push_up"; null for anything else. */
         fun exerciseNamed(name: String?): ExerciseType? {

@@ -20,6 +20,8 @@ export interface MachinePlayerProps {
   paused?: boolean
   /** Show exactly this moment, 0..1. */
   progress?: number
+  /** Asked every frame for the moment to show, 0..1: for a workout that leads the figure. */
+  clock?: () => number
   viewAngle?: number
   elevation?: number
   orbit?: StageProps['orbit']
@@ -32,8 +34,10 @@ export interface MachinePlayerProps {
   onTick?: (t: number) => void
   /** Continue from this moment instead of the start (after scrubbing). */
   from?: number
-  /** Just machine and body on a transparent background, for the library pictures. */
+  /** Just machine and body on a transparent background, for the library pictures and for standing in front of large type. */
   picture?: boolean
+  /** With `picture`: a soft shadow on the ground, so that it stands and does not float. */
+  grounded?: boolean
   /** Developer hook: the machine's parts and the drive, for the clipping check. */
   onReady?: (machine: Group) => void
   className?: string
@@ -102,7 +106,7 @@ function studioOf(gl: WebGLRenderer): Texture {
   return t
 }
 
-function Scene({ demo, speed, progress, from, showPath, onPhase, onTick, onReady }: Required<Pick<MachinePlayerProps, 'demo' | 'speed' | 'showPath'>> & Pick<MachinePlayerProps, 'progress' | 'from' | 'onPhase' | 'onTick' | 'onReady'>) {
+function Scene({ demo, speed, progress, clock, from, showPath, onPhase, onTick, onReady }: Required<Pick<MachinePlayerProps, 'demo' | 'speed' | 'showPath'>> & Pick<MachinePlayerProps, 'progress' | 'clock' | 'from' | 'onPhase' | 'onTick' | 'onReady'>) {
   const { reducedMotion, running, theme } = useStage()
   const invalidate = useThree((s) => s.invalidate)
   const gl = useThree((s) => s.gl)
@@ -123,8 +127,8 @@ function Scene({ demo, speed, progress, from, showPath, onPhase, onTick, onReady
   useEffect(() => { if (machine.current) onReady?.(machine.current) }, [demo, onReady])
 
   useFrame((_, delta) => {
-    if (running && progress === undefined) time.current = (time.current + (Math.min(delta, 0.1) * 1000 * speed) / demo.animation.durationMs) % 1
-    const t = progress ?? (reducedMotion ? demo.peakT : time.current)
+    if (running && progress === undefined && !clock) time.current = (time.current + (Math.min(delta, 0.1) * 1000 * speed) / demo.animation.durationMs) % 1
+    const t = progress ?? clock?.() ?? (reducedMotion ? demo.peakT : time.current)
     const s = demo.solve(t)
     drive.current.t = t
     drive.current.k = demo.drive(t)
@@ -171,7 +175,13 @@ export function MachinePlayer(props: MachinePlayerProps) {
       className={props.className}
       style={props.style}
     >
-      <Scene key={demo.id} demo={demo} speed={props.speed ?? 1} progress={props.progress} from={props.from} showPath={props.showPath ?? (!props.picture && demo.path !== false)} onPhase={props.onPhase} onTick={props.onTick} onReady={props.onReady} />
+      {props.picture && props.grounded && (
+        <mesh rotation-x={-Math.PI / 2} position-y={-0.002} receiveShadow renderOrder={-1} userData={{ solid: 'ignore' }}>
+          <planeGeometry args={[9, 9]} />
+          <shadowMaterial color="#050708" opacity={0.6} />
+        </mesh>
+      )}
+      <Scene key={demo.id} demo={demo} speed={props.speed ?? 1} progress={props.progress} clock={props.clock} from={props.from} showPath={props.showPath ?? (!props.picture && demo.path !== false)} onPhase={props.onPhase} onTick={props.onTick} onReady={props.onReady} />
     </Stage>
   )
 }

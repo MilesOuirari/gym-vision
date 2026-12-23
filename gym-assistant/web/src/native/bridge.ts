@@ -5,9 +5,10 @@
  * Sets arriving from the camera coach (window.onNativeSet) are kept in a small history on the
  * phone (app/history.ts).
  */
-import type { DeviceInfo, GymNative, LensEvent, RulerEvent, SetRecord } from '../contracts/bridge'
+import type { CoachEvent, DeviceInfo, GymNative, LensEvent, RulerEvent, SetRecord } from '../contracts/bridge'
 import type { Lang } from '../contracts/catalogue'
 import { sampleLens, sampleRuler } from './sampleLens'
+import { sampleCoach } from './sampleCoach'
 import { SAMPLE_COACHED, SAMPLE_DEVICE, sampleSet } from './sample'
 
 const native = (): GymNative | undefined => (typeof window !== 'undefined' ? window.GymNative : undefined)
@@ -49,6 +50,20 @@ function hear<E extends { type: string }>(listener: (e: E) => void): () => void 
   }
   window.onNativeLens = handler
   return () => { if (window.onNativeLens === handler) window.onNativeLens = undefined }
+}
+
+/** The guided workout's voice, ears and language model. */
+export interface CoachLink {
+  /** `now` cuts off what is being said. */
+  say(text: string, lang: Lang, now: boolean): void
+  hush(): void
+  /** False when there is no model here: then key words have to do. */
+  hasModel: boolean
+  ask(id: number, prompt: string): void
+  mic: 'device' | 'service' | ''
+  listen(lang: Lang): void
+  stopListening(): void
+  close(): void
 }
 
 type SetListener = (record: SetRecord) => void
@@ -132,6 +147,34 @@ export const bridge = {
     })
     n.rulerOpen(guide.x, guide.y, guide.size, rimCm)
     return () => { stop(); n.rulerClose() }
+  },
+
+  /** Opens the coach for one workout: loads the model and keeps the screen on until `close`. */
+  openCoach(listener: (e: CoachEvent) => void): CoachLink {
+    const n = native()
+    if (!n) return sampleCoach(listener)
+    const handler = (json: string): void => {
+      const e = parse<CoachEvent | null>(json, null)
+      if (e && typeof e.type === 'string') listener(e)
+    }
+    window.onNativeCoach = handler
+    const hasModel = n.coachReady() === '1'
+    const mic = n.micReady()
+    n.keepAwake('1')
+    if (hasModel) n.coachOpen()
+    return {
+      say: (text, lang, now) => n.speakIn(text, lang, now ? '1' : ''),
+      hush: () => n.hush(),
+      hasModel,
+      ask: (id, prompt) => n.coachAsk(id, prompt),
+      mic: mic === 'device' || mic === 'service' ? mic : '',
+      listen: (lang) => n.micOpen(lang),
+      stopListening: () => n.micClose(),
+      close: () => {
+        if (window.onNativeCoach === handler) window.onNativeCoach = undefined
+        n.hush(); n.micClose(); n.coachClose(); n.keepAwake('')
+      },
+    }
   },
 
   openLink(name: 'arcore' | 'privacy'): void {

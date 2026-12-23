@@ -15,4 +15,4 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "gym-assistant"
-include(":app")
+include(":app", ":talk")

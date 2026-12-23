@@ -286,6 +286,8 @@ export const en = {
   licence_fonts: 'Barlow Semi Condensed and Readex Pro, SIL Open Font Licence 1.1, bundled with the app.',
   licence_models_title: 'Picture and pose models',
   licence_models: 'MoveNet, MediaPipe Pose and SigLIP 2 by Google, Apache Licence 2.0. The calorie estimate was trained on Nutrition5k by Google Research, CC BY 4.0.',
+  licence_coach_title: 'The coach’s language model',
+  licence_coach: 'Granite 4.0 350M by IBM, Apache Licence 2.0, with an adapter trained for this app. It runs with llama.cpp and ggml, MIT licence.',
   licence_libs_title: 'Libraries',
   licence_libs: 'React, React Three Fiber, drei, three.js and Motion, MIT licence. The camera ruler is ARCore by Google, under the ARCore Additional Terms of Service.',
   browser_preview: 'Browser preview (no phone connected)',

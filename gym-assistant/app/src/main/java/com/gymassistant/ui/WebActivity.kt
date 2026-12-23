@@ -12,12 +12,12 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
-import android.speech.tts.TextToSpeech
 import android.util.Log
 import android.view.Gravity
 import android.view.HapticFeedbackConstants
 import android.view.View
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
+import android.view.WindowManager
 import android.webkit.ConsoleMessage
 import android.webkit.RenderProcessGoneDetail
 import android.webkit.WebChromeClient
@@ -83,9 +83,16 @@ class WebActivity : AppCompatActivity(), NativeBridge.Host {
         if (uri != null) lens?.choose(uri)
     }
 
-    private var speech: TextToSpeech? = null
-    private var speechReady = false
-    private var pendingSpeech: String? = null
+    // The guided workout: its voice, its ears and its language model.
+    private val voice by lazy { CoachVoice(applicationContext) { sendCoach("{\"type\":\"spoke\"}") } }
+    private val ears by lazy { CoachEars(this, ::sendCoach) }
+    private val mind by lazy { CoachMind(applicationContext, ::sendCoach) }
+    private var pendingEars: String? = null
+    private val microphonePermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        val language = pendingEars
+        pendingEars = null
+        if (language != null) if (granted) ears.listen(language) else sendCoach(CoachEars.micJson("denied"))
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         // Light icons on the dark interface, whatever the system theme.
@@ -141,6 +148,10 @@ class WebActivity : AppCompatActivity(), NativeBridge.Host {
         pageReady = false
         closeLens()
         closeRuler()
+        closeEars()
+        hush()
+        closeCoachModel()
+        keepAwake(false)
         rendererLosses++
         if (rendererLosses <= MAX_RENDERER_RESTARTS) showPage() else showMessage(R.string.web_crashed)
     }
@@ -157,6 +168,9 @@ class WebActivity : AppCompatActivity(), NativeBridge.Host {
     }
 
     override fun onPause() {
+        // Nobody is listened to, or talked to, with the app out of sight.
+        ears.close()
+        voice.hush()
         ruler?.onPause()
         webView?.onPause()
         super.onPause()
@@ -168,8 +182,9 @@ class WebActivity : AppCompatActivity(), NativeBridge.Host {
     }
 
     override fun onDestroy() {
-        speech?.shutdown()
-        speech = null
+        voice.close()
+        ears.close()
+        mind.shut()
         lens?.shut()
         lens = null
         ruler?.close()
@@ -365,25 +380,38 @@ class WebActivity : AppCompatActivity(), NativeBridge.Host {
         startActivity(Intent(this, BenchmarkActivity::class.java))
     }
 
-    override fun speak(text: String) {
-        val engine = speech
-        if (engine == null) {
-            pendingSpeech = text
-            speech = TextToSpeech(applicationContext) { status ->
-                if (status == TextToSpeech.SUCCESS) {
-                    speech?.language = Locale.US
-                    speechReady = true
-                    pendingSpeech?.let { speech?.speak(it, TextToSpeech.QUEUE_FLUSH, null, "web") }
-                } else {
-                    Log.w(TAG, "Text-to-speech is not available ($status)")
-                }
-                pendingSpeech = null
-            }
-        } else if (speechReady) {
-            engine.speak(text, TextToSpeech.QUEUE_FLUSH, null, "web")
+    override fun speak(text: String, language: String, now: Boolean) = voice.say(text, language, now)
+
+    override fun hush() = voice.hush()
+
+    override fun keepAwake(on: Boolean) {
+        if (on) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) else window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+    }
+
+    override fun hasCoachModel(): Boolean = mind.isPossible()
+
+    override fun openCoachModel() = mind.open()
+
+    override fun askCoachModel(id: Int, prompt: String) = mind.ask(id, prompt)
+
+    override fun closeCoachModel() = mind.close()
+
+    override fun ears(): String = ears.how()
+
+    /** Listens for one sentence; the microphone is asked for the first time this is wanted. */
+    override fun openEars(language: String) {
+        if (isFinishing || isDestroyed) return
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
+            ears.listen(language)
         } else {
-            pendingSpeech = text
+            pendingEars = language
+            microphonePermission.launch(Manifest.permission.RECORD_AUDIO)
         }
+    }
+
+    override fun closeEars() {
+        pendingEars = null
+        ears.close()
     }
 
     override fun haptic(kind: NativeBridge.Haptic) {
@@ -485,6 +513,11 @@ class WebActivity : AppCompatActivity(), NativeBridge.Host {
     /** Any thread. [json] is a LensEvent of the page's contract. */
     private fun sendLens(json: String) = onMain {
         webView?.evaluateJavascript("window.onNativeLens&&window.onNativeLens(${SetRecordJson.quote(json)})", null)
+    }
+
+    /** Any thread. [json] is a CoachEvent of the page's contract. */
+    private fun sendCoach(json: String) = onMain {
+        webView?.evaluateJavascript("window.onNativeCoach&&window.onNativeCoach(${SetRecordJson.quote(json)})", null)
     }
 
     companion object {

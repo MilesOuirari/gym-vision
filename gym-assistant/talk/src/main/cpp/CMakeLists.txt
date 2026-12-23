@@ -1,0 +1,37 @@
+cmake_minimum_required(VERSION 3.22)
+project(coach CXX C)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+if(NOT CMAKE_BUILD_TYPE OR CMAKE_BUILD_TYPE STREQUAL "Debug")
+  # Without optimisation an answer takes minutes.
+  set(CMAKE_BUILD_TYPE Release CACHE STRING "" FORCE)
+endif()
+
+# llama.cpp (MIT), fetched and checksum-verified by ../../../build.gradle.kts.
+if(NOT LLAMA_DIR)
+  message(FATAL_ERROR "LLAMA_DIR must name the llama.cpp folder")
+endif()
+foreach(part APP TESTS EXAMPLES SERVER TOOLS COMMON)
+  set(LLAMA_BUILD_${part} OFF CACHE BOOL "" FORCE)
+endforeach()
+set(BUILD_SHARED_LIBS OFF CACHE BOOL "" FORCE)
+set(GGML_OPENMP OFF CACHE BOOL "" FORCE)
+set(GGML_LLAMAFILE OFF CACHE BOOL "" FORCE)
+if(ANDROID)
+  set(GGML_NATIVE OFF CACHE BOOL "" FORCE)
+  if(ANDROID_ABI STREQUAL "arm64-v8a")
+    # Dot products came with the CPUs of 2018. LanguageModel.kt checks for them before loading this.
+    set(GGML_CPU_ARM_ARCH "armv8.2-a+dotprod+fp16" CACHE STRING "" FORCE)
+  endif()
+endif()
+add_subdirectory(${LLAMA_DIR} llama EXCLUDE_FROM_ALL)
+
+if(ANDROID)
+  add_library(coach SHARED coach_model.cpp coach_jni.cpp)
+  target_link_libraries(coach PRIVATE llama)
+  target_link_options(coach PRIVATE -Wl,-z,max-page-size=16384 -Wl,--exclude-libs,ALL -Wl,--gc-sections)
+else()
+  add_executable(coach_eval coach_model.cpp coach_eval.cpp)
+  target_link_libraries(coach_eval PRIVATE llama)
+endif()
