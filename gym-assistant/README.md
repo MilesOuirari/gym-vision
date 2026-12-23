@@ -280,12 +280,24 @@ Measured for the camera search and the calorie estimate, on a computer, with the
   (confidence 0.6 or more) it was right in about 9 of 10. A few names that kept winning wrongly are
   held back a little, and that list was partly drawn up on the same photos, so expect slightly
   less. Look-alike weight machines could not be measured: there is no open set of labelled photos.
+- **Understanding the person during a guided workout.** 800 sentences written separately from the
+  training data, 200 in each language, among them slang, dialects, slips and two wishes at once:
+  the actions were exactly right in 85 % (English 92 %, French 87 %, German 84 %, Arabic 79 %); key
+  words alone manage 38 %. In the app, with the warning words and the question "Did you mean …?",
+  86 % were understood rightly. It asks first on 12 % of all sentences, which catches some of the
+  mistakes; 8 % of all sentences were done wrongly without asking.
+  The sentences were written by an AI, not recorded in a gym, and speech recognition adds slips of
+  its own, so expect less in practice. SAFETY_LINE
 - **Calories.** 507 weighed meals of Nutrition5k that were kept out of training, framed as the app
   frames them and with varied light and sharpness: off by 55 kcal on average (22 %); always
   guessing the average meal is off by 167. Half the estimates were within 20 %. Weight was off by
   17 %, protein 27 %, carbohydrate 29 %, fat 32 %. Meals above 600 kcal come out about 150 kcal too
   low. All of these meals were photographed from above in one canteen; other food, a slanted photo
   or a wrong plate size will be further off, and that has not been measured.
+- The language model gives the same answers when it is read from inside the finished APK, and it
+  loaded and answered correctly on an Android 13 emulator. An answer takes about 0.08 s on four
+  cores of a computer; the time on a phone has not been measured. The guided workout's voice and
+  microphone have not been tried on a phone.
 - The app's own cropping, run on 23 of those photos, gives the same estimate as the trainer within
   4 %.
 

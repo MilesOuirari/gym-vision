@@ -12,8 +12,9 @@ export interface Heard { actions: Action[]; /** How sure the model was; 1 for th
 /** The same line as in tools/coach/common.py: the model was trained on exactly this. */
 export const promptFor = (phase: Phase, asked: Asked, text: string): string => `${phase} ${asked}: ${text.trim()}\n`
 
-/** Below this the coach asks "Did you mean …?" instead of doing it. Chosen on sentences held back in training. */
-export const SURE = 0.6
+/** Below this the coach asks "Did you mean …?" instead of doing it. Chosen on 575 sentences
+ *  held back in training: at 0.8, of what is done unasked 91 % is right (at 0.6: 85 %). */
+export const SURE = 0.8
 
 const IN_KILOS = /kilo|kg|كيلو|كجم|كغ/u
 
