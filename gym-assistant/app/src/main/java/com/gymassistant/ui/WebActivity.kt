@@ -41,6 +41,8 @@ import androidx.webkit.WebViewAssetLoader
 import androidx.webkit.WebViewClientCompat
 import com.gymassistant.R
 import com.gymassistant.exercise.ExerciseType
+import com.gymassistant.live.LiveDownload
+import com.gymassistant.live.LiveSession
 import com.gymassistant.soc.SocInfo
 import com.gymassistant.vision.Lens
 import com.gymassistant.vision.PictureModel
@@ -87,10 +89,15 @@ class WebActivity : AppCompatActivity(), NativeBridge.Host {
     private val voice by lazy { CoachVoice(applicationContext) { sendCoach("{\"type\":\"spoke\"}") } }
     private val ears by lazy { CoachEars(this, ::sendCoach) }
     private val mind by lazy { CoachMind(applicationContext, ::sendCoach) }
+    private var live: LiveSession? = null
+    private var pendingLive: String? = null
     private var pendingEars: String? = null
     private val microphonePermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         val language = pendingEars
         pendingEars = null
+        val instructions = pendingLive
+        pendingLive = null
+        if (instructions != null) if (granted) startLive(instructions) else sendLive("{\"type\":\"live_failed\",\"what\":\"denied\"}")
         if (language != null) if (granted) ears.listen(language) else sendCoach(CoachEars.micJson("denied"))
     }
 
@@ -151,6 +158,7 @@ class WebActivity : AppCompatActivity(), NativeBridge.Host {
         closeEars()
         hush()
         closeCoachModel()
+        closeLive()
         keepAwake(false)
         rendererLosses++
         if (rendererLosses <= MAX_RENDERER_RESTARTS) showPage() else showMessage(R.string.web_crashed)
@@ -171,6 +179,7 @@ class WebActivity : AppCompatActivity(), NativeBridge.Host {
         // Nobody is listened to, or talked to, with the app out of sight.
         ears.close()
         voice.hush()
+        closeLive()
         ruler?.onPause()
         webView?.onPause()
         super.onPause()
@@ -185,6 +194,8 @@ class WebActivity : AppCompatActivity(), NativeBridge.Host {
         voice.close()
         ears.close()
         mind.shut()
+        closeLive()
+        if (LiveDownload.listener === liveNews) LiveDownload.listener = null
         lens?.shut()
         lens = null
         ruler?.close()
@@ -412,6 +423,55 @@ class WebActivity : AppCompatActivity(), NativeBridge.Host {
     override fun closeEars() {
         pendingEars = null
         ears.close()
+    }
+
+    // --- The live voice -------------------------------------------------------------------------
+
+    private val liveNews: (String) -> Unit = ::sendLive
+
+    override fun liveFiles(): String {
+        LiveDownload.listener = liveNews
+        return LiveDownload.state(applicationContext)
+    }
+
+    override fun fetchLive(title: String) {
+        LiveDownload.listener = liveNews
+        LiveDownload.start(this, title)
+    }
+
+    override fun pauseLive() = LiveDownload.pause()
+
+    override fun deleteLive() { closeLive(); LiveDownload.delete(this) }
+
+    /** Starts a spoken conversation; the microphone is asked for the first time this is wanted. */
+    override fun openLive(instructions: String) {
+        if (isFinishing || isDestroyed) return
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
+            startLive(instructions)
+        } else {
+            pendingLive = instructions
+            microphonePermission.launch(Manifest.permission.RECORD_AUDIO)
+        }
+    }
+
+    private fun startLive(instructions: String) {
+        closeLive()
+        ears.close()
+        voice.hush()
+        val files = LiveDownload.files(this)
+        if (!files.ready) { sendLive("{\"type\":\"live_failed\",\"what\":\"files\"}"); return }
+        live = LiveSession(applicationContext, files, instructions, ::sendLive)
+    }
+
+    override fun replyLive(turn: Int, note: String) { live?.reply(turn, note) }
+    override fun sayLive(turn: Int, text: String) { live?.say(turn, text) }
+    override fun skipLive(turn: Int) { live?.skip(turn) }
+    override fun tapLive() { live?.tap() }
+    override fun closeLive() { pendingLive = null; live?.close(); live = null }
+
+    /** Any thread. [json] is a LiveEvent of the page's contract. */
+    private fun sendLive(json: String) = onMain {
+        webView?.evaluateJavascript("window.onNativeLive&&window.onNativeLive(${SetRecordJson.quote(json)})", null)
     }
 
     override fun haptic(kind: NativeBridge.Haptic) {

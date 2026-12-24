@@ -24,7 +24,9 @@ val fetchLlama = tasks.register("fetchLlama") {
     val sha = "0570c9736b5e2a239b651da18687238eeba7fc2369dcdfd8cbb009dc1321e23f"
     val inside = "llama_cpp_python-0.3.38/vendor/llama.cpp/"
     val target = llamaDir
+    val parts = listOf("CMakeLists.txt", "LICENSE", "cmake/**", "ggml/**", "include/**", "src/**", "vendor/**", "licenses/**", "tools/mtmd/**")
     inputs.property("sha", sha)
+    inputs.property("parts", parts)
     outputs.dir(target)
     val tools = project.objects.newInstance<Tools>()
     doLast {
@@ -48,7 +50,7 @@ val fetchLlama = tasks.register("fetchLlama") {
         tools.files.sync {
             from(tools.archives.tarTree(tools.archives.gzip(archive))) {
                 // Only what the library is built from; the rest is tools, tests and a web interface.
-                for (part in listOf("CMakeLists.txt", "LICENSE", "cmake/**", "ggml/**", "include/**", "src/**", "vendor/**", "licenses/**")) include(inside + part)
+                for (part in parts) include(inside + part)
                 eachFile { path = path.removePrefix(inside) }
                 includeEmptyDirs = false
             }

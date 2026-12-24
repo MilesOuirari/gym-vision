@@ -37,6 +37,17 @@ class NativeBridge(private val host: Host) {
         fun ears(): String
         fun openEars(language: String)
         fun closeEars()
+        /** What there is of the live voice, as JSON. */
+        fun liveFiles(): String
+        fun fetchLive(title: String)
+        fun pauseLive()
+        fun deleteLive()
+        fun openLive(instructions: String)
+        fun replyLive(turn: Int, note: String)
+        fun sayLive(turn: Int, text: String)
+        fun skipLive(turn: Int)
+        fun tapLive()
+        fun closeLive()
         fun haptic(kind: Haptic)
         fun hasLens(): Boolean
         fun openLens(mode: Lens.Mode, x: Float, y: Float, size: Float)
@@ -154,6 +165,45 @@ class NativeBridge(private val host: Host) {
     @JavascriptInterface
     fun micClose() = host.onMain { host.closeEars() }
 
+    // The live voice: a model of its own, fetched when somebody asks for it.
+
+    @JavascriptInterface
+    fun liveState(): String = askMain("liveState") { host.liveFiles() }
+
+    /** [title] is what the phone's notification says meanwhile. */
+    @JavascriptInterface
+    fun liveGet(title: String?) = host.onMain { host.fetchLive(title.orEmpty().take(80)) }
+
+    @JavascriptInterface
+    fun livePause() = host.onMain { host.pauseLive() }
+
+    @JavascriptInterface
+    fun liveDelete() = host.onMain { host.deleteLive() }
+
+    @JavascriptInterface
+    fun liveOpen(instructions: String?) {
+        if (instructions.isNullOrBlank() || instructions.length > MAX_INSTRUCTION_CHARS) return
+        host.onMain { host.openLive(instructions) }
+    }
+
+    @JavascriptInterface
+    fun liveReply(turn: Int, note: String?) = host.onMain { host.replyLive(turn, note.orEmpty().take(MAX_NOTE_CHARS)) }
+
+    @JavascriptInterface
+    fun liveSay(turn: Int, text: String?) {
+        val line = text?.trim().orEmpty().take(MAX_NOTE_CHARS)
+        if (line.isNotEmpty()) host.onMain { host.sayLive(turn, line) }
+    }
+
+    @JavascriptInterface
+    fun liveSkip(turn: Int) = host.onMain { host.skipLive(turn) }
+
+    @JavascriptInterface
+    fun liveTap() = host.onMain { host.tapLive() }
+
+    @JavascriptInterface
+    fun liveClose() = host.onMain { host.closeLive() }
+
     @JavascriptInterface
     fun haptic(kind: String?) {
         val haptic = hapticNamed(kind) ?: run {
@@ -230,6 +280,8 @@ class NativeBridge(private val host: Host) {
         private const val MAIN_TIMEOUT_S = 5L
         private const val MAX_SPOKEN_CHARS = 400
         private const val MAX_PROMPT_CHARS = 300
+        private const val MAX_INSTRUCTION_CHARS = 4000
+        private const val MAX_NOTE_CHARS = 600
         private val LANGUAGES = setOf("en", "de", "fr", "ar")
 
         /** The exercise of a NativeExercise name such as "SQUAT" or "push_up"; null for anything else. */

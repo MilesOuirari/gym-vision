@@ -1,6 +1,7 @@
 /** A sheet that springs up from the bottom; drag it down, tap outside or press back to close. */
 import { AnimatePresence, motion, useDragControls } from 'motion/react'
 import { type ReactNode, useEffect, useId } from 'react'
+import { createPortal } from 'react-dom'
 import { pushOverlay } from '../app/router'
 import { DUR, EASE, SPRING } from './motion'
 
@@ -8,7 +9,8 @@ export function Sheet({ open, onClose, title, children }: { open: boolean; onClo
   const id = useId()
   const drag = useDragControls()
   useEffect(() => (open ? pushOverlay(onClose) : undefined), [open, onClose])
-  return (
+  // Beside the screens, not inside one: a screen scrolls and slides, and would take the sheet with it.
+  return createPortal(
     <AnimatePresence>
       {open && (
         <>
@@ -47,6 +49,7 @@ export function Sheet({ open, onClose, title, children }: { open: boolean; onClo
           </motion.div>
         </>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.querySelector('.app') ?? document.body,
   )
 }

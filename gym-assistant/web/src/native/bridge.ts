@@ -5,10 +5,11 @@
  * Sets arriving from the camera coach (window.onNativeSet) are kept in a small history on the
  * phone (app/history.ts).
  */
-import type { CoachEvent, DeviceInfo, GymNative, LensEvent, RulerEvent, SetRecord } from '../contracts/bridge'
+import type { CoachEvent, DeviceInfo, GymNative, LensEvent, LiveEvent, LiveFilesEvent, RulerEvent, SetRecord } from '../contracts/bridge'
 import type { Lang } from '../contracts/catalogue'
 import { sampleLens, sampleRuler } from './sampleLens'
 import { sampleCoach } from './sampleCoach'
+import { sampleLive } from './sampleLive'
 import { SAMPLE_COACHED, SAMPLE_DEVICE, sampleSet } from './sample'
 
 const native = (): GymNative | undefined => (typeof window !== 'undefined' ? window.GymNative : undefined)
@@ -65,6 +66,23 @@ export interface CoachLink {
   stopListening(): void
   close(): void
 }
+
+/** The live voice: fetching it, and one conversation at a time. */
+export interface LiveLink {
+  files(): LiveFilesEvent
+  get(title: string): void
+  pause(): void
+  remove(): void
+  open(instructions: string): void
+  reply(turn: number, note: string): void
+  say(turn: number, text: string): void
+  skip(turn: number): void
+  tap(): void
+  /** Ends the conversation; what is being fetched goes on. */
+  hangUp(): void
+  close(): void
+}
+const NO_LIVE: LiveFilesEvent = { type: 'live_files', state: 'impossible', have: 0, size: 1, missing: 0, trouble: '', metered: false }
 
 type SetListener = (record: SetRecord) => void
 const setListeners = new Set<SetListener>()
@@ -188,6 +206,36 @@ export const bridge = {
       say: (text, lang, now) => n?.speakIn(text, lang, now ? '1' : ''),
       hush: () => n?.hush(),
       close: () => { n?.hush(); n?.keepAwake('') },
+    }
+  },
+
+  /** Whether this app and phone can have the live voice. The browser preview plays a sample. */
+  livePossible(): boolean {
+    const n = native()
+    return n ? typeof n.liveState === 'function' && parse(n.liveState(), NO_LIVE).state !== 'impossible' : true
+  },
+
+  openLive(listener: (e: LiveEvent) => void): LiveLink {
+    const n = native()
+    if (!n) return sampleLive(listener)
+    const handler = (json: string): void => {
+      const e = parse<LiveEvent | null>(json, null)
+      if (e && typeof e.type === 'string') listener(e)
+    }
+    window.onNativeLive = handler
+    const hangUp = (): void => { n.liveClose(); n.keepAwake('') }
+    return {
+      files: () => parse(n.liveState(), NO_LIVE),
+      get: (title) => n.liveGet(title),
+      pause: () => n.livePause(),
+      remove: () => n.liveDelete(),
+      open: (instructions) => { n.keepAwake('1'); n.liveOpen(instructions) },
+      reply: (turn, note) => n.liveReply(turn, note),
+      say: (turn, text) => n.liveSay(turn, text),
+      skip: (turn) => n.liveSkip(turn),
+      tap: () => n.liveTap(),
+      hangUp,
+      close: () => { if (window.onNativeLive === handler) window.onNativeLive = undefined; hangUp() },
     }
   },
 

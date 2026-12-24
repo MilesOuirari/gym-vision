@@ -1,24 +1,16 @@
 /** Pieces shared by the coach, the profile, calisthenics, home training and cardio. */
 import { motion } from 'motion/react'
 import { type ReactNode, useEffect, useState } from 'react'
-import type { MuscleId } from '../../contracts/body'
 import { useReducedMotion } from '../../app/settings'
-import { muscleName, useI18n } from '../../i18n'
+import { useI18n } from '../../i18n'
 import { MachinePlayer } from '../../machines/MachinePlayer'
 import { hasMove } from '../../moves/list'
-import type { Need } from '../../moves/types'
 import { moveName } from '../../moves/words'
 import { pictureOf, useDemo } from '../../moves/useDemo'
-import type { Place } from '../../person/person'
-import type { DayFocus } from '../../person/week'
-import { type P, usePersonWords } from '../../person/words'
+import { usePersonWords } from '../../person/words'
 import { DUR, EASE } from '../../ui/motion'
 
-export const capital = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1)
-export const muscleTitle = (m: MuscleId, lang: Parameters<typeof muscleName>[1]): string => capital(muscleName(m, lang))
-export const focusName = (p: P, f: DayFocus | null): string => p(f ? `focus_${f}` : 'focus_rest')
-export const placeName = (p: P, x: Place): string => p(`place_${x}`)
-export const gearName = (p: P, n: Need): string => p(`gear_${n}`)
+export { capital, focusName, gearName, muscleTitle, placeName } from './names'
 
 /** One movement, played in 3D on the dark stage. */
 export function MoveStage({ id, className, orbit = 'horizontal', speed = 1, mirror }: { id: string; className?: string; orbit?: 'free' | 'horizontal' | false; speed?: number; mirror?: boolean }) {

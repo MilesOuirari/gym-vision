@@ -68,7 +68,7 @@ class LanguageModel private constructor(private var handle: Long) : Closeable {
         }
 
         /** The library is built for processors with dot product instructions; others would crash on it. */
-        private val runs: Boolean by lazy { supports(Build.SUPPORTED_ABIS.firstOrNull(), cpuFeatures()) }
+        internal val runs: Boolean by lazy { supports(Build.SUPPORTED_ABIS.firstOrNull(), cpuFeatures()) }
 
         internal fun supports(abi: String?, features: Set<String>): Boolean = when (abi) {
             "arm64-v8a" -> "asimddp" in features && "asimdhp" in features

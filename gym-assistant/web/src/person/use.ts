@@ -2,10 +2,10 @@
 import { useMemo } from 'react'
 import { activitiesFor, buildCardio, type CardioPlan, stylesFor, totalSecs } from '../cardio/plan'
 import { buildSession, type Focus, minutesOf, type Session } from '../session/build'
-import { useMemory } from '../train/memory'
+import { memory, useMemory } from '../train/memory'
 import { dayStart, type Entry, log, tired, useLog } from './log'
-import { FRESH, gearAt, type Person, usePerson } from './person'
-import { isCardio, type Own, planWeek, useCheckIn, useOwn, type Week } from './week'
+import { FRESH, gearAt, type Person, person, usePerson } from './person'
+import { type CheckIn, checkIn as checkInStore, isCardio, type Own, own as ownStore, planWeek, useCheckIn, useOwn, type Week } from './week'
 
 export interface Today { person: Person; log: Entry[]; week: Week; own: Own | null; minutes: number; session: Session | null; cardio: CardioPlan | null; lasts: number }
 
@@ -24,6 +24,22 @@ export function cardioFor(p: Person, week: Week, minutes: number): CardioPlan | 
   return { ...buildCardio(p, activity, style, minutes, place, gearAt(p, place)), focus }
 }
 
+function todayFrom(p: Person, l: Entry[], checkIn: CheckIn | null, own: Own | null, machines: Readonly<Record<string, { reps: number }>>): Today {
+  const week = planWeek(p, l, Date.now(), checkIn, own)
+  const minutes = own?.minutes ?? (week.today.focus === 'light' ? Math.min(20, p.minutes) : p.minutes)
+  const session = sessionFor(p, week, l, machines, minutes)
+  const cardio = cardioFor(p, week, minutes)
+  return { person: p, log: l, week, own, minutes, session, cardio, lasts: session ? minutesOf(session) : cardio ? Math.round(totalSecs(cardio) / 60) : 0 }
+}
+
+/** The same at this very moment, outside a screen: right after something was changed. */
+export function todayNow(): Today {
+  const day = dayStart(Date.now())
+  const c = checkInStore.get()
+  const o = ownStore.get()
+  return todayFrom(person() ?? FRESH, log.get(), c && c.day === day ? c : null, o && o.day === day ? o : null, memory.get().machines)
+}
+
 export function useToday(): Today {
   const p = usePerson() ?? FRESH
   const l = useLog()
@@ -31,14 +47,9 @@ export function useToday(): Today {
   const own = useOwn()
   const { machines } = useMemory()
   const day = dayStart(Date.now())
-  return useMemo(() => {
-    const week = planWeek(p, l, Date.now(), checkIn, own)
-    const minutes = own?.minutes ?? (week.today.focus === 'light' ? Math.min(20, p.minutes) : p.minutes)
-    const session = sessionFor(p, week, l, machines, minutes)
-    const cardio = cardioFor(p, week, minutes)
-    return { person: p, log: l, week, own, minutes, session, cardio, lasts: session ? minutesOf(session) : cardio ? Math.round(totalSecs(cardio) / 60) : 0 }
+  return useMemo(() => todayFrom(p, l, checkIn, own, machines),
     // the day is part of the answer: after midnight it is another one
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [p, l, checkIn, own, machines, day])
+    [p, l, checkIn, own, machines, day])
 }
 export { log }

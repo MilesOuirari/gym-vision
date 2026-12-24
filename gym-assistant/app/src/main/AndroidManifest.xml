@@ -6,6 +6,13 @@
     <!-- Talking to the coach during a guided workout. Asked for when the microphone is first tapped. -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
 
+    <!-- Only to fetch the live voice, when somebody asks for it. The pages of the app itself are kept
+         off the network (WebActivity). -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+
     <uses-feature android:name="android.hardware.microphone" android:required="false" />
     <uses-feature android:name="android.hardware.camera.any" android:required="true" />
 
@@ -53,6 +60,11 @@
             android:name=".ui.ReportActivity"
             android:exported="false"
             android:label="@string/set_report" />
+
+        <service
+            android:name=".live.LiveDownload"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
     </application>
 
     <!-- Lets the app find the device's text-to-speech engine and its speech recognition. -->

@@ -37,6 +37,23 @@ export interface GymNative {
   /** Listens once; answers with CoachEvents 'mic' and 'heard'. */
   micOpen(lang: string): void
   micClose(): void
+  // The live voice: a model of its own that hears and speaks, fetched on request.
+  /** What there is of it on the phone: the JSON of a LiveFilesEvent. Later changes come as events. */
+  liveState(): string
+  /** Fetches it, or what is missing of it. `title` is what the phone's notification says. */
+  liveGet(title: string): void
+  livePause(): void
+  liveDelete(): void
+  /** Starts a conversation with these instructions; asks for the microphone if needed. */
+  liveOpen(instructions: string): void
+  /** Lets the model answer what was heard in this turn; `note`: what the app knows about it, or "". */
+  liveReply(turn: number, note: string): void
+  /** Says exactly this instead. Turn 0: without having been asked. */
+  liveSay(turn: number, text: string): void
+  liveSkip(turn: number): void
+  /** Ends the person's sentence, or the coach's. */
+  liveTap(): void
+  liveClose(): void
   /** A short vibration: 'tick' | 'success' | 'warning'. */
   haptic(kind: string): void
   /** "1" when the app can look at machines and meals with the camera, else "". */
@@ -76,6 +93,30 @@ export type CoachEvent =
   | { type: 'heard'; text: string; final: boolean }
   /** Everything there was to say has been said. */
   | { type: 'spoke' }
+
+export type LiveState = 'loading' | 'listening' | 'hearing' | 'thinking' | 'speaking' | 'closed'
+export interface LiveFilesEvent {
+  type: 'live_files'
+  state: 'impossible' | 'none' | 'loading' | 'checking' | 'paused' | 'ready'
+  /** Bytes. `missing`: room that has to be freed first. */
+  have: number; size: number; missing: number
+  trouble: '' | 'network' | 'space' | 'wrong'
+  /** The connection may cost money. */
+  metered: boolean
+}
+/** What the live voice tells the page, through window.onNativeLive. */
+export type LiveEvent =
+  | LiveFilesEvent
+  | { type: 'live'; state: LiveState; turn: number }
+  /** What the person said. The page has to answer with liveReply, liveSay or liveSkip. */
+  | { type: 'live_heard'; turn: number; text: string }
+  /** All the coach has said in this turn so far. */
+  | { type: 'live_said'; turn: number; text: string }
+  /** How loud the person and the coach are, about 16 times a second. */
+  | { type: 'live_level'; mic: number; voice: number }
+  /** Milliseconds to the first sound; seconds of speech made in one second. */
+  | { type: 'live_pace'; first: number; pace: number }
+  | { type: 'live_failed'; what: 'denied' | 'files' | 'model' | 'microphone' }
 
 /** One thing the camera may be looking at: an id of data/equipment.json or data/foods.json. */
 export interface LensMatch { id: string; confidence: number }
@@ -175,6 +216,8 @@ declare global {
     onNativeLens?: (json: string) => void
     /** Called with the JSON of a CoachEvent during a guided workout. */
     onNativeCoach?: (json: string) => void
+    /** Called with the JSON of a LiveEvent while the live voice is fetched or used. */
+    onNativeLive?: (json: string) => void
     /** Called for the phone's back button; return true if the interface handled it. */
     onNativeBack?: () => boolean
   }

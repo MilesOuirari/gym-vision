@@ -2,6 +2,8 @@
 import { type ReactNode, useMemo, useState } from 'react'
 import { type MotionPref, setSetting, type Units, useSettings } from '../../app/settings'
 import { LANGUAGES, useI18n } from '../../i18n'
+import { navigate } from '../../app/router'
+import { useLiveWords } from '../../live/words'
 import { bridge, isNative } from '../../native/bridge'
 import { ArNotice } from '../../ui/ArNotice'
 import { Segmented, TopBar } from '../../ui/controls'
@@ -36,6 +38,7 @@ function Line({ icon, title, sub, trailing, onClick, disabled }: { icon: IconNam
 export function SettingsScreen() {
   const { t } = useI18n()
   const s = useSettings()
+  const live = useLiveWords()
   const [licences, setLicences] = useState(false)
   const device = useMemo(() => bridge.deviceInfo(), [])
   const native = isNative()
@@ -71,6 +74,7 @@ export function SettingsScreen() {
         <Group title={t('tools')}>
           <Line icon="chip" title={t('processor_test')} sub={t('processor_desc')}
             onClick={() => { if (!bridge.openProcessorTest()) toast(t('processor_browser')) }} />
+          {bridge.livePossible() && <Line icon="mic" title={live('open')} sub={live('row')} onClick={() => navigate('/live')} />}
           <Line icon="tv" title={t('mirror')} sub={t('mirror_desc')} disabled trailing={<span className="chip">{t('coming')}</span>} />
         </Group>
 

@@ -10,6 +10,8 @@ import { navigate } from '../../app/router'
 import { useReducedMotion } from '../../app/settings'
 import type { MuscleId } from '../../contracts/body'
 import { useI18n } from '../../i18n'
+import { useLiveWords } from '../../live/words'
+import { bridge } from '../../native/bridge'
 import { type CheckIn, checkIn, type DayFocus, type Mark, own, readiness, setOwn, useCheckIn, type Why } from '../../person/week'
 import { dayStart } from '../../person/log'
 import type { Place } from '../../person/person'
@@ -43,6 +45,7 @@ export function CoachToday() {
   const reduced = useReducedMotion()
   const today = useToday()
   const { person, week, session, cardio, minutes, lasts } = today
+  const live = useLiveWords()
   const day = week.today
   const [changing, setChanging] = useState(false)
   const [telling, setTelling] = useState(false)
@@ -96,6 +99,8 @@ export function CoachToday() {
       </div>
 
       {!done && day.focus && <CheckInRow p={p} />}
+
+      {bridge.livePossible() && <div className="pad"><button type="button" className="row coach-cam" onClick={() => navigate('/live')}><Icon name="mic" /><span><b>{live('title')}</b><small>{live('row')}</small></span><Icon name="fwd" className="flip-rtl chev" /></button></div>}
 
       <WeekStrip onOpen={() => navigate('/week')} />
 

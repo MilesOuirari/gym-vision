@@ -1,0 +1,48 @@
+/* Talking with the coach. The figure and one line that swings with the voice carry the screen. */
+.live { display: flex; flex-direction: column; }
+.live-stage { position: relative; height: 47vh; min-height: 300px; flex: none; margin-top: -56px; }
+.voice-line { display: block; width: 100%; height: 72px; margin-top: -36px; flex: none; position: relative; pointer-events: none; }
+.live .bar { position: relative; z-index: 2; }
+
+.live-offer { padding-bottom: calc(var(--safe-bottom) + 28px); }
+.live-offer h1 { font-size: 38px; text-wrap: balance; }
+:root[dir="rtl"] .live-offer h1 { font-size: 30px; }
+.live-text { margin: 12px 0 22px; color: var(--c-text-2); font-size: 17px; line-height: 1.45; text-wrap: pretty; }
+.live-offer .pill, .live-offer .ghostbtn { width: 100%; }
+.live-hint { margin-top: 12px; font-size: var(--fs-small); color: var(--c-text-2); text-align: center; }
+.live-trouble { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; margin: 0 0 18px; font-size: 15px; line-height: 1.4; }
+.live-trouble svg { width: 22px; height: 22px; }
+.live-load { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px; align-items: center; margin: 14px 0 20px; }
+.live-load > b { font-size: 76px; line-height: .9; font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; direction: ltr; }
+.live-load > b small { font-size: 30px; margin-inline-start: 3px; color: var(--c-text-2); }
+.live-load p { display: grid; gap: 3px; }
+.live-load strong { font-size: 16px; font-weight: var(--fw-medium); }
+.live-load span { color: var(--c-text-2); font-size: 16px; }
+.live-facts { margin-top: 28px; }
+.live-facts > div { padding: 14px 0; border-top: 1px solid var(--c-line); }
+.live-facts dt { font-size: 16px; font-weight: var(--fw-medium); }
+.live-facts dd { margin: 3px 0 0; color: var(--c-text-2); font-size: 15px; line-height: 1.4; }
+.live-remove { grid-template-columns: 28px minmax(0, 1fr); min-height: 68px; } .live-remove b { font-weight: var(--fw-medium); }
+.live-made { display: flex; justify-content: space-between; align-items: center; gap: 14px; border-top: 1px solid var(--c-line); padding-top: 6px; font-size: var(--fs-small); color: var(--c-text-3); }
+.live-licence { white-space: pre-wrap; font: inherit; font-size: 13px; line-height: 1.5; color: var(--c-text-2); text-align: left; }
+
+.live.talking { overflow: hidden; padding-bottom: 0; }
+.live.talking .live-stage { height: 43vh; }
+.live-talk { flex: 1; min-height: 0; display: flex; flex-direction: column; padding-bottom: calc(var(--safe-bottom) + 14px); }
+.live-state { font-family: inherit; font-size: 15px; font-weight: var(--fw-medium); color: var(--c-text-3); margin: -14px 0 10px; transition: color var(--t-std); }
+.live-state[data-on] { color: var(--c-text-1); }
+.live-words { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; display: grid; align-content: start; gap: 8px; padding-top: 2px; }
+.live-you { font-size: 16px; line-height: 1.35; color: var(--c-text-3); text-align: start; }
+.live-coach { font-size: 27px; line-height: 1.22; font-weight: var(--fw-medium); text-wrap: pretty; }
+.live-coach.long { font-size: 21px; line-height: 1.3; }
+.live-coach.longer { font-size: 18px; line-height: 1.35; }
+.live-coach.quiet { color: var(--c-text-2); }
+.live-coach.alarm { color: var(--c-grade-fix); }
+.live-try { display: flex; flex-wrap: wrap; gap: 0 8px; color: var(--c-text-3); font-size: 16px; line-height: 1.4; }
+.live-try q { color: var(--c-text-2); quotes: "“" "”"; }
+.live-done { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 10px; align-items: center; border-top: 1px solid var(--c-line); min-height: 56px; font-size: 15px; line-height: 1.3; }
+.live-done svg { width: 22px; height: 22px; color: var(--c-grade-on); }
+.live-foot { flex: none; display: grid; gap: 10px; padding-top: 10px; }
+.live-foot .pill, .live-foot .ghostbtn { width: 100%; height: 64px; }
+.live-small { font-size: 13px; color: var(--c-text-3); text-align: center; min-height: 1.4em; }
+@media (max-height: 640px) { .live-stage { height: 38vh; min-height: 220px; } }

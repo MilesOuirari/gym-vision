@@ -5,7 +5,8 @@ whether each one was done correctly. The pose model can be run on any of the pro
 Qualcomm Snapdragon chip (the CPU cores, the Adreno GPU, the Hexagon NPU), switched live, and a
 built-in test runs it on every one of them in turn and checks the answer.
 
-Everything runs on the phone. No picture is stored or sent anywhere.
+Everything runs on the phone. No picture is stored or sent anywhere. The app uses the internet for
+one thing only: fetching the live voice, if you press its download button.
 
 ## What it does
 
@@ -25,6 +26,10 @@ Everything runs on the phone. No picture is stored or sent anywhere.
 - Tell the coach in your own words, in four languages: "my knee hurts", "I only have 15 minutes
   today", "I bought a pull-up bar". It says what it understood and changes the plan after a yes.
 - All of this is plain rules (`web/src/person`, `web/src/session`), not a language model.
+- **Talk with your coach**: a live conversation, spoken both ways, in English only. The voice model
+  is not in the APK; the screen has a button that downloads it once (1.23 GB), with pause, resume,
+  a checksum and a delete button. After that it works without the internet. It knows today's plan,
+  the last training and how each movement is done, and changes the plan when asked, with Undo.
 - Whoever ticks a heart, pregnancy or illness question gets gentle sessions only.
 
 **Calisthenics, at home, in the park**
@@ -263,6 +268,14 @@ camera frame ─► crop around the body ─► MoveNet (CPU / GPU / NPU) ─►
   all four languages is checked beside the model, so that a missed "chest pain" still stops the
   workout.
 
+- **Talking live** — LFM3-Audio-2B takes sound in and gives sound and text out, without a separate
+  speech recogniser or voice. It runs on the CPU with llama.cpp (`LiveModel` in `talk/src/main/cpp`).
+  `TurnFinder` notices from the loudness when you start and stop; in that pause the sentence is also
+  written down, and plain rules read it (`web/src/live/brief.ts`). Danger signs, changes of the plan
+  and anything with your numbers in it get a fixed sentence that is read out word for word, because
+  a model this small mixes numbers up. Only the rest is answered freely by the model. `LiveFiles`
+  and `LiveDownload` fetch the two files from a pinned revision and check their SHA-256.
+
 Source layout, under `app/src/main/java/com/gymassistant/`:
 
 | Package | Contents |
@@ -272,6 +285,7 @@ Source layout, under `app/src/main/java/com/gymassistant/`:
 | `inference` | model loading per processor, camera frame preparation, pipeline, processor test |
 | `vision` | the camera behind the web pages: naming machines and food, the calorie estimate, the ARCore plate ruler (`PlateRuler`, `PlateGeometry`) |
 | `soc` | chip name, CPU cores and clusters, core pinning, GPU name |
+| `live` | the live voice: download, microphone, finding the end of a sentence, playing the answer |
 | `ui` | the three screens, the camera overlay and the rep score tiles |
 
 ## What has been verified, and what has not
@@ -304,6 +318,10 @@ Changed since then, and **not yet re-run on the phone**:
 
 - Everything new in 2.x (the 3D machines, the curve of the back, the camera search, meals from a
   photo, the coach, calisthenics and cardio) has not been tried on a phone either.
+- The live voice has been tried on a computer only (four threads of a 2.1 GHz Xeon): first sound after
+  0.4 s, speech made about as fast as it is spoken, English questions heard correctly. Its speed on a
+  phone is not known; the screen shows it during the talk. German, French and Arabic were tried and
+  left out because the answers were not usable. Its free answers can be wrong.
 - The coach's plans follow common training guidelines. No trainer or doctor has checked them, and
   nobody has trained with them for weeks. Pulse zones come from a formula that can be off by 10
   beats and more. German, French and Arabic texts have not been read by a native speaker.
@@ -380,6 +398,9 @@ Not verified:
 
 - [Granite 4.0 350M](https://huggingface.co/ibm-granite/granite-4.0-350m): IBM, Apache 2.0, downloaded
   at build time. The adapter and its training sentences were made for this app.
+- [LFM3-Audio-2B](https://huggingface.co/LiquidAI/LFM3-Audio-2B-GGUF): Liquid AI, LFM Open License
+  v1.0, downloaded by the user in the app. Commercial use is free below a yearly revenue of
+  10 million US dollars; read the licence (`web/src/live/lfm-licence.txt`) before you sell the app.
 - llama.cpp and ggml: the ggml authors, MIT (`talk/src/main/assets/licences/llama.cpp.txt`).
 - MoveNet models: Google, Apache 2.0, downloaded at build time from TensorFlow Hub.
 - MediaPipe Pose Landmarker and SigLIP 2 (`siglip2-base-patch16-224`): Google, Apache 2.0,

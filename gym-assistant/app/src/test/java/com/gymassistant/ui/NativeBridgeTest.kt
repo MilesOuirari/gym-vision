@@ -35,6 +35,17 @@ class NativeBridgeTest {
         override fun openCoachModel() { coach += "open" }
         override fun askCoachModel(id: Int, prompt: String) { coach += "ask $id $prompt" }
         override fun closeCoachModel() { coach += "close" }
+        val live = mutableListOf<String>()
+        override fun liveFiles() = "{}"
+        override fun fetchLive(title: String) { live += "fetch $title" }
+        override fun pauseLive() { live += "pause" }
+        override fun deleteLive() { live += "delete" }
+        override fun openLive(instructions: String) { live += "open $instructions" }
+        override fun replyLive(turn: Int, note: String) { live += "reply $turn $note" }
+        override fun sayLive(turn: Int, text: String) { live += "say $turn $text" }
+        override fun skipLive(turn: Int) { live += "skip $turn" }
+        override fun tapLive() { live += "tap" }
+        override fun closeLive() { live += "close" }
         override fun ears() = "device"
         override fun openEars(language: String) { coach += "listen $language" }
         override fun closeEars() { coach += "deaf" }
@@ -74,6 +85,26 @@ class NativeBridgeTest {
         assertEquals(listOf(ExerciseType.LUNGE), host.opened)
         bridge.openProcessorTest()
         assertEquals(1, host.processorTests)
+    }
+
+    @Test
+    fun `the live voice is fetched and talked to through the bridge`() {
+        val host = FakeHost()
+        val bridge = NativeBridge(host)
+        assertEquals("{}", bridge.liveState())
+        bridge.liveGet("Live-Stimme")
+        bridge.livePause()
+        bridge.liveOpen("You are the coach.")
+        bridge.liveOpen(" ")
+        bridge.liveOpen("x".repeat(4001))
+        bridge.liveReply(2, null)
+        bridge.liveSay(3, " Stop here. ")
+        bridge.liveSay(3, " ")
+        bridge.liveSkip(4)
+        bridge.liveTap()
+        bridge.liveClose()
+        bridge.liveDelete()
+        assertEquals(listOf("fetch Live-Stimme", "pause", "open You are the coach.", "reply 2 ", "say 3 Stop here.", "skip 4", "tap", "close", "delete"), host.live)
     }
 
     @Test
