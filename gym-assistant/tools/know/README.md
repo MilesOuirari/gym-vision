@@ -17,6 +17,22 @@ machines, over 1500 links (trains, loads, needs, easier/harder, skills), 19 shor
 
 ## Results
 
+**Version 2.9: telling the coach what to change.** The model now also writes orders (`do days_only mon,thu`,
+`do never burpee`, `do avoid nuts` …). Three sets of new sentences, a quarter per language, written by a language
+model that saw only `SPEC.md`; each was scored once before anything was changed because of it:
+
+| New sentences, first run | Key words only | With Gemma |
+|---|---|---|
+| `orders`, 160 | 71 (44 %) | 102 (64 %) |
+| `orders2`, 120, after the first round of fixes | 69 (57 %) | 83 (69 %) |
+| `orders3`, 120, after the second round | 90 (75 %) | **101 (84 %)** |
+
+84 % (English 24, German 26, French 24, Arabic 27 of 30) and 75 % without the download are the numbers to quote.
+After looking at the misses the rules were improved again (112 and 110 of 120 on the same sentences, which are
+no longer new). A sentence counts only if every part of it is right. What the model writes is held against the
+sentence act by act (`check.ts`, `proven` in `web/src/person/orders.ts`); that step first threw away good readings,
+which was the largest single gain when repaired.
+
 **Version 2.8**, through the app's own engine (`thinker_eval`), on 160 questions nobody had looked at
 before, 40 per language, one run: **139 understood completely (87 %)** — English 36, German 37, French 32,
 Arabic 34. Half a second per question (median) on this computer. All four warning signs were caught. The

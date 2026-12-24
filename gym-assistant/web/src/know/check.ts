@@ -43,7 +43,7 @@ const ASKS = /^ ?(?:(?:so|and|und|et|also|na|ok|hey|coach|و) )*(?:what|whats|wh
 const HAVE_NOW = /weigh(?:ed)? (?:in )?(?:at )?\d|(?:i m|i am) (?:now |at )?\d+ ?(?:kg|kilo)|ich wieg(?:e|(?= ))|(?:hab|habe) \d+ ?(?:kg|kilo)|je pese|وزني (?:صار|اليوم|الان|هلا|دلوقتي)|(?:صار|بقي) وزني/u
 /** Wants to be shown something. */
 const WANTS = /give me|show me|exercis|what can|something for|ubung|zeig|gib mir|was kann|was (?:geht|fur)|something|un truc|exerci|montre|donne|quoi faire|تمارين|تمرين (?:لل|ل)|اعطني|شو (?:اعمل|بعمل)/u
-const NOW = /today|now|this time|tonight|heute|jetzt|aujourd|maintenant|ce soir|اليوم|النهارده|الان|هلا|دابا/u
+const NOW = /today|cette fois|diesmal|now|this time|tonight|heute|jetzt|aujourd|maintenant|ce soir|اليوم|النهارده|الان|هلا|دابا/u
 const TODAY = /today|tonight|heute|aujourd|ce soir|اليوم(?! دير)|النهارده/u
 const ALWAYS = /always|every|from here on|from now|immer|jedes|ab jetzt|ab sofort|toujours|chaque|desormais|dorenavant|دائما|ديما|كل حصه|من هنا ورايح/u
 const FOREVER = /for ?ever|for good|permanently|never|fur immer|dauerhaft|nie(?: |$)|nie wieder|pour toujours|definitivement|jamais|للابد|نهائيا|علي طول|ابدا/u
@@ -73,15 +73,17 @@ export function check(q: Query, text: string): Query {
   const told = [...aboutMoves(text), ...listen(text)]
   // "Quiet cardio, please" wants an exercise.
   if ('do' in q && q.do.every((a) => a === 'quiet') && told.every((w) => w.k === 'quiet' || w.k === 'focus') && CARDIO.test(s)) return { ask: 'find', kind: 'cardio', quiet: true }
+  // A sore throat is "angine" in French; angina is "angine de poitrine".
+  if ('ask' in q && q.ask === 'danger' && told.some((w) => w.k === 'away') && /angine(?! de poitrine)/.test(s)) return { do: told.map(word) }
   // Eating is no question about food: what is named goes into the diary.
   const fed = ATE.test(` ${s} `) && !ASKS.test(s) && !/\?|؟/.test(text) && !told.some((w) => w.k === 'did')
   if (fed && !('do' in q && q.do.some((a) => a !== 'ate' && !/^(?:eats|avoid|focus|have|swap|open|diet|quiet|loud|sore|fine)/.test(a)))) { const foods = foodsIn(text); return { do: [foods.length ? actOf({ k: 'ate', foods }) : 'open food'] } }
   // "Not that one today, give me something else" is an order, not a question.
-  if ('ask' in q && q.ask === 'instead' && NOW.test(s) && !/can ?t |can ?not|kann (?:noch )?(?:kein|nicht)|schaff|arrive pas|(?:ما|مش) (?:ب)?(?:اقدر|قادر)/u.test(s) && !q.spare && !q.with && !ASKS.test(s) && !/\?|؟/.test(text)) return { do: [word({ k: 'swap', id: q.of.replace('machine:', '') })] }
+  if ('ask' in q && q.ask === 'instead' && NOW.test(s) && !/can ?t |can ?not|kann (?:noch )?(?:kein|nicht)|schaff|arrive pas|(?:ما|مش) (?:ب)?(?:اقدر|قادر)/u.test(s) && !q.with && !ASKS.test(s) && !/\?|؟/.test(text)) return { do: [...told.filter((w) => w.k === 'sore').map(word), word({ k: 'swap', id: q.of.replace('machine:', '') })] }
   if ('do' in q) {
     const units = q.do.some((a) => a.startsWith('units ')) || told.some((w) => w.k === 'units')
     const named = aboutMoves(text)
-    const acts = q.do.filter((a) => !(HAVE_NOW.test(s) && a.startsWith('goal_weight')))
+    const acts = q.do.filter((a) => !(HAVE_NOW.test(s) && !told.some((w) => w.k === 'goal_weight') && (s.match(/\d+/g) ?? []).length < 2 && a.startsWith('goal_weight')))
       .map((a) => (a === 'ate' ? (foodsIn(text).length ? actOf({ k: 'ate', foods: foodsIn(text) }) : 'open food') : a.startsWith('days ') && !/week|woche|semaine|اسبوع/.test(s) ? null : a.startsWith('weight ') && !/\d/.test(s) ? null : proven(a, text)))
       // "Put the pull-ups back in" is about pull-ups, not about being back.
       .filter((a) => !(a === 'back_again' && named.length) && !(units && a?.startsWith('swap ')))
@@ -96,10 +98,14 @@ export function check(q: Query, text: string): Query {
     const said = told.map(word).filter((a) => !(goal && a.startsWith('weight ')) && !(done && /^(?:minutes|place|focus|have) /.test(a)) && !(units && a.startsWith('swap ')))
     // For how long is a number in the words; whether for today or for good, the model hears better.
     const kind = acts.find((a) => /^minutes(?:_always)? /.test(a))?.split(' ')[0]
-    const sure = said.filter((a) => WORDS_KNOW.test(a)).map((a) => (kind && /^minutes/.test(a) ? a.replace(/^\w+/, FOREVER.test(s) || ALWAYS.test(s) ? 'minutes_always' : TODAY.test(s) ? 'minutes' : kind) : a))
+    // Where words say "not" and the model "again", nothing gets onto the plate or the floor.
+    const sure = said.filter((a) => WORDS_KNOW.test(a) || (/^(?:avoid |quiet|loud)/.test(a) && acts.some((b) => about(b) === about(a)))).map((a) => (kind && /^minutes/.test(a) ? a.replace(/^\w+/, FOREVER.test(s) || ALWAYS.test(s) ? 'minutes_always' : TODAY.test(s) ? 'minutes' : kind) : a))
     const rest = acts.filter((a) => !(done && /^(?:minutes|place|focus|have) /.test(a))).filter((a) => !sure.some((b) => about(b) === about(a)))
     const all = [...new Set([...sure, ...rest, ...said.filter((a) => !sure.some((b) => about(b) === about(a)) && !rest.some((b) => about(b) === about(a)))])].slice(0, 4)
     // Nothing it wrote is in the sentence: then the plain rules read it.
+    if (all.includes('tired') && all.some((a) => a.startsWith('sore')) && !told.some((w) => w.k === 'tired')) all.splice(all.indexOf('tired'), 1)
+    if (all.length > 1 && all.includes('open food') && !q.do.includes('open food')) all.splice(all.indexOf('open food'), 1)
+    if (all.includes('tired') && all.includes('rest') && !told.some((w) => w.k === 'rest')) all.splice(all.indexOf('rest'), 1)
     if (all.includes('diet vegan')) { const kept = all.filter((a) => !/^avoid (?:dairy|egg|fish|pork|shellfish)$/.test(a)); all.splice(0, all.length, ...kept) }
     if (!all.length) { const g = guess(text); return 'do' in g ? { ask: 'other' } : g }
     return { do: all }

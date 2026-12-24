@@ -39,7 +39,7 @@ const GEAR_AR: ReadonlyArray<[Need, RegExp]> = [['bar', ar('عقله|بار')], 
 /** Every joint and every piece of equipment that is named, whatever is said about it. */
 export const partsIn = (text: string): BodyPart[] => { const s = plain(text); return [...new Set([...PART, ...PART_AR].filter(([, r]) => r.test(s)).map(([p]) => p))] }
 export const hurts = (text: string): boolean => { const s = plain(text); return HURT.test(s) && !FINE.test(s) }
-const LOST = /(?:sold|lost|broke|don t have|no longer have|no more|gave away|without)|verkauft|kaputt|kein[e]?[nr]? |habe? (?:\S+ )?nicht mehr|(?:hab|habe) ich nicht mehr|vendu|casse|perdu|n ai plus|je n ai pas|pas de |craqu|(?:l|les) ai plus|gerissen|weggegeben|snapped|ما ?عاد عندي|معدش عندي|عطيت|بعت|انكسر|ليس عندي|ما عندي|لا املك/u
+const LOST = /(?:sold|lost|broke|don t have|no longer have|no more|gave away|without)|verkauft|kaputt|kein[e]?[nr]? |habe? (?:\S+ )?nicht mehr|(?:hab|habe) ich nicht mehr|vendu|casse|perdu|n ai plus|je n ai pas|pas de |craqu|(?:l|les) ai plus|ai plus (?:mon|ma|mes|d)|لم يعد (?:لدي|عندي)|gerissen|weggegeben|snapped|ما ?عاد عندي|معدش عندي|عطيت|بعت|انكسر|ليس عندي|ما عندي|لا املك/u
 const OWN = /(?:have|got|installed|mounted|angebracht|aufgehangt|installe|ركبت|جبت|bought|own|new)|hab|gekauft|besorgt|neu|ai achete|j ai|nouve|اشتريت|عندي|املك|لدي/u
 const ALWAYS = /always|every|per session|each (?:time|session)|from now|immer|jedes|ab jetzt|ab sofort|kunftig|pro (?:training|einheit|session)|toujours|chaque|par seance|desormais|dorenavant|a partir de maintenant|دائم|كل |من الان/u
 const NUMBER: ReadonlyArray<[RegExp, number]> = [
@@ -116,13 +116,13 @@ function today(text: string): Wish[] {
 
   if (/(?:jump\S*|noise|loud|spring\S*|hupf\S*|laut|saut\S*|bruit|(?:ال)?قفز|(?:ال)?نط) .*(?:ok(?:ay)?|fine|allowed|again|wieder|geht|darf|erlaubt|possible|genant|عادي|مسموح|ممكن)|(?:can|darf|peux|kann) .*(?:jump|spring|saut)|neighbo\S* (?:moved|gone|left)|nachbar\S* .*(?:ausgezogen|weg)|voisin\S* .*(?:partis?|demenage)/u.test(s) && !/(?:can ?t|can not|not|no|nicht|kein\S*|pas|plus|لا|ما|مش) (?:\S+ )?(?:jump|spring|saut|قفز|ok|allowed)|jump(?:ing)? (?:jack|rope)|springseil|corde/u.test(s)) out.push({ k: 'loud' })
   else if (/no jump|(?:keine?|ohne|no|pas de|plus de|sans) (?:\S+ )?(?:sprung|spring|hupf|jump|saut)|quiet|neighbo|not jump|ohne springen|nicht springen|nachbar|leise|sans saut|voisin|silenc|بدون قفز|لا قفز|جيران|هدوء/u.test(s)) out.push({ k: 'quiet' })
-  if (out.every((w) => w.k === 'place' || w.k === 'minutes_today' || w.k === 'weight') || /tired|exhaust|slept (?:badly|bad|terribl|awful|like (?:garbage|crap|shit))|bad night|mude|erschopft|schlecht geschlafen|fatigue|creve|mal dormi|متعب|تعبان|مرهق|لم انم/u.test(s)) {
-    if (/tired|exhaust|slept (?:badly|bad|terribl|awful|like (?:garbage|crap|shit))|bad night|no energy|mude|erschopft|kaputt|schlecht geschlafen|fatigue|epuise|creve|mal dormi|متعب|تعبان|مرهق|لم انم/u.test(s)) out.push({ k: 'tired' })
+  if (out.every((w) => w.k === 'place' || w.k === 'minutes_today' || w.k === 'weight') || /tired|exhaust|shattered|platt(?: |$)|slept (?:badly|bad|terribl|awful|like (?:garbage|crap|shit))|bad night|mude|erschopft|schlecht geschlafen|fatigue|creve(?:e|s)?(?![a-z])|mal dormi|متعب|تعبان|مرهق|لم انم/u.test(s)) {
+    if (/tired|exhaust|slept (?:badly|bad|terribl|awful|like (?:garbage|crap|shit))|bad night|no energy|mude|erschopft|kaputt|schlecht geschlafen|fatigue|epuise|creve(?:e|s)?(?![a-z])|shattered|platt(?: |$)|mal dormi|متعب|تعبان|مرهق|لم انم/u.test(s)) out.push({ k: 'tired' })
     else if (/no training|not train|can t train|rest day|day off|kein training|nicht trainieren|pause heute|(?:mach|mache) (?:ich )?pause|ruhetag|pas m entrainer|pas d entrainement|repos|لن اتدرب|لا تدريب|راحه|يوم عطله/u.test(s)) out.push({ k: 'rest' })
     else if (/\blegs?\b|beine|jambes|ساق|رجل/u.test(s)) out.push({ k: 'focus', focus: 'lower' })
     else if (/lower body|unterkorper|bas du corps|الجزء السفلي/u.test(s)) out.push({ k: 'focus', focus: 'lower' })
     else if (/upper body|oberkorper|haut du corps|الجزء العلوي/u.test(s)) out.push({ k: 'focus', focus: 'upper' })
-    else if (/cardio|(?:^| )run|jog|(?:^| )lauf|courir|course|كارديو|اجري|الجري|ركض/u.test(s)) out.push({ k: 'focus', focus: 'cardio_easy' })
+    else if (/cardio|(?:^| )run(?:ning)?(?![a-z])|jog|(?:^| )lauf|courir|course|كارديو|اجري|الجري|ركض/u.test(s)) out.push({ k: 'focus', focus: 'cardio_easy' })
     else if (/\babs\b|\bcore\b|bauch|abdos|بطن/u.test(s)) out.push({ k: 'focus', focus: 'core' })
     else if (/whole body|full body|ganzkorper|ganzer korper|tout le corps|الجسم كله/u.test(s)) out.push({ k: 'focus', focus: 'full' })
   }

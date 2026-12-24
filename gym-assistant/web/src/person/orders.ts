@@ -150,7 +150,7 @@ export const weekdaysIn = (s: string): number[] => {
 }
 const NOT = /(?:^| )no (?!problem)|can ?t|can ?not|won t|don t|not (?!only)|no longer|never|without|nicht|kein|nie(?![a-z])|ne peux|ne veux| pas |plus (?:le|de|d)|jamais|(?:peux|dispo\S*) plus(?! que)|sans|(?:^| )(?:ما|لا|مش|لن|مو|بدون)(?: |ب|ا|ي)|ليس|لم يعد|ما ?عاد|معاد|مبقتش|مابقاش/u
 /** Other ways to say that a day falls out. */
-const OUT = /skip|cancel|leave out|flach|fallt|raus(?: |$)|(?:^| )(?:is|are) out(?: |$)|enleve|fall ich|streich|ausfallen|entfall|(?:^| )mort(?: |$)|saute[zr]?(?: |$)|annule|supprime|الغ(?:ي|اء)? (?:تمرين|تدريب|حصه|يوم)|ملغي|شيل/u
+const OUT = /skip|cancel|leave out|flach|fallt|raus(?: |$)|(?:^| )(?:is|are) out(?: |$)|enleve|retire[zr]?|fall ich|streich|ausfallen|entfall|(?:^| )mort(?: |$)|saute[zr]?(?: |$)|annule|supprime|الغ(?:ي|اء)? (?:تمرين|تدريب|حصه|يوم)|ملغي|شيل/u
 const EVER = /never|for good|from here on|from (?:this|next) \S+ on(?: |$)|going forward|اطلاقا|من هنا ورايح|ديما|any ?more|ever|always|no longer|generally|from now|nie(?![a-z])|nicht mehr|kein\S* (?:\S+ )?mehr|immer|generell|grundsatzlich|ab jetzt|ab sofort|kunftig|(?:^| )ganz(?: |$)|jamais|(?:peux|dispo\S*) plus(?! que)|plus (?:jamais|de|le)|toujours|desormais|dorenavant|a partir de maintenant|دائم|ابدا|بعد الان|بعد اليوم|من الان|هنا ورايح|على طول|علي طول|(?:mon|tues|wednes|thurs|fri|satur|sun)days|(?:mon|diens|donners|frei|sams|sonn)tags|mittwochs/u
 const ONLY = /only|just|(?:peux|dispo\S*|libre\S*) plus que |plus que l[ea]|(?:^| )nur(?: |$)|seulement|uniquement|juste|que le|فقط|بس|(?:^| )غير|(?:^| )الا (?:يوم|ال)/u
 const ALSO = /also|too(?: |$)|as well|add|auch|zusatzlich|noch dazu|aussi|en plus|ajoute|ايضا|كمان|كذلك|اضف/u
@@ -167,7 +167,7 @@ const AVOIDS: ReadonlyArray<[Avoid, RegExp]> = [
   ['dairy', re('dairy|lactose|laktose|milch|milk|(?:^| )lait|لاكتوز|حليب|البان')], ['egg', re('(?:^| )eggs?(?: |$)|(?:^| )ei(?:er)?(?: |$)|oeufs?|بيض')], ['gluten', re('gluten|coeliac|celiac|zoliakie|coeliaque|جلوتين|غلوتين')],
   ['peanut', re('peanut|erdnuss|cacahuete|arachide|فول سوداني')], ['nuts', re('(?:^| )nuts?(?: |$)|(?:^| )nuss|(?:^| )nusse|noix|fruits? a coque|مكسرات|جوز')], ['sesame', re('sesam|سمسم')], ['soy', re('(?:^| )soy|(?:^| )soja|صويا')], ['fish', re('(?:^| )fish(?: |$)|(?:^| )fisch(?: |$)|poisson|سمك')],
 ]
-const NO_FOOD = /allerg|c est fini|(?:en|n en) (?:mets|veux|mange)\S* plus|done with|i m off|vertrag\S* (?:ich )?(?:gar )?(?:nicht|kein)|bitte raus|nix mehr|intoleran|unvertraglich|don t (?:eat|like|want|tolerate|digest)|can ?t (?:eat|have|stand|tolerate|digest)|no more|stop(?:ped)? eating|without|(?:^| )no (?!\d)|hate|leave out|(?:esse?|mag|vertrage?|will) (?:\S+ ){0,2}(?:kein|nicht)|kein|ohne|(?:mange|aime|supporte|digere|veux) (?:pas|plus)|sans|plus de|حساسيه|ما ?(?:ب)?(?:اكل|احب|اتحمل)|لا (?:اكل|احب|اتحمل)|بدون|من غير/u
+const NO_FOOD = /allerg|swell|out of my (?:meals|food|plan)|c est fini|(?:en|n en) (?:mets|veux|mange)\S* plus|done with|i m off|vertrag\S* (?:ich )?(?:gar )?(?:nicht|kein)|bitte raus|nix mehr|intoleran|unvertraglich|don t (?:eat|like|want|tolerate|digest)|can ?t (?:eat|have|stand|tolerate|digest)|no more|stop(?:ped)? eating|without|(?:^| )no (?!\d)|hate|leave out|(?:esse?|mag|vertrage?|will) (?:\S+ ){0,2}(?:kein|nicht)|kein|ohne|(?:mange|aime|supporte|digere|veux) (?:pas|plus)|sans|plus de|حساسيه|ما ?(?:ب)?(?:اكل|احب|اتحمل)|لا (?:اكل|احب|اتحمل)|بدون|من غير/u
 /** An allergy that is gone, or a food that is named as still all right. */
 const FOOD_FINE = /false alarm|not allergic|no longer allergic|(?:is|are) (?:still |now )?(?:fine|ok|okay)|have (?:it|them) again|fehlalarm|nicht mehr allergisch|(?:vertrag|darf|kann|esse) (?:\S+ ){0,3}(?:doch|wieder)|(?:doch|wieder) (?:vertrag|essen)|fausse alerte|plus allergique|(?:supporte|digere|mange) (?:\S+ )?(?:de nouveau|a nouveau|finalement)|انذار كاذب|رجعت اكل|(?:رجعت|بقيت|صرت) (?:ب)?اكل|(?:اكل|باكل) .*(?:من جديد|مره تانيه|مره اخري)/u
 const EATS_AGAIN = /(?:can|may|will) eat .*again|again|wieder|de nouveau|a nouveau|remange|مره اخري|مجددا|رجعت/u
@@ -188,7 +188,7 @@ const OPEN = /^(?:please |bitte |can you |kannst du |coach |hey coach )*(?:open|
 const ILL = /sick|ill(?: |$)|flu(?: |$)|cold|fever|bug(?: |$)|poison|krank|erkaltet|grippe|fieber|im bett|(?:hat|hats) (?:\S+ )?erwischt|malade|cloue|gastro|angine|مريض|عيان|برد|انفلونزا|حراره|مرضت|الفراش/u
 const HOLIDAY = /holiday|vacation|urlaub|verreis|vacances|voyage|اجازه|سفر|مسافر/u
 const FASTS = /fast|jeun|صيام|صوم|esspause/u
-const FIRST = /(?:first meal|breakfast|(?:nothing|don t eat|not eat\S*) .*(?:before|until)|(?:nichts|nicht) (?:\S+ )?vor|rien (?:\S+ )?avant|start eating|erste mahlzeit|fruhstuck|premier repas|petit dejeuner|اول وجبه|الفطور|افطر)/u
+const FIRST = /(?:first meal|breakfast|mange (?:\S+ )?pour la premiere fois|(?:nothing|don t eat|not eat\S*) .*(?:before|until)|(?:nichts|nicht) (?:\S+ )?vor|rien (?:\S+ )?avant|start eating|erste mahlzeit|fruhstuck|premier repas|petit dejeuner|اول وجبه|الفطور|افطر)/u
 const HOUR_WORDS: ReadonlyArray<[RegExp, number]> = [[start('one|eins?|une'), 1], [/الواحده/u, 1], [start('two|zwei|deux'), 2], [/التانيه|الثانيه/u, 2], [start('three|drei|trois'), 3], [/الثالثه|التالته/u, 3], [start('four|vier|quatre'), 4], [/الرابعه/u, 4], [start('five|funf|cinq'), 5], [/الخامسه/u, 5], [start('six|sechs'), 6], [/السادسه|السته/u, 6], [start('seven|sieben|sept'), 7], [/السابعه|السبعه/u, 7], [start('eight|acht|huit'), 8], [/الثامنه|التامنه/u, 8], [start('nine|neun|neuf'), 9], [/التاسعه|التسعه/u, 9], [start('ten|zehn|dix'), 10], [/العاشره/u, 10], [start('eleven|elf|onze'), 11], [/الحاديه عشر/u, 11], [start('twelve|zwolf|noon|mittags|midi'), 12], [/الثانيه عشر|الظهر/u, 12]]
 /** "Half ten", "um sechs", "midi et demi", "الساعة الواحدة": a time in words, in minutes; null if none is said. */
 function clockWords(s: string): number | null {
@@ -231,8 +231,8 @@ export function proven(act: string, text: string): string | null {
     case 'off': return days.length ? (ever ? `days_drop ${days.map((d) => DAY[d - 1]).join(',')}` : `off ${days.length > 1 && days.includes(DAY.indexOf(x as 'mon') + 1) ? x : DAY[days[0] - 1]}`) : MORROW.test(s) ? 'off tomorrow' : null
     case 'always': case 'also': return !PLACE_WORDS[x as Place]?.test(s) ? null : w === 'always' && !ever && !/only|just|nur|seulement|uniquement|فقط|بس|cancel|gekundigt|resilie/u.test(s) ? `place ${x}` : act
     case 'place': return PLACE_WORDS[x as Place]?.test(s) ? act : null
-    case 'avoid': case 'eats': return !AVOIDS.some(([k, r]) => k === x && r.test(s)) ? null : FOOD_FINE.test(s) ? `eats ${x}` : act
-    case 'diet': return !DIET_WORDS.test(s) ? null : EATS_ALL.test(s) ? 'diet none' : act
+    case 'avoid': case 'eats': { const named = AVOIDS.filter(([, r]) => r.test(s)).map(([k]) => k); if (!named.includes(x as Avoid)) return named.length === 1 ? `${w} ${named[0]}` : null; return FOOD_FINE.test(s) ? `eats ${x}` : act }
+    case 'diet': return !DIET_WORDS.test(s) ? null : EATS_ALL.test(s) ? 'diet none' : x === 'vegan' && !/vegan|فيغن|نباتي/u.test(s) && /vegetar|veggie/.test(s) ? 'diet vegetarian' : act
     case 'style': return STYLE_WORDS.some(([k, r]) => k === x && r.test(s)) ? act : null
     case 'fasting': return /fast|jeun|صيام|صوم|اصوم|ramadan|رمضان|\d ?[:/] ?\d|interval|intermit/u.test(s) ? act : null
     case 'quiet': case 'loud': return /jump|noise|loud|quiet|neighbo|spring|hupf|laut|leise|nachbar|saut|bruit|silenc|voisin|قفز|نط|هدوء|ضجه|صوت|جار|جيران/u.test(s) ? act : null
@@ -256,7 +256,7 @@ const EVERYDAY: ReadonlyArray<[RegExp, string]> = ([
 ] as const).map(([w, id]) => [new RegExp(` (?:ال|ب|و|بال)?(?:${w}) `, 'u'), id])
 
 /** Foods a sentence names, with how much. The longest name wins; without an amount it is a usual portion. */
-export const ATE = /(?:^| )(?:ate|(?:just |i |ve )had|have eaten|just eaten|drank|gegessen|getrunken|gefruhstuckt|gefuttert|reingezogen|verputzt|ai mange|ai bu|viens d (?:avaler|engloutir)|viens de (?:boire|manger|finir|prendre|grignoter)|اكلت|شربت|تناولت|كليت|لسه (?:م?اكل|واكل)|واكل)(?: |$)/u
+export const ATE = /(?:^| )(?:ate|(?:just |i |ve )had|have eaten|just eaten|drank|gegessen|getrunken|gefruhstuckt|gefuttert|reingezogen|verputzt|ai mange|ai bu|viens d (?:avaler|engloutir)|viens de (?:boire|manger|finir|prendre|grignoter)|اكلت|شربت|تناولت|تغديت|تعشيت|فطرت|(?:^| )g (?:bu|mange)|jai (?:bu|mange)|كليت|لسه (?:م?اكل|واكل)|واكل)(?: |$)/u
 export function foodsIn(text: string): { id: string; grams: number }[] {
   const out: { id: string; grams: number }[] = []
   for (const piece of plain(text).split(/(?:,|;|\+| and | und | et | with | mit | avec | plus | مع | و(?=ال|\d))/u)) {
@@ -285,7 +285,7 @@ export function orders(text: string): Order[] {
   const s = plain(text).replace(/[.!,;]+(?= |$)/g, ' ').replace(/\s+/g, ' ').trim()
   const out: Order[] = []
   if (!s) return out
-  if (/^(?:please |bitte |ok |no |nein |non |لا )*(?:(?:ups|oops|hoppla|oh) )?(?:undo|take (?:it|that) back|revert|ruckgangig|mach(?:e)? (?:das|es)(?: bitte)? (?:wieder )?ruckgangig|nimm (?:das|es) zuruck|annule[zr]?(?: ca)?|reviens en arriere|تراجع|رجعها|الغ(?:ي|اء)?(?: ذلك| هذا| اخر .*)?$)/u.test(s) || /(?:^| )undo (?:that|it|this|the last)|(?:last change|letzte (?:anderung|aktion)|derniere? (?:changement|modif\S*)).*(?:back|zuruck|ruckgangig|annul)|(?:annule|reviens sur).*(?:dernier|changement)|رجع\S* اخر|الغ\S* اخر/u.test(s)) return [{ k: 'undo' }]
+  if (/^(?:please |bitte |ok |no |nein |non |لا )*(?:(?:ups|oops|hoppla|oh) )?(?:undo|take (?:it|that) back|revert|ruckgangig|mach(?:e)? (?:das|es)(?: bitte)? (?:wieder )?ruckgangig|nimm (?:das|es) zuruck|annule[zr]?(?: ca)?|reviens en arriere|تراجع|رجعها|الغ(?:ي|اء)?(?: ذلك| هذا| اخر .*)?$)/u.test(s) || /(?:^| )undo (?:that|it|this|the last)|put (?:it|that) back (?:how|the way|like)|(?:wie|so) (?:es )?vorher|remets? comme avant|(?:last change|letzte (?:anderung|aktion)|derniere? (?:changement|modif\S*)).*(?:back|zuruck|ruckgangig|annul)|(?:annule|reviens sur).*(?:dernier|changement)|رجع\S* اخر|الغ\S* اخر/u.test(s)) return [{ k: 'undo' }]
   if (/\?|؟/.test(text) || ASKS.test(s)) return out
   const not = NOT.test(` ${s} `)
   const gone = not || OUT.test(s)
@@ -294,7 +294,8 @@ export function orders(text: string): Order[] {
   const days = weekdaysIn(s)
   const morrow = MORROW.test(s)
   const span = /(?:week|woche|semaine|اسبوع)/u.test(s) ? 7 : /(?:month|monat|mois|شهر)/u.test(s) ? 30 : 1
-  if (/(?:^| )(?:i m|i am|i ll be|be|going) (?:away|travel|on (?:holiday|vacation)|abroad|on a (?:business )?trip)|holiday|vacation|urlaub|verreis|(?:bin|liege) (?:\S+ )?(?:weg|krank|flach)|vacances|en voyage|je pars|مسافر|سفر|اجازه|(?:^| )(?:ال|في |ب)?عطله(?! الاسبوع)(?: |$)|(?:i m|i am|have been|got) (?:sick|ill)|(?:have|got|caught) (?:the flu|a cold|a fever|a bug)|stomach (?:bug|flu)|food poisoning|fieber|im bett|cloue|gastro|angine|(?:^| )la grippe|عيان|دور برد|انفلونزا|حراره عاليه|krank|erkaltet|grippe|je suis malade|مريض/u.test(s) && !/ (?:my|mein|meine|mon|ma) (?:\p{L}+) (?:is|ist|est) /u.test(` ${s} `)) {
+  if (/(?:back|zuruck|retour|rentre\S*) (?:from|aus|vom|von|de|du|des) (?:\S+ ){0,2}(?:holiday|vacation|trip|urlaub|reise|vacances|voyage)|رجعت من (?:ال)?(?:سفر|اجازه|عطله)/u.test(s)) return [{ k: 'here' }]
+  if (/(?:^| )off to (?!bed|work|the gym|gym)|dienstreise|business trip|(?:^| )(?:i m|i am|i ll be|be|going) (?:away|travel|on (?:holiday|vacation)|abroad|on a (?:business )?trip)|holiday|vacation|urlaub|verreis|(?:bin|liege) (?:\S+ )?(?:weg|krank|flach)|vacances|en voyage|je pars|مسافر|سفر|اجازه|(?:^| )(?:ال|في |ب)?عطله(?! الاسبوع)(?: |$)|(?:i m|i am|have been|got) (?:sick|ill)|(?:have|got|caught|down with) (?:the flu|a cold|a fever|a bug)|stomach (?:bug|flu)|food poisoning|fieber|im bett|cloue|gastro|angine|(?:^| )la grippe|عيان|دور برد|انفلونزا|حراره عاليه|krank|erkaltet|grippe|je suis malade|مريض/u.test(s) && !/ (?:my|mein|meine|mon|ma) (?:\p{L}+) (?:is|ist|est) /u.test(` ${s} `)) {
     const n = num(s) ?? COUNT.find(([r, k]) => k >= 2 && r.test(s))?.[1] ?? null
     const ill = ILL.test(s)
     out.push({ k: 'away', days: Math.min(60, Math.max(1, Math.round((n ?? 1) * (n === null && span === 1 ? (ill ? 3 : 7) : span)))) })
@@ -313,8 +314,9 @@ export function orders(text: string): Order[] {
   if (place && /(?:joined|signed up|member(?:ship)?|angemeldet|mitglied|inscrit|abonnement|اشتركت|عضوي)/u.test(s) && !not) return [{ k: 'train', place, also: true }]
 
   // food
-  if (/(?:^| )(?:i m|i am|im|now|go(?:ing)?|become|bin|jetzt|werde|lebe|esse|suis|deviens|mange|انا|صرت)(?: |$)/u.test(s) || s.split(' ').length <= 3) {
-    if (/vegan|نباتي صرف|نباتي بالكامل/u.test(s)) out.push({ k: 'eat', diet: not ? 'none' : 'vegan' })
+  if (/(?:^| )(?:i m|i am|im|now|go(?:ing)?|become|gone|bin|jetzt|werde|lebe|esse|suis|deviens|mange|انا|صرت)(?: |$)/u.test(s) || s.split(' ').length <= 3) {
+    if (/(?:vegetari|veggie|vegetar|نباتي).*(?:but|aber|mais|except|ausser|sauf|لكن|بس).*(?:fish|fisch|poisson|سمك)/u.test(s)) out.push({ k: 'eat', diet: 'pescatarian' })
+    else if (/vegan|نباتي صرف|نباتي بالكامل/u.test(s)) out.push({ k: 'eat', diet: not ? 'none' : 'vegan' })
     else if (/pescetar|pescatar|pescetarier/u.test(s)) out.push({ k: 'eat', diet: 'pescatarian' })
     else if (/vegetari|veggie|نباتي/u.test(s)) out.push({ k: 'eat', diet: not ? 'none' : 'vegetarian' })
     else if (/halal|حلال/u.test(s)) out.push({ k: 'eat', diet: 'halal' })
@@ -332,7 +334,8 @@ export function orders(text: string): Order[] {
   const style = STYLE_WORDS.find(([, r]) => r.test(s))
   if (style && !out.length) out.push({ k: 'style', style: not ? 'balanced' : style[0] })
   if (/done (?:cutting|dieting|losing)|(?:stop|end|quit|cancel) (?:the |my )?(?:weight |fat )?(?:diet|programme|program|weight loss)|(?:diat|abnehmprogramm|programm) (?:beenden|abbrechen|stoppen)|(?:beende|stopp?e?) (?:die |das |meine? )?(?:diat|abnehm|programm)|arrete[zr]? (?:le |mon )?(?:regime|programme)|(?:اوقف|ايقاف|انه) (?:ال)?(?:حميه|رجيم|دايت|برنامج)/u.test(s)) out.push({ k: 'stop_diet' })
-  const goal = /(\d{2,3}(?:[.,]\d)?) ?(kg|kilo\p{L}*|كيلو|كغ|lb|pounds?|pfund)?/u.exec(s)
+  // of two numbers the wish is the one after "to"
+  const goal = /(?:(?:down |get |back )?to|auf|(?:descendre|arriver|passer|revenir) a|الي|اوصل ل?) (\d{2,3}(?:[.,]\d)?) ?(kg|kilo\p{L}*|كيلو|كغ|lb|pounds?|pfund)?/u.exec(s) ?? /(\d{2,3}(?:[.,]\d)?) ?(kg|kilo\p{L}*|كيلو|كغ|lb|pounds?|pfund)?/u.exec(s)
   if (goal && /(?:down|up|get|go) to \d|goal|target|ziel|auf \d|objectif|descendre a|arriver a|wunschgewicht|zielgewicht|(?:ideal|dream) weight|(?:want to|wanna|would like to|d like to) weigh|mochte (?:\S+ )?\d+ .*wiegen|(?:veux|voudrais|aimerais) (?:peser|faire)|poids ideal|(?:اريد|بدي|عايز|حابب|ابغي) .*(?:وزن|\d)|هدف|الي \d|اوصل/u.test(s) && (goal[2] || /weight|gewicht|poids|وزن/u.test(s)) && !/push|dumb|hantel|stell|set (?:it|the)|pause|machine|gerat/.test(s)) out.push({ k: 'goal_weight', goal: Math.round(Number(goal[1].replace(',', '.')) * (/lb|pound/.test(goal[2] ?? '') ? 0.45359237 : 1)) })
   const lose = /(?:lose|abnehmen|verlieren|runter|perdre|انقص|اخسر|انزل)/u.test(s) && !out.length ? /(\d{1,2}) ?(kg|kilo\p{L}*|كيلو|كغ|lb|pounds?|pfund)/u.exec(s) : null
   if (lose) out.push({ k: 'goal_weight', goal: Math.round(personOr().basics.weightKg - Number(lose[1]) * (/lb|pound/.test(lose[2]) ? 0.45359237 : /pfund/.test(lose[2]) ? 0.5 : 1)) })
@@ -357,11 +360,11 @@ export function orders(text: string): Order[] {
   }
 
   // what was done and eaten
-  const did = /(?:^| )(?:did|went|ran|walked|cycled|swam|rowed|trained|finished|played|bin|war|habe|hab|j ai|je suis alle|ai fait|couru|marche|nage|ركضت|مشيت|سبحت|تدربت|لعبت|جريت|عملت|درت|تمرنت)(?: |$)/u.test(s)
+  const did = /(?:^| )(?:did|went|ran|walked|cycled|swam|rowed|trained|finished|played|bin|war|habe|hab|j ai|je suis alle|ai fait|viens de faire|couru|marche|nage|ركضت|مشيت|سبحت|تدربت|لعبت|جريت|عملت|درت|تمرنت)(?: |$)/u.test(s)
   const mins = /dreiviertelstunde|three quarters of an hour|trois quarts d heure/u.test(s) ? '45' : /anderthalb stunden|an hour and a half|une heure et demie|ساعه ونص/u.test(s) ? '90' : /(?:^| )(?:vingt|twenty|zwanzig) min|عشرين دق/u.test(s) ? '20' : /(?:^| )(?:trente|thirty|dreissig) min|(?:نصف?|نص) ساعه|ثلاثين دق/u.test(s) ? '30' : /(?:^| )(?:quarante|forty|vierzig) min|اربعين دق/u.test(s) ? '40' : /(\d{1,3}) ?(?:min|m(?![\p{L}])|دقيق|دقاي)/u.exec(s)?.[1] ?? (/(?:an|one|eine|une) (?:hour|stunde|heure)|(?:^| )ساعه/u.test(s) ? '60' : /half an hour|halbe stunde|demi heure|نصف? ساعه/u.test(s) ? '30' : null)
   if (did && mins && !/only have|nur noch|hab(?:e)? (?:heute )?nur|ai que/.test(s)) {
-    const cardio = /ran|run|walk|jog|cycl|bike|swam|swim|row|hike|cardio|football|soccer|tennis|gejoggt|gelaufen|laufen|joggen|spazier|rad|geschwommen|gerudert|gewandert|fussball|couru|marche|velo|nage|rame|randonnee|ركض|مشي|سباح|جري|دراج|كره/u.test(s)
-    if (cardio || TRAIN.test(s) || /weights|lifted|gewichte|gehoben|hantel\S* gestemmt|krafttraining|kraft|muscu|اثقال|حديد/u.test(s)) out.push({ k: 'did', what: cardio ? 'cardio' : 'strength', n: Math.min(300, Math.max(5, Number(mins))) })
+    const cardio = /ran|run|walk|jog|cycl|bike|swam|swim|row|hike|cardio|football|soccer|tennis|gejoggt|gelaufen|laufen|joggen|spazier|(?:^| )(?:rad|fahrrad)|geschwommen|gerudert|gewandert|fussball|couru|marche|velo|nage|rame|randonnee|ركض|مشي|سباح|جري|دراج|كره/u.test(s)
+    if (cardio || TRAIN.test(s) || /weights|lifted|gewichte|gehoben|hantel\S* gestemmt|kraftraum|eisen|weight room|krafttraining|kraft|muscu|اثقال|حديد/u.test(s)) out.push({ k: 'did', what: cardio ? 'cardio' : 'strength', n: Math.min(300, Math.max(5, Number(mins))) })
   }
   if (!out.length && /(?:^| )(?:ate|had|just eaten|have eaten|finished eating|drank|gefuttert|reingezogen|viens d avaler|viens de (?:boire|manger|finir|prendre)|كليت|واكل|شارب|لسه (?:ماكل|اكل)|gegessen|getrunken|gefruhstuckt|ai mange|ai bu|viens de manger|اكلت|شربت|تناولت)(?: |$)/u.test(s) && !not) { const foods = foodsIn(text); if (foods.length) return [{ k: 'ate', foods }] }
 
@@ -376,7 +379,7 @@ export function orders(text: string): Order[] {
     if (/(?:i m|i am|ich bin|bin) (?:now |jetzt |heute )?\d\d(?: (?:years|jahre)| ?$)|(?:turned|just turned) \d\d|\d\d (?:geworden|jahre alt)|(?:eu|fete) (?:mes )?\d\d ans|j ai (?:maintenant )?\d\d ans|عمري/u.test(s) && within(n, 14, 90)) out.push({ k: 'age', n: Math.round(n) })
     else if (/(?:i m|i am|tall|height|gross|grosse|mesure|taille|طولي)/u.test(s) && (/\d{3} ?(?:cm)?/.test(s) || /1[.,m]\d\d/.test(s))) { const cm = n < 3 ? Math.round(n * 100) : /1 ?m ?(\d\d)/.test(s) ? 100 + Number(/1 ?m ?(\d\d)/.exec(s)![1]) : Math.round(n); if (within(cm, 130, 220)) out.push({ k: 'height', n: cm }) }
     else if (/resting (?:pulse|heart)|ruhepuls|(?:pouls|frequence) (?:au|de) repos|نبض(?:ي)? (?:في|وقت|عند|اثناء) الراحه|نبض.*راحه/u.test(s) && within(n, 30, 110)) out.push({ k: 'pulse', n })
-    else if (/(?:can|manage|do|schaff|kann|mache|arrive|fais|peux|reussi|اقدر|استطيع|بعمل|اعمل|اودي|بودي)/u.test(s) && !/week|woche|semaine|min(?!.*plank)|today|heute|kg|kilo/.test(s)) {
+    else if (/(?:can|manage|hold|tiens|halte|do|schaff|kann|mache|arrive|fais|peux|reussi|اقدر|استطيع|بعمل|اعمل|اودي|بودي)/u.test(s) && !/week|woche|semaine|min(?!.*plank)|today|heute|kg|kilo/.test(s)) {
       const what: keyof Best | null = /push ?up|press ?up|liegestutz|pompes?|ضغط/u.test(s) ? 'push' : /pull ?up|chin ?up|klimmzu|tractions?|عقل/u.test(s) ? 'pull' : /squat|kniebeuge|سكوات|قرفصاء/u.test(s) ? 'squat' : /plank|unterarmstutz|gainage|planche|بلانك/u.test(s) ? 'plank' : null
       if (what) out.push({ k: 'best', what, n: Math.round(what === 'plank' && /min/.test(s) ? n * 60 : n) })
     }
@@ -394,8 +397,8 @@ export function orders(text: string): Order[] {
   else if (/animation/u.test(s) && /back|all|full|(?:^| )on(?: |$)|wieder|(?:^| )an(?: |$)|alle|reactive|remets?|active|toutes/u.test(s)) out.push({ k: 'calm', on: false })
   if (/(?:stop|turn off|switch off|disable) (?:the )?(?:voice|sound|reading)|(?:stimme|ton|vorlesen) (?:aus|weg|ab)(?: |$)|(?:coupe|arrete|desactive)\S* (?:ta |la |le )?(?:voix|son|lecture)|(?:اوقف|وقف|طفي|سكر|اطفي) (?:ال)?(?:قراءه|صوت|قرا)/u.test(s)) { if (out.length) out.push({ k: 'voice', on: false }); else return [{ k: 'voice', on: false }] }
   else if (/^(?:please |bitte )*(?:mute|be quiet|shut up|stop talking|silence|don t (?:talk|speak)|(?:sei |bitte )?(?:still|leise|ruhig)$|nicht (?:mehr )?(?:reden|sprechen|vorlesen)|stumm|ohne ton|tais toi|taisez vous|(?:ne )?parle[zs]? (?:pas|plus)|coupe[zr]? (?:le son|la voix)|اسكت|بدون صوت|لا تتكلم)|(?:nichts?|nicht mehr|kein\S*|aufhoren) (?:\S+ ){0,3}(?:vor(?:zu)?lesen|sprechen|reden)|(?:stop|don t|no more|quit) (?:\S+ )?(?:reading|read)|(?:arrete|ne) .*(?:lire|lis|lisez)|(?:لا|بلا|وقف|بطل) (?:\S+ )?(?:ت)?(?:قرا|حكي|كلام)|voice off|ton aus|stimme aus/u.test(s)) return [{ k: 'voice', on: false }]
-  if (/unmute|voice on|sound on|read (?:it |the answers )?(?:aloud|out)|talk to me again|ton an|stimme an|sprich (?:wieder )?mit mir|vorlesen$|remets? le son|avec la voix|lis a voix haute|شغل الصوت|تكلم معي/u.test(s)) return [{ k: 'voice', on: true }]
-  if (!out.length && /^(?:ok |okay |please |bitte |yes |ja |oui |yalla |يلا |coach )*(?:right )?(?:let s (?:go|start|train|do it|get (?:going|started|cracking|to work|moving))|start(?: (?:the |my )?(?:workout|training|session|now))?|begin|los(?: geht s)?|starte?(?: (?:das |mein )?training)?|fang(?:en wir)? an|leg(?:en wir)? los|on (?:y va|commence)|c est parti|commence[zr]?(?: (?:la |ma )?seance)?|allons y|ابدا|ابدئي|لنبدا|يلا(?: نبدا)?|نبدا)(?: (?:now|jetzt|maintenant|الان|the workout|training|التمرين|التدريب))?$/u.test(s)) return [{ k: 'start' }]
+  if (/unmute|voice on|sound on|read (?:it |the answers )?(?:aloud|out)|talk to me again|ton an|stimme an|sprich (?:wieder )?mit mir|vorlesen$|remets? le son|(?:reactive|remet|active)\S* (?:la |le )?(?:voix|son)|avec la voix|lis a voix haute|شغل الصوت|تكلم معي/u.test(s)) return [{ k: 'voice', on: true }]
+  if (!out.length && /^(?:ok |okay |please |bitte |yes |ja |oui |yalla |يلا |coach )*(?:right )?(?:let ?s (?:go|start|train|do it|get (?:going|started|cracking|to work|moving))|start(?: (?:the |my )?(?:workout|training|session|now))?|begin|los(?: geht s)?|starte?(?: (?:das |mein )?training)?|fang(?:en wir)? an|leg(?:en wir)? los|on (?:y va|commence)|c est parti(?: on (?:y va|commence))?|commence[zr]?(?: (?:la |ma )?seance)?|allons y|ابدا|ابدئي|لنبدا|يلا(?: (?:نبدا|نبلش))?|نبلش|نبدا)(?: (?:now|jetzt|maintenant|الان|the workout|training|التمرين|التدريب))?$/u.test(s)) return [{ k: 'start' }]
   if (!out.length && OPEN.test(s)) { const page = PAGE_WORDS.find(([, r]) => r.test(s)); if (page) return [{ k: 'open', page: page[0] }] }
   return out.slice(0, 3)
 }
