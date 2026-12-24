@@ -74,7 +74,7 @@ class LiveSession(context: Context, private val files: LiveFiles, private val in
         to.onText(text.toByteArray())
         // The model has to know what "it" said, or the next answer makes no sense.
         if (of > 0) v.read("\n(The coach app has already answered this: $text)\n")
-        v.speak(text, object : LiveVoice.Listener by to { override fun onText(piece: ByteArray) = Unit })
+        v.speak(Spell.out(text), object : LiveVoice.Listener by to { override fun onText(piece: ByteArray) = Unit })
     }
 
     /** Nothing to answer: listens on. */

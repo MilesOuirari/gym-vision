@@ -273,7 +273,7 @@ camera frame ─► crop around the body ─► MoveNet (CPU / GPU / NPU) ─►
   `TurnFinder` notices from the loudness when you start and stop; in that pause the sentence is also
   written down, and plain rules read it (`web/src/live/brief.ts`). Danger signs, changes of the plan
   and anything with your numbers in it get a fixed sentence that is read out word for word, because
-  a model this small mixes numbers up. Only the rest is answered freely by the model. `LiveFiles`
+  a model this small mixes numbers up. Their digits are spelled out for the voice (`Spell`). Only the rest is answered freely by the model. `LiveFiles`
   and `LiveDownload` fetch the two files from a pinned revision and check their SHA-256.
 
 Source layout, under `app/src/main/java/com/gymassistant/`:
