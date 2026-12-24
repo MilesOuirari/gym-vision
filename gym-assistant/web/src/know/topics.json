@@ -1,0 +1,362 @@
+{
+  "protein": {
+    "text": "Aim for roughly 1.2 to 2 grams of protein per kilogram of body weight daily, toward the upper part if you train hard. Spreading it into servings of 20 to 40 grams works well. If you have kidney disease, check with your doctor before eating more protein.",
+    "sources": [
+      {
+        "title": "ISSN position stand: protein and exercise (2017)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/28642676/",
+        "checked": "search result"
+      },
+      {
+        "title": "Nutrition and Athletic Performance, joint position (AND, DC, ACSM, 2016)",
+        "url": "https://www.dietitians.ca/DietitiansOfCanada/media/Documents/Resources/noap-position-paper.pdf?ext=.pdf",
+        "checked": "opened"
+      },
+      {
+        "title": "Morton et al. 2018, protein and resistance training: meta-analysis",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5867436/",
+        "checked": "search result"
+      },
+      {
+        "title": "University Hospitals of Leicester NHS: Kidney health, eating well",
+        "url": "https://www.uhleicester.nhs.uk/wp-content/uploads/2025/06/1486_042025-Kidney-health-eating-well.pdf",
+        "checked": "search result"
+      }
+    ]
+  },
+  "calories": {
+    "text": "As a rough guide, an average woman needs about 2,000 calories a day and an average man about 2,500. Your own number depends on age, size and activity. To lose weight, eating about 500 to 600 fewer a day is a common, steady starting point.",
+    "sources": [
+      {
+        "title": "NHS: Understanding calories",
+        "url": "https://www.nhs.uk/live-well/healthy-weight/managing-your-weight/understanding-calories/",
+        "checked": "opened"
+      },
+      {
+        "title": "NHS Better Health: Calorie counting",
+        "url": "https://www.nhs.uk/better-health/lose-weight/calorie-counting/",
+        "checked": "search result"
+      }
+    ]
+  },
+  "water": {
+    "text": "European guidance suggests about 2 litres of total water a day for women and 2.5 for men, including water in food. The NHS suggests 6 to 8 glasses of fluid. Drink more when it's hot or you're sweating, and aim for pale yellow urine.",
+    "sources": [
+      {
+        "title": "EFSA podcast: Thirsty work",
+        "url": "https://www.efsa.europa.eu/en/podcast/episode-9-thirsty-work",
+        "checked": "search result"
+      },
+      {
+        "title": "Water intake compared with EFSA reference values (study table)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4713949/table/Tab1",
+        "checked": "search result"
+      },
+      {
+        "title": "NHS: Water, drinks and hydration",
+        "url": "https://www.nhs.uk/live-well/eat-well/food-guidelines-and-food-labels/water-drinks-nutrition/",
+        "checked": "search result"
+      }
+    ]
+  },
+  "creatine": {
+    "text": "Creatine monohydrate is well studied: 3 to 5 grams a day is the usual dose, and a loading phase is optional. It's considered safe for healthy adults. If you have kidney problems, diabetes, high blood pressure or take regular medication, ask your doctor first.",
+    "sources": [
+      {
+        "title": "ISSN position stand: safety and efficacy of creatine (2017)",
+        "url": "https://jissn.biomedcentral.com/articles/10.1186/s12970-017-0173-z",
+        "checked": "search result"
+      },
+      {
+        "title": "Scripps: Is creatine safe for your kidneys?",
+        "url": "https://www.scripps.org/news_items/8225-is-creatine-safe-for-your-kidneys",
+        "checked": "opened"
+      }
+    ]
+  },
+  "before_training": {
+    "text": "Before a session longer than an hour, carbohydrate helps: about 1 to 4 grams per kilogram, eaten 1 to 4 hours beforehand. Take the smaller amount when you're closer to training. For shorter sessions, a normal meal or light snack is usually enough.",
+    "sources": [
+      {
+        "title": "Nutrition and Athletic Performance, joint position (AND, DC, ACSM, 2016)",
+        "url": "https://www.dietitians.ca/DietitiansOfCanada/media/Documents/Resources/noap-position-paper.pdf?ext=.pdf",
+        "checked": "opened"
+      },
+      {
+        "title": "GSSI Sports Science Exchange: pre-exercise carbohydrate",
+        "url": "https://www.gssiweb.org/docs/default-source/sse-docs/sse_231_005.pdf",
+        "checked": "search result"
+      },
+      {
+        "title": "Gatorade Performance Partner: Pre-exercise fueling",
+        "url": "https://performancepartner.gatorade.com/interactive/female-athlete-toolkit/Pre-Exercise-Fueling",
+        "checked": "search result"
+      }
+    ]
+  },
+  "after_training": {
+    "text": "Have a meal with about 20 to 40 grams of protein within a couple of hours. There's no need to rush, especially if you ate before training. Add plenty of carbohydrate if you'll train hard again the same day.",
+    "sources": [
+      {
+        "title": "ISSN position stand: protein and exercise (2017)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/28642676/",
+        "checked": "search result"
+      },
+      {
+        "title": "Nutrition and Athletic Performance, joint position (AND, DC, ACSM, 2016)",
+        "url": "https://www.dietitians.ca/DietitiansOfCanada/media/Documents/Resources/noap-position-paper.pdf?ext=.pdf",
+        "checked": "opened"
+      },
+      {
+        "title": "ISSN position stand: nutrient timing (2017)",
+        "url": "https://jissn.biomedcentral.com/articles/10.1186/s12970-017-0189-4",
+        "checked": "search result"
+      },
+      {
+        "title": "Aragon & Schoenfeld 2013: the post-exercise anabolic window",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3577439",
+        "checked": "search result"
+      }
+    ]
+  },
+  "sleep": {
+    "text": "Adults aged 18 to 60 should aim for at least 7 hours of sleep a night. Some people need more, for example when catching up or ill, and athletes' needs vary. If sleep problems keep going, talk to a doctor.",
+    "sources": [
+      {
+        "title": "AASM and Sleep Research Society consensus on adult sleep duration",
+        "url": "https://www.aasm.org/resources/pdf/adultsleepdurationconsensus.pdf",
+        "checked": "search result"
+      },
+      {
+        "title": "Walsh et al. 2021, Sleep and the athlete: expert consensus",
+        "url": "https://researchonline.ljmu.ac.uk/id/eprint/16297/",
+        "checked": "search result"
+      }
+    ]
+  },
+  "warm_up": {
+    "text": "Warm up for at least 6 minutes: easy movement such as marching, knee lifts, shoulder rolls and shallow knee bends. Active warm-ups can help performance. They may lower injury risk too, though the evidence for that is less certain.",
+    "sources": [
+      {
+        "title": "NHS: How to warm up before exercising",
+        "url": "https://www.nhs.uk/live-well/exercise/how-to-warm-up-before-exercising/",
+        "checked": "opened"
+      },
+      {
+        "title": "Fradkin et al. 2010, warm-up and performance: meta-analysis",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/19996770/",
+        "checked": "search result"
+      },
+      {
+        "title": "Fradkin et al. 2006, warm-up and injury: randomised trials",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/16679062/",
+        "checked": "search result"
+      }
+    ]
+  },
+  "soreness": {
+    "text": "Muscle soreness usually starts 1 to 3 days after hard or new exercise and rarely lasts more than 5. Gentle movement is fine. See a doctor if it lasts over a week or is severe, and get urgent care for marked swelling or dark urine.",
+    "sources": [
+      {
+        "title": "Cleveland Clinic: Delayed onset muscle soreness",
+        "url": "https://my.clevelandclinic.org/health/diseases/delayed-onset-muscle-soreness",
+        "checked": "opened"
+      },
+      {
+        "title": "CDC NIOSH: Signs and symptoms of rhabdomyolysis",
+        "url": "https://www.cdc.gov/niosh/rhabdo/signs-symptoms",
+        "checked": "search result"
+      }
+    ]
+  },
+  "rest_between_sets": {
+    "text": "For building muscle, rest at least 60 to 90 seconds between sets; longer rests seem to add little extra size. For heavy strength work, 2 to 5 minutes is commonly advised, especially on big lifts like squats and deadlifts.",
+    "sources": [
+      {
+        "title": "Singer et al. 2024, inter-set rest and hypertrophy: meta-analysis",
+        "url": "https://www.frontiersin.org/journals/sports-and-active-living/articles/10.3389/fspor.2024.1429789/full",
+        "checked": "opened"
+      },
+      {
+        "title": "NSCA Performance Training Journal: rest intervals for strength",
+        "url": "https://www.nsca.com/contentassets/fb8a7be6eb174934bb8844703c4de4cc/ptq-10.1.3-how-to-manipulate-rest-intervals-to-maixmize-strength-training-effectiveness.pdf",
+        "checked": "search result"
+      }
+    ]
+  },
+  "how_often": {
+    "text": "Train all your major muscle groups at least 2 days a week. That covers legs, hips, back, stomach, chest, shoulders and arms. Regularity matters more than a perfect plan, so pick a schedule you can keep.",
+    "sources": [
+      {
+        "title": "NHS: How to improve strength and flexibility",
+        "url": "https://www.nhs.uk/live-well/exercise/how-to-improve-strength-flexibility/",
+        "checked": "opened"
+      },
+      {
+        "title": "WHO guidelines on physical activity and sedentary behaviour: at a glance",
+        "url": "https://www.who.int/europe/publications/i/item/9789240014886",
+        "checked": "search result"
+      },
+      {
+        "title": "ACSM resistance training guidelines update (2026)",
+        "url": "https://acsm.org/resistance-training-guidelines-update-2026/",
+        "checked": "search result"
+      }
+    ]
+  },
+  "how_many_reps": {
+    "text": "A good start is 2 to 3 sets of 8 to 12 repetitions, ending when another would be difficult. Muscle can grow across a wide range of weights if sets are hard. For maximum strength, heavier loads with fewer repetitions work better.",
+    "sources": [
+      {
+        "title": "NHS: How to improve strength and flexibility",
+        "url": "https://www.nhs.uk/live-well/exercise/how-to-improve-strength-flexibility/",
+        "checked": "opened"
+      },
+      {
+        "title": "Schoenfeld et al. 2017, low- versus high-load training: meta-analysis",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/28834797/",
+        "checked": "search result"
+      },
+      {
+        "title": "ACSM resistance training guidelines update (2026)",
+        "url": "https://acsm.org/resistance-training-guidelines-update-2026/",
+        "checked": "search result"
+      }
+    ]
+  },
+  "heart_zones": {
+    "text": "Estimate maximum heart rate as 220 minus your age. Moderate effort is about 50 to 70% of it (some guides say 64 to 76%), vigorous 70 to 85% (or 77 to 93%). Talking but not singing means moderate. Heart conditions or medicines change this, so ask your doctor.",
+    "sources": [
+      {
+        "title": "MedlinePlus: Exercise and your heart rate",
+        "url": "https://medlineplus.gov/ency/patientinstructions/000763.htm",
+        "checked": "opened"
+      },
+      {
+        "title": "Harvard Health: Understanding exercise heart rate zones",
+        "url": "https://www.health.harvard.edu/heart-health/understanding-exercise-heart-rate-zones",
+        "checked": "search result"
+      },
+      {
+        "title": "CDC: Measuring physical activity intensity",
+        "url": "https://www.cdc.gov/physical-activity-basics/measuring/index.html",
+        "checked": "opened"
+      }
+    ]
+  },
+  "losing_fat": {
+    "text": "Aim to lose no more than about 0.5 to 1 kilogram a week by eating a bit less and moving more. Keep strength training and eat enough protein to help hold on to muscle. Avoid crash diets; with a medical condition or past eating disorder, see a doctor first.",
+    "sources": [
+      {
+        "title": "NHS: 12 tips to help you lose weight",
+        "url": "https://www.nhs.uk/live-well/healthy-weight/managing-your-weight/12-tips-to-help-you-lose-weight/",
+        "checked": "opened"
+      },
+      {
+        "title": "ISSN position stand: protein and exercise (2017)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/28642676/",
+        "checked": "search result"
+      },
+      {
+        "title": "NICE: How much weight should you lose?",
+        "url": "https://nice.org.uk/guidance/cg189/ifp/chapter/How-much-weight-should-you-lose",
+        "checked": "search result"
+      },
+      {
+        "title": "NHS: Obesity treatment",
+        "url": "https://www.nhs.uk/conditions/obesity/treatment",
+        "checked": "search result"
+      }
+    ]
+  },
+  "building_muscle": {
+    "text": "Build up to around 10 hard sets per muscle each week, and eat about 1.6 grams of protein per kilogram daily or a little more. A small calorie surplus helps; newer lifters might gain about 0.25 to 0.5% of body weight weekly.",
+    "sources": [
+      {
+        "title": "ACSM resistance training guidelines update (2026)",
+        "url": "https://acsm.org/resistance-training-guidelines-update-2026/",
+        "checked": "search result"
+      },
+      {
+        "title": "Morton et al. 2018, protein and resistance training: meta-analysis",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5867436/",
+        "checked": "search result"
+      },
+      {
+        "title": "Iraki et al. 2019, nutrition for bodybuilders in the off-season",
+        "url": "https://www.mdpi.com/2075-4663/7/7/154",
+        "checked": "opened"
+      }
+    ]
+  },
+  "cardio_amount": {
+    "text": "Each week, aim for 150 to 300 minutes of moderate activity, like brisk walking, or 75 to 150 minutes of vigorous activity, or a mix. Add strength training on at least 2 days. Some activity is better than none.",
+    "sources": [
+      {
+        "title": "WHO guidelines on physical activity and sedentary behaviour: at a glance",
+        "url": "https://www.who.int/europe/publications/i/item/9789240014886",
+        "checked": "search result"
+      },
+      {
+        "title": "WHO fact sheet: Physical activity",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/physical-activity",
+        "checked": "opened"
+      }
+    ]
+  },
+  "breathing": {
+    "text": "Breathe out as you push or lift and breathe in as you lower the weight. Avoid long breath-holds, which can raise blood pressure. If you have heart trouble or high blood pressure, ask your doctor before lifting heavy.",
+    "sources": [
+      {
+        "title": "British Heart Foundation: Strength exercises",
+        "url": "https://www.bhf.org.uk/informationsupport/heart-matters-magazine/activity/strength-exercises",
+        "checked": "opened"
+      },
+      {
+        "title": "Healthline: When to inhale and exhale during exercise",
+        "url": "https://www.healthline.com/health/fitness-exercise/when-to-inhale-and-exhale-during-exercise",
+        "checked": "search result"
+      }
+    ]
+  },
+  "stretching": {
+    "text": "To improve flexibility, hold each stretch for 10 to 30 seconds, at least 2 or 3 days a week. Stretch to mild tightness, not pain. It doesn't meaningfully prevent soreness, and whether it prevents injuries is unclear.",
+    "sources": [
+      {
+        "title": "American Heart Association: How much and how often should people stretch?",
+        "url": "https://www.heart.org/en/news/2024/08/07/how-much-and-how-often-should-people-stretch",
+        "checked": "opened"
+      },
+      {
+        "title": "ACSM: Stretching and flexibility guidelines update",
+        "url": "https://www.acsm.org/blog-detail/acsm-certified-blog/2021/03/18/stretching-and-flexibility-guidelines-update",
+        "checked": "search result"
+      },
+      {
+        "title": "Cochrane review: stretching to prevent or reduce muscle soreness",
+        "url": "https://www.cochrane.org/evidence/CD004577_stretching-prevent-or-reduce-muscle-soreness-after-exercise",
+        "checked": "opened"
+      }
+    ]
+  },
+  "ill": {
+    "text": "With a fever or symptoms below the neck, such as chest congestion, stomach upset or aching muscles, don't train. A mild runny or blocked nose usually allows easy exercise. See a doctor for chest pain, breathlessness, worsening symptoms or fever lasting over 3 days.",
+    "sources": [
+      {
+        "title": "Cleveland Clinic: Should you work out if you're sick?",
+        "url": "https://health.clevelandclinic.org/should-i-still-work-out-if-im-sick-or-skip-it",
+        "checked": "opened"
+      },
+      {
+        "title": "NHS: Common cold",
+        "url": "https://www.nhs.uk/conditions/common-cold/",
+        "checked": "opened"
+      },
+      {
+        "title": "NHS: High temperature (fever) in adults",
+        "url": "https://www.nhs.uk/conditions/fever-in-adults/",
+        "checked": "opened"
+      }
+    ]
+  }
+}

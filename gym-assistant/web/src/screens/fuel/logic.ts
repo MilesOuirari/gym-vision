@@ -4,6 +4,7 @@ import type { Lang } from './strings'
 /** Lower-case, strip accents and Arabic diacritics, so "Hähnchen" matches "hahnchen". */
 export function normalize(s: string): string {
   return s
+    .replace(/œ/g, 'oe')
     .normalize('NFD')
     .replace(/[\u0300-\u036f\u064b-\u065f\u0670]/g, '')
     .replace(/ß/g, 'ss')

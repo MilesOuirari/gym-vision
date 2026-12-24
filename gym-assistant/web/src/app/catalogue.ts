@@ -84,7 +84,7 @@ export function areaCounts(): Record<Area, number> {
   return c
 }
 
-const fold = (s: string): string => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+const fold = (s: string): string => s.toLowerCase().replace(/œ/g, 'oe').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
 
 export function searchEquipment(q: string): Equipment[] {
   const needle = fold(q.trim())

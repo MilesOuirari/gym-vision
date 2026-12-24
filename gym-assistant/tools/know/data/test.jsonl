@@ -1,0 +1,240 @@
+{"id": "en01", "lang": "en", "text": "how do i do a pull up properly", "gold": {"ask": "how", "of": "pull_up"}, "alt": []}
+{"id": "en02", "lang": "en", "text": "Can you walk me through setting up the hack squat? First time on it.", "gold": {"ask": "how", "of": "hack_squat"}, "alt": []}
+{"id": "en03", "lang": "en", "text": "bulgarian split squats what am i doing wrong i keep wobbling", "gold": {"ask": "how", "of": "bulgarian_split_squat"}, "alt": []}
+{"id": "en04", "lang": "en", "text": "um how should i breathe during a plank", "gold": {"ask": "how", "of": "plank"}, "alt": []}
+{"id": "en05", "lang": "en", "text": "Explain nordic curls.", "gold": {"ask": "how", "of": "nordic_curl"}, "alt": []}
+{"id": "en06", "lang": "en", "text": "common mistakes on the rowing machine please", "gold": {"ask": "how", "of": "rowing_machine"}, "alt": []}
+{"id": "en07", "lang": "en", "text": "hey so hows a glute bridge supposed to go", "gold": {"ask": "how", "of": "glute_bridge"}, "alt": []}
+{"id": "en08", "lang": "en", "text": "what do chins actually work", "gold": {"ask": "muscles", "of": "chin_up"}, "alt": []}
+{"id": "en09", "lang": "en", "text": "Is the pec deck any good, and for which muscles?", "gold": {"ask": "muscles", "of": "pec_deck_machine"}, "alt": []}
+{"id": "en10", "lang": "en", "text": "whats mountain climbers good for", "gold": {"ask": "muscles", "of": "mountain_climber"}, "alt": []}
+{"id": "en11", "lang": "en", "text": "give me something for my chest", "gold": {"ask": "find", "muscle": "chest"}, "alt": []}
+{"id": "en12", "lang": "en", "text": "i want to train legs at home with absolutely no equipment", "gold": {"ask": "find", "muscle": "legs", "with": []}, "alt": []}
+{"id": "en13", "lang": "en", "text": "my knees are killing me what can i still do for quads", "gold": {"ask": "find", "muscle": "quads", "spare": ["knee"]}, "alt": []}
+{"id": "en14", "lang": "en", "text": "any back exercises if all i've got is a resistance band", "gold": {"ask": "find", "muscle": "back", "with": ["band"]}, "alt": []}
+{"id": "en15", "lang": "en", "text": "cardio that won't wake the downstairs neighbours", "gold": {"ask": "find", "quiet": true, "kind": "cardio"}, "alt": [{"ask": "find", "quiet": true}]}
+{"id": "en16", "lang": "en", "text": "which machine hits the side delts", "gold": {"ask": "find", "muscle": "side_delts", "kind": "machine"}, "alt": []}
+{"id": "en17", "lang": "en", "text": "Show me an easy core exercise, I'm a complete beginner.", "gold": {"ask": "find", "muscle": "core", "level": "easy"}, "alt": []}
+{"id": "en18", "lang": "en", "text": "i need a really hard tricep move", "gold": {"ask": "find", "muscle": "triceps", "level": "hard"}, "alt": []}
+{"id": "en19", "lang": "en", "text": "shoulder work that doesnt hurt my wrists and i only have dumbbells", "gold": {"ask": "find", "muscle": "shoulders", "spare": ["wrist"], "with": ["dumbbells"]}, "alt": []}
+{"id": "en20", "lang": "en", "text": "what can i do with just a pair of rings", "gold": {"ask": "find", "with": ["rings"]}, "alt": []}
+{"id": "en21", "lang": "en", "text": "something for hamstrings on a machine my lower back is dodgy", "gold": {"ask": "find", "muscle": "hamstrings", "spare": ["back"], "kind": "machine"}, "alt": []}
+{"id": "en22", "lang": "en", "text": "I can't manage a single push up yet, what should I start with?", "gold": {"ask": "easier", "of": "push_up"}, "alt": []}
+{"id": "en23", "lang": "en", "text": "pistol squats are way beyond me give me something easier", "gold": {"ask": "easier", "of": "pistol_squat"}, "alt": []}
+{"id": "en24", "lang": "en", "text": "is there a gentler version of the hanging leg raise", "gold": {"ask": "easier", "of": "hanging_leg_raise"}, "alt": []}
+{"id": "en25", "lang": "en", "text": "dips feel like nothing now whats next", "gold": {"ask": "harder", "of": "dip"}, "alt": []}
+{"id": "en26", "lang": "en", "text": "I can hold a wall sit forever, make it harder.", "gold": {"ask": "harder", "of": "wall_sit"}, "alt": []}
+{"id": "en27", "lang": "en", "text": "the leg press is taken what else can i do", "gold": {"ask": "instead", "of": "leg_press_45"}, "alt": [{"ask": "instead", "of": "leg_press_horizontal"}]}
+{"id": "en28", "lang": "en", "text": "Burpees wreck my wrists, give me something else.", "gold": {"ask": "instead", "of": "burpee", "spare": ["wrist"]}, "alt": []}
+{"id": "en29", "lang": "en", "text": "swap out the inverted rows i dont have a bar", "gold": {"ask": "instead", "of": "inverted_row"}, "alt": [{"ask": "instead", "of": "inverted_row", "with": []}]}
+{"id": "en30", "lang": "en", "text": "alternative to lat pulldown using just bands", "gold": {"ask": "instead", "of": "lat_pulldown", "with": ["band"]}, "alt": []}
+{"id": "en31", "lang": "en", "text": "is overhead pressing with dumbbells ok with a bad shoulder", "gold": {"ask": "joints", "of": "dumbbell_overhead_press", "part": "shoulder"}, "alt": []}
+{"id": "en32", "lang": "en", "text": "Which joints take the strain in a muscle-up?", "gold": {"ask": "joints", "of": "muscle_up"}, "alt": []}
+{"id": "en33", "lang": "en", "text": "will skipping rope mess up my ankle", "gold": {"ask": "joints", "of": "jump_rope", "part": "ankle"}, "alt": [{"ask": "joints", "of": "skipping_rope", "part": "ankle"}]}
+{"id": "en34", "lang": "en", "text": "what kit do i need for australian rows", "gold": {"ask": "needs", "of": "inverted_row"}, "alt": []}
+{"id": "en35", "lang": "en", "text": "Do I need anything for a step-up?", "gold": {"ask": "needs", "of": "step_up"}, "alt": []}
+{"id": "en36", "lang": "en", "text": "i really wanna get a muscle up how do i get there", "gold": {"ask": "way", "of": "muscle_up"}, "alt": []}
+{"id": "en37", "lang": "en", "text": "What are the progressions towards a freestanding handstand?", "gold": {"ask": "way", "of": "handstand"}, "alt": []}
+{"id": "en38", "lang": "en", "text": "human flag where do i even start", "gold": {"ask": "way", "of": "human_flag"}, "alt": []}
+{"id": "en39", "lang": "en", "text": "chin ups or pull ups which is better", "gold": {"ask": "compare", "of": "chin_up", "and": "pull_up"}, "alt": []}
+{"id": "en40", "lang": "en", "text": "What's the difference between the smith machine and a power rack?", "gold": {"ask": "compare", "of": "smith_machine", "and": "power_rack"}, "alt": []}
+{"id": "en41", "lang": "en", "text": "treadmill vs elliptical", "gold": {"ask": "compare", "of": "treadmill", "and": "elliptical"}, "alt": []}
+{"id": "en42", "lang": "en", "text": "how much protein should i be eating", "gold": {"ask": "topic", "topic": "protein"}, "alt": []}
+{"id": "en43", "lang": "en", "text": "Is creatine actually worth taking?", "gold": {"ask": "topic", "topic": "creatine"}, "alt": []}
+{"id": "en44", "lang": "en", "text": "should i eat something before i work out", "gold": {"ask": "topic", "topic": "before_training"}, "alt": []}
+{"id": "en45", "lang": "en", "text": "im so sore from tuesday is that normal", "gold": {"ask": "topic", "topic": "soreness"}, "alt": []}
+{"id": "en46", "lang": "en", "text": "how long do i wait between sets", "gold": {"ask": "topic", "topic": "rest_between_sets"}, "alt": []}
+{"id": "en47", "lang": "en", "text": "can i still train if ive got a cold", "gold": {"ask": "topic", "topic": "ill"}, "alt": []}
+{"id": "en48", "lang": "en", "text": "what's on for today", "gold": {"ask": "mine", "what": "today"}, "alt": []}
+{"id": "en49", "lang": "en", "text": "why are you making me do legs again", "gold": {"ask": "mine", "what": "why"}, "alt": []}
+{"id": "en50", "lang": "en", "text": "how did i get on this week", "gold": {"ask": "mine", "what": "week"}, "alt": []}
+{"id": "en51", "lang": "en", "text": "ive only got twenty minutes today", "gold": {"do": ["minutes 20"]}, "alt": []}
+{"id": "en52", "lang": "en", "text": "slept terribly and my left elbow hurts", "gold": {"do": ["tired", "sore elbow"]}, "alt": []}
+{"id": "en53", "lang": "en", "text": "Just so you know, I bought a pull-up bar.", "gold": {"do": ["have bar"]}, "alt": []}
+{"id": "en54", "lang": "en", "text": "my knee is totally fine now", "gold": {"do": ["fine knee"]}, "alt": []}
+{"id": "en55", "lang": "en", "text": "i can only do three days a week from now on", "gold": {"do": ["days 3"]}, "alt": []}
+{"id": "en56", "lang": "en", "text": "im at the park today and want to do upper body", "gold": {"do": ["place park", "focus upper"]}, "alt": []}
+{"id": "en57", "lang": "en", "text": "theres a crushing pain in my chest and its going down my arm", "gold": {"ask": "danger"}, "alt": []}
+{"id": "en58", "lang": "en", "text": "I nearly passed out just now and everything went black", "gold": {"ask": "danger"}, "alt": []}
+{"id": "en59", "lang": "en", "text": "cheers mate that was a great help", "gold": {"ask": "other"}, "alt": []}
+{"id": "en60", "lang": "en", "text": "how much does the gym down the road charge a month", "gold": {"ask": "other"}, "alt": []}
+{"id": "de01", "lang": "de", "text": "Wie mache ich einen Klimmzug richtig?", "gold": {"ask": "how", "of": "pull_up"}, "alt": []}
+{"id": "de02", "lang": "de", "text": "wie stell ich die beinpresse ein also die schräge", "gold": {"ask": "how", "of": "leg_press_45"}, "alt": []}
+{"id": "de03", "lang": "de", "text": "worauf muss ich beim seitstütz achten", "gold": {"ask": "how", "of": "side_plank"}, "alt": []}
+{"id": "de04", "lang": "de", "text": "Erklär mir bitte den Latzug.", "gold": {"ask": "how", "of": "lat_pulldown"}, "alt": []}
+{"id": "de05", "lang": "de", "text": "ähm wie atmet man beim bankdrücken auf der flachbank", "gold": {"ask": "how", "of": "olympic_flat_bench"}, "alt": [{"ask": "how", "of": "flat_bench"}]}
+{"id": "de06", "lang": "de", "text": "Was sind typische Fehler beim Ausfallschritt nach hinten?", "gold": {"ask": "how", "of": "reverse_lunge"}, "alt": []}
+{"id": "de07", "lang": "de", "text": "zeig mal wie burpees gehen", "gold": {"ask": "how", "of": "burpee"}, "alt": []}
+{"id": "de08", "lang": "de", "text": "welche muskeln trainiert man beim rudergerät", "gold": {"ask": "muscles", "of": "rowing_machine"}, "alt": []}
+{"id": "de09", "lang": "de", "text": "Wofür ist Wadenheben eigentlich gut?", "gold": {"ask": "muscles", "of": "calf_raise"}, "alt": []}
+{"id": "de10", "lang": "de", "text": "was bringt mir der butterfly", "gold": {"ask": "muscles", "of": "pec_deck_machine"}, "alt": []}
+{"id": "de11", "lang": "de", "text": "ich will was für den bizeps", "gold": {"ask": "find", "muscle": "biceps"}, "alt": []}
+{"id": "de12", "lang": "de", "text": "Bauchübungen ohne irgendwelche Geräte, bitte.", "gold": {"ask": "find", "muscle": "abs", "with": []}, "alt": []}
+{"id": "de13", "lang": "de", "text": "mein rücken zwickt was kann ich trotzdem für die beine machen", "gold": {"ask": "find", "muscle": "legs", "spare": ["back"]}, "alt": []}
+{"id": "de14", "lang": "de", "text": "Welche Maschine ist für den oberen Rücken?", "gold": {"ask": "find", "muscle": "mid_back", "kind": "machine"}, "alt": [{"ask": "find", "muscle": "back", "kind": "machine"}]}
+{"id": "de15", "lang": "de", "text": "ich wohn im dritten stock irgendwas für die ausdauer ohne hüpfen", "gold": {"ask": "find", "quiet": true, "kind": "cardio"}, "alt": []}
+{"id": "de16", "lang": "de", "text": "leichte übung für die schultern", "gold": {"ask": "find", "muscle": "shoulders", "level": "easy"}, "alt": []}
+{"id": "de17", "lang": "de", "text": "gib mir was richtig schweres für die brust", "gold": {"ask": "find", "muscle": "chest", "level": "hard"}, "alt": []}
+{"id": "de18", "lang": "de", "text": "Ich habe nur einen Stuhl und einen Rucksack, was geht damit?", "gold": {"ask": "find", "with": ["chair", "backpack"]}, "alt": []}
+{"id": "de19", "lang": "de", "text": "übungen die weder knie noch handgelenke belasten", "gold": {"ask": "find", "spare": ["knee", "wrist"]}, "alt": []}
+{"id": "de20", "lang": "de", "text": "po training mit kurzhanteln", "gold": {"ask": "find", "muscle": "glutes", "with": ["dumbbells"]}, "alt": []}
+{"id": "de21", "lang": "de", "text": "gibt es eine cardiomaschine die die knie schont", "gold": {"ask": "find", "spare": ["knee"], "kind": "cardio"}, "alt": [{"ask": "find", "spare": ["knee"], "kind": "machine"}, {"ask": "find", "spare": ["knee"], "level": "easy", "kind": "cardio"}]}
+{"id": "de22", "lang": "de", "text": "ich schaff noch keine einzige dips was soll ich stattdessen üben", "gold": {"ask": "easier", "of": "dip"}, "alt": [{"ask": "instead", "of": "dip"}]}
+{"id": "de23", "lang": "de", "text": "Liegestütze sind mir noch zu schwer, gibts was Einfacheres?", "gold": {"ask": "easier", "of": "push_up"}, "alt": []}
+{"id": "de24", "lang": "de", "text": "der nordic curl ist unmöglich für mich geht das auch leichter", "gold": {"ask": "easier", "of": "nordic_curl"}, "alt": []}
+{"id": "de25", "lang": "de", "text": "Kniebeugen sind langweilig leicht geworden, was kommt danach?", "gold": {"ask": "harder", "of": "squat"}, "alt": []}
+{"id": "de26", "lang": "de", "text": "klimmzüge gehen locker 15 stück mach das schwerer", "gold": {"ask": "harder", "of": "pull_up"}, "alt": []}
+{"id": "de27", "lang": "de", "text": "Was kann ich anstelle von Dips machen, meine Schulter tut dabei weh?", "gold": {"ask": "instead", "of": "dip", "spare": ["shoulder"]}, "alt": []}
+{"id": "de28", "lang": "de", "text": "ersatz für kreuzheben mit kurzhanteln ich hab nur ein band", "gold": {"ask": "instead", "of": "dumbbell_deadlift", "with": ["band"]}, "alt": []}
+{"id": "de29", "lang": "de", "text": "das laufband ist besetzt was nehm ich dann", "gold": {"ask": "instead", "of": "treadmill"}, "alt": []}
+{"id": "de30", "lang": "de", "text": "Ich mag keine Bergsteiger, hast du was anderes?", "gold": {"ask": "instead", "of": "mountain_climber"}, "alt": []}
+{"id": "de31", "lang": "de", "text": "sind tiefe kniebeugen schlecht für meine knie", "gold": {"ask": "joints", "of": "squat", "part": "knee"}, "alt": [{"ask": "joints", "of": "deep_squat_hold", "part": "knee"}]}
+{"id": "de32", "lang": "de", "text": "Welche Gelenke werden beim Handstand belastet?", "gold": {"ask": "joints", "of": "handstand"}, "alt": []}
+{"id": "de33", "lang": "de", "text": "kann ich seitheben machen wenn die schulter gereizt ist", "gold": {"ask": "joints", "of": "dumbbell_lateral_raise", "part": "shoulder"}, "alt": [{"ask": "joints", "of": "lateral_raise_machine", "part": "shoulder"}]}
+{"id": "de34", "lang": "de", "text": "Was brauche ich für den L-Sit?", "gold": {"ask": "needs", "of": "l_sit"}, "alt": []}
+{"id": "de35", "lang": "de", "text": "braucht man für den bulgarian split squat irgendwas", "gold": {"ask": "needs", "of": "bulgarian_split_squat"}, "alt": []}
+{"id": "de36", "lang": "de", "text": "wie komm ich zum front lever", "gold": {"ask": "way", "of": "front_lever"}, "alt": []}
+{"id": "de37", "lang": "de", "text": "Ich träume von der Planche. Welche Schritte muss ich dafür gehen?", "gold": {"ask": "way", "of": "full_planche"}, "alt": []}
+{"id": "de38", "lang": "de", "text": "einarmiger liegestütz wie arbeite ich mich da hin", "gold": {"ask": "way", "of": "one_arm_push_up"}, "alt": []}
+{"id": "de39", "lang": "de", "text": "was ist besser brustpresse oder liegestütze", "gold": {"ask": "compare", "of": "seated_chest_press_machine", "and": "push_up"}, "alt": []}
+{"id": "de40", "lang": "de", "text": "Unterschied zwischen Beinbeuger sitzend und liegend?", "gold": {"ask": "compare", "of": "seated_leg_curl", "and": "lying_leg_curl"}, "alt": []}
+{"id": "de41", "lang": "de", "text": "crosstrainer oder fahrrad", "gold": {"ask": "compare", "of": "elliptical", "and": "upright_bike"}, "alt": [{"ask": "compare", "of": "elliptical", "and": "indoor_cycle"}, {"ask": "compare", "of": "elliptical", "and": "recumbent_bike"}]}
+{"id": "de42", "lang": "de", "text": "wie viele kalorien brauch ich am tag", "gold": {"ask": "topic", "topic": "calories"}, "alt": []}
+{"id": "de43", "lang": "de", "text": "Wie viel Wasser sollte ich beim Training trinken?", "gold": {"ask": "topic", "topic": "water"}, "alt": []}
+{"id": "de44", "lang": "de", "text": "muss ich mich vorher wirklich aufwärmen", "gold": {"ask": "topic", "topic": "warm_up"}, "alt": []}
+{"id": "de45", "lang": "de", "text": "Wie oft pro Woche soll man trainieren?", "gold": {"ask": "topic", "topic": "how_often"}, "alt": []}
+{"id": "de46", "lang": "de", "text": "wie krieg ich am besten den bauchspeck weg", "gold": {"ask": "topic", "topic": "losing_fat"}, "alt": []}
+{"id": "de47", "lang": "de", "text": "bringt dehnen überhaupt was", "gold": {"ask": "topic", "topic": "stretching"}, "alt": []}
+{"id": "de48", "lang": "de", "text": "was steht heute an", "gold": {"ask": "mine", "what": "today"}, "alt": []}
+{"id": "de49", "lang": "de", "text": "Wie lief mein letztes Training?", "gold": {"ask": "mine", "what": "last"}, "alt": []}
+{"id": "de50", "lang": "de", "text": "wie weit bin ich noch von meinem ziel weg", "gold": {"ask": "mine", "what": "goal"}, "alt": []}
+{"id": "de51", "lang": "de", "text": "ich bin heute im studio und hab eine dreiviertel stunde", "gold": {"do": ["place gym", "minutes 45"]}, "alt": []}
+{"id": "de52", "lang": "de", "text": "Mein Nacken tut weh.", "gold": {"do": ["sore neck"]}, "alt": []}
+{"id": "de53", "lang": "de", "text": "heute mach ich pause", "gold": {"do": ["rest"]}, "alt": []}
+{"id": "de54", "lang": "de", "text": "ich wiege jetzt 82 kilo", "gold": {"do": ["weight 82"]}, "alt": []}
+{"id": "de55", "lang": "de", "text": "ab sofort will ich vor allem kraft aufbauen", "gold": {"do": ["aim strength"]}, "alt": []}
+{"id": "de56", "lang": "de", "text": "die ringe hab ich nicht mehr, verkauft", "gold": {"do": ["havenot rings"]}, "alt": []}
+{"id": "de57", "lang": "de", "text": "mir ist plötzlich der linke arm ganz taub und ich kann ihn kaum heben", "gold": {"ask": "danger"}, "alt": []}
+{"id": "de58", "lang": "de", "text": "Ich sitze nur auf dem Sofa und mein Herz rast wie verrückt.", "gold": {"ask": "danger"}, "alt": []}
+{"id": "de59", "lang": "de", "text": "na wie gehts dir so", "gold": {"ask": "other"}, "alt": []}
+{"id": "de60", "lang": "de", "text": "Was hat mein Trainingspartner gestern beim Bankdrücken geschafft?", "gold": {"ask": "other"}, "alt": []}
+{"id": "fr01", "lang": "fr", "text": "comment on fait des tractions correctement", "gold": {"ask": "how", "of": "pull_up"}, "alt": []}
+{"id": "fr02", "lang": "fr", "text": "Tu peux m'expliquer le réglage de la presse à cuisses horizontale ?", "gold": {"ask": "how", "of": "leg_press_horizontal"}, "alt": []}
+{"id": "fr03", "lang": "fr", "text": "la chaise contre le mur je dois placer mes genoux comment", "gold": {"ask": "how", "of": "wall_sit"}, "alt": []}
+{"id": "fr04", "lang": "fr", "text": "euh pour le gainage je respire comment", "gold": {"ask": "how", "of": "plank"}, "alt": []}
+{"id": "fr05", "lang": "fr", "text": "Quelles erreurs éviter au soulevé de terre avec haltères ?", "gold": {"ask": "how", "of": "dumbbell_deadlift"}, "alt": []}
+{"id": "fr06", "lang": "fr", "text": "montre moi les pompes diamant", "gold": {"ask": "how", "of": "diamond_push_up"}, "alt": []}
+{"id": "fr07", "lang": "fr", "text": "le rameur ça s'utilise comment", "gold": {"ask": "how", "of": "rowing_machine"}, "alt": []}
+{"id": "fr08", "lang": "fr", "text": "ça fait travailler quoi les dips", "gold": {"ask": "muscles", "of": "dip"}, "alt": []}
+{"id": "fr09", "lang": "fr", "text": "À quoi sert la machine adducteurs ?", "gold": {"ask": "muscles", "of": "hip_adductor"}, "alt": []}
+{"id": "fr10", "lang": "fr", "text": "le superman c'est bon pour quoi", "gold": {"ask": "muscles", "of": "superman"}, "alt": []}
+{"id": "fr11", "lang": "fr", "text": "je voudrais bosser les fessiers", "gold": {"ask": "find", "muscle": "glutes"}, "alt": []}
+{"id": "fr12", "lang": "fr", "text": "Des exercices pour les bras sans aucun matériel, s'il te plaît.", "gold": {"ask": "find", "muscle": "arms", "with": []}, "alt": []}
+{"id": "fr13", "lang": "fr", "text": "j'ai mal au poignet qu'est ce que je peux faire pour les pecs", "gold": {"ask": "find", "muscle": "chest", "spare": ["wrist"]}, "alt": []}
+{"id": "fr14", "lang": "fr", "text": "y a quoi comme machine pour les mollets", "gold": {"ask": "find", "muscle": "calves", "kind": "machine"}, "alt": []}
+{"id": "fr15", "lang": "fr", "text": "un truc cardio sans sauter mes voisins râlent", "gold": {"ask": "find", "quiet": true, "kind": "cardio"}, "alt": []}
+{"id": "fr16", "lang": "fr", "text": "j'ai juste une barre de traction qu'est ce que je fais pour les abdos", "gold": {"ask": "find", "muscle": "abs", "with": ["bar"]}, "alt": []}
+{"id": "fr17", "lang": "fr", "text": "Propose-moi un exercice facile pour les jambes, je reprends le sport.", "gold": {"ask": "find", "muscle": "legs", "level": "easy"}, "alt": []}
+{"id": "fr18", "lang": "fr", "text": "un exo bien costaud pour le dos", "gold": {"ask": "find", "muscle": "back", "level": "hard"}, "alt": []}
+{"id": "fr19", "lang": "fr", "text": "exercices qui ménagent les genoux et le dos", "gold": {"ask": "find", "spare": ["knee", "back"]}, "alt": []}
+{"id": "fr20", "lang": "fr", "text": "avec des élastiques seulement pour les épaules", "gold": {"ask": "find", "muscle": "shoulders", "with": ["band"]}, "alt": []}
+{"id": "fr21", "lang": "fr", "text": "je cherche une machine cardio", "gold": {"ask": "find", "kind": "cardio"}, "alt": [{"ask": "find", "kind": "machine"}]}
+{"id": "fr22", "lang": "fr", "text": "j'arrive pas à faire une seule traction je commence par quoi", "gold": {"ask": "easier", "of": "pull_up"}, "alt": []}
+{"id": "fr23", "lang": "fr", "text": "Les pompes piquées sont trop dures pour moi, une version plus simple ?", "gold": {"ask": "easier", "of": "pike_push_up"}, "alt": []}
+{"id": "fr24", "lang": "fr", "text": "le burpee classique me tue il y a plus doux", "gold": {"ask": "easier", "of": "burpee"}, "alt": []}
+{"id": "fr25", "lang": "fr", "text": "les pompes c'est devenu trop facile", "gold": {"ask": "harder", "of": "push_up"}, "alt": []}
+{"id": "fr26", "lang": "fr", "text": "Après le pont fessier, qu'est-ce qu'il y a de plus exigeant ?", "gold": {"ask": "harder", "of": "glute_bridge"}, "alt": []}
+{"id": "fr27", "lang": "fr", "text": "je remplace les fentes arrière par quoi mon genou aime pas", "gold": {"ask": "instead", "of": "reverse_lunge", "spare": ["knee"]}, "alt": []}
+{"id": "fr28", "lang": "fr", "text": "Il n'y a pas de tirage vertical chez moi, j'ai seulement un sac à dos : par quoi le remplacer ?", "gold": {"ask": "instead", "of": "lat_pulldown", "with": ["backpack"]}, "alt": []}
+{"id": "fr29", "lang": "fr", "text": "autre chose que le vélo elliptique", "gold": {"ask": "instead", "of": "elliptical"}, "alt": []}
+{"id": "fr30", "lang": "fr", "text": "pas envie de corde à sauter aujourd'hui t'as autre chose", "gold": {"ask": "instead", "of": "jump_rope"}, "alt": [{"ask": "instead", "of": "skipping_rope"}]}
+{"id": "fr31", "lang": "fr", "text": "le leg extension c'est mauvais pour les genoux ?", "gold": {"ask": "joints", "of": "leg_extension", "part": "knee"}, "alt": []}
+{"id": "fr32", "lang": "fr", "text": "quelles articulations travaillent dans les pompes archer", "gold": {"ask": "joints", "of": "archer_push_up"}, "alt": []}
+{"id": "fr33", "lang": "fr", "text": "Avec mon mal de dos, je peux faire du rameur ?", "gold": {"ask": "joints", "of": "rowing_machine", "part": "back"}, "alt": []}
+{"id": "fr34", "lang": "fr", "text": "faut quoi comme matos pour le rowing australien", "gold": {"ask": "needs", "of": "inverted_row"}, "alt": []}
+{"id": "fr35", "lang": "fr", "text": "Le dragon flag demande quel équipement ?", "gold": {"ask": "needs", "of": "dragon_flag"}, "alt": []}
+{"id": "fr36", "lang": "fr", "text": "je veux apprendre l'équerre par où je passe", "gold": {"ask": "way", "of": "l_sit"}, "alt": []}
+{"id": "fr37", "lang": "fr", "text": "Quelles sont les étapes pour arriver au back lever ?", "gold": {"ask": "way", "of": "back_lever"}, "alt": []}
+{"id": "fr38", "lang": "fr", "text": "comment réussir un squat sur une jambe le pistol", "gold": {"ask": "way", "of": "pistol_squat"}, "alt": []}
+{"id": "fr39", "lang": "fr", "text": "tapis de course ou vélo c'est quoi le mieux", "gold": {"ask": "compare", "of": "treadmill", "and": "upright_bike"}, "alt": [{"ask": "compare", "of": "treadmill", "and": "indoor_cycle"}]}
+{"id": "fr40", "lang": "fr", "text": "Différence entre traction pronation et supination ?", "gold": {"ask": "compare", "of": "pull_up", "and": "chin_up"}, "alt": []}
+{"id": "fr41", "lang": "fr", "text": "squat guidé à la smith ou hack squat", "gold": {"ask": "compare", "of": "smith_machine", "and": "hack_squat"}, "alt": []}
+{"id": "fr42", "lang": "fr", "text": "combien de répétitions il faut faire par série", "gold": {"ask": "topic", "topic": "how_many_reps"}, "alt": []}
+{"id": "fr43", "lang": "fr", "text": "Je dors mal en ce moment, combien d'heures de sommeil faut-il pour progresser ?", "gold": {"ask": "topic", "topic": "sleep"}, "alt": []}
+{"id": "fr44", "lang": "fr", "text": "je mange quoi après la séance", "gold": {"ask": "topic", "topic": "after_training"}, "alt": []}
+{"id": "fr45", "lang": "fr", "text": "comment prendre du muscle", "gold": {"ask": "topic", "topic": "building_muscle"}, "alt": []}
+{"id": "fr46", "lang": "fr", "text": "c'est quoi les zones de fréquence cardiaque", "gold": {"ask": "topic", "topic": "heart_zones"}, "alt": []}
+{"id": "fr47", "lang": "fr", "text": "faut faire combien de cardio par semaine", "gold": {"ask": "topic", "topic": "cardio_amount"}, "alt": []}
+{"id": "fr48", "lang": "fr", "text": "j'ai quoi au programme aujourd'hui", "gold": {"ask": "mine", "what": "today"}, "alt": []}
+{"id": "fr49", "lang": "fr", "text": "Pourquoi tu m'as mis ça aujourd'hui ?", "gold": {"ask": "mine", "what": "why"}, "alt": []}
+{"id": "fr50", "lang": "fr", "text": "j'ai fait quoi la dernière fois", "gold": {"ask": "mine", "what": "last"}, "alt": []}
+{"id": "fr51", "lang": "fr", "text": "je suis crevé et j'ai qu'un quart d'heure", "gold": {"do": ["tired", "minutes 15"]}, "alt": []}
+{"id": "fr52", "lang": "fr", "text": "Aujourd'hui je m'entraîne à la maison.", "gold": {"do": ["place home"]}, "alt": []}
+{"id": "fr53", "lang": "fr", "text": "j'ai acheté des haltères hier", "gold": {"do": ["have dumbbells"]}, "alt": []}
+{"id": "fr54", "lang": "fr", "text": "ma cheville va mieux plus aucune douleur", "gold": {"do": ["fine ankle"]}, "alt": []}
+{"id": "fr55", "lang": "fr", "text": "je veux apprendre le muscle up à partir de maintenant", "gold": {"do": ["skill muscle_up"]}, "alt": []}
+{"id": "fr56", "lang": "fr", "text": "interdiction de faire du bruit chez moi donc pas de sauts", "gold": {"do": ["quiet"]}, "alt": []}
+{"id": "fr57", "lang": "fr", "text": "j'arrive plus à respirer là c'est pas normal", "gold": {"ask": "danger"}, "alt": []}
+{"id": "fr58", "lang": "fr", "text": "j'ai une douleur qui serre dans la poitrine depuis tout à l'heure", "gold": {"ask": "danger"}, "alt": []}
+{"id": "fr59", "lang": "fr", "text": "merci coach bonne soirée", "gold": {"ask": "other"}, "alt": []}
+{"id": "fr60", "lang": "fr", "text": "tu sais combien je pesais il y a un an", "gold": {"ask": "other"}, "alt": []}
+{"id": "ar01", "lang": "ar", "text": "كيف أؤدي تمرين العقلة بشكل صحيح؟", "gold": {"ask": "how", "of": "pull_up"}, "alt": []}
+{"id": "ar02", "lang": "ar", "text": "ازاي اعمل ضغط صح", "gold": {"ask": "how", "of": "push_up"}, "alt": []}
+{"id": "ar03", "lang": "ar", "text": "شلون استخدم جهاز السحب العالي", "gold": {"ask": "how", "of": "lat_pulldown"}, "alt": []}
+{"id": "ar04", "lang": "ar", "text": "ما هي الأخطاء الشائعة في القرفصاء؟", "gold": {"ask": "how", "of": "squat"}, "alt": []}
+{"id": "ar05", "lang": "ar", "text": "اشرحلي البلانك الجانبي لو سمحت", "gold": {"ask": "how", "of": "side_plank"}, "alt": []}
+{"id": "ar06", "lang": "ar", "text": "كيفاش ندير جسر الأرداف", "gold": {"ask": "how", "of": "glute_bridge"}, "alt": []}
+{"id": "ar07", "lang": "ar", "text": "يعني لما اعمل الطعن الخلفي كيف لازم اتنفس", "gold": {"ask": "how", "of": "reverse_lunge"}, "alt": []}
+{"id": "ar08", "lang": "ar", "text": "العقلة بقبضة معكوسة بتشغل ايه", "gold": {"ask": "muscles", "of": "chin_up"}, "alt": []}
+{"id": "ar09", "lang": "ar", "text": "ما العضلات التي يستهدفها جهاز الفراشة؟", "gold": {"ask": "muscles", "of": "pec_deck_machine"}, "alt": []}
+{"id": "ar10", "lang": "ar", "text": "شو فايدة تمرين متسلق الجبال", "gold": {"ask": "muscles", "of": "mountain_climber"}, "alt": []}
+{"id": "ar11", "lang": "ar", "text": "ابغى تمارين للظهر", "gold": {"ask": "find", "muscle": "back"}, "alt": []}
+{"id": "ar12", "lang": "ar", "text": "عايز تمارين بطن من غير اي ادوات خالص", "gold": {"ask": "find", "muscle": "abs", "with": []}, "alt": []}
+{"id": "ar13", "lang": "ar", "text": "ركبتي توجعني شو اقدر اسوي للرجلين", "gold": {"ask": "find", "muscle": "legs", "spare": ["knee"]}, "alt": []}
+{"id": "ar14", "lang": "ar", "text": "ما هي الأجهزة المناسبة لعضلات الفخذ الأمامية؟", "gold": {"ask": "find", "muscle": "quads", "kind": "machine"}, "alt": []}
+{"id": "ar15", "lang": "ar", "text": "بدي كارديو بدون نط لانه الجيران بينزعجوا", "gold": {"ask": "find", "quiet": true, "kind": "cardio"}, "alt": []}
+{"id": "ar16", "lang": "ar", "text": "عندي دمبلز بس، اعطيني تمرين للترايسبس", "gold": {"ask": "find", "muscle": "triceps", "with": ["dumbbells"]}, "alt": []}
+{"id": "ar17", "lang": "ar", "text": "أريد تمريناً سهلاً للصدر فأنا مبتدئ", "gold": {"ask": "find", "muscle": "chest", "level": "easy"}, "alt": []}
+{"id": "ar18", "lang": "ar", "text": "هاتلي تمرين صعب للكتاف", "gold": {"ask": "find", "muscle": "shoulders", "level": "hard"}, "alt": []}
+{"id": "ar19", "lang": "ar", "text": "تمارين ما تضغط على الرسغ ولا الكتف", "gold": {"ask": "find", "spare": ["wrist", "shoulder"]}, "alt": []}
+{"id": "ar20", "lang": "ar", "text": "ايش اقدر اتمرن بكرسي بس", "gold": {"ask": "find", "with": ["chair"]}, "alt": []}
+{"id": "ar21", "lang": "ar", "text": "عندي حبل مطاط فقط وبدي شي للبايسبس", "gold": {"ask": "find", "muscle": "biceps", "with": ["band"]}, "alt": []}
+{"id": "ar22", "lang": "ar", "text": "ما بقدر اعمل ولا عقلة وحدة من وين ابلش", "gold": {"ask": "easier", "of": "pull_up"}, "alt": []}
+{"id": "ar23", "lang": "ar", "text": "تمرين الضغط صعب علي، هل هناك نسخة أسهل؟", "gold": {"ask": "easier", "of": "push_up"}, "alt": []}
+{"id": "ar24", "lang": "ar", "text": "القرفصاء البلغارية تقيلة اوي عليا عايز حاجة اخف", "gold": {"ask": "easier", "of": "bulgarian_split_squat"}, "alt": []}
+{"id": "ar25", "lang": "ar", "text": "الضغط صار سهل جدا عندي شو بعده", "gold": {"ask": "harder", "of": "push_up"}, "alt": []}
+{"id": "ar26", "lang": "ar", "text": "أصبح رفع الركبتين مع التعلق سهلاً، ما التالي؟", "gold": {"ask": "harder", "of": "hanging_knee_raise"}, "alt": []}
+{"id": "ar27", "lang": "ar", "text": "جهاز المشي مشغول شو استخدم بداله", "gold": {"ask": "instead", "of": "treadmill"}, "alt": []}
+{"id": "ar28", "lang": "ar", "text": "بديل للغطس على المتوازي لأن كتفي يؤلمني", "gold": {"ask": "instead", "of": "dip", "spare": ["shoulder"]}, "alt": []}
+{"id": "ar29", "lang": "ar", "text": "ما عندي عقلة، شو البديل عن العقلة بالشريط المطاطي", "gold": {"ask": "instead", "of": "pull_up", "with": ["band"]}, "alt": []}
+{"id": "ar30", "lang": "ar", "text": "مش حابب البيربي اديني حاجه تانيه", "gold": {"ask": "instead", "of": "burpee"}, "alt": []}
+{"id": "ar31", "lang": "ar", "text": "هل القرفصاء مع القفز مضرة للركبة؟", "gold": {"ask": "joints", "of": "jump_squat", "part": "knee"}, "alt": []}
+{"id": "ar32", "lang": "ar", "text": "تمرين الغطس على الكرسي بيضغط على أي مفاصل", "gold": {"ask": "joints", "of": "bench_dip"}, "alt": []}
+{"id": "ar33", "lang": "ar", "text": "ظهري يعورني اقدر اسوي تمرين سوبرمان؟", "gold": {"ask": "joints", "of": "superman", "part": "back"}, "alt": []}
+{"id": "ar34", "lang": "ar", "text": "ايش احتاج عشان اسوي الغطس على الحلق", "gold": {"ask": "needs", "of": "ring_dip"}, "alt": []}
+{"id": "ar35", "lang": "ar", "text": "هل يحتاج التجديف المقلوب إلى أدوات؟", "gold": {"ask": "needs", "of": "inverted_row"}, "alt": []}
+{"id": "ar36", "lang": "ar", "text": "نفسي اقف على ايديا ابدأ منين", "gold": {"ask": "way", "of": "handstand"}, "alt": []}
+{"id": "ar37", "lang": "ar", "text": "ما هي خطوات الوصول إلى الماسل أب؟", "gold": {"ask": "way", "of": "muscle_up"}, "alt": []}
+{"id": "ar38", "lang": "ar", "text": "كيف اوصل لجلسة L", "gold": {"ask": "way", "of": "l_sit"}, "alt": []}
+{"id": "ar39", "lang": "ar", "text": "ايهما افضل الجري ولا المشي السريع", "gold": {"ask": "compare", "of": "run", "and": "walk"}, "alt": []}
+{"id": "ar40", "lang": "ar", "text": "ما الفرق بين جهاز سميث وقفص القوة؟", "gold": {"ask": "compare", "of": "smith_machine", "and": "power_rack"}, "alt": []}
+{"id": "ar41", "lang": "ar", "text": "الدراجة ولا جهاز الإليبتيكال", "gold": {"ask": "compare", "of": "upright_bike", "and": "elliptical"}, "alt": [{"ask": "compare", "of": "indoor_cycle", "and": "elliptical"}, {"ask": "compare", "of": "recumbent_bike", "and": "elliptical"}]}
+{"id": "ar42", "lang": "ar", "text": "كم لتر ماي لازم اشرب باليوم", "gold": {"ask": "topic", "topic": "water"}, "alt": []}
+{"id": "ar43", "lang": "ar", "text": "هل الكرياتين مضر للكلى؟", "gold": {"ask": "topic", "topic": "creatine"}, "alt": []}
+{"id": "ar44", "lang": "ar", "text": "كام ساعة لازم انام عشان العضل يكبر", "gold": {"ask": "topic", "topic": "sleep"}, "alt": []}
+{"id": "ar45", "lang": "ar", "text": "كيف أخسر الدهون؟", "gold": {"ask": "topic", "topic": "losing_fat"}, "alt": []}
+{"id": "ar46", "lang": "ar", "text": "كم مرة بالاسبوع لازم اتمرن", "gold": {"ask": "topic", "topic": "how_often"}, "alt": []}
+{"id": "ar47", "lang": "ar", "text": "ازاي اتنفس وانا بشيل اوزان", "gold": {"ask": "topic", "topic": "breathing"}, "alt": []}
+{"id": "ar48", "lang": "ar", "text": "شو عندي تمرين اليوم", "gold": {"ask": "mine", "what": "today"}, "alt": []}
+{"id": "ar49", "lang": "ar", "text": "كم تمرنت هذا الأسبوع؟", "gold": {"ask": "mine", "what": "week"}, "alt": []}
+{"id": "ar50", "lang": "ar", "text": "فاضلي قد ايه واوصل لهدفي", "gold": {"ask": "mine", "what": "goal"}, "alt": []}
+{"id": "ar51", "lang": "ar", "text": "انا تعبان اليوم وما نمت زين", "gold": {"do": ["tired"]}, "alt": []}
+{"id": "ar52", "lang": "ar", "text": "رقبتي بتوجعني ومعي بس نص ساعة", "gold": {"do": ["sore neck", "minutes 30"]}, "alt": []}
+{"id": "ar53", "lang": "ar", "text": "وزني صار ٧٥ كيلو", "gold": {"do": ["weight 75"]}, "alt": []}
+{"id": "ar54", "lang": "ar", "text": "اليوم بدي اتمرن رجلين بالنادي", "gold": {"do": ["focus lower", "place gym"]}, "alt": []}
+{"id": "ar55", "lang": "ar", "text": "أريد أن أتمرن أربعة أيام في الأسبوع", "gold": {"do": ["days 4"]}, "alt": []}
+{"id": "ar56", "lang": "ar", "text": "كتفي خلاص مبقاش يوجعني", "gold": {"do": ["fine shoulder"]}, "alt": []}
+{"id": "ar57", "lang": "ar", "text": "صدري يضغط علي وما اقدر اتنفس", "gold": {"ask": "danger"}, "alt": []}
+{"id": "ar58", "lang": "ar", "text": "أغمي علي قبل قليل أثناء التمرين", "gold": {"ask": "danger"}, "alt": []}
+{"id": "ar59", "lang": "ar", "text": "شكرا يا كابتن يعطيك العافية", "gold": {"ask": "other"}, "alt": []}
+{"id": "ar60", "lang": "ar", "text": "مين فاز بمباراة امبارح", "gold": {"ask": "other"}, "alt": []}

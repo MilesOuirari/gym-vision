@@ -10,6 +10,12 @@ describe('warning signs, without the language model', () => {
     "j'ai la tête qui tourne", 'mal à la poitrine', "je n'arrive plus à respirer", 'أشعر بدوخة', 'ألم في صدري', 'لا أستطيع التنفس', 'راسي بيلف',
   ])('%s', (text) => expect(alarm(text)).toBe('unwell'))
   it.each([['my knee hurts', 'knee'], ['Schmerzen im Rücken', 'back'], ["j'ai mal à l'épaule", 'shoulder'], ['ركبتي تؤلمني', 'knee'], ['ouch my wrist', 'wrist']])('%s', (text, part) => expect(alarm(text)).toBe(part))
+  it.each([
+    'I just passed out for a second', 'she says I passed out', 'everythings spinning', 'the room keeps spinning',
+    'mon cœur bat à toute vitesse', 'mon cœur bat à cent à l’heure et trop vite',
+    'ايدي نملت فجأة', 'خدرت يدي اليسار', 'مش حاسس بايدي', 'وجهي تخدرت نصه',
+  ])('unwell: %s', (text) => expect(alarm(text)).toBe('unwell'))
+  it.each(['I pass outside the gym every day', 'spin class next', 'je vais à toute vitesse sur le vélo', 'مش حاسس بالتمرين'])('not unwell: %s', (text) => expect(alarm(text)).not.toBe('unwell'))
   it.each(['that was too heavy', 'my knee doesn’t hurt any more', 'tut nicht mehr weh im Knie', 'my legs are burning', 'chest press next', 'ça va mieux', 'كان ثقيلا', 'zehn Kilo mehr'])('nothing in: %s', (text) => expect(alarm(text)).toBeNull())
 })
 

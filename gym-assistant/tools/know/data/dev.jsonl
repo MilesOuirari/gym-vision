@@ -1,0 +1,40 @@
+{"id":"d01","lang":"en","text":"how do I do a proper pull up","gold":{"ask":"how","of":"pull_up"}}
+{"id":"d02","lang":"en","text":"my shoulder is killing me what can I do for chest instead","gold":{"ask":"find","muscle":"chest","spare":["shoulder"]}}
+{"id":"d03","lang":"en","text":"got only a pair of dumbbells, what's good for my arms","gold":{"ask":"find","muscle":"arms","with":["dumbbells"]}}
+{"id":"d04","lang":"en","text":"is the leg press ok with a bad knee?","gold":{"ask":"joints","of":"leg_press_45","part":"knee"}}
+{"id":"d05","lang":"en","text":"dips feel way too easy now","gold":{"ask":"harder","of":"dip"}}
+{"id":"d06","lang":"en","text":"how do i get to a muscle up","gold":{"ask":"way","of":"muscle_up"}}
+{"id":"d07","lang":"en","text":"should i do chin ups or pull ups","gold":{"ask":"compare","of":"chin_up","and":"pull_up"}}
+{"id":"d08","lang":"en","text":"how long should I wait between sets","gold":{"ask":"topic","topic":"rest_between_sets"}}
+{"id":"d09","lang":"en","text":"what's on for today coach","gold":{"ask":"mine","what":"today"}}
+{"id":"d10","lang":"en","text":"I've got 25 minutes and I'm at home","gold":{"do":["minutes 25","place home"]}}
+{"id":"d11","lang":"en","text":"my chest feels really tight and my left arm is numb","gold":{"ask":"danger"}}
+{"id":"d12","lang":"en","text":"who won the game last night","gold":{"ask":"other"}}
+{"id":"d13","lang":"de","text":"welche muskeln trainiert die beinpresse","gold":{"ask":"muscles","of":"leg_press_45"}}
+{"id":"d14","lang":"de","text":"Was kann ich ohne Geräte für den Rücken machen?","gold":{"ask":"find","muscle":"back","with":[]}}
+{"id":"d15","lang":"de","text":"ich schaffe noch keinen einzigen klimmzug","gold":{"ask":"easier","of":"pull_up"}}
+{"id":"d16","lang":"de","text":"mein handgelenk tut weh was kann ich statt liegestütze machen","gold":{"ask":"instead","of":"push_up","spare":["wrist"]}}
+{"id":"d17","lang":"de","text":"Wie viel Eiweiß brauch ich am Tag","gold":{"ask":"topic","topic":"protein"}}
+{"id":"d18","lang":"de","text":"was habe ich letztes mal trainiert","gold":{"ask":"mine","what":"last"}}
+{"id":"d19","lang":"de","text":"mein knie tut heute weh","gold":{"do":["sore knee"]}}
+{"id":"d20","lang":"de","text":"brauche ich für dips eine stange","gold":{"ask":"needs","of":"dip"}}
+{"id":"d21","lang":"de","text":"Danke dir, super","gold":{"ask":"other"}}
+{"id":"d22","lang":"de","text":"ich will was schweres für den bauch","gold":{"ask":"find","muscle":"abs","level":"hard"},"alt":[{"ask":"find","muscle":"core","level":"hard"}]}
+{"id":"d23","lang":"fr","text":"comment faire une planche correctement","gold":{"ask":"how","of":"plank"}}
+{"id":"d24","lang":"fr","text":"un exo de jambes facile sans sauter j'ai des voisins","gold":{"ask":"find","muscle":"legs","level":"easy","quiet":true}}
+{"id":"d25","lang":"fr","text":"le rameur ou le vélo c'est quoi le mieux","gold":{"ask":"compare","of":"rowing_machine","and":"upright_bike"}}
+{"id":"d26","lang":"fr","text":"j'ai mal dormi je suis crevé","gold":{"do":["tired"]}}
+{"id":"d27","lang":"fr","text":"les squats c'est bon pour quoi","gold":{"ask":"muscles","of":"squat"}}
+{"id":"d28","lang":"fr","text":"pourquoi je fais les jambes aujourd'hui","gold":{"ask":"mine","what":"why"}}
+{"id":"d29","lang":"fr","text":"quelle machine pour les pectoraux","gold":{"ask":"find","muscle":"chest","kind":"machine"}}
+{"id":"d30","lang":"fr","text":"je veux m'entraîner quatre fois par semaine","gold":{"do":["days 4"]}}
+{"id":"d31","lang":"fr","text":"c'est normal d'avoir des courbatures deux jours après","gold":{"ask":"topic","topic":"soreness"}}
+{"id":"d32","lang":"ar","text":"كيف اعمل تمرين الضغط بشكل صحيح","gold":{"ask":"how","of":"push_up"}}
+{"id":"d33","lang":"ar","text":"ركبتي توجعني شو تمارين للأرجل ممكن اعملها","gold":{"ask":"find","muscle":"legs","spare":["knee"]}}
+{"id":"d34","lang":"ar","text":"عندي بس مطاط شو اعمل للظهر","gold":{"ask":"find","muscle":"back","with":["band"]}}
+{"id":"d35","lang":"ar","text":"بدي اتعلم الوقوف على اليدين","gold":{"do":["skill handstand"]},"alt":[{"ask":"way","of":"handstand"}]}
+{"id":"d36","lang":"ar","text":"كم لتر ماء لازم اشرب باليوم","gold":{"ask":"topic","topic":"water"}}
+{"id":"d37","lang":"ar","text":"العقلة أي عضلات بتشغل","gold":{"ask":"muscles","of":"pull_up"}}
+{"id":"d38","lang":"ar","text":"اليوم عندي 20 دقيقة فقط","gold":{"do":["minutes 20"]}}
+{"id":"d39","lang":"ar","text":"السكوات صار سهل علي شو الأصعب","gold":{"ask":"harder","of":"squat"}}
+{"id":"d40","lang":"ar","text":"كيف حالك","gold":{"ask":"other"}}

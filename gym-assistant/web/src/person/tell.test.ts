@@ -53,4 +53,10 @@ describe('carrying it out', () => {
     expect(own.get()).toMatchObject({ minutes: 15, place: 'gym' }); expect(person()!.minutes).toBe(FRESH.minutes)
   })
   it('spreads days', () => { for (let n = 1; n <= 7; n++) for (const d of [[], [1], [6, 7], [1, 2, 3, 4, 5]]) { const s = spread(n, d); expect(new Set(s).size).toBe(n) } })
+  it('does not take "machen" or "wehren" for an ache', () => {
+    expect(listen('Was kann ich für den Rücken machen?').some((w) => w.k === 'sore')).toBe(false)
+    expect(listen('my back aches').some((w) => w.k === 'sore')).toBe(true)
+    expect(listen('I have a backache').some((w) => w.k === 'sore')).toBe(true)
+    expect(listen('Mein Rücken tut weh').some((w) => w.k === 'sore')).toBe(true)
+  })
 })
