@@ -1,0 +1,160 @@
+{"id": "v001", "lang": "en", "text": "does magnesium actually do anything for cramps", "gold": {"ask": "substance", "of": "magnesium"}, "alt": []}
+{"id": "v002", "lang": "en", "text": "how much creatin should i be taking a day", "gold": {"ask": "substance", "of": "creatine"}, "alt": []}
+{"id": "v003", "lang": "en", "text": "is it ok to have coffee right before i lift", "gold": {"ask": "substance", "of": "caffeine"}, "alt": [{"ask": "topic", "topic": "before_training"}]}
+{"id": "v004", "lang": "en", "text": "whens the best time to take vit d, morning or night?", "gold": {"ask": "substance", "of": "vitamin_d"}, "alt": []}
+{"id": "v005", "lang": "en", "text": "im vegan do i need b12", "gold": {"ask": "substance", "of": "vitamin_b12"}, "alt": []}
+{"id": "v006", "lang": "en", "text": "are fish oil caps worth the money", "gold": {"ask": "substance", "of": "omega3"}, "alt": []}
+{"id": "v007", "lang": "en", "text": "iron tablets on an empty stomach yes or no", "gold": {"ask": "substance", "of": "iron"}, "alt": []}
+{"id": "v008", "lang": "en", "text": "will zinc stop me getting colds", "gold": {"ask": "substance", "of": "zinc"}, "alt": []}
+{"id": "v009", "lang": "en", "text": "that tingly face thing from my preworkout, is beta alanine safe", "gold": {"ask": "substance", "of": "beta_alanine"}, "alt": []}
+{"id": "v010", "lang": "en", "text": "do bcaas do anything if i already eat loads of meat", "gold": {"ask": "substance", "of": "eaa_bcaa"}, "alt": []}
+{"id": "v011", "lang": "en", "text": "is whey bad for your kidneys", "gold": {"ask": "substance", "of": "protein_powder"}, "alt": []}
+{"id": "v012", "lang": "en", "text": "do fat burner pills work or is it a scam", "gold": {"ask": "substance", "of": "fat_burners"}, "alt": []}
+{"id": "v013", "lang": "en", "text": "my mate swears by test boosters, any point?", "gold": {"ask": "substance", "of": "testosterone_boosters"}, "alt": []}
+{"id": "v014", "lang": "en", "text": "how much salt is too much", "gold": {"ask": "substance", "of": "sodium"}, "alt": []}
+{"id": "v015", "lang": "en", "text": "can ashwaganda help me chill out before bed", "gold": {"ask": "substance", "of": "ashwagandha"}, "alt": []}
+{"id": "v016", "lang": "en", "text": "does beetroot juice make you run faster", "gold": {"ask": "substance", "of": "beetroot_nitrate"}, "alt": []}
+{"id": "v017", "lang": "en", "text": "what am i meant to be eating today", "gold": {"ask": "mine", "what": "food"}, "alt": []}
+{"id": "v018", "lang": "en", "text": "hav i got any protein left for today", "gold": {"ask": "mine", "what": "food"}, "alt": []}
+{"id": "v019", "lang": "en", "text": "when does my eating window open", "gold": {"ask": "mine", "what": "food"}, "alt": []}
+{"id": "v020", "lang": "en", "text": "how many cals can i still have tonight", "gold": {"ask": "mine", "what": "food"}, "alt": []}
+{"id": "v021", "lang": "en", "text": "whats for lunch according to the plan", "gold": {"ask": "mine", "what": "food"}, "alt": [{"ask": "mine", "what": "today"}]}
+{"id": "v022", "lang": "en", "text": "am i done eating for the day or can i have a snack", "gold": {"ask": "mine", "what": "food"}, "alt": []}
+{"id": "v023", "lang": "en", "text": "am i low on any vitamins", "gold": {"ask": "mine", "what": "vitamins"}, "alt": []}
+{"id": "v024", "lang": "en", "text": "which minerals am i not getting enough of", "gold": {"ask": "mine", "what": "vitamins"}, "alt": []}
+{"id": "v025", "lang": "en", "text": "is my food covering my vitamin c", "gold": {"ask": "mine", "what": "vitamins"}, "alt": [{"ask": "substance", "of": "vitamin_c"}]}
+{"id": "v026", "lang": "en", "text": "how do you do a hip thrust on that machine", "gold": {"ask": "how", "of": "hip_thrust_machine"}, "alt": []}
+{"id": "v027", "lang": "en", "text": "whats the lat pulldown actually working", "gold": {"ask": "muscles", "of": "lat_pulldown"}, "alt": []}
+{"id": "v028", "lang": "en", "text": "shoulders are dodgy, give me something for chest without them", "gold": {"ask": "find", "muscle": "chest", "spare": ["shoulder"]}, "alt": []}
+{"id": "v029", "lang": "en", "text": "quiet cardio pls, neighbours downstairs", "gold": {"ask": "find", "kind": "cardio", "quiet": true}, "alt": []}
+{"id": "v030", "lang": "en", "text": "cant do a pull up yet, what do i do instead", "gold": {"ask": "easier", "of": "pull_up"}, "alt": []}
+{"id": "v031", "lang": "en", "text": "regular planks are boring now, whats tougher", "gold": {"ask": "harder", "of": "plank"}, "alt": []}
+{"id": "v032", "lang": "en", "text": "leg press is taken, what else can i do", "gold": {"ask": "instead", "of": "leg_press_45"}, "alt": [{"ask": "instead", "of": "leg_press_horizontal"}]}
+{"id": "v033", "lang": "en", "text": "are dips ok with a sore elbow", "gold": {"ask": "joints", "of": "dip", "part": "elbow"}, "alt": []}
+{"id": "v034", "lang": "en", "text": "hack squat or leg press, which ones better", "gold": {"ask": "compare", "of": "hack_squat", "and": "leg_press_45"}, "alt": [{"ask": "compare", "of": "hack_squat", "and": "leg_press_horizontal"}]}
+{"id": "v035", "lang": "en", "text": "how long should i rest between sets", "gold": {"ask": "topic", "topic": "rest_between_sets"}, "alt": []}
+{"id": "v036", "lang": "en", "text": "ive only got 20 mins and im shattered", "gold": {"do": ["minutes 20", "tired"]}, "alt": []}
+{"id": "v037", "lang": "en", "text": "at the park today and i bought a band", "gold": {"do": ["place park", "have band"]}, "alt": []}
+{"id": "v038", "lang": "en", "text": "why am i doing legs again today", "gold": {"ask": "mine", "what": "why"}, "alt": []}
+{"id": "v039", "lang": "en", "text": "got this crushing feeling in my chest and i cant get my breath", "gold": {"ask": "danger"}, "alt": []}
+{"id": "v040", "lang": "en", "text": "haha cheers coach youre a legend", "gold": {"ask": "other"}, "alt": []}
+{"id": "v041", "lang": "de", "text": "hilft magnesium wirklich gegen wadenkrämpfe", "gold": {"ask": "substance", "of": "magnesium"}, "alt": []}
+{"id": "v042", "lang": "de", "text": "wann nehm ich am besten Vitamin D", "gold": {"ask": "substance", "of": "vitamin_d"}, "alt": []}
+{"id": "v043", "lang": "de", "text": "Kreatin – brauch ich da eine Ladephase?", "gold": {"ask": "substance", "of": "creatine"}, "alt": []}
+{"id": "v044", "lang": "de", "text": "ab wie viel uhr sollte ich keinen kaffee mehr trinken", "gold": {"ask": "substance", "of": "caffeine"}, "alt": []}
+{"id": "v045", "lang": "de", "text": "kann zu viel eisen schaden", "gold": {"ask": "substance", "of": "iron"}, "alt": []}
+{"id": "v046", "lang": "de", "text": "bringt kollagen was für die sehnen", "gold": {"ask": "substance", "of": "collagen"}, "alt": []}
+{"id": "v047", "lang": "de", "text": "melatonin zum einschlafen, wie viel mg", "gold": {"ask": "substance", "of": "melatonin"}, "alt": []}
+{"id": "v048", "lang": "de", "text": "sind probiotika sinnvoll nach antibiotika", "gold": {"ask": "substance", "of": "probiotics"}, "alt": []}
+{"id": "v049", "lang": "de", "text": "flohsamenschalen wofür sind die gut", "gold": {"ask": "substance", "of": "psyllium"}, "alt": []}
+{"id": "v050", "lang": "de", "text": "is calcium wichtig wenn ich keine milch trinke", "gold": {"ask": "substance", "of": "calcium"}, "alt": []}
+{"id": "v051", "lang": "de", "text": "muss ich jodiertes salz nehmen oder is das egal", "gold": {"ask": "substance", "of": "iodine"}, "alt": []}
+{"id": "v052", "lang": "de", "text": "wie viel zucker am tag ist noch ok", "gold": {"ask": "substance", "of": "sugars"}, "alt": []}
+{"id": "v053", "lang": "de", "text": "sind gesättigte fette echt so schlimm", "gold": {"ask": "substance", "of": "saturated"}, "alt": []}
+{"id": "v054", "lang": "de", "text": "Lohnt sich L-Carnitin beim Abnehmen?", "gold": {"ask": "substance", "of": "l_carnitine"}, "alt": []}
+{"id": "v055", "lang": "de", "text": "elektrolytgetränke beim schwitzen, nötig oder quatsch", "gold": {"ask": "substance", "of": "electrolytes"}, "alt": []}
+{"id": "v056", "lang": "de", "text": "brauch ich selen als tablette", "gold": {"ask": "substance", "of": "selenium"}, "alt": []}
+{"id": "v057", "lang": "de", "text": "wie viel eiweiß fehlt mir heute noch", "gold": {"ask": "mine", "what": "food"}, "alt": []}
+{"id": "v058", "lang": "de", "text": "was soll ich heut abend essen", "gold": {"ask": "mine", "what": "food"}, "alt": []}
+{"id": "v059", "lang": "de", "text": "bis wann darf ich heute noch was essen, ich mach ja intervallfasten", "gold": {"ask": "mine", "what": "food"}, "alt": []}
+{"id": "v060", "lang": "de", "text": "wieviele kalorien sinds heute für mich", "gold": {"ask": "mine", "what": "food"}, "alt": []}
+{"id": "v061", "lang": "de", "text": "wann ist meine nächste mahlzeit dran", "gold": {"ask": "mine", "what": "food"}, "alt": []}
+{"id": "v062", "lang": "de", "text": "reicht das was ich heut gegessen hab an protein", "gold": {"ask": "mine", "what": "food"}, "alt": []}
+{"id": "v063", "lang": "de", "text": "welche vitamine fehlen mir gerade", "gold": {"ask": "mine", "what": "vitamins"}, "alt": []}
+{"id": "v064", "lang": "de", "text": "krieg ich genug eisen über mein essen", "gold": {"ask": "mine", "what": "vitamins"}, "alt": [{"ask": "substance", "of": "iron"}]}
+{"id": "v065", "lang": "de", "text": "bin ich bei den mineralstoffen gut dabei", "gold": {"ask": "mine", "what": "vitamins"}, "alt": []}
+{"id": "v066", "lang": "de", "text": "wie stell ich die beinpresse richtig ein", "gold": {"ask": "how", "of": "leg_press_45"}, "alt": [{"ask": "how", "of": "leg_press_horizontal"}]}
+{"id": "v067", "lang": "de", "text": "welche muskeln trainiert das rudergerät", "gold": {"ask": "muscles", "of": "rowing_machine"}, "alt": []}
+{"id": "v068", "lang": "de", "text": "hab nur kurzhanteln da, was geht für den rücken", "gold": {"ask": "find", "muscle": "back", "with": ["dumbbells"]}, "alt": []}
+{"id": "v069", "lang": "de", "text": "leichte übungen für den po ohne irgendwelche geräte", "gold": {"ask": "find", "muscle": "glutes", "level": "easy", "with": []}, "alt": []}
+{"id": "v070", "lang": "de", "text": "liegestütze sind mir inzwischen viel zu easy", "gold": {"ask": "harder", "of": "push_up"}, "alt": []}
+{"id": "v071", "lang": "de", "text": "statt kniebeugen was anderes, mein knie zwickt", "gold": {"ask": "instead", "of": "squat", "spare": ["knee"]}, "alt": []}
+{"id": "v072", "lang": "de", "text": "was brauch ich für australian pull ups", "gold": {"ask": "needs", "of": "inverted_row"}, "alt": []}
+{"id": "v073", "lang": "de", "text": "wie komm ich zum ersten handstand", "gold": {"ask": "way", "of": "handstand"}, "alt": [{"do": ["skill handstand"]}]}
+{"id": "v074", "lang": "de", "text": "klimmzug oder latzug was bringt mehr", "gold": {"ask": "compare", "of": "pull_up", "and": "lat_pulldown"}, "alt": []}
+{"id": "v075", "lang": "de", "text": "bin total erkältet, darf ich trainieren?", "gold": {"ask": "topic", "topic": "ill"}, "alt": []}
+{"id": "v076", "lang": "de", "text": "ab jetzt will ich 4 mal die woche trainieren und vor allem muskeln aufbauen", "gold": {"do": ["days 4", "aim muscle"]}, "alt": []}
+{"id": "v077", "lang": "de", "text": "was steht diese woche noch an", "gold": {"ask": "mine", "what": "week"}, "alt": []}
+{"id": "v078", "lang": "de", "text": "mir ist grad schwarz vor augen geworden und ich bin umgekippt", "gold": {"ask": "danger"}, "alt": []}
+{"id": "v079", "lang": "de", "text": "wie wird das wetter morgen", "gold": {"ask": "other"}, "alt": []}
+{"id": "v080", "lang": "de", "text": "was kostet eigentlich die mitgliedschaft im studio um die ecke", "gold": {"ask": "other"}, "alt": []}
+{"id": "v081", "lang": "fr", "text": "le magnésium ça aide vraiment à mieux dormir ?", "gold": {"ask": "substance", "of": "magnesium"}, "alt": []}
+{"id": "v082", "lang": "fr", "text": "la créatine ça fait gonfler d'eau ou pas", "gold": {"ask": "substance", "of": "creatine"}, "alt": []}
+{"id": "v083", "lang": "fr", "text": "combien de cafeine avant la seance", "gold": {"ask": "substance", "of": "caffeine"}, "alt": []}
+{"id": "v084", "lang": "fr", "text": "je prends la vitamine d en été aussi ?", "gold": {"ask": "substance", "of": "vitamin_d"}, "alt": []}
+{"id": "v085", "lang": "fr", "text": "les oméga 3 c utile si je mange jamais de poisson", "gold": {"ask": "substance", "of": "omega3"}, "alt": []}
+{"id": "v086", "lang": "fr", "text": "la whey avant ou après c mieux", "gold": {"ask": "substance", "of": "protein_powder"}, "alt": []}
+{"id": "v087", "lang": "fr", "text": "un multivitamine tous les jours ça sert à quelque chose", "gold": {"ask": "substance", "of": "multivitamin"}, "alt": []}
+{"id": "v088", "lang": "fr", "text": "vitamine k2 faut la prendre avec la d ?", "gold": {"ask": "substance", "of": "vitamin_k2"}, "alt": [{"ask": "substance", "of": "vitamin_d"}]}
+{"id": "v089", "lang": "fr", "text": "la citruline pour la congestion ça marche vraiment", "gold": {"ask": "substance", "of": "citrulline"}, "alt": []}
+{"id": "v090", "lang": "fr", "text": "glutamine pour récupérer, bonne idée ?", "gold": {"ask": "substance", "of": "glutamine"}, "alt": []}
+{"id": "v091", "lang": "fr", "text": "c quoi le hmb et est-ce que ça sert", "gold": {"ask": "substance", "of": "hmb"}, "alt": []}
+{"id": "v092", "lang": "fr", "text": "les gélules de thé vert font maigrir ?", "gold": {"ask": "substance", "of": "green_tea_extract"}, "alt": []}
+{"id": "v093", "lang": "fr", "text": "le CLA pour sécher ça vaut le coup", "gold": {"ask": "substance", "of": "cla"}, "alt": []}
+{"id": "v094", "lang": "fr", "text": "jsuis enceinte, l'acide folique je dois en prendre combien", "gold": {"ask": "substance", "of": "folic_acid"}, "alt": []}
+{"id": "v095", "lang": "fr", "text": "trop de potassium c dangereux ?", "gold": {"ask": "substance", "of": "potassium"}, "alt": []}
+{"id": "v096", "lang": "fr", "text": "la vitamine A en complément y a un risque ?", "gold": {"ask": "substance", "of": "vit_a"}, "alt": []}
+{"id": "v097", "lang": "fr", "text": "je mange quoi ce midi", "gold": {"ask": "mine", "what": "food"}, "alt": []}
+{"id": "v098", "lang": "fr", "text": "il me reste combien de calories aujourd'hui", "gold": {"ask": "mine", "what": "food"}, "alt": []}
+{"id": "v099", "lang": "fr", "text": "combien de protéines je dois manger aujourdhui", "gold": {"ask": "mine", "what": "food"}, "alt": []}
+{"id": "v100", "lang": "fr", "text": "à quelle heure je peux casser mon jeûne", "gold": {"ask": "mine", "what": "food"}, "alt": []}
+{"id": "v101", "lang": "fr", "text": "c'est quoi mes repas du jour", "gold": {"ask": "mine", "what": "food"}, "alt": []}
+{"id": "v102", "lang": "fr", "text": "jai assez mangé là ou pas encore", "gold": {"ask": "mine", "what": "food"}, "alt": []}
+{"id": "v103", "lang": "fr", "text": "est-ce que je manque de vitamines en ce moment", "gold": {"ask": "mine", "what": "vitamins"}, "alt": []}
+{"id": "v104", "lang": "fr", "text": "niveau magnésium dans mon alimentation j'en suis où", "gold": {"ask": "mine", "what": "vitamins"}, "alt": [{"ask": "substance", "of": "magnesium"}]}
+{"id": "v105", "lang": "fr", "text": "quels minéraux me manquent", "gold": {"ask": "mine", "what": "vitamins"}, "alt": []}
+{"id": "v106", "lang": "fr", "text": "comment on fait le gainage sur le côté", "gold": {"ask": "how", "of": "side_plank"}, "alt": []}
+{"id": "v107", "lang": "fr", "text": "le soulevé de terre avec haltères ça bosse quoi", "gold": {"ask": "muscles", "of": "dumbbell_deadlift"}, "alt": []}
+{"id": "v108", "lang": "fr", "text": "un truc dur pour les abdos à la barre de traction", "gold": {"ask": "find", "muscle": "abs", "level": "hard", "with": ["bar"]}, "alt": []}
+{"id": "v109", "lang": "fr", "text": "les pompes j'y arrive pas encore", "gold": {"ask": "easier", "of": "push_up"}, "alt": []}
+{"id": "v110", "lang": "fr", "text": "j'ai pas de barre à dips, je remplace les dips par quoi", "gold": {"ask": "instead", "of": "dip"}, "alt": [{"ask": "instead", "of": "dip", "with": []}]}
+{"id": "v111", "lang": "fr", "text": "les fentes arrière ça tire sur quelles articulations", "gold": {"ask": "joints", "of": "reverse_lunge"}, "alt": []}
+{"id": "v112", "lang": "fr", "text": "je veux apprendre le muscle up", "gold": {"do": ["skill muscle_up"]}, "alt": [{"ask": "way", "of": "muscle_up"}]}
+{"id": "v113", "lang": "fr", "text": "vélo ou elliptique pour moi c'est quoi la différence", "gold": {"ask": "compare", "of": "upright_bike", "and": "elliptical"}, "alt": [{"ask": "compare", "of": "indoor_cycle", "and": "elliptical"}, {"ask": "compare", "of": "recumbent_bike", "and": "elliptical"}]}
+{"id": "v114", "lang": "fr", "text": "faut boire combien d'eau quand on fait du sport", "gold": {"ask": "topic", "topic": "water"}, "alt": []}
+{"id": "v115", "lang": "fr", "text": "mon dos va mieux mais là c le poignet qui fait mal", "gold": {"do": ["fine back", "sore wrist"]}, "alt": []}
+{"id": "v116", "lang": "fr", "text": "y a quoi au programme de ma séance", "gold": {"ask": "mine", "what": "today"}, "alt": []}
+{"id": "v117", "lang": "fr", "text": "j'en suis où par rapport à mon objectif", "gold": {"ask": "mine", "what": "goal"}, "alt": []}
+{"id": "v118", "lang": "fr", "text": "j'ai le coeur qui s'emballe alors que je suis assis sans rien faire", "gold": {"ask": "danger"}, "alt": []}
+{"id": "v119", "lang": "fr", "text": "faut quoi comme matos pour le dragon flag", "gold": {"ask": "needs", "of": "dragon_flag"}, "alt": []}
+{"id": "v120", "lang": "fr", "text": "tu connais une bonne série à regarder", "gold": {"ask": "other"}, "alt": []}
+{"id": "v121", "lang": "ar", "text": "هل يفيد المغنيسيوم في علاج تشنج العضلات", "gold": {"ask": "substance", "of": "magnesium"}, "alt": []}
+{"id": "v122", "lang": "ar", "text": "ما هي الجرعة اليومية المناسبة من الكرياتين", "gold": {"ask": "substance", "of": "creatine"}, "alt": []}
+{"id": "v123", "lang": "ar", "text": "متى يفضل تناول فيتامين د", "gold": {"ask": "substance", "of": "vitamin_d"}, "alt": []}
+{"id": "v124", "lang": "ar", "text": "هل أقراص الحديد ضرورية للرياضيين", "gold": {"ask": "substance", "of": "iron"}, "alt": []}
+{"id": "v125", "lang": "ar", "text": "هل الزنك يقوي المناعة", "gold": {"ask": "substance", "of": "zinc"}, "alt": []}
+{"id": "v126", "lang": "ar", "text": "ما فائدة أوميغا ٣ للمفاصل", "gold": {"ask": "substance", "of": "omega3"}, "alt": []}
+{"id": "v127", "lang": "ar", "text": "هل الكافيين قبل التمرين مضر للقلب", "gold": {"ask": "substance", "of": "caffeine"}, "alt": []}
+{"id": "v128", "lang": "ar", "text": "هل فيتامين سي يمنع الزكام", "gold": {"ask": "substance", "of": "vitamin_c"}, "alt": []}
+{"id": "v129", "lang": "ar", "text": "الميلاتونين بساعد عالنوم ولا حكي فاضي", "gold": {"ask": "substance", "of": "melatonin"}, "alt": []}
+{"id": "v130", "lang": "ar", "text": "هو البروتين باودر بيضر الكلى؟", "gold": {"ask": "substance", "of": "protein_powder"}, "alt": []}
+{"id": "v131", "lang": "ar", "text": "عايز اعرف الاشواغاندا دي بتعمل ايه", "gold": {"ask": "substance", "of": "ashwagandha"}, "alt": []}
+{"id": "v132", "lang": "ar", "text": "واش الكولاجين مزيان للركابي", "gold": {"ask": "substance", "of": "collagen"}, "alt": []}
+{"id": "v133", "lang": "ar", "text": "بدي اسأل عن حبوب حرق الدهون، بتنفع؟", "gold": {"ask": "substance", "of": "fat_burners"}, "alt": []}
+{"id": "v134", "lang": "ar", "text": "الكالسيوم لازم اخده لو مبشربش لبن", "gold": {"ask": "substance", "of": "calcium"}, "alt": []}
+{"id": "v135", "lang": "ar", "text": "قديش لازم ملح باليوم كحد اقصى", "gold": {"ask": "substance", "of": "sodium"}, "alt": []}
+{"id": "v136", "lang": "ar", "text": "السكر كتير مضر؟ قد ايه المسموح", "gold": {"ask": "substance", "of": "sugars"}, "alt": []}
+{"id": "v137", "lang": "ar", "text": "كم بقي لي من السعرات اليوم", "gold": {"ask": "mine", "what": "food"}, "alt": []}
+{"id": "v138", "lang": "ar", "text": "ما الذي ينبغي أن آكله على العشاء", "gold": {"ask": "mine", "what": "food"}, "alt": []}
+{"id": "v139", "lang": "ar", "text": "متى تبدأ فترة الصيام لدي اليوم", "gold": {"ask": "mine", "what": "food"}, "alt": []}
+{"id": "v140", "lang": "ar", "text": "شو لازم آكل اليوم", "gold": {"ask": "mine", "what": "food"}, "alt": []}
+{"id": "v141", "lang": "ar", "text": "فاضلي كام جرام بروتين النهارده", "gold": {"ask": "mine", "what": "food"}, "alt": []}
+{"id": "v142", "lang": "ar", "text": "وقتاش ناكل الماكلة الجاية", "gold": {"ask": "mine", "what": "food"}, "alt": []}
+{"id": "v143", "lang": "ar", "text": "هل أحصل على ما يكفي من الفيتامينات", "gold": {"ask": "mine", "what": "vitamins"}, "alt": []}
+{"id": "v144", "lang": "ar", "text": "ما المعادن التي تنقص غذائي", "gold": {"ask": "mine", "what": "vitamins"}, "alt": []}
+{"id": "v145", "lang": "ar", "text": "الحديد اللي باخده من اكلي كفاية ولا لا", "gold": {"ask": "mine", "what": "vitamins"}, "alt": [{"ask": "substance", "of": "iron"}]}
+{"id": "v146", "lang": "ar", "text": "كيف أؤدي تمرين القرفصاء البلغاري بشكل صحيح", "gold": {"ask": "how", "of": "bulgarian_split_squat"}, "alt": []}
+{"id": "v147", "lang": "ar", "text": "ما العضلات التي يستهدفها جهاز الفراشة", "gold": {"ask": "muscles", "of": "pec_deck_machine"}, "alt": [{"ask": "muscles", "of": "pec_fly_rear_delt_machine"}]}
+{"id": "v148", "lang": "ar", "text": "أريد تمارين للكتفين باستخدام الحبل المطاطي فقط", "gold": {"ask": "find", "muscle": "shoulders", "with": ["band"]}, "alt": []}
+{"id": "v149", "lang": "ar", "text": "هل تمرين القرفصاء مناسب لمن يعاني من ألم في أسفل الظهر", "gold": {"ask": "joints", "of": "squat", "part": "back"}, "alt": []}
+{"id": "v150", "lang": "ar", "text": "ما الأفضل المشي أم الجري", "gold": {"ask": "compare", "of": "walk", "and": "run"}, "alt": []}
+{"id": "v151", "lang": "ar", "text": "كم ساعة نوم أحتاج لبناء العضلات", "gold": {"ask": "topic", "topic": "sleep"}, "alt": []}
+{"id": "v152", "lang": "ar", "text": "أشعر بألم ضاغط في صدري ويمتد إلى ذراعي", "gold": {"ask": "danger"}, "alt": []}
+{"id": "v153", "lang": "ar", "text": "الضغط العادي صار سهل كتير عطيني اصعب", "gold": {"ask": "harder", "of": "push_up"}, "alt": []}
+{"id": "v154", "lang": "ar", "text": "مفيش عندي عقلة، ايه البديل", "gold": {"ask": "instead", "of": "pull_up"}, "alt": [{"ask": "instead", "of": "pull_up", "with": []}]}
+{"id": "v155", "lang": "ar", "text": "بغيت تمارين خفيفة ديال الرجلين بلا ما نقز", "gold": {"ask": "find", "muscle": "legs", "level": "easy", "quiet": true}, "alt": []}
+{"id": "v156", "lang": "ar", "text": "انا تعبان وما نمت منيح", "gold": {"do": ["tired"]}, "alt": []}
+{"id": "v157", "lang": "ar", "text": "وزني صار ٨٢ كيلو وبدي نشف", "gold": {"do": ["weight 82", "aim fat"]}, "alt": []}
+{"id": "v158", "lang": "ar", "text": "شو تمرنت اخر مرة", "gold": {"ask": "mine", "what": "last"}, "alt": []}
+{"id": "v159", "lang": "ar", "text": "انت منين يا كوتش", "gold": {"ask": "other"}, "alt": []}
+{"id": "v160", "lang": "ar", "text": "صاحبي ضهره بيوجعه من امبارح", "gold": {"ask": "other"}, "alt": []}

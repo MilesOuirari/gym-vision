@@ -1,0 +1,34 @@
+/* Asking the coach: the stage above changes between the coach and the movement it talks about. */
+.ask .bar > div:last-child { display: flex; gap: 8px; width: auto; }
+.ask-stage { position: relative; height: 40vh; min-height: 250px; flex: none; margin-top: -56px; }
+.ask-layer { position: absolute; inset: 0; }
+.live.talking.ask .ask-layer .live-stage { height: 100%; margin-top: 0; min-height: 0; }
+.ask-stage:has(.ask-open) .ask-layer { bottom: 48px; }
+.ask-layer .move-stage { position: absolute; inset: 20px 0 0; }
+.ask-open { position: absolute; inset-inline: 20px; bottom: 0; display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 48px; text-align: start; }
+.ask-open b { font-size: 16px; font-weight: var(--fw-medium); }
+.ask-open span { display: inline-flex; align-items: center; gap: 4px; flex: none; font-size: 15px; color: var(--c-text-2); }
+.ask-open svg { width: 18px; height: 18px; }
+.ask .voice-line { height: 44px; margin-top: 0; }
+.ask .live-talk { padding-bottom: calc(var(--safe-bottom) + 10px); }
+.ask-words { gap: 10px; grid-auto-rows: max-content; padding-bottom: 14px; mask-image: linear-gradient(#000 calc(100% - 18px), transparent); }
+.ask-after { font-size: 16px; line-height: 1.42; color: var(--c-text-2); text-wrap: pretty; }
+.ask-items { display: flex; gap: 14px; overflow-x: auto; scrollbar-width: none; margin: 8px -20px 0; padding: 0 20px; }
+.ask-items button { display: grid; gap: 6px; width: 96px; text-align: start; }
+.ask-items img { width: 96px; height: 96px; object-fit: contain; border-radius: 14px; opacity: .62; transition: opacity var(--t-std); }
+.ask-items [aria-pressed="true"] img { opacity: 1; background: var(--c-stage-1); }
+.ask-items span { font-size: 14px; line-height: 1.25; color: var(--c-text-2); }
+.ask-items [aria-pressed="true"] span { color: var(--c-text-1); }
+.ask-chips { display: flex; flex-wrap: wrap; gap: 0 22px; margin-top: 4px; }
+.ask-chips button { min-height: 48px; font-size: 16px; font-weight: var(--fw-medium); border-bottom: 1px solid var(--c-line); }
+.ask-try { display: grid; margin-top: 4px; }
+.ask-try button { width: 100%; min-height: 50px; padding: 8px 0; text-align: start; font-size: 17px; line-height: 1.35; color: var(--c-text-2); border-top: 1px solid var(--c-line); }
+.ask-undo { min-height: 44px; font-size: 16px; }
+.ask-foot { flex: none; display: grid; gap: 8px; padding-top: 6px; }
+.ask-type { display: grid; grid-template-columns: minmax(0, 1fr) 56px; gap: 10px; }
+.ask-type input { height: 56px; border: 0; border-radius: 28px; background: var(--c-stage-1); padding: 0 22px; min-width: 0; font-size: 17px; }
+.ask-type .round { background: var(--c-action); color: var(--c-on-action); }
+.ask-status { position: relative; font-size: 14px; line-height: 1.4; color: var(--c-text-2); padding-bottom: 8px; display: flex; gap: 12px; align-items: center; justify-content: space-between; }
+.ask-status i { position: absolute; inset-inline: 0; bottom: 0; height: 2px; background: var(--c-action); transform-origin: left; transition: transform .2s linear; }
+:root[dir="rtl"] .ask-status i { transform-origin: right; }
+@media (max-height: 640px) { .ask-stage { height: 34vh; min-height: 190px; } .ask .voice-line { height: 24px; } }

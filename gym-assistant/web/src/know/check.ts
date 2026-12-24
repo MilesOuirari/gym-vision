@@ -6,6 +6,7 @@
 import { hurts, listen, partsIn, plain, type Wish } from '../person/tell'
 import type { BodyPart } from '../train/machines'
 import { JOINT_NAMES, type Query } from './query'
+import { substancesIn } from './substances'
 import { CARDIO, EASY, gearIn, HARD, MACHINE, NOTHING, QUIET, saysOnly, SPARING } from './words'
 
 const same = (w: Wish): boolean => w.k !== 'skill' && w.k !== 'aim'
@@ -29,6 +30,10 @@ const AIM: Partial<Record<BodyPart, readonly string[]>> = {
   shoulder: ['shoulders', 'front_delts', 'side_delts', 'rear_delts'], back: ['back', 'lats', 'mid_back', 'lower_back', 'upper_traps'], neck: ['neck', 'upper_traps'], hip: ['glutes', 'hip_flexors', 'abductors', 'adductors'],
 }
 
+const TAKE = /(?:^| )(?:take|taking|(?:ein)?nehmen?|nimm|prend(?:s|re)?|prenez|(?:ا|ب|ن)?اخذ|خد|خذ)(?= |$)/u
+/** Begins like a question, or asks to be told something. */
+const ASKS = /^ ?(?:(?:so|and|und|et|also|na|ok|hey|coach|و) )*(?:what|whats|why|how|when|which|who|where|do|does|did|is|are|am|can|should|tell|show|was|wann|warum|wieso|wie|welche|wo|hab|habe|bin|ist|kann|soll|zeig|sag|quoi|que|quel|quelle|quels|quand|pourquoi|comment|combien|ou|est|ai|c est|montre|dis|شو|شنو|ايش|ايه|ما|ماذا|متي|ليش|لماذا|ليه|كيف|شلون|ازاي|كم|قديش|هل|وين|اين|امتي|ايمتي)(?= |$)|(?:^| )(?:why|warum|pourquoi|لماذا|ليش|ليه|ناقصني)(?= |$)/u
+
 export function check(q: Query, text: string): Query {
   const s = plain(text)
   const parts = partsIn(text).filter((x): x is (typeof JOINT_NAMES)[number] => (JOINT_NAMES as readonly BodyPart[]).includes(x))
@@ -41,10 +46,12 @@ export function check(q: Query, text: string): Query {
   }
   // "My knee hurts", and nothing else.
   if ((q.ask === 'find' || q.ask === 'instead') && told.length === 1 && told[0].k === 'sore' && s.split(' ').length <= 4) return { do: [word(told[0])] }
+  // A supplement that is named is neither small talk nor a general question; taking it is not the same as getting enough of it.
+  if (!told.length && (['other', 'unknown', 'topic'].includes(q.ask) || (q.ask === 'mine' && q.what === 'vitamins' && TAKE.test(s)))) { const pills = substancesIn(text); if (pills.length === 1) return { ask: 'substance', of: pills[0] } }
   if (q.ask === 'mine' || q.ask === 'other') {
-    // "I weigh 82 kilos", "I'm at home today": told, not asked.
+    // "I weigh 82 kilos", "I'm at home today and only want my upper body": told, not asked.
     const real = told.filter(same)
-    return real.length && !/\?|؟/.test(text) && !(q.ask === 'mine' && q.what !== 'today' && !real.some((w) => w.k === 'weight' || w.k === 'minutes_today')) ? { do: real.map(word).slice(0, 3) } : q
+    return real.length && !ASKS.test(s) && !/\?|؟/.test(text) ? { do: real.map(word).slice(0, 3) } : q
   }
   if (q.ask === 'joints') return parts.length ? { ...q, part: parts[0] } : q
   if (q.ask !== 'find' && q.ask !== 'instead') return q

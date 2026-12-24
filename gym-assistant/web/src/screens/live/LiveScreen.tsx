@@ -7,7 +7,7 @@ import type { MuscleId } from '../../contracts/body'
 import { useI18n } from '../../i18n'
 import { confirm, type Done, doIt, factFor, greeting, instructions, talkedOf, urgent, wishes } from '../../live/brief'
 import licence from '../../live/lfm-licence.txt?raw'
-import { bytes, decimal, useLiveWords } from '../../live/words'
+import { decimal, useLiveWords } from '../../live/words'
 import { bridge, type LiveLink } from '../../native/bridge'
 import { todayNow } from '../../person/use'
 import { usePersonWords } from '../../person/words'
@@ -16,9 +16,9 @@ import { GhostButton, Pill, TopBar } from '../../ui/controls'
 import { toast } from '../../ui/feedback'
 import { Icon } from '../../ui/icons'
 import { DUR, EASE } from '../../ui/motion'
-import { Sheet } from '../../ui/Sheet'
 import { meaningOf } from '../person/names'
 import { type Levels, LiveFigure } from './LiveFigure'
+import { Offer } from './Offer'
 import { VoiceLine } from './VoiceLine'
 import '../../styles/live.css'
 
@@ -40,8 +40,6 @@ export function LiveScreen() {
   const [stop, setStop] = useState(false)
   const [failed, setFailed] = useState<'' | 'denied' | 'files' | 'model' | 'microphone'>('')
   const [pace, setPace] = useState<{ first: number; pace: number } | null>(null)
-  const [reading, setReading] = useState(false)
-  const [removing, setRemoving] = useState(false)
   const [heat, setHeat] = useState<Partial<Record<MuscleId, number>>>({})
   const words = useRef<HTMLDivElement>(null)
   const greeted = useRef(false)
@@ -93,7 +91,6 @@ export function LiveScreen() {
     link.current?.open(instructions(todayNow()))
   }, [])
 
-  const size = bytes(files?.size ?? 0, lang)
   const talking = files?.state === 'ready' && state !== null
   const live: LiveState = state ?? 'closed'
   const fetching = files?.state === 'loading' || files?.state === 'checking'
@@ -106,32 +103,7 @@ export function LiveScreen() {
       <LiveFigure state={live} levels={levels} heat={heat} reduced={reduced} label={l('coach')} />
       <VoiceLine state={talking ? live : null} levels={levels} part={fetching || files?.state === 'paused' ? part : undefined} reduced={reduced} rtl={rtl} />
 
-      {!talking && files && (
-        <section className="pad live-offer">
-          <h1 id="live-title" className="disp-xl long">{l('title')}</h1>
-          {fetching || files.state === 'paused' ? (
-            <div className="live-load" role="status">
-              <b className="num">{Math.floor(part * 100)}<small>%</small></b>
-              <p><strong>{l(files.state as 'loading')}</strong><span className="num">{l('of', { have: bytes(files.have, lang), size })}</span></p>
-            </div>
-          ) : <p className="live-text">{l('text')}</p>}
-          {files.trouble && !fetching && <p className="live-trouble" role="alert"><Icon name="info" />{l(`t_${files.trouble}`, { missing: bytes(files.missing, lang) })}</p>}
-          {files.state === 'impossible' ? <p className="live-trouble"><Icon name="info" />{l('impossible')}</p>
-            : files.state === 'ready' ? <Pill onClick={start}>{l('b_start')}</Pill>
-            : files.state === 'loading' ? <GhostButton onClick={() => link.current?.pause()}>{l('pause')}</GhostButton>
-            : files.state === 'checking' ? null
-            : <Pill onClick={() => link.current?.get(l('notice'))}>{files.state === 'paused' ? l('go_on') : l('get', { size })}</Pill>}
-          {files.state === 'loading' && <p className="live-hint">{l('background')}</p>}
-          {files.metered && files.state !== 'ready' && files.state !== 'checking' && <p className="live-hint">{l('metered', { size: bytes(files.size - files.have, lang) })}</p>}
-          <dl className="live-facts">
-            {files.state !== 'ready' && <div><dt>{l('f_once')}</dt><dd>{l('f_once_sub', { size })}</dd></div>}
-            <div><dt>{l('f_english')}</dt><dd>{l('f_english_sub')}</dd></div>
-            <div><dt>{l('f_here')}</dt><dd>{l('f_here_sub')}</dd></div>
-          </dl>
-          {files.state === 'ready' && <button type="button" className="row live-remove" onClick={() => setRemoving(true)}><Icon name="trash" /><span><b>{l('remove')}</b><small>{l('ready_sub', { size })}</small></span></button>}
-          <p className="live-made"><span dir="auto">{l('made')}</span><button type="button" className="link" onClick={() => setReading(true)}>{l('licence')}</button></p>
-        </section>
-      )}
+      {!talking && files && <Offer files={files} link={link} l={l} start={start} licence={licence} />}
 
       {talking && (
         <section className="pad live-talk">
@@ -160,12 +132,6 @@ export function LiveScreen() {
           </div>
         </section>
       )}
-
-      <Sheet open={removing} onClose={() => setRemoving(false)} title={l('remove')}>
-        <p className="t2">{l('remove_sub', { size })}</p>
-        <div className="train-two"><GhostButton onClick={() => { link.current?.remove(); setRemoving(false) }}>{l('remove')}</GhostButton><Pill small onClick={() => setRemoving(false)}>{p('close')}</Pill></div>
-      </Sheet>
-      <Sheet open={reading} onClose={() => setReading(false)} title={l('licence')}><pre className="live-licence" dir="ltr" lang="en">{licence}</pre></Sheet>
     </main>
   )
 }

@@ -16,6 +16,7 @@ import { FindAreaScreen, FindScreen } from './screens/find/FindScreen'
 import { ScanScreen } from './screens/find/ScanScreen'
 import { PhotoMealScreen } from './screens/fuel/PhotoMeal'
 import { FuelSlot } from './screens/FuelSlot'
+import { AskScreen } from './screens/ask/AskScreen'
 import { LiveScreen } from './screens/live/LiveScreen'
 import { LibraryScreen } from './screens/library/LibraryScreen'
 import { PlanScreen } from './screens/plan/PlanScreen'
@@ -76,6 +77,7 @@ function screenFor(r: Route): ReactNode {
     case 'cardioGo': return <CardioGoScreen />
     case 'cameraPlan': return <TodayScreen />
     case 'live': return <LiveScreen />
+    case 'ask': return <AskScreen />
     default: return <NotFound />
   }
 }

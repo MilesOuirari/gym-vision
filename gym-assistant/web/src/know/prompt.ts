@@ -1,6 +1,7 @@
 /** What the language model is told. The first text is always the same, so the phone reads it only once. */
-import type { Lang } from '../contracts/catalogue'
-import { namedIn, wordName } from './names'
+import { wordName } from './names'
+import { meant } from './query'
+import { substancesIn } from './substances'
 
 export const TO_QUERY = `You turn what a person says to their gym coach (English, German, French or Arabic, often from speech recognition) into one line. Write only the line. Names of exercises and machines in English. In brackets after the sentence are names from the app that may be meant; use one if it fits, otherwise the usual English name.
 
@@ -15,7 +16,8 @@ needs exercise=X = which equipment X needs
 steps_to SKILL = how to get to one of these skills, what comes first: one_arm_push_up, handstand, full_planche, muscle_up, front_lever, back_lever, l_sit, human_flag, dragon_flag, pistol_squat
 compare X / Y = which of the two, or the difference
 topic T = a general question about food, recovery or training
-mine today = what is planned for me; mine why = why this is planned; mine last = my last training; mine week = my week; mine goal = how far I am to my goal
+substance S = about one supplement, vitamin or mineral, or about sugar, salt, saturated fat, coffee: what it does, how much, when, is it any good
+mine today = what is planned for me; mine why = why this is planned; mine last = my last training; mine week = my week; mine goal = how far I am to my goal; mine food = what, when or how much I eat today, my calories, protein or fasting times today; mine vitamins = which vitamins or minerals I get enough of or too little
 do ... = tells something about today or themselves, no question: sore JOINT, fine JOINT, minutes N, place home/gym/park, have EQUIPMENT, havenot EQUIPMENT, tired, rest, focus full/upper/lower/core/cardio_easy, days N (a week), quiet, weight N, aim muscle/strength/fat/endurance, skill SKILL
 danger = chest pain, fainting, no breath, sudden numbness, racing heart, now
 other = anything else: greeting, thanks, not about training, or something a coach app cannot know
@@ -23,8 +25,8 @@ other = anything else: greeting, thanks, not about training, or something a coac
 muscle M: chest, lats, mid_back, lower_back, upper_traps, front_delts, side_delts, rear_delts, biceps, triceps, forearms, abs, obliques, glutes, quads, hamstrings, calves, adductors, abductors, hip_flexors, neck, shins; or a whole area: legs, back, shoulders, arms, core`
 
 /** The sentence with the names the graph finds in it: the model then only has to choose. */
-export function asked(text: string): string {
-  const names = namedIn(text).slice(0, 3).map(wordName)
+export function asked(text: string, last?: string): string {
+  const names = [...meant(text, last).slice(0, 3).map(wordName), ...substancesIn(text).map(wordName)]
   return names.length ? `${text.trim()} [${names.join(', ')}]` : text.trim()
 }
 
@@ -84,14 +86,15 @@ export const EXAMPLES: ReadonlyArray<readonly [string, string]> = [
   ['صدري ضيق وما عم اقدر اتنفس', 'danger'],
   ['merci coach t’es le meilleur', 'other'],
   ['what did my brother lift last year', 'other'],
+  ['bringt Zink was', 'substance zinc'],
+  ['how much can i still eat today', 'mine food'],
+  ['c’est bien le collagène ?', 'substance collagen'],
+  ['wann darf ich heute wieder essen', 'mine food'],
+  ['شو الفيتامينات اللي ناقصتني', 'mine vitamins'],
+  ['too much salt, is that bad', 'substance sodium'],
+  ['قديش لازم اكل بروتين', 'topic protein'],
+  ['est-ce que je mange assez de fer', 'mine vitamins'],
 ]
 
-const LANGUAGE: Record<Lang, string> = { en: 'English', de: 'German, saying "du"', fr: 'French, saying "vous"', ar: 'Modern Standard Arabic' }
-
-export const TO_SPEAK = `You are the coach in a gym app. The person hears your answer read aloud. You get their question and facts from the app.
-- Answer the question from the facts only. Add no exercise, number, muscle, joint or health claim that is not in them.
-- Copy numbers with exactly the words that stand next to them in the facts. Add no "per day" or "per week" of your own.
-- Write the names of exercises and muscles exactly as in the facts.
-- One to three short, warm sentences. No lists, no headings, no symbols.
-- If the facts do not answer it, say that you do not know that.`
-export const askToSpeak = (question: string, facts: readonly string[], lang: Lang): string => `Facts:\n${facts.join('\n')}\n\nQuestion: ${question}\n\nAnswer in ${LANGUAGE[lang]}.`
+/** What the engine learns before the first question: the rules, then question and line by turns. */
+export const LEARN_QUERY: readonly string[] = [TO_QUERY, ...EXAMPLES.flatMap(([q, a]) => [asked(q), a])]

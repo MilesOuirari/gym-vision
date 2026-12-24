@@ -18,6 +18,12 @@ object CpuTopology {
             .map { (maxKhz, members) -> CpuCluster(maxKhz, members.map { it.index }.sorted()) }
             .sortedByDescending { it.maxKhz }
 
+    /** How many cores are nearly as fast as the fastest: the small ones would only hold the others up. */
+    fun strong(cores: List<CpuCore>): Int {
+        val top = cores.maxOfOrNull { it.maxKhz } ?: 0
+        return if (top <= 0) (cores.size / 2).coerceAtLeast(1) else cores.count { it.maxKhz >= top * 0.7 }
+    }
+
     /** For example "2 × 4.32 GHz + 6 × 3.53 GHz". */
     fun describe(cores: List<CpuCore>): String {
         if (cores.isEmpty()) return "unknown"

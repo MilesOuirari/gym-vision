@@ -16,59 +16,82 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
 import com.gymassistant.R
-import com.gymassistant.talk.LiveVoice
 import com.gymassistant.ui.JsonWriter
 import com.gymassistant.ui.WebActivity
-import java.io.File
 import java.io.IOException
+import java.util.concurrent.ConcurrentHashMap
 
-/** Fetches the live voice, also while the app is out of sight. The page starts and stops it. */
+/**
+ * Fetches the models somebody wants, one after the other, also while the app is out of sight. The
+ * page starts and stops it.
+ */
 class LiveDownload : Service() {
 
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        val pack = intent?.getStringExtra(PACK)?.let { name -> Pack.entries.firstOrNull { it.name == name } }
         val title = intent?.getStringExtra(TITLE).orEmpty()
         ServiceCompat.startForeground(this, NOTE, note(title, 0), if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC else 0)
-        if (worker?.isAlive == true) return START_NOT_STICKY
-        wanted = true
-        trouble = null
-        val files = files(this)
-        val app = applicationContext
-        phase = "loading"
-        worker = Thread({
-            var shown = 0L
-            try {
-                files.fetch(go = { wanted }, checking = { phase = "checking"; tell(app) }) { have ->
-                    phase = "loading"
-                    val now = System.currentTimeMillis()
-                    if (now - shown > 400) {
-                        shown = now
-                        tell(app)
-                        getSystemService(NotificationManager::class.java).notify(NOTE, note(title, (have * 100 / files.size).toInt()))
-                    }
-                }
-            } catch (e: LiveFiles.Failed) {
-                Log.w(TAG, "Fetching failed", e)
-                trouble = e.trouble
-            } catch (e: IOException) {
-                Log.w(TAG, "Fetching failed", e)
-                trouble = LiveFiles.Trouble.NETWORK
-            } catch (e: InterruptedException) { /* asked to stop */ }
-            phase = ""
-            wanted = false
-            tell(app)
-            ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
-            stopSelf()
-        }, "live-download").apply { start() }
-        tell(app)
+        synchronized(lock) {
+            if (pack != null) {
+                trouble.remove(pack)
+                phase[pack] = "loading"
+                if (pack != now && waiting.none { it.first == pack }) waiting += pack to title
+                else if (pack == now) wanted = true
+            }
+            if (worker == null && waiting.isNotEmpty()) worker = Thread(::work, "model-download").apply { start() }
+            else if (worker == null) { ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE); stopSelf() }
+        }
+        if (pack != null) tell(applicationContext, pack)
         return START_NOT_STICKY
     }
 
-    /** Android 15 ends such work after six hours. What was fetched stays. */
-    override fun onTimeout(startId: Int, fgsType: Int) = pause()
+    private fun work() {
+        while (true) {
+            val (pack, title) = synchronized(lock) {
+                val next = waiting.removeFirstOrNull()
+                now = next?.first
+                wanted = next != null
+                if (next == null) {
+                    worker = null
+                    ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
+                    stopSelf()
+                }
+                next
+            } ?: return
+            fetch(pack, title)
+            synchronized(lock) { now = null; phase.remove(pack); (lock as Object).notifyAll() }
+            tell(applicationContext, pack)
+        }
+    }
 
-    override fun onDestroy() { pause(); super.onDestroy() }
+    private fun fetch(pack: Pack, title: String) {
+        val files = pack.files(this)
+        var shown = 0L
+        try {
+            files.fetch(go = { wanted }, checking = { phase[pack] = "checking"; tell(applicationContext, pack) }) { have ->
+                phase[pack] = "loading"
+                val time = System.currentTimeMillis()
+                if (time - shown > 400) {
+                    shown = time
+                    tell(applicationContext, pack)
+                    getSystemService(NotificationManager::class.java).notify(NOTE, note(title, (have * 100 / files.size).toInt()))
+                }
+            }
+        } catch (e: LiveFiles.Failed) {
+            Log.w(TAG, "Fetching failed", e)
+            trouble[pack] = e.trouble
+        } catch (e: IOException) {
+            Log.w(TAG, "Fetching failed", e)
+            trouble[pack] = LiveFiles.Trouble.NETWORK
+        } catch (e: InterruptedException) { /* asked to stop */ }
+    }
+
+    /** Android 15 ends such work after six hours. What was fetched stays. */
+    override fun onTimeout(startId: Int, fgsType: Int) { pauseAll() }
+
+    override fun onDestroy() { pauseAll(); super.onDestroy() }
 
     private fun note(title: String, percent: Int): Notification {
         val manager = getSystemService(NotificationManager::class.java)
@@ -83,51 +106,70 @@ class LiveDownload : Service() {
         private const val CHANNEL = "live"
         private const val NOTE = 7
         private const val TITLE = "title"
+        private const val PACK = "pack"
 
-        @Volatile private var worker: Thread? = null
+        private val lock = Any()
+        private val waiting = ArrayDeque<Pair<Pack, String>>()
+        private var worker: Thread? = null
+        @Volatile private var now: Pack? = null
+        /** Whether the one that is being fetched is still wanted. */
         @Volatile private var wanted = false
-        @Volatile private var phase = ""
-        @Volatile private var trouble: LiveFiles.Trouble? = null
+        private val phase = ConcurrentHashMap<Pack, String>()
+        private val trouble = ConcurrentHashMap<Pack, LiveFiles.Trouble>()
         /** Hears of every change while the page is there. */
-        @Volatile var listener: ((String) -> Unit)? = null
+        @Volatile var listener: ((Pack, String) -> Unit)? = null
 
-        // Not part of a backup, and gone with the app.
-        fun files(context: Context) = LiveFiles(File(context.noBackupFilesDir, "live"))
-
-        fun start(context: Context, title: String) {
-            val files = files(context)
-            if (files.ready) { tell(context); return }
-            if (files.missingSpace() > 0) { trouble = LiveFiles.Trouble.SPACE; tell(context); return }
-            ContextCompat.startForegroundService(context, Intent(context, LiveDownload::class.java).putExtra(TITLE, title))
+        fun start(context: Context, pack: Pack, title: String) {
+            val files = pack.files(context)
+            if (files.ready) { tell(context, pack); return }
+            if (files.missingSpace() > 0) { trouble[pack] = LiveFiles.Trouble.SPACE; tell(context, pack); return }
+            ContextCompat.startForegroundService(context, Intent(context, LiveDownload::class.java).putExtra(TITLE, title).putExtra(PACK, pack.name))
         }
 
         /** What has been fetched stays and is used the next time. */
-        fun pause() { wanted = false; worker?.interrupt() }
-
-        fun delete(context: Context) {
-            pause()
-            val app = context.applicationContext
-            val before = worker
-            Thread { before?.join(); files(app).delete(); trouble = null; tell(app) }.start()
+        fun pause(context: Context, pack: Pack) {
+            val waited = synchronized(lock) {
+                if (pack == now) { wanted = false; worker?.interrupt(); false }
+                else waiting.removeAll { it.first == pack }.also { if (it) phase.remove(pack) }
+            }
+            if (waited) tell(context, pack)
         }
 
-        /** The JSON of a LiveFilesEvent of the page's contract. */
-        fun state(context: Context): String {
-            val files = files(context)
-            return stateJson(LiveVoice.isPossible(), files.ready, phase, files.have(), files.size, files.missingSpace(), trouble,
+        private fun pauseAll() = synchronized(lock) {
+            waiting.forEach { phase.remove(it.first) }
+            waiting.clear()
+            wanted = false
+            worker?.interrupt()
+        }
+
+        fun delete(context: Context, pack: Pack) {
+            pause(context, pack)
+            val app = context.applicationContext
+            Thread {
+                synchronized(lock) { while (now == pack) (lock as Object).wait() }
+                pack.files(app).delete()
+                trouble.remove(pack)
+                tell(app, pack)
+            }.start()
+        }
+
+        /** The JSON of a ModelFilesEvent of the page's contract. */
+        fun state(context: Context, pack: Pack): String {
+            val files = pack.files(context)
+            return stateJson(pack.event, pack.isPossible(context), files.ready, phase[pack].orEmpty(), files.have(), files.size, files.missingSpace(), trouble[pack],
                 context.getSystemService(ConnectivityManager::class.java)?.isActiveNetworkMetered == true)
         }
 
-        internal fun stateJson(possible: Boolean, ready: Boolean, phase: String, have: Long, size: Long, missing: Long, trouble: LiveFiles.Trouble?, metered: Boolean) =
+        internal fun stateJson(event: String, possible: Boolean, ready: Boolean, phase: String, have: Long, size: Long, missing: Long, trouble: LiveFiles.Trouble?, metered: Boolean) =
             JsonWriter().apply {
                 obj {
-                    field("type", "live_files")
+                    field("type", event)
                     field("state", when { !possible -> "impossible"; ready -> "ready"; phase.isNotEmpty() -> phase; have > 0 -> "paused"; else -> "none" })
                     field("have", have); field("size", size); field("missing", missing)
                     field("trouble", trouble?.name?.lowercase() ?: ""); field("metered", metered)
                 }
             }.toString()
 
-        private fun tell(context: Context) { listener?.invoke(state(context)) }
+        private fun tell(context: Context, pack: Pack) { listener?.invoke(pack, state(context, pack)) }
     }
 }

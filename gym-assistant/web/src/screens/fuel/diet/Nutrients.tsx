@@ -7,18 +7,12 @@ import type { DKey } from '../../../diet/words'
 import { FOODS } from '../../../nutrition'
 import type { DayPlan } from '../../../nutrition'
 import { type NutrientId, UNIT } from '../../../nutrition/nutrients'
-import type { DayLog } from '../store'
+import { type DayLog, eatenItems } from '../store'
 import { foodName, int } from '../logic'
 import { Bar, Icon, Page, PageHeader, Segmented, Sheet, useFuel } from '../parts'
 import { useD } from './common'
 
 export const amount = (n: number): string => (n >= 100 ? int(n) : n >= 10 ? String(Math.round(n)) : String(Math.round(n * 10) / 10))
-
-/** The food of the days on which enough was logged to say anything. */
-export function eatenItems(logs: Record<string, DayLog>): { items: { foodId: string; grams: number }[]; days: number } {
-  const good = Object.keys(logs).sort().slice(-7).map((k) => logs[k].entries).filter((e) => e.reduce((a, y) => a + y.kcal, 0) >= 900)
-  return { items: good.flat(), days: good.length }
-}
 
 const isMax = (r: Row): boolean => REFERENCE[r.id].kind === 'max'
 

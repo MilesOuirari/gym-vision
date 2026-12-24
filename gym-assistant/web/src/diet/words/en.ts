@@ -75,6 +75,7 @@ export const en = {
   link_break: 'Week off from the diet: you eat what you need. Training may be heavy.',
   link_hold: 'Goal reached. Now you eat what you need and learn to hold it.',
   week_title: 'This week', week_note: 'High where you train, low where you rest. The week stays the same.',
+  coach_need: 'You need about {n} a day.',
   per_day: '{n} kcal',
   // timing
   fit_good: 'Food and training fit: you eat {a} before and {b} after.',

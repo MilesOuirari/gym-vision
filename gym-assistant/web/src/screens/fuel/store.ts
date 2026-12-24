@@ -81,3 +81,10 @@ function safeStorage(): Storage | undefined {
     return undefined
   }
 }
+
+/** The food of the days on which enough was logged to say anything. */
+export function eatenItems(logs: Record<string, DayLog>): { items: { foodId: string; grams: number }[]; days: number } {
+  const good = Object.keys(logs).sort().slice(-7).map((k) => logs[k].entries).filter((e) => e.reduce((a, y) => a + y.kcal, 0) >= 900)
+  return { items: good.flat(), days: good.length }
+}
+

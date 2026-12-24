@@ -39,10 +39,13 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.webkit.WebViewAssetLoader
 import androidx.webkit.WebViewClientCompat
+import androidx.lifecycle.Lifecycle
 import com.gymassistant.R
 import com.gymassistant.exercise.ExerciseType
 import com.gymassistant.live.LiveDownload
 import com.gymassistant.live.LiveSession
+import com.gymassistant.live.Pack
+import com.gymassistant.live.ThinkSession
 import com.gymassistant.soc.SocInfo
 import com.gymassistant.vision.Lens
 import com.gymassistant.vision.PictureModel
@@ -91,6 +94,7 @@ class WebActivity : AppCompatActivity(), NativeBridge.Host {
     private val mind by lazy { CoachMind(applicationContext, ::sendCoach) }
     private var live: LiveSession? = null
     private var pendingLive: String? = null
+    private var thinking: ThinkSession? = null
     private var pendingEars: String? = null
     private val microphonePermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         val language = pendingEars
@@ -159,6 +163,7 @@ class WebActivity : AppCompatActivity(), NativeBridge.Host {
         hush()
         closeCoachModel()
         closeLive()
+        closeMind()
         keepAwake(false)
         rendererLosses++
         if (rendererLosses <= MAX_RENDERER_RESTARTS) showPage() else showMessage(R.string.web_crashed)
@@ -180,6 +185,7 @@ class WebActivity : AppCompatActivity(), NativeBridge.Host {
         ears.close()
         voice.hush()
         closeLive()
+        closeMind()
         ruler?.onPause()
         webView?.onPause()
         super.onPause()
@@ -195,6 +201,7 @@ class WebActivity : AppCompatActivity(), NativeBridge.Host {
         ears.close()
         mind.shut()
         closeLive()
+        closeMind()
         if (LiveDownload.listener === liveNews) LiveDownload.listener = null
         lens?.shut()
         lens = null
@@ -427,21 +434,21 @@ class WebActivity : AppCompatActivity(), NativeBridge.Host {
 
     // --- The live voice -------------------------------------------------------------------------
 
-    private val liveNews: (String) -> Unit = ::sendLive
+    private val liveNews: (Pack, String) -> Unit = { pack, json -> if (pack == Pack.VOICE) sendLive(json) else sendThink(json) }
 
     override fun liveFiles(): String {
         LiveDownload.listener = liveNews
-        return LiveDownload.state(applicationContext)
+        return LiveDownload.state(applicationContext, Pack.VOICE)
     }
 
     override fun fetchLive(title: String) {
         LiveDownload.listener = liveNews
-        LiveDownload.start(this, title)
+        LiveDownload.start(this, Pack.VOICE, title)
     }
 
-    override fun pauseLive() = LiveDownload.pause()
+    override fun pauseLive() = LiveDownload.pause(this, Pack.VOICE)
 
-    override fun deleteLive() { closeLive(); LiveDownload.delete(this) }
+    override fun deleteLive() { closeLive(); LiveDownload.delete(this, Pack.VOICE) }
 
     /** Starts a spoken conversation; the microphone is asked for the first time this is wanted. */
     override fun openLive(instructions: String) {
@@ -456,9 +463,11 @@ class WebActivity : AppCompatActivity(), NativeBridge.Host {
 
     private fun startLive(instructions: String) {
         closeLive()
+        // Both at once would not fit into the memory of many phones.
+        closeMind()
         ears.close()
         voice.hush()
-        val files = LiveDownload.files(this)
+        val files = Pack.VOICE.files(this)
         if (!files.ready) { sendLive("{\"type\":\"live_failed\",\"what\":\"files\"}"); return }
         live = LiveSession(applicationContext, files, instructions, ::sendLive)
     }
@@ -472,6 +481,48 @@ class WebActivity : AppCompatActivity(), NativeBridge.Host {
     /** Any thread. [json] is a LiveEvent of the page's contract. */
     private fun sendLive(json: String) = onMain {
         webView?.evaluateJavascript("window.onNativeLive&&window.onNativeLive(${SetRecordJson.quote(json)})", null)
+    }
+
+    // --- The bigger language model --------------------------------------------------------------
+
+    override fun mindFiles(): String {
+        LiveDownload.listener = liveNews
+        return LiveDownload.state(applicationContext, Pack.MIND)
+    }
+
+    override fun fetchMind(title: String) {
+        LiveDownload.listener = liveNews
+        LiveDownload.start(this, Pack.MIND, title)
+    }
+
+    override fun pauseMind() = LiveDownload.pause(this, Pack.MIND)
+
+    override fun deleteMind() { closeMind(); LiveDownload.delete(this, Pack.MIND) }
+
+    override fun openMind(lessons: List<List<String>>) {
+        if (isFinishing || isDestroyed || !lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) return
+        // Without telling the page: it only cares about the one it asks for.
+        thinking?.close()
+        thinking = null
+        closeLive()
+        val files = Pack.MIND.files(this)
+        if (!files.ready) { sendThink(ThinkSession.stateJson("failed", 0f)); return }
+        thinking = ThinkSession(this, files, lessons, ::sendThink)
+    }
+
+    override fun askMind(id: Int, slot: Int, text: String, grammar: String, most: Int) { thinking?.ask(id, slot, text, grammar, most) }
+    override fun stopMind() { thinking?.stop() }
+
+    override fun closeMind() {
+        val open = thinking ?: return
+        thinking = null
+        open.close()
+        sendThink(ThinkSession.stateJson("closed", 0f))
+    }
+
+    /** Any thread. [json] is a ThinkEvent of the page's contract. */
+    private fun sendThink(json: String) = onMain {
+        webView?.evaluateJavascript("window.onNativeThink&&window.onNativeThink(${SetRecordJson.quote(json)})", null)
     }
 
     override fun haptic(kind: NativeBridge.Haptic) {

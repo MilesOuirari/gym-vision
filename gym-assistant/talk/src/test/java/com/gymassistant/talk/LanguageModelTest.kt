@@ -9,11 +9,18 @@ class LanguageModelTest {
 
     @Test
     fun `only processors with dot products are used`() {
-        assertTrue(LanguageModel.supports("arm64-v8a", setOf("fp", "asimdhp", "asimddp")))
-        assertFalse(LanguageModel.supports("arm64-v8a", setOf("fp", "asimd")))
-        assertFalse(LanguageModel.supports("arm64-v8a", emptySet()))
-        assertFalse(LanguageModel.supports("armeabi-v7a", setOf("asimdhp", "asimddp")))
-        assertFalse(LanguageModel.supports(null, emptySet()))
+        assertTrue(NativeCoach.supports("arm64-v8a", setOf("fp", "asimdhp", "asimddp")))
+        assertFalse(NativeCoach.supports("arm64-v8a", setOf("fp", "asimd")))
+        assertFalse(NativeCoach.supports("arm64-v8a", emptySet()))
+        assertFalse(NativeCoach.supports("armeabi-v7a", setOf("asimdhp", "asimddp")))
+        assertFalse(NativeCoach.supports(null, emptySet()))
+    }
+
+    @Test
+    fun `the faster build is only for processors that have what it needs`() {
+        assertEquals("coach8", NativeCoach.library("arm64-v8a", setOf("asimdhp", "asimddp", "i8mm")))
+        assertEquals("coach", NativeCoach.library("arm64-v8a", setOf("asimdhp", "asimddp")))
+        assertEquals("coach", NativeCoach.library("x86_64", emptySet()))
     }
 
     @Test
@@ -24,7 +31,7 @@ class LanguageModelTest {
             processor : 1
             Features : fp asimd asimdhp asimddp
         """.trimIndent()
-        assertEquals(setOf("fp", "asimd", "asimdhp"), LanguageModel.featuresIn(info.lineSequence()))
-        assertEquals(emptySet<String>(), LanguageModel.featuresIn(emptySequence()))
+        assertEquals(setOf("fp", "asimd", "asimdhp"), NativeCoach.featuresIn(info.lineSequence()))
+        assertEquals(emptySet<String>(), NativeCoach.featuresIn(emptySequence()))
     }
 }

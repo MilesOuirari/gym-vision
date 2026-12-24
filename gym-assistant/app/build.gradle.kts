@@ -15,8 +15,8 @@ android {
         applicationId = "com.gymassistant"
         minSdk = 26
         targetSdk = 36
-        versionCode = 11
-        versionName = "2.7"
+        versionCode = 12
+        versionName = "2.8"
 
         ndk {
             // arm64-v8a is the Snapdragon target. x86_64 only exists so the app can be
@@ -93,6 +93,7 @@ android {
 dependencies {
     // The coach's language model.
     implementation(project(":talk"))
+    implementation(project(":talk8"))
 
     implementation("androidx.core:core-ktx:1.17.0")
     implementation("androidx.appcompat:appcompat:1.7.1")

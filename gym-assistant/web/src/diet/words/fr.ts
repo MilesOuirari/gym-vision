@@ -77,6 +77,7 @@ export const fr: DWords = {
   link_break: 'Semaine de pause du régime : vous mangez selon vos besoins. L’entraînement peut être lourd.',
   link_hold: 'Objectif atteint. Maintenant, mangez selon vos besoins et apprenez à le garder.',
   week_title: 'Cette semaine', week_note: 'Plus les jours d’entraînement, moins les jours de repos. Le total de la semaine ne change pas.',
+  coach_need: 'Il vous en faut environ {n} par jour.',
   per_day: '{n} kcal',
   // timing
   fit_good: 'Repas et entraînement s’accordent : vous mangez {a} avant et {b} après.',

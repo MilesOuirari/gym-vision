@@ -15,6 +15,6 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "gym-assistant"
-include(":app", ":talk")
+include(":app", ":talk", ":talk8")
 // -PcameraPack: the camera search model goes into an APK of its own.
 if (providers.gradleProperty("cameraPack").isPresent) include(":camera")

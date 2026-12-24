@@ -6,7 +6,7 @@ Qualcomm Snapdragon chip (the CPU cores, the Adreno GPU, the Hexagon NPU), switc
 built-in test runs it on every one of them in turn and checks the answer.
 
 Everything runs on the phone. No picture is stored or sent anywhere. The app uses the internet for
-one thing only: fetching the live voice, if you press its download button.
+one thing only: fetching the live voice or the coach's bigger language model, if you press their download buttons.
 
 ## What it does
 
@@ -104,6 +104,16 @@ one thing only: fetching the live voice, if you press its download button.
   and for what was eaten. Values that are not known are shown as not known. Of forty plans on
   target the app takes the one that covers most. **Supplements**: 32, graded by evidence, with
   dose, time, cautions and sources, and a warning when food and pills together pass the safe limit.
+
+**Ask your coach**
+
+- A button on the first screen loads Gemma 4 E2B (2.84 GB, once) with progress, pause and delete. After
+  that the coach answers typed or spoken questions in English, German, French and Arabic, without
+  the internet: exercises, joints, equipment, skills, today's plan, food of the day, vitamins and
+  supplements. The movement it talks about plays in 3D above the answer.
+- It changes the plan when you say so ("only 20 minutes today", "my knee hurts") and can take that back.
+- "What is easier?" refers to what was last talked about. Warning signs are answered at once, without the model.
+- Offered only on phones that report about 7 GB of memory or more.
 
 **Coaching screen**
 
@@ -300,6 +310,15 @@ camera frame ─► crop around the body ─► MoveNet (CPU / GPU / NPU) ─►
   a model this small mixes numbers up. Their digits are spelled out for the voice (`Spell`). Only the rest is answered freely by the model. `LiveFiles`
   and `LiveDownload` fetch the two files from a pinned revision and check their SHA-256.
 
+- **Asking anything** — the model turns the sentence into one line of a small query language
+  (`tools/know/SPEC.md`), under a grammar made for that sentence. That is all it does. The answer
+  comes from a graph of the app's own data (`web/src/know`) and is said in the app's own sentences,
+  so the model cannot invent an exercise, a dose or a number. What it can do is misunderstand the
+  question. `ThinkerModel` in `talk/src/main/cpp` keeps the learnt instructions in a file, so only
+  the first start is slow, and lets go of the model file once it is read: 1.8 GB stay in memory
+  instead of 4.4 GB (measured on a computer). `talk8` is the same library built for processors with i8mm;
+  `NativeCoach` picks it by what the processor reports.
+
 Source layout, under `app/src/main/java/com/gymassistant/`:
 
 | Package | Contents |
@@ -309,7 +328,7 @@ Source layout, under `app/src/main/java/com/gymassistant/`:
 | `inference` | model loading per processor, camera frame preparation, pipeline, processor test |
 | `vision` | the camera behind the web pages: naming machines and food, the calorie estimate, the ARCore plate ruler (`PlateRuler`, `PlateGeometry`) |
 | `soc` | chip name, CPU cores and clusters, core pinning, GPU name |
-| `live` | the live voice: download, microphone, finding the end of a sentence, playing the answer |
+| `live` | the models that are fetched on request (`Pack`, `LiveDownload`), the bigger language model (`ThinkSession`), the live voice: microphone, finding the end of a sentence, playing the answer |
 | `ui` | the three screens, the camera overlay and the rep score tiles |
 
 ## What has been verified, and what has not
@@ -346,6 +365,10 @@ Changed since then, and **not yet re-run on the phone**:
   0.4 s, speech made about as fast as it is spoken, English questions heard correctly. Its speed on a
   phone is not known; the screen shows it during the talk. German, French and Arabic were tried and
   left out because the answers were not usable. Its free answers can be wrong.
+- "Ask your coach" (2.8) has been tried on a computer only, with the app's own engine; the results are in
+  `tools/know/README.md`. Neither its speed and memory on a phone nor the download there have been
+  tried, and the `talk8` build has never been run: it is compiled only. The machine instructions in
+  German, French and Arabic were translated by a language model. It is no medical advice.
 - The coach's plans follow common training guidelines. No trainer or doctor has checked them, and
   nobody has trained with them for weeks. Pulse zones come from a formula that can be off by 10
   beats and more. German, French and Arabic texts have not been read by a native speaker.
@@ -433,6 +456,8 @@ Not verified:
 - [LFM3-Audio-2B](https://huggingface.co/LiquidAI/LFM3-Audio-2B-GGUF): Liquid AI, LFM Open License
   v1.0, downloaded by the user in the app. Commercial use is free below a yearly revenue of
   10 million US dollars; read the licence (`web/src/live/lfm-licence.txt`) before you sell the app.
+- [Gemma 4 E2B](https://huggingface.co/ggml-org/gemma-4-E2B-it-GGUF): Google DeepMind, Apache 2.0, as
+  GGUF by ggml-org, downloaded by the user in the app (`web/src/know/gemma-licence.txt`).
 - llama.cpp and ggml: the ggml authors, MIT (`talk/src/main/assets/licences/llama.cpp.txt`).
 - MoveNet models: Google, Apache 2.0, downloaded at build time from TensorFlow Hub.
 - MediaPipe Pose Landmarker and SigLIP 2 (`siglip2-base-patch16-224`): Google, Apache 2.0,

@@ -1,7 +1,5 @@
 /**
- * Answers a query from the graph. What comes out are facts with the names in the person's
- * language; the wording around them is the language model's, or `say` when the app has the
- * sentence already.
+ * Answers a query from the graph. `say` is the finished answer in the person's language.
  */
 import { equipmentById } from '../app/catalogue'
 import type { MuscleId } from '../contracts/body'
@@ -14,18 +12,29 @@ import type { Need } from '../moves/types'
 import { personWords } from '../person/words'
 import type { BodyPart } from '../train/machines'
 import { machineName } from '../train/words'
+import { load } from '../screens/fuel/store'
+import { foodDay, mine } from './mine'
+import { machineHow } from './machineWords'
+import { listed, speech } from './speech'
+import { topicText } from './topicWords'
+import { aboutSubstance, substanceName } from './substances'
 import { allDoing, AREA, from, jointsOf, jointsUnknown, kindOf, musclesOf, needsOf } from './graph'
 import type { Find, Query } from './query'
-import topics from './topics.json'
 
 export interface Answer {
-  /** What the graph found, one fact a line, for the model to put into words. */
+  /** What the graph found, one fact a line, in plain English: the tests look at it. */
   facts: string[]
   /** The movements and machines in it, best first: the screen can show them. */
   items: string[]
-  /** A finished text in the person's language, where the app already has one. */
-  say?: string
-  /** Said after the answer, word for word: the model tends to leave warnings out. */
+  /** The same in the person's language, as it is said. */
+  say: string
+  /** What to light up on the body when there is no movement to show. */
+  heat?: Partial<Record<MuscleId, number>>
+  /** The screen that has more about it. */
+  go?: string
+  /** The person's own numbers, said after it. */
+  own?: string
+  /** Said after the answer, word for word. */
   care?: string
 }
 
@@ -39,7 +48,7 @@ const HEALTH: Record<Lang, string> = {
 }
 /** Fixed sentences: with two exercises in the facts the model gave the one the other's instructions. */
 const TRY: Record<Lang, [string, string]> = { en: ['Try this', 'If that is still too hard'], de: ['Versuch das', 'Wenn das noch zu schwer ist'], fr: ['Essayez ceci', 'Si c’est encore trop dur'], ar: ['جرّب هذا', 'إذا كان ذلك ما زال صعبًا'] }
-const CAREFUL = new Set(['protein', 'creatine', 'losing_fat', 'heart_zones', 'ill', 'breathing', 'calories'])
+const CAREFUL = new Set(['protein', 'losing_fat', 'heart_zones', 'ill', 'breathing', 'calories'])
 
 const bare = (id: string): string => id.replace(/^machine:/, '')
 export const nameOf = (id: string, lang: Lang): string => machineName(bare(id), lang)
@@ -103,18 +112,20 @@ export function answer(q: Query, lang: Lang, passed: ReadonlySet<string> = new S
   const muscles = (id: string, least = 0.6): string => muscleList(musclesOf(id).filter((m) => m.w >= least).map((m) => m.id), lang)
   const gear = (gs: readonly Need[]): string => gs.map((g) => p(`gear_${g}`)).join(', ')
   const line = (id: string): string => `${n(id)}: ${muscles(id)}${hasMove(id) ? `; ${HARD[level(id)]}; ${needsOf(id).length ? `needs: ${gear(needsOf(id))}` : 'needs nothing'}; ${HOLD(id)}` : '; machine or equipment'}`
-  if ('do' in q) return { facts: [], items: [] }
+  const s = speech(lang)
+  const all = (ids: readonly string[]): string => listed(ids.map(n), lang)
+  if ('do' in q) return { facts: [], items: [], say: '' }
   switch (q.ask) {
     case 'how': {
       if (hasMove(q.of)) { const t = moveText(q.of, lang); return { facts: [`${t.name}. ${t.setup} ${t.form} ${t.avoid}`], items: [q.of], say: `${t.name}. ${t.setup} ${t.form} ${t.avoid}` } }
-      const e = equipmentById(bare(q.of))
-      return { facts: e ? [`${n(q.of)}.`, `Set up: ${e.setup.slice(0, 3).join('. ')}.`, `Do: ${e.formCues.slice(0, 3).join('. ')}.`, `Avoid: ${e.commonMistakes.slice(0, 2).join('. ')}.`] : [], items: [q.of] }
+      const say = machineHow(bare(q.of), n(q.of), lang)
+      return { facts: [machineHow(bare(q.of), n(q.of), 'en')], items: [q.of], say }
     }
-    case 'muscles': { const helps = musclesOf(q.of).filter((m) => m.w < 0.6).map((m) => m.id).slice(0, 3); return { facts: [`${n(q.of)} trains mainly: ${muscles(q.of)}.`, ...(helps.length ? [`It also uses: ${muscleList(helps, lang)}.`] : [])], items: [q.of] } }
+    case 'muscles': { const helps = musclesOf(q.of).filter((m) => m.w < 0.6).map((m) => m.id).slice(0, 3); return { facts: [`${n(q.of)} trains mainly: ${muscles(q.of)}.`, ...(helps.length ? [`It also uses: ${muscleList(helps, lang)}.`] : [])], items: [q.of], say: [s('trains', { name: n(q.of), list: muscles(q.of) }), helps.length ? s('helps', { list: muscleList(helps, lang) }) : ''].filter(Boolean).join(' ') } }
     case 'find': {
       const found = search(q, q.muscle || q.kind ? 3 : 4)
-      if (!found.length) return { facts: ['The app knows no exercise that fits all of this.'], items: [] }
-      return { facts: [`These fit${q.spare?.length ? ` and put no load on: ${joints(q.spare)}` : ''}:`, ...found.map((id) => `- ${line(id)}`)], items: found, ...(q.spare?.length ? { care: PAIN[lang] } : {}) }
+      if (!found.length) return { facts: ['The app knows no exercise that fits all of this.'], items: [], say: s('fits_none') }
+      return { facts: [`These fit${q.spare?.length ? ` and put no load on: ${joints(q.spare)}` : ''}:`, ...found.map((id) => `- ${line(id)}`)], items: found, say: s('fits', { list: all(found) }), ...(q.spare?.length ? { care: PAIN[lang] } : {}) }
     }
     case 'easier': case 'harder': {
       const next = hasMove(q.of) ? (q.ask === 'easier' ? easier(q.of) : harder(q.of)) : null
@@ -125,36 +136,47 @@ export function answer(q: Query, lang: Lang, passed: ReadonlySet<string> = new S
         const say = `${first}: ${n(next)}. ${moveText(next, lang).form}${more ? ` ${then}: ${n(more)}.` : ''}`
         return { say, facts: [`The next ${q.ask} step from ${n(q.of)} is ${n(next)}.`, `How to do ${n(next)}: ${moveText(next, lang).form}`, ...(more ? [`If that is still too hard: ${n(more)}.`] : [])], items: [next, ...(more ? [more] : []), q.of] }
       }
-      if (!hasMove(q.of)) return { facts: [`On ${n(q.of)}: ${q.ask === 'easier' ? 'take less weight' : 'take a little more weight, the smallest step there is'}, and keep the movement clean.`], items: [q.of] }
+      if (!hasMove(q.of)) return { facts: [`On ${n(q.of)}: ${q.ask === 'easier' ? 'take less weight' : 'take a little more weight, the smallest step there is'}, and keep the movement clean.`], items: [q.of], say: s(q.ask === 'easier' ? 'less' : 'more', { name: n(q.of) }) }
       const main = musclesOf(q.of)[0].id
       const others = search({ muscle: main }, 12, [q.of]).filter((x) => hasMove(x) && (q.ask === 'easier' ? level(x) < level(q.of) : level(x) > level(q.of))).slice(0, 2)
-      return others.length ? { facts: [`${q.ask === 'easier' ? 'Easier' : 'Harder'} than ${n(q.of)} for the same muscle: ${others.map(n).join(', ')}.`], items: others }
-        : { facts: [q.ask === 'easier' ? `${n(q.of)} is already among the easiest. Do fewer or shorter sets.` : `For ${n(q.of)} the app knows nothing harder. Do it more slowly or do more.`], items: [q.of] }
+      return others.length ? { facts: [`${q.ask === 'easier' ? 'Easier' : 'Harder'} than ${n(q.of)} for the same muscle: ${others.map(n).join(', ')}.`], items: others, say: s('other_ones', { list: all(others) }) }
+        : { facts: [q.ask === 'easier' ? `${n(q.of)} is already among the easiest. Do fewer or shorter sets.` : `For ${n(q.of)} the app knows nothing harder. Do it more slowly or do more.`], items: [q.of], say: s(q.ask === 'easier' ? 'most' : 'hardest', { name: n(q.of) }) }
     }
     case 'instead': {
       const found = insteadOf(q.of, q.spare, q.with)
-      return found.length ? { facts: [`In place of ${n(q.of)}${q.spare?.length ? `, without load on ${joints(q.spare)}` : ''}:`, ...found.map((id) => `- ${line(id)}`)], items: found, ...(q.spare?.length ? { care: PAIN[lang] } : {}) }
-        : { facts: [`The app knows nothing that replaces ${n(q.of)} under these conditions.`], items: [] }
+      return found.length ? { facts: [`In place of ${n(q.of)}${q.spare?.length ? `, without load on ${joints(q.spare)}` : ''}:`, ...found.map((id) => `- ${line(id)}`)], items: found, say: s('instead', { name: n(q.of), list: all(found) }), ...(q.spare?.length ? { care: PAIN[lang] } : {}) }
+        : { facts: [`The app knows nothing that replaces ${n(q.of)} under these conditions.`], items: [], say: s('instead_none', { name: n(q.of) }) }
     }
     case 'joints': {
-      if (jointsUnknown.has(q.of)) return { facts: [`The app does not know which joints ${n(q.of)} loads. Ask a trainer, and stop if it hurts.`], items: [q.of] }
+      if (jointsUnknown.has(q.of)) return { facts: [`The app does not know which joints ${n(q.of)} loads. Ask a trainer, and stop if it hurts.`], items: [q.of], say: s('loads_unknown', { name: n(q.of) }) }
       const js = jointsOf(q.of)
-      if (!q.part) return { facts: [js.length ? `${n(q.of)} loads these joints: ${joints(js)}.` : `${n(q.of)} puts hardly any load on the joints.`], items: [q.of] }
+      if (!q.part) return { facts: [js.length ? `${n(q.of)} loads these joints: ${joints(js)}.` : `${n(q.of)} puts hardly any load on the joints.`], items: [q.of], say: js.length ? s('loads', { name: n(q.of), list: joints(js) }) : s('loads_none', { name: n(q.of) }) }
       const bad = js.includes(q.part)
       const other = bad ? insteadOf(q.of, [q.part]) : []
-      return { facts: [bad ? `${n(q.of)} loads this joint: ${joints([q.part])}. Not a good idea while it hurts.` : `${n(q.of)} is fine: it puts no notable load on: ${joints([q.part])}.`, ...(other.length ? [`Better for now: ${other.slice(0, 2).map(n).join(', ')}.`] : [])], items: [q.of, ...other], care: PAIN[lang] }
+      return { facts: [bad ? `${n(q.of)} loads this joint: ${joints([q.part])}. Not a good idea while it hurts.` : `${n(q.of)} is fine: it puts no notable load on: ${joints([q.part])}.`, ...(other.length ? [`Better for now: ${other.slice(0, 2).map(n).join(', ')}.`] : [])], items: [q.of, ...other], say: [s(bad ? 'bad' : 'fine', { name: n(q.of), part: joints([q.part]) }), other.length ? s('better', { list: all(other.slice(0, 2)) }) : ''].filter(Boolean).join(' '), care: PAIN[lang] }
     }
-    case 'needs': return { facts: [hasMove(q.of) ? (needsOf(q.of).length ? `${n(q.of)} needs: ${gear(needsOf(q.of))}.` : `${n(q.of)} needs no equipment.`) : `${n(q.of)} is a piece of gym equipment itself.`], items: [q.of] }
+    case 'needs': return { facts: [hasMove(q.of) ? (needsOf(q.of).length ? `${n(q.of)} needs: ${gear(needsOf(q.of))}.` : `${n(q.of)} needs no equipment.`) : `${n(q.of)} is a piece of gym equipment itself.`], items: [q.of], say: !hasMove(q.of) ? s('needs_machine', { name: n(q.of) }) : needsOf(q.of).length ? s('needs', { name: n(q.of), list: gear(needsOf(q.of)) }) : s('needs_none', { name: n(q.of) }) }
     case 'way': {
       const left = wayTo(q.of, passed)
-      return { facts: left.length ? [`How to get to ${n(q.of)}${lang === 'en' ? '' : ` (${nameOf(q.of, 'en')})`}: ${left.length} steps are left. The next one is ${n(left[0])}${left.length > 2 ? `, then ${n(left[1])}` : ''}. The last one before it is ${n(left[Math.max(0, left.length - 2)])}.`, 'Nobody can say how many weeks it takes.'] : [`Every step to ${n(q.of)} is done already.`], items: left.slice(0, 1).concat(q.of) }
+      return { facts: left.length ? [`How to get to ${n(q.of)}${lang === 'en' ? '' : ` (${nameOf(q.of, 'en')})`}: ${left.length} steps are left. The next one is ${n(left[0])}${left.length > 2 ? `, then ${n(left[1])}` : ''}. The last one before it is ${n(left[Math.max(0, left.length - 2)])}.`, 'Nobody can say how many weeks it takes.'] : [`Every step to ${n(q.of)} is done already.`], items: left.slice(0, 1).concat(q.of), say: left.length ? s('way', { name: n(q.of), n: left.length, next: n(left[0]) }) : s('g_there', { name: n(q.of) }), go: '/calisthenics' }
     }
     case 'compare': {
       const both = [q.of, q.and]
-      return { facts: both.map((id) => `${n(id)}: trains ${muscles(id)}${hasMove(id) ? `; ${HARD[level(id)]}` : ''}; ${jointsUnknown.has(id) ? 'joints not known' : jointsOf(id).length ? `loads ${joints(jointsOf(id))}` : 'hardly loads any joint'}.`).concat(['Neither is better in general: it depends on the aim. Doing both is fine.']), items: both }
+      return { facts: both.map((id) => `${n(id)}: trains ${muscles(id)}${hasMove(id) ? `; ${HARD[level(id)]}` : ''}; ${jointsUnknown.has(id) ? 'joints not known' : jointsOf(id).length ? `loads ${joints(jointsOf(id))}` : 'hardly loads any joint'}.`).concat(['Neither is better in general: it depends on the aim. Doing both is fine.']), items: both, say: [...both.map((id) => s('trains', { name: n(id), list: muscles(id) })), s('neither')].join(' ') }
     }
-    case 'topic': return { facts: [topics[q.topic].text], items: [], ...(CAREFUL.has(q.topic) ? { care: HEALTH[lang] } : {}) }
-    case 'unknown': return { facts: [`The app does not know "${q.name}".`], items: [] }
-    default: return { facts: [], items: [] }
+    case 'topic': {
+      // What the app has worked out for this person belongs to the general answer.
+      const own = q.topic === 'protein' || q.topic === 'calories' || q.topic === 'losing_fat' ? foodDay(lang)?.line : undefined
+      return { facts: [topicText(q.topic, 'en')], items: [], say: topicText(q.topic, lang), ...(own ? { own } : {}), ...(CAREFUL.has(q.topic) ? { care: HEALTH[lang] } : {}) }
+    }
+    case 'substance': {
+      const a = aboutSubstance(q.of, lang, load().profile)
+      const name = substanceName(q.of, lang)
+      return { say: `${name}: ${a.say}`, facts: [`${name}: ${a.say}`], items: [], ...(a.care ? { care: a.care } : {}) }
+    }
+    case 'mine': return mine(q.what, lang)
+    case 'unknown': return { facts: [`The app does not know "${q.name}".`], items: [], say: s('unknown', { name: q.name }) }
+    case 'other': return { facts: [], items: [], say: s('other') }
+    default: return { facts: [], items: [], say: s('other') }
   }
 }

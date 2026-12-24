@@ -10,13 +10,14 @@ import { navigate } from '../../app/router'
 import { useReducedMotion } from '../../app/settings'
 import type { MuscleId } from '../../contracts/body'
 import { useI18n } from '../../i18n'
+import { useAskWords } from '../../know/askWords'
 import { useLiveWords } from '../../live/words'
 import { bridge } from '../../native/bridge'
-import { type CheckIn, checkIn, type DayFocus, type Mark, own, readiness, setOwn, useCheckIn, type Why } from '../../person/week'
+import { type CheckIn, checkIn, type DayFocus, type Mark, own, readiness, setOwn, useCheckIn } from '../../person/week'
 import { dayStart } from '../../person/log'
 import type { Place } from '../../person/person'
 import { useToday } from '../../person/use'
-import { type P, type PKey, usePersonWords } from '../../person/words'
+import { type P, usePersonWords } from '../../person/words'
 import { current } from '../../session/current'
 import { heatOf } from '../../session/build'
 import { wordsIn } from '../../train/words'
@@ -26,14 +27,12 @@ import { Icon } from '../../ui/icons'
 import { DUR, EASE } from '../../ui/motion'
 import { Sheet } from '../../ui/Sheet'
 import { FoodLine } from './FoodLine'
-import { Dial, focusName, muscleTitle, Pick, Picture, placeName } from './parts'
+import { whyText } from './names'
+import { Dial, focusName, Pick, Picture, placeName } from './parts'
 import { Tell } from './Tell'
 import '../../styles/person.css'
 
 const focusFor = (rtl: boolean) => ({ center: [rtl ? 0.3 : -0.3, 0.93, 0] as const, size: [1.45, 1.92, 0.5] as const })
-
-export const whyText = (p: P, w: Why, lang: Parameters<typeof muscleTitle>[1]): string =>
-  w.k === 'aim' ? p(`why_aim_${w.aim}`) : w.k === 'done' ? '' : 'muscle' in w ? p(`why_${w.k}`, { muscle: muscleTitle(w.muscle, lang) }) : p(`why_${w.k}` as PKey)
 
 export function useDayName(): (at: number, style?: 'short' | 'long' | 'narrow') => string {
   const { lang } = useI18n()
@@ -47,6 +46,8 @@ export function CoachToday() {
   const today = useToday()
   const { person, week, session, cardio, minutes, lasts } = today
   const live = useLiveWords()
+  const ask = useAskWords()
+  const mind = useMemo(() => bridge.thinkState(), [])
   const day = week.today
   const [changing, setChanging] = useState(false)
   const [telling, setTelling] = useState(false)
@@ -76,7 +77,7 @@ export function CoachToday() {
       <header className="today-head pad">
         <motion.div {...fade(0)}><div className="lab">{date}</div><h1 className="greet">{person.name ? p('hello_name', { name: person.name }) : t(greet)}</h1></motion.div>
         <div className="today-tools">
-          <RoundButton label={p('tell')} onClick={() => setTelling(true)} style={{ width: 48, height: 48 }}><Icon name="mic" /></RoundButton>
+          <RoundButton label={p('tell')} onClick={() => (mind === 'ready' ? navigate('/ask') : setTelling(true))} style={{ width: 48, height: 48 }}><Icon name="mic" /></RoundButton>
           <RoundButton label={p('profile')} onClick={() => navigate('/profile')} style={{ width: 48, height: 48 }}><Icon name="body" /></RoundButton>
         </div>
       </header>
@@ -103,6 +104,7 @@ export function CoachToday() {
 
       {!done && day.focus && <CheckInRow p={p} />}
 
+      {mind !== 'impossible' && <div className="pad"><button type="button" className="row coach-cam" onClick={() => navigate('/ask')}><Icon name="body" /><span><b>{ask('title')}</b><small>{ask(mind === 'ready' ? 'row' : 'row_get')}</small></span><Icon name="fwd" className="flip-rtl chev" /></button></div>}
       {bridge.livePossible() && <div className="pad"><button type="button" className="row coach-cam" onClick={() => navigate('/live')}><Icon name="mic" /><span><b>{live('title')}</b><small>{live('row')}</small></span><Icon name="fwd" className="flip-rtl chev" /></button></div>}
 
       <WeekStrip onOpen={() => navigate('/week')} />

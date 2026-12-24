@@ -15,8 +15,8 @@ export function sampleCoach(listener: (e: CoachEvent) => void): CoachLink {
   const later = (ms: number, e: CoachEvent): void => { timers.push(window.setTimeout(() => listener(e), ms)) }
   const stop = (): void => { timers.forEach((t) => window.clearTimeout(t)); timers = [] }
   return {
-    say: () => {},
-    hush: () => {},
+    say: (text) => { stop(); later(900 + text.length * 55, { type: 'spoke' }) },
+    hush: stop,
     hasModel: false,
     ask: () => {},
     mic: 'device',

@@ -5,11 +5,12 @@
  * Sets arriving from the camera coach (window.onNativeSet) are kept in a small history on the
  * phone (app/history.ts).
  */
-import type { CoachEvent, DeviceInfo, GymNative, LensEvent, LiveEvent, LiveFilesEvent, RulerEvent, SetRecord } from '../contracts/bridge'
+import type { CoachEvent, DeviceInfo, GymNative, LensEvent, LiveEvent, LiveFilesEvent, RulerEvent, SetRecord, ThinkEvent, ThinkFilesEvent } from '../contracts/bridge'
 import type { Lang } from '../contracts/catalogue'
 import { sampleLens, sampleRuler } from './sampleLens'
 import { sampleCoach } from './sampleCoach'
 import { sampleLive } from './sampleLive'
+import { sampleState, sampleThink } from './sampleThink'
 import { SAMPLE_COACHED, SAMPLE_DEVICE, sampleSet } from './sample'
 
 const native = (): GymNative | undefined => (typeof window !== 'undefined' ? window.GymNative : undefined)
@@ -82,6 +83,18 @@ export interface LiveLink {
   hangUp(): void
   close(): void
 }
+/** The bigger language model: fetching it, and asking it. */
+export interface ThinkLink {
+  files(): ThinkFilesEvent
+  get(title: string): void
+  pause(): void
+  remove(): void
+  open(lessons: readonly (readonly string[])[]): void
+  ask(id: number, slot: number, text: string, grammar: string, most: number): void
+  stop(): void
+  close(): void
+}
+const NO_THINK: ThinkFilesEvent = { type: 'think_files', state: 'impossible', have: 0, size: 1, missing: 0, trouble: '', metered: false }
 const NO_LIVE: LiveFilesEvent = { type: 'live_files', state: 'impossible', have: 0, size: 1, missing: 0, trouble: '', metered: false }
 
 type SetListener = (record: SetRecord) => void
@@ -236,6 +249,32 @@ export const bridge = {
       tap: () => n.liveTap(),
       hangUp,
       close: () => { if (window.onNativeLive === handler) window.onNativeLive = undefined; hangUp() },
+    }
+  },
+
+  /** What there is of the bigger model on this phone. */
+  thinkState(): ThinkFilesEvent['state'] {
+    const n = native()
+    return !n ? sampleState() : typeof n.thinkState === 'function' ? parse(n.thinkState(), NO_THINK).state : 'impossible'
+  },
+
+  /** One for the whole app (know/thinker.ts). */
+  think(listener: (e: ThinkEvent) => void): ThinkLink {
+    const n = native()
+    if (!n) return sampleThink(listener)
+    window.onNativeThink = (json) => {
+      const e = parse<ThinkEvent | null>(json, null)
+      if (e && typeof e.type === 'string') listener(e)
+    }
+    return {
+      files: () => (typeof n.thinkState === 'function' ? parse(n.thinkState(), NO_THINK) : NO_THINK),
+      get: (title) => n.thinkGet(title),
+      pause: () => n.thinkPause(),
+      remove: () => n.thinkDelete(),
+      open: (lessons) => n.thinkOpen(JSON.stringify(lessons)),
+      ask: (id, slot, text, grammar, most) => n.thinkAsk(id, slot, text, grammar, most),
+      stop: () => n.thinkStop(),
+      close: () => n.thinkClose(),
     }
   },
 

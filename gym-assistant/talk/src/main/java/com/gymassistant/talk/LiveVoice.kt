@@ -62,11 +62,11 @@ class LiveVoice private constructor(private var handle: Long) : Closeable {
         private const val MOST_STEPS = 760
 
         /** Whether this phone's processor can run it. */
-        fun isPossible(): Boolean = LanguageModel.runs
+        fun isPossible(): Boolean = NativeCoach.runs
 
         /** Reads the model into memory; null if that fails. */
         fun open(model: File, ears: File): LiveVoice? = try {
-            System.loadLibrary("coach")
+            NativeCoach.load()
             val threads = (Runtime.getRuntime().availableProcessors() / 2).coerceIn(2, 4)
             open(model.path.toByteArray(), ears.path.toByteArray(), threads).takeIf { it != 0L }?.let(::LiveVoice)
         } catch (e: UnsatisfiedLinkError) {

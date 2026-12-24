@@ -13,6 +13,7 @@
  *   #/calisthenics  #/move/<id>                               skills and single movements
  *   #/gym-training  #/home-training  #/park-training          a session for here and now
  *   #/cardio  #/cardio/go                                     cardio, choosing and doing
+ *   #/ask                                                     asking the coach anything
  *   #/live                                                    talking with the coach
  *   #/camera-plan                                             the programme the camera checks
  *   #/settings  #/plan  #/dev/figure…                         the rest
@@ -51,6 +52,7 @@ export type Route =
   | { name: 'cardioGo' }
   | { name: 'cameraPlan' }
   | { name: 'live' }
+  | { name: 'ask' }
   | { name: 'dev' }
   | { name: 'notFound' }
 
@@ -86,6 +88,7 @@ export function parse(hash: string): Route {
     case 'park-training': return { name: 'build', place: 'park' }
     case 'cardio': return p[1] === 'go' ? { name: 'cardioGo' } : { name: 'cardio' }
     case 'live': return { name: 'live' }
+    case 'ask': return { name: 'ask' }
     case 'camera-plan': return { name: 'cameraPlan' }
     case 'dev': return { name: 'dev' }
     default: return { name: 'notFound' }

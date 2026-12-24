@@ -3,7 +3,10 @@ package com.gymassistant.ui
 import android.util.Log
 import android.webkit.JavascriptInterface
 import com.gymassistant.exercise.ExerciseType
+import com.gymassistant.talk.Thinker
 import com.gymassistant.vision.Lens
+import org.json.JSONArray
+import org.json.JSONException
 import java.util.Locale
 import java.util.concurrent.Callable
 import java.util.concurrent.FutureTask
@@ -48,6 +51,16 @@ class NativeBridge(private val host: Host) {
         fun skipLive(turn: Int)
         fun tapLive()
         fun closeLive()
+        /** What there is of the bigger language model, as JSON. */
+        fun mindFiles(): String
+        fun fetchMind(title: String)
+        fun pauseMind()
+        fun deleteMind()
+        /** Each lesson: what the system says, then by turns the person and the model. */
+        fun openMind(lessons: List<List<String>>)
+        fun askMind(id: Int, slot: Int, text: String, grammar: String, most: Int)
+        fun stopMind()
+        fun closeMind()
         fun haptic(kind: Haptic)
         fun hasLens(): Boolean
         fun openLens(mode: Lens.Mode, x: Float, y: Float, size: Float)
@@ -204,6 +217,41 @@ class NativeBridge(private val host: Host) {
     @JavascriptInterface
     fun liveClose() = host.onMain { host.closeLive() }
 
+    // The bigger language model: understands a question, and puts facts into words.
+
+    @JavascriptInterface
+    fun thinkState(): String = askMain("thinkState") { host.mindFiles() }
+
+    @JavascriptInterface
+    fun thinkGet(title: String?) = host.onMain { host.fetchMind(title.orEmpty().take(80)) }
+
+    @JavascriptInterface
+    fun thinkPause() = host.onMain { host.pauseMind() }
+
+    @JavascriptInterface
+    fun thinkDelete() = host.onMain { host.deleteMind() }
+
+    /** [json]: a list of lessons, each a list of texts. */
+    @JavascriptInterface
+    fun thinkOpen(json: String?) {
+        val lessons = lessons(json) ?: run { Log.w(TAG, "thinkOpen: no lessons"); return }
+        host.onMain { host.openMind(lessons) }
+    }
+
+    @JavascriptInterface
+    fun thinkAsk(id: Int, slot: Int, text: String?, grammar: String?, most: Int) {
+        val line = text?.trim().orEmpty()
+        val rules = grammar.orEmpty()
+        if (id <= 0 || slot !in 0 until Thinker.SLOTS || line.isEmpty() || line.length > MAX_FACT_CHARS || rules.length > MAX_GRAMMAR_CHARS) return
+        host.onMain { host.askMind(id, slot, line, rules, most.coerceIn(1, 400)) }
+    }
+
+    @JavascriptInterface
+    fun thinkStop() = host.onMain { host.stopMind() }
+
+    @JavascriptInterface
+    fun thinkClose() = host.onMain { host.closeMind() }
+
     @JavascriptInterface
     fun haptic(kind: String?) {
         val haptic = hapticNamed(kind) ?: run {
@@ -282,6 +330,16 @@ class NativeBridge(private val host: Host) {
         private const val MAX_PROMPT_CHARS = 300
         private const val MAX_INSTRUCTION_CHARS = 4000
         private const val MAX_NOTE_CHARS = 600
+        private const val MAX_FACT_CHARS = 6000
+        private const val MAX_GRAMMAR_CHARS = 200_000
+        internal fun lessons(json: String?): List<List<String>>? = try {
+            val all = JSONArray(json.orEmpty())
+            List(all.length()) { i -> all.getJSONArray(i).let { one -> List(one.length()) { one.getString(it) } } }
+                .takeIf { it.size in 1..Thinker.SLOTS && it.all { turns -> turns.isNotEmpty() } }
+        } catch (e: JSONException) {
+            null
+        }
+
         private val LANGUAGES = setOf("en", "de", "fr", "ar")
 
         /** The exercise of a NativeExercise name such as "SQUAT" or "push_up"; null for anything else. */

@@ -77,6 +77,7 @@ export const de: DWords = {
   link_break: 'Pausenwoche von der Diät: Du isst, was du brauchst. Das Training darf schwer sein.',
   link_hold: 'Ziel erreicht. Jetzt isst du, was du brauchst, und lernst, es zu halten.',
   week_title: 'Diese Woche', week_note: 'Mehr an Trainingstagen, weniger an Ruhetagen. Die Wochensumme bleibt gleich.',
+  coach_need: 'Du brauchst etwa {n} am Tag.',
   per_day: '{n} kcal',
   // timing
   fit_good: 'Essen und Training passen: Du isst {a} davor und {b} danach.',

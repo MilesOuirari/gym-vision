@@ -108,7 +108,7 @@ class LiveFilesTest {
     @Test fun `says what the page needs to know`() {
         assertEquals(
             """{"type":"live_files","state":"paused","have":5,"size":10,"missing":0,"trouble":"network","metered":true}""",
-            LiveDownload.stateJson(true, false, "", 5, 10, 0, LiveFiles.Trouble.NETWORK, true),
+            LiveDownload.stateJson("live_files", true, false, "", 5, 10, 0, LiveFiles.Trouble.NETWORK, true),
         )
     }
 }

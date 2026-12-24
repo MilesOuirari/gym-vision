@@ -1,10 +1,8 @@
 package com.gymassistant.talk
 
 import android.content.Context
-import android.os.Build
 import android.util.Log
 import java.io.Closeable
-import java.io.File
 import java.io.IOException
 
 /**
@@ -39,11 +37,11 @@ class LanguageModel private constructor(private var handle: Long) : Closeable {
         const val GRAMMAR = "coach/actions.gbnf"
 
         /** Whether the app was built with the model and this phone's processor can run it. */
-        fun isPossible(context: Context): Boolean = runs && listOf(BASE, ADAPTER).all { has(context, it) }
+        fun isPossible(context: Context): Boolean = NativeCoach.runs && listOf(BASE, ADAPTER).all { has(context, it) }
 
         /** Reads the model into memory (about a second); null if that fails. */
         fun open(context: Context): LanguageModel? = try {
-            System.loadLibrary("coach")
+            NativeCoach.load()
             val grammar = context.assets.open(GRAMMAR).use { it.readBytes() }
             context.assets.openFd(BASE).use { base ->
                 context.assets.openFd(ADAPTER).use { adapter ->
@@ -66,28 +64,6 @@ class LanguageModel private constructor(private var handle: Long) : Closeable {
         } catch (e: IOException) {
             false
         }
-
-        /** The library is built for processors with dot product instructions; others would crash on it. */
-        internal val runs: Boolean by lazy { supports(Build.SUPPORTED_ABIS.firstOrNull(), cpuFeatures()) }
-
-        internal fun supports(abi: String?, features: Set<String>): Boolean = when (abi) {
-            "arm64-v8a" -> "asimddp" in features && "asimdhp" in features
-            "x86_64" -> true
-            else -> false
-        }
-
-        private fun cpuFeatures(): Set<String> = try {
-            File("/proc/cpuinfo").useLines { lines -> featuresIn(lines) }
-        } catch (e: IOException) {
-            emptySet()
-        }
-
-        /** What every core can do: cores of one phone may differ. */
-        internal fun featuresIn(cpuInfo: Sequence<String>): Set<String> =
-            cpuInfo.filter { it.startsWith("Features") }
-                .map { it.substringAfter(':').trim().split(' ').toSet() }
-                .reduceOrNull { all, core -> all intersect core }
-                .orEmpty()
 
         @JvmStatic private external fun open(base: Int, baseAt: Long, adapter: Int, adapterAt: Long, grammar: ByteArray, threads: Int): Long
         @JvmStatic private external fun ask(handle: Long, prompt: ByteArray): String?

@@ -5,14 +5,17 @@ import type { Need } from '../../moves/types'
 import { moveName } from '../../moves/words'
 import type { Place } from '../../person/person'
 import type { Wish } from '../../person/tell'
-import type { DayFocus } from '../../person/week'
-import type { P } from '../../person/words'
+import type { DayFocus, Why } from '../../person/week'
+import type { P, PKey } from '../../person/words'
 
 export const capital = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1)
 export const muscleTitle = (m: MuscleId, lang: Parameters<typeof muscleName>[1]): string => capital(muscleName(m, lang))
 export const focusName = (p: P, f: DayFocus | null): string => p(f ? `focus_${f}` : 'focus_rest')
 export const placeName = (p: P, x: Place): string => p(`place_${x}`)
 export const gearName = (p: P, n: Need): string => p(`gear_${n}`)
+
+export const whyText = (p: P, w: Why, lang: Parameters<typeof muscleTitle>[1]): string =>
+  w.k === 'aim' ? p(`why_aim_${w.aim}`) : w.k === 'done' ? '' : 'muscle' in w ? p(`why_${w.k}`, { muscle: muscleTitle(w.muscle, lang) }) : p(`why_${w.k}` as PKey)
 
 /** One understood wish, as the app says it back. */
 export function meaningOf(x: Wish, p: P, lang: Parameters<typeof moveName>[1], weight: string): string {

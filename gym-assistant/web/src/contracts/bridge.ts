@@ -54,6 +54,18 @@ export interface GymNative {
   /** Ends the person's sentence, or the coach's. */
   liveTap(): void
   liveClose(): void
+  // The bigger language model: understands questions in all the app's languages, fetched on request too.
+  /** The JSON of a ThinkFilesEvent. */
+  thinkState(): string
+  thinkGet(title: string): void
+  thinkPause(): void
+  thinkDelete(): void
+  /** Loads it and teaches it. `lessons`: JSON, for each slot a list of texts: the system's, then by turns the person's and the model's. */
+  thinkOpen(lessons: string): void
+  /** Answers with ThinkEvents of this id. `grammar` (GBNF) holds the answer to a form; "" leaves it free. `most`: tokens. */
+  thinkAsk(id: number, slot: number, text: string, grammar: string, most: number): void
+  thinkStop(): void
+  thinkClose(): void
   /** A short vibration: 'tick' | 'success' | 'warning'. */
   haptic(kind: string): void
   /** "1" when the app can look at machines and meals with the camera, else "". */
@@ -104,6 +116,18 @@ export interface LiveFilesEvent {
   /** The connection may cost money. */
   metered: boolean
 }
+export interface ThinkFilesEvent extends Omit<LiveFilesEvent, 'type'> { type: 'think_files' }
+export type ThinkState = 'loading' | 'learning' | 'ready' | 'failed' | 'closed'
+/** What the bigger language model tells the page, through window.onNativeThink. */
+export type ThinkEvent =
+  | ThinkFilesEvent
+  /** `part`: how much has been learnt, 0..1. */
+  | { type: 'think'; state: ThinkState; part: number }
+  /** All of the answer so far. */
+  | { type: 'think_text'; id: number; text: string }
+  /** The whole answer, "" if there is none. Milliseconds to the first word and to the end. */
+  | { type: 'think_done'; id: number; text: string; first: number; ms: number }
+
 /** What the live voice tells the page, through window.onNativeLive. */
 export type LiveEvent =
   | LiveFilesEvent
@@ -218,6 +242,8 @@ declare global {
     onNativeCoach?: (json: string) => void
     /** Called with the JSON of a LiveEvent while the live voice is fetched or used. */
     onNativeLive?: (json: string) => void
+    /** Called with the JSON of a ThinkEvent. */
+    onNativeThink?: (json: string) => void
     /** Called for the phone's back button; return true if the interface handled it. */
     onNativeBack?: () => boolean
   }

@@ -1,0 +1,1554 @@
+{
+"lat_pulldown": [
+"Réglez le boudin pour qu'il bloque vos cuisses, les pieds bien à plat au sol",
+"Choisissez la charge avec la goupille dans la pile de poids",
+"Debout, saisissez la barre un peu plus large que les épaules, puis asseyez-vous les bras tendus",
+"Commencez chaque répétition en abaissant les omoplates, puis amenez les coudes vers les côtes",
+"Amenez la barre en haut de la poitrine, devant le visage",
+"basculer le buste en arrière pour tirer la charge vers le bas"
+],
+"fixed_arm_pulldown": [
+"Réglez la hauteur du siège pour atteindre les poignées au-dessus de vous, les bras presque tendus",
+"Placez le coussin de cuisses, s'il y en a un, bien ferme sur les cuisses",
+"Choisissez la charge avec la goupille",
+"Tirez les coudes vers le bas, légèrement écartés sur les côtés du buste",
+"Gardez la poitrine haute et les hanches sur le siège",
+"un siège trop bas, et les épaules sont brusquement tirées vers le haut en fin de montée"
+],
+"plate_loaded_lat_pulldown": [
+"Chargez des disques identiques sur les deux bras de la machine",
+"Réglez le siège pour atteindre tout juste les poignées les bras tendus",
+"Bloquez les coussins sur les cuisses",
+"Assis bien droit, tirez les poignées vers les épaules en suivant l'arc de la machine",
+"En bas, serrez les omoplates en les abaissant",
+"vous lever ou rebondir sur le siège pour lancer la répétition"
+],
+"lat_pulldown_low_row_combo": [
+"Décidez de l'exercice : barre haute pour le tirage vertical, poignée basse pour le rowing",
+"Pour le tirage vertical, réglez le boudin sur les cuisses ; pour le rowing, asseyez-vous face aux poids, pieds sur le repose-pieds",
+"Réglez la charge avec la goupille",
+"Tirage vertical : les coudes descendent vers les côtes et la barre arrive en haut de la poitrine",
+"Rowing : assis bien droit, tirez la poignée vers le bas des côtes et serrez les omoplates",
+"balancer le buste pour déplacer la charge"
+],
+"seated_row_machine": [
+"Réglez le siège pour aligner les poignées avec le bas de la poitrine, les pieds bien à plat",
+"Déplacez le coussin de poitrine pour atteindre tout juste les poignées les bras tendus",
+"Choisissez la charge avec la goupille",
+"Menez le mouvement avec les coudes et tirez les poignées vers les côtes",
+"Serrez les omoplates à la fin du tirage",
+"décoller la poitrine du coussin et partir en arrière pour prendre de l'élan"
+],
+"seated_cable_row": [
+"Accrochez la poignée voulue et réglez la charge avec la goupille",
+"Asseyez-vous sur le banc face aux poids, pieds sur le repose-pieds et genoux légèrement fléchis",
+"Penchez-vous depuis les hanches, saisissez la poignée et redressez-vous pour soulever la pile de poids",
+"Gardez le buste droit et immobile ; seuls les bras et les omoplates bougent",
+"Tirez la poignée vers le bas des côtes ou le nombril, les coudes près du corps",
+"se balancer d'avant en arrière comme sur un rameur"
+],
+"upper_back_row_machine": [
+"Réglez le siège pour placer les poignées à peu près à hauteur d'épaules, les pieds à plat",
+"Réglez le coussin de poitrine pour avoir les bras tendus quand vous tenez les poignées",
+"Sélectionnez une charge légère à modérée avec la goupille",
+"Tirez avec les coudes écartés, à hauteur des épaules",
+"Gardez la poitrine contre le coussin et serrez les omoplates vers l'arrière",
+"laisser tomber les coudes, ce qui en fait un rowing ordinaire pour les dorsaux"
+],
+"plate_loaded_seated_row": [
+"Enfilez des disques identiques sur les deux supports de charge",
+"Réglez le siège pour placer les poignées à hauteur du bas de la poitrine",
+"Réglez le coussin de poitrine pour atteindre tout juste les poignées les bras tendus",
+"Gardez la poitrine sur le coussin et tirez les coudes droit vers l'arrière, au-delà du buste",
+"Terminez chaque répétition en serrant les omoplates",
+"tourner le buste quand vous travaillez un bras à la fois"
+],
+"plate_loaded_low_row": [
+"Chargez les disques de façon égale sur les deux bras de la machine",
+"Réglez le siège pour que les poignées partent à peu près à hauteur de hanches",
+"Plaquez la poitrine contre le coussin et allez chercher les poignées en bas et devant",
+"Tirez les poignées vers le haut et l'arrière, vers le bas des côtes ou les hanches, coudes près du corps",
+"Gardez la poitrine collée au coussin",
+"hausser les épaules et tirer avec le haut des trapèzes"
+],
+"plate_loaded_high_row": [
+"Chargez les disques de façon égale",
+"Réglez le siège pour atteindre les poignées hautes les bras tendus",
+"Réglez le coussin de cuisses ou de genoux pour qu'il vous maintienne en place",
+"Tirez depuis le haut devant vous, vers le bas et vers la poitrine, en menant avec les coudes",
+"Restez assis, la poitrine sur le coussin",
+"décoller du siège quand les poignées descendent"
+],
+"chest_supported_t_bar_row": [
+"Chargez les disques sur le support de charge de la barre",
+"Montez sur le repose-pieds incliné et appuyez la poitrine sur le coussin incliné",
+"Vérifiez que le haut du coussin arrive sous les clavicules pour pouvoir respirer",
+"Gardez la poitrine sur le coussin pendant toute la série",
+"Tirez les poignées vers le bas de la poitrine et serrez les omoplates",
+"décoller la poitrine du coussin pour lancer la charge vers le haut"
+],
+"standing_t_bar_row": [
+"Chargez les disques à l'extrémité libre de la barre",
+"Montez sur les plateformes, la barre entre les jambes",
+"Poussez les hanches en arrière, gardez le dos plat et saisissez les poignées",
+"Gardez le dos plat et le même angle aux hanches pendant toute la série",
+"Tirez les poignées vers le bas de la poitrine ou le haut du ventre",
+"arrondir le bas du dos"
+],
+"pullover_machine": [
+"Réglez la hauteur du siège pour aligner les épaules avec l'axe de rotation de la machine",
+"Attachez la ceinture du siège, s'il y en a une",
+"Avec la pédale ou l'aide au départ, amenez la barre vers l'avant, puis placez les coudes sur les coussins ou tenez la barre",
+"Poussez avec les coudes ou les bras en arc de cercle, d'au-dessus de la tête jusqu'à la taille",
+"Gardez le dos contre le coussin et les côtes basses",
+"plier et tendre les coudes, ce qui fait travailler les triceps à la place"
+],
+"back_extension_machine": [
+"Réglez le repose-pieds pour avoir les genoux légèrement fléchis et les pieds bien en appui",
+"Réglez le boudin ou le coussin dorsal pour qu'il repose en travers des omoplates",
+"Réglez le levier d'amplitude pour démarrer légèrement penché vers l'avant",
+"Poussez le haut du dos dans le coussin et allez en arrière en douceur jusqu'à aligner le corps",
+"Gardez un rythme régulier et lent dans les deux sens",
+"projeter le corps en arrière avec de l'élan"
+],
+"hyperextension_45": [
+"Réglez le coussin de cuisses pour que son bord supérieur soit juste sous le pli des hanches, qui restent libres de plier",
+"Montez sur le repose-pieds et calez les talons sous les boudins",
+"Croisez les bras sur la poitrine ou tenez un disque contre la poitrine",
+"Pliez aux hanches et descendez le buste, le dos plat",
+"Remontez jusqu'à former une ligne droite de la tête aux talons et arrêtez-vous là",
+"cambrer au-delà de l'alignement en haut"
+],
+"roman_chair_horizontal": [
+"Réglez l'écart entre coussin et boudins pour que le pli des hanches soit juste au-delà du bord avant du coussin",
+"Bloquez les chevilles ou les mollets sous les boudins arrière",
+"Allongez-vous face au sol pour les extensions du dos, ou asseyez-vous face vers le haut pour les relevés de buste",
+"Descendez le buste en pliant aux hanches, puis remontez jusqu'à ce que le corps soit parallèle au sol",
+"Arrêtez-vous quand le corps est aligné ; ne forcez pas au-dessus de l'horizontale",
+"monter en hyperextension au-dessus de l'horizontale"
+],
+"reverse_hyper": [
+"Chargez un disque léger sur le bras pendulaire",
+"Passez la sangle autour des chevilles ou placez les pieds derrière le boudin",
+"Allongez-vous à plat ventre sur le coussin surélevé, hanches au ras du bord, et tenez les poignées avant",
+"Levez les jambes en contractant les fessiers jusqu'à l'alignement avec le buste",
+"Contrôlez la descente pour que le pendule ne vous entraîne pas sous le plateau",
+"lancer les jambes bien plus haut que le corps et cambrer fortement"
+],
+"glute_ham_developer": [
+"Réglez le repose-pieds pour que, pieds bloqués entre les boudins, vos genoux soient juste derrière le coussin rond ou sur sa partie basse",
+"Vérifiez que la goupille du repose-pieds est bien enclenchée à fond",
+"Montez par la marche, plaquez la plante des pieds contre la plaque et calez les chevilles sous les boudins",
+"Glute-ham raise : hanches tendues, remontez le corps en pliant les genoux avec les ischio-jambiers",
+"Extension du dos ou des hanches : pliez aux hanches et revenez à l'alignement, pas plus haut",
+"casser aux hanches et transformer le mouvement en extension du dos"
+],
+"ab_crunch_machine": [
+"Réglez le siège pour que l'axe de rotation de la machine soit au niveau du milieu du ventre",
+"Placez le coussin de poitrine vers le haut de la poitrine, ou prenez les poignées de chaque côté de la tête",
+"Calez les pieds derrière les boudins ou posez-les sur le repose-pieds",
+"Enroulez les côtes vers le bassin en arrondissant le dos, et soufflez en vous enroulant",
+"Les mains et les bras ne font que tenir ; c'est le ventre qui tire",
+"tirer les poignées vers le bas avec les bras"
+],
+"plate_loaded_ab_crunch": [
+"Chargez un petit disque sur chaque tige",
+"Réglez la hauteur du siège pour que les poignées d'épaules reposent sur le dessus des épaules",
+"Pivotez et bloquez le siège droit devant, ou tourné d'un côté pour les obliques",
+"Enroulez la poitrine vers les hanches en raccourcissant l'avant du tronc",
+"Maintenez la contraction un instant en bas",
+"tirer sur les poignées avec les bras"
+],
+"ab_back_combo": [
+"Choisissez l'exercice et placez le boudin : devant la poitrine pour les crunchs, derrière le haut du dos pour les extensions",
+"Réglez le levier d'amplitude sur la position de départ correspondante",
+"Réglez le repose-pieds selon votre taille",
+"Crunch : enroulez-vous vers l'avant contre le boudin de devant avec les abdos",
+"Extension : poussez en arrière dans le boudin arrière jusqu'à avoir le tronc droit",
+"laisser le boudin ou le levier de départ réglé pour l'autre exercice"
+],
+"rotary_torso": [
+"Choisissez une charge légère avec la goupille",
+"Avec le sélecteur d'angle, réglez jusqu'où vous êtes tourné d'un côté au départ",
+"Asseyez-vous ou mettez-vous à genoux et serrez les jambes contre les coussins de genoux",
+"Tournez lentement à la taille vers l'autre côté et revenez en contrôlant",
+"Restez bien droit ; ne vous penchez ni en avant, ni en arrière, ni sur le côté",
+"tourner d'un coup sec avec de l'élan"
+],
+"captains_chair": [
+"Montez sur les marchepieds et placez le dos contre le dossier",
+"Posez les avant-bras sur les accoudoirs et saisissez les poignées",
+"Abaissez les épaules, retirez les pieds des marchepieds et laissez pendre les jambes",
+"Levez les genoux vers la poitrine et enroulez le bassin en haut",
+"Descendez les jambes lentement, sans balancer",
+"balancer les jambes pour prendre de l'élan"
+],
+"decline_sit_up_bench": [
+"Réglez l'angle du banc : plus il est incliné tête en bas, plus l'exercice est dur",
+"Asseyez-vous, calez les pieds sous le boudin avant, le second boudin derrière les genoux",
+"Croisez les bras sur la poitrine ou posez le bout des doigts de chaque côté de la tête",
+"Remontez vertèbre par vertèbre, le menton légèrement rentré, en soufflant",
+"Descendez lentement et gardez le ventre sous tension au lieu de vous reposer en bas",
+"lancer les bras ou le buste pour remonter avec élan"
+],
+"ab_coaster": [
+"Installez-vous par le côté, pas par l'arrière du chariot",
+"Mettez les genoux sur le coussin et les avant-bras sur les accoudoirs, en tenant les poignées",
+"Libérez le verrou du chariot, s'il y en a un",
+"Remontez les genoux vers la poitrine en enroulant le bassin",
+"Gardez le haut du corps immobile pendant que le coussin de genoux glisse ou pivote",
+"balancer les épaules et le haut du corps pour créer de l'élan"
+],
+"deadlift_machine": [
+"Chargez des disques identiques sur les deux bras de levier",
+"Placez-vous entre les bras, sur la plateforme, les pieds écartés environ à la largeur des hanches",
+"Poussez les hanches en arrière, pliez les genoux et saisissez les poignées, le dos plat",
+"Poussez avec tout le pied et relevez-vous en tendant les hanches et les genoux en même temps",
+"Gardez le dos plat et les poignées près du corps",
+"arrondir le dos en bas"
+],
+"shrug_machine": [
+"Chargez les disques de façon égale sur les deux tiges",
+"Asseyez-vous sur le siège ou placez-vous debout entre les poignées latérales",
+"Saisissez les poignées sur les côtés, les bras tendus et la poitrine haute",
+"Haussez les épaules tout droit vers les oreilles et marquez une pause",
+"Gardez les bras tendus ; ils ne servent qu'à accrocher les poignées",
+"faire des cercles avec les épaules"
+],
+"cable_crossover": [
+"Placez les deux chariots des poulies à la même hauteur : en haut pour les écartés vers le bas, en bas pour les écartés vers le haut ou les curls",
+"Accrochez une poignée simple à chaque câble et mettez la goupille sur le même poids léger des deux côtés",
+"Prenez une poignée, puis l'autre, et placez-vous au milieu du cadre, un petit pas en avant des poulies",
+"Gardez les coudes légèrement fléchis sans changer l'angle et faites un grand arc avec les bras, depuis les épaules",
+"Rapprochez les mains devant le corps sans laisser les épaules partir vers l'avant",
+"transformer l'écarté en développé en pliant et tendant les coudes"
+],
+"functional_trainer": [
+"Déverrouillez chaque bras ou chariot de poulie et placez-le à la hauteur voulue : poitrine pour les développés, bas pour les curls, haut pour les tirages",
+"Accrochez les poignées ou un autre accessoire et mettez la goupille dans chacune des deux piles de poids",
+"Éloignez-vous de la machine jusqu'à ce que les poids décollent un peu, pour que le câble soit déjà tendu",
+"Gainez le tronc pour garder hanches et épaules de face, sauf si l'exercice est une rotation",
+"Déplacez la poignée dans l'axe du câble, pas en travers",
+"se tenir si près que les poids reposent au départ et que la tension se perd"
+],
+"adjustable_cable_column": [
+"Tirez la goupille à ressort et faites glisser la poulie à la bonne hauteur : en haut pour les extensions triceps, en bas pour les curls, au visage pour les face pulls",
+"Accrochez l'accessoire adapté à l'exercice : corde, barre droite, poignée simple ou sangle de cheville",
+"Mettez la goupille sur un poids léger et placez-vous face à la colonne ou de profil",
+"Gardez le haut du bras immobile aux extensions triceps et aux curls : seul le coude bouge",
+"Tenez-vous droit, tronc gainé ; ne vous balancez ni vers la colonne ni à l'opposé",
+"prendre de l'élan avec le corps ou se pencher sur la barre pour bouger une charge trop lourde"
+],
+"cable_multi_station_tower": [
+"Trouvez le poste voulu : siège de tirage vertical, banc de tirage bas, poulie triceps ou poulie réglable",
+"Chaque poste a sa propre pile de poids : mettez la goupille dans celle qui correspond à votre câble",
+"Au tirage vertical, réglez les coussins pour bloquer les jambes ; aux poulies réglables, réglez la hauteur",
+"Tirage vertical et rowing : poitrine haute, tirez les coudes vers le bas et l'arrière, pas les mains",
+"Extensions triceps : les coudes restent le long du corps",
+"mettre la goupille dans la mauvaise pile de poids et se demander pourquoi la charge paraît bizarre"
+],
+"multi_gym": [
+"Asseyez-vous et réglez le siège pour placer les poignées de développé à hauteur du milieu de la poitrine",
+"Choisissez la charge avec la goupille ; en général, tous les exercices partagent la même pile de poids",
+"Mettez en position le bras escamotable, le boudin de jambes ou la poulie pour l'exercice voulu",
+"Pendant les développés, gardez le dos contre le dossier et les pieds à plat",
+"Bougez en douceur sur toute l'amplitude, sans verrouiller brutalement les articulations",
+"un siège à la mauvaise hauteur, et les développés partent des épaules"
+],
+"cable_attachments": [
+"Choisissez l'accessoire : corde pour triceps et face pulls, barre droite ou EZ pour curls et triceps, poignée en V pour les tirages serrés, poignée simple pour un bras, sangle de cheville pour les jambes",
+"Ouvrez le mousqueton au bout du câble, passez-le dans l'anneau de l'accessoire et vérifiez qu'il s'est bien refermé",
+"Pour la sangle de cheville, serrez-la bien au-dessus de l'os de la cheville, l'anneau tourné vers la poulie",
+"Tenez la corde juste au-dessus des embouts d'arrêt et écartez les deux brins en fin de mouvement",
+"Sur les barres et poignées, gardez les poignets droits, dans l'axe des avant-bras",
+"un mousqueton mal fermé : l'accessoire se détache sous la charge"
+],
+"smith_machine": [
+"Réglez les butées de sécurité juste sous le point le plus bas de votre mouvement",
+"Tournez la barre pour la décrocher, puis posez-la sur les crochets à la hauteur de départ : aux épaules pour le squat, à portée de bras pour les développés",
+"Chargez les mêmes disques des deux côtés et placez un banc au milieu si l'exercice en demande un",
+"Placez les pieds ou le banc pour que la trajectoire fixe de la barre passe au-dessus du milieu du pied au squat et du bas de la poitrine aux développés",
+"Gardez tout le pied au sol et les genoux dans l'axe des orteils",
+"avoir les pieds trop en avant ou en arrière, ce qui charge mal les hanches ou les genoux"
+],
+"multi_axis_smith_machine": [
+"Choisissez de laisser libre ou de bloquer le déplacement avant-arrière ; bloqué, l'appareil fonctionne comme une Smith machine classique",
+"Réglez les butées de sécurité juste sous la position la plus basse de la barre",
+"Chargez les deux côtés de façon égale et placez les crochets de la barre à la hauteur de départ",
+"C'est à vous de guider la barre d'avant en arrière, alors gardez-la au-dessus du milieu du pied au squat",
+"Allez lentement au début ; le chariot coulissant a son propre élan",
+"compter sur la machine pour tenir la trajectoire comme une Smith machine classique et laisser la barre dériver"
+],
+"power_rack": [
+"Placez les deux crochets en J dans le même trou : juste sous les épaules pour le squat, à portée de bras pour le développé couché",
+"Réglez les deux barres ou sangles de sécurité à la même hauteur, juste sous le point le plus bas que la barre atteindra",
+"Chargez les disques de façon égale et mettez les colliers",
+"Sortez la barre et reposez-la à petits pas maîtrisés",
+"Gardez la barre au-dessus du milieu du pied pendant tout le squat",
+"des crochets trop hauts, qui obligent à se mettre sur la pointe des pieds pour sortir la barre"
+],
+"half_rack": [
+"Placez les crochets en J sur les deux montants avant, juste sous les épaules (ou à portée de bras pour le développé couché)",
+"Installez les bras de sécurité qui dépassent vers l'avant et réglez-les juste sous la position la plus basse de la barre",
+"Prenez les disques sur les rangements à l'arrière, chargez les deux côtés de façon égale et mettez les colliers",
+"Restez au-dessus des bras de sécurité pendant toute la série",
+"Gardez la barre au-dessus du milieu du pied et le tronc gainé",
+"reculer au-delà des bras de sécurité"
+],
+"squat_stand": [
+"Placez les deux crochets en J à la même hauteur, juste sous les épaules pour le squat",
+"Si le rack a des bras de sécurité, réglez-les juste sous la position la plus basse de la barre ; sinon, prenez une charge que vous maîtrisez ou demandez un pareur",
+"Chargez les deux côtés de façon égale et mettez les colliers",
+"Gardez la barre horizontale et au-dessus du milieu du pied",
+"Gainez avant chaque répétition et gardez la poitrine haute",
+"tenter une charge maximale sans sécurités ni pareur"
+],
+"olympic_squat_rack": [
+"Choisissez la paire de supports fixes juste sous la hauteur de vos épaules et placez-y la barre",
+"Repérez les sécurités basses ou les rails : ils sont fixes, alors adaptez-leur l'écart des pieds et la profondeur",
+"Prenez les disques sur les rangements du rack, chargez de façon égale et mettez les colliers",
+"Utilisez la même hauteur de support des deux côtés",
+"Gardez la barre au-dessus du milieu du pied et les genoux dans l'axe des orteils",
+"partir d'un support trop haut ou trop bas"
+],
+"combo_rack": [
+"Pour le squat, retirez ou rabattez le banc et montez les deux montants avec les crics à levier jusqu'à juste sous les épaules",
+"Pour le développé couché, bloquez le banc en place, baissez les montants à portée de bras et réglez les bras de sécurité latéraux",
+"Réglez la largeur des montants (vers l'intérieur ou l'extérieur) selon votre prise, pareil des deux côtés",
+"Développé couché : omoplates serrées, pieds ancrés, descendez la barre au bas de la poitrine et repoussez-la au-dessus des épaules",
+"Squat : un ou deux petits pas en arrière, barre au-dessus du milieu du pied",
+"des montants à des hauteurs différentes après le réglage"
+],
+"olympic_flat_bench": [
+"Allongez-vous avec les yeux juste sous la barre",
+"Posez les deux pieds bien à plat, serrez et abaissez les omoplates, et gardez la tête, le haut du dos et les hanches sur le banc",
+"Saisissez la barre un peu plus large que les épaules, à égale distance du centre des deux côtés",
+"Descendez la barre en contrôlant jusqu'au bas de la poitrine, les avant-bras verticaux",
+"Gardez les coudes à environ 45 à 70 degrés du corps, pas complètement écartés",
+"faire rebondir la barre sur la poitrine"
+],
+"olympic_incline_bench": [
+"Réglez la hauteur du siège pour que la barre posée soit au-dessus de vos yeux et que vous puissiez la décrocher les bras presque tendus",
+"Installez-vous avec la tête, les épaules et les hanches contre le banc, les pieds à plat au sol ou sur les repose-pieds",
+"Prenez la barre un peu plus large que les épaules, de façon égale des deux côtés",
+"Descendez la barre en haut de la poitrine, juste sous les clavicules",
+"Gardez les avant-bras verticaux sous la barre et les omoplates serrées vers l'arrière",
+"un siège trop bas ou trop haut, et les épaules forcent pour sortir la barre"
+],
+"olympic_decline_bench": [
+"Réglez les boudins pour qu'ils maintiennent fermement vos tibias ou vos chevilles",
+"Calez d'abord les jambes, puis allongez-vous, la tête du côté bas et les yeux sous la barre",
+"Prenez la barre un peu plus large que les épaules et serrez les omoplates",
+"Descendez la barre au bas de la poitrine, en bas du sternum",
+"Gardez les avant-bras verticaux et les coudes légèrement rentrés",
+"descendre la barre vers le cou"
+],
+"olympic_shoulder_press_bench": [
+"Réglez la hauteur du siège pour que la barre posée soit juste au-dessus de la tête et facile à atteindre",
+"Asseyez-vous, les hanches et le haut du dos contre le dossier, les pieds à plat au sol ou sur les repose-pieds",
+"Prenez la barre un peu plus large que les épaules, les poignets à l'aplomb des coudes",
+"Descendez la barre devant le visage, à peu près à hauteur du menton ou des clavicules",
+"Poussez droit vers le haut jusqu'à tendre les bras, en reculant un peu la tête pour laisser passer la barre",
+"cambrer fortement en décollant du dossier pour pousser plus lourd"
+],
+"adjustable_bench": [
+"Relevez le dossier et posez son support dans le cran de l'angle voulu : à plat, environ 30 à 45 degrés pour l'incliné, presque droit pour le développé épaules",
+"Montez le siège d'un ou deux crans pour le travail incliné afin de ne pas glisser",
+"Vérifiez que les deux goupilles ou crans sont bien enclenchés avant de vous asseoir",
+"Gardez la tête, le haut du dos et les hanches sur le banc, les pieds à plat au sol",
+"Serrez les omoplates vers l'arrière et vers le bas avant de pousser",
+"un cran de dossier mal enclenché : le dossier tombe sous la charge"
+],
+"flat_bench": [
+"Placez le banc sur un sol plat avec de la place des deux côtés pour les haltères",
+"Pour les développés, asseyez-vous au bout, haltères sur les cuisses, puis basculez en arrière en vous aidant des genoux pour les amener au-dessus de la poitrine",
+"Pour le rowing, posez un genou et la main du même côté sur le banc, le dos plat",
+"Allongé : tête, épaules et hanches sur le banc, pieds à plat au sol",
+"Gardez les poignets à l'aplomb des coudes quand vous poussez",
+"avoir les pieds en l'air ou sur le banc pour pousser lourd, ce qui rend instable"
+],
+"utility_bench": [
+"Asseyez-vous avec les hanches bien au fond, contre le dossier fixe",
+"Posez les pieds à plat au sol ou sur les repose-pieds si le banc en a",
+"Posez les haltères sur vos cuisses et montez-les aux épaules un par un d'un coup de genou",
+"Gardez le bas du dos et les omoplates contre le dossier",
+"Poussez droit vers le haut, les poignets au-dessus des coudes",
+"glisser les hanches vers l'avant, ce qui transforme le mouvement en développé incliné pour les pectoraux"
+],
+"preacher_curl_bench": [
+"Réglez le siège pour caler le bord supérieur du coussin incliné sous les aisselles, la poitrine contre le coussin",
+"Chargez une barre EZ ou droite sur le support devant le coussin",
+"Penchez-vous, prenez la barre paumes vers le haut à la largeur des épaules, puis asseyez-vous, l'arrière des bras à plat sur le coussin",
+"Gardez tout le haut du bras appuyé sur le coussin",
+"Descendez lentement jusqu'à avoir les bras presque tendus, sans verrouiller brutalement les coudes",
+"décoller les coudes ou le corps du coussin pour balancer la charge"
+],
+"adjustable_decline_ab_bench": [
+"Réglez la pente avec la goupille ou les crans : commencez presque à plat et inclinez davantage en progressant",
+"Asseyez-vous du côté haut et calez les pieds ou les tibias sous les boudins du bas, les genoux par-dessus ceux du haut",
+"Allongez-vous en contrôlant, les mains sur la poitrine ou de chaque côté de la tête",
+"Enroulez le buste segment par segment au lieu de plier aux hanches avec le dos raide",
+"Gardez le menton légèrement rentré et ne tirez pas sur la nuque",
+"tirer d'un coup la tête vers l'avant avec les mains"
+],
+"hip_thrust_bench": [
+"Asseyez-vous au sol ou sur le repose-pieds, le haut du dos contre le bord du coussin bas, juste sous les omoplates",
+"Faites rouler une barre chargée sur les jambes jusqu'au pli des hanches et utilisez un manchon de protection",
+"Posez les pieds à plat, écartés environ à la largeur des hanches, pour avoir les tibias verticaux en haut du mouvement",
+"Poussez dans les talons et montez les hanches jusqu'à aligner le buste et les cuisses",
+"Gardez le menton rentré et les côtes basses pour ne pas cambrer le bas du dos",
+"cambrer le bas du dos en haut au lieu de finir avec les fessiers"
+],
+"landmine_attachment": [
+"Enfoncez complètement une extrémité d'une barre olympique dans le manchon pivotant",
+"Chargez les disques sur l'extrémité libre seulement et mettez un collier",
+"Pour le rowing, passez une poignée en V sous la barre, juste derrière les disques ; pour les développés, tenez le bout du manchon de la barre",
+"Gainez le tronc ; la barre suit un arc, alors penchez-vous légèrement dessus quand vous poussez",
+"Rowing : dos plat, penché depuis les hanches, tirez la poignée vers le bas des côtes",
+"une barre mal enfoncée dans le manchon, qui en sort"
+],
+"lifting_platform": [
+"Placez la barre pour que les disques reposent sur les bandes latérales en caoutchouc et tenez-vous sur le panneau central ferme",
+"Chargez des disques bumper de façon égale et mettez les colliers",
+"Dégagez les disques, bouteilles et personnes de la plateforme avant de soulever",
+"Gardez la barre près du corps et le dos plat dès le départ du sol",
+"Repoussez le sol avec tout le pied",
+"arrondir le bas du dos au début du tirage"
+],
+"pull_up_bar": [
+"Montez sur une marche ou une box si vous ne pouvez pas atteindre la barre sans sauter",
+"Prise en pronation un peu plus large que les épaules pour les tractions, ou en supination à la largeur des épaules pour les chin-ups",
+"Suspendez-vous bras tendus, puis abaissez les épaules loin des oreilles avant de plier les coudes",
+"Tirez les coudes vers les côtes jusqu'à passer le menton au-dessus de la barre",
+"Gardez le corps immobile, les jambes serrées et le tronc légèrement gainé",
+"faire des demi-répétitions, sans jamais tendre les bras ni monter le menton à la barre"
+],
+"power_tower": [
+"Montez sur les marchepieds et tournez-vous pour avoir le dos contre le dossier",
+"Posez les avant-bras sur les accoudoirs, saisissez les poignées verticales et abaissez les épaules",
+"Retirez les pieds des marchepieds et laissez pendre les jambes tendues",
+"Montez les genoux à hauteur de hanches ou plus en enroulant le bassin, pas seulement en levant les jambes",
+"Gardez le bas du dos contre le dossier et les épaules basses",
+"balancer les jambes pour prendre de l'élan"
+],
+"functional_training_rig": [
+"Choisissez un espace libre et vérifiez les accessoires installés : hauteur de la barre de traction, crochets en J, sangles de suspension, accessoire à dips, landmine",
+"Pour le travail à la barre, fixez les crochets en J et les bras de sécurité dans les bons trous des montants",
+"Pour le travail en suspension, prenez une barre accessible depuis une box ou avec un petit saut",
+"Traitez chaque poste comme l'appareil seul qu'il imite : règles du rack pour les exercices à la barre, amplitude complète aux tractions",
+"Enroulez les pouces autour de la barre en cas de balancement ou de kipping",
+"faire du squat sur les crochets en J sans bras de sécurité installés"
+],
+"wall_bars": [
+"Vérifiez que l'espalier est solidement fixé au mur et que les barreaux ne tournent pas",
+"Pour la suspension, montez quelques barreaux, tournez le dos au mur et saisissez le barreau du haut ou celui qui dépasse",
+"Pour les étirements, choisissez un barreau à hauteur de hanches ou d'épaules et tenez-le à deux mains",
+"Relevés de jambes en suspension : gardez le dos contre les barreaux et levez les jambes sans balancer",
+"Gardez les épaules abaissées pendant la suspension",
+"se balancer en s'écartant du mur pendant les relevés de jambes"
+],
+"rack_lever_arms": [
+"Fixez le support de chaque bras dans le même trou des deux montants : en bas pour les développés sur banc, à la poitrine pour les développés debout, en haut pour les tirages",
+"Vérifiez que les deux goupilles traversent complètement, puis chargez les supports de disques des bras de façon égale",
+"Réglez la position des poignées si elle est réglable et placez un banc au besoin",
+"Poussez ou tirez en suivant l'arc du bras, les poignets droits et les coudes derrière les poignées",
+"Gardez le tronc gainé ; aux développés explosifs, poussez depuis les jambes jusqu'aux bras",
+"des bras fixés à des hauteurs différentes"
+],
+"plate_loaded_lever_gym": [
+"Chargez les disques sur les supports du bras de levier du poste que vous allez utiliser",
+"Réglez l'angle du banc et sa position sur le châssis : à plat ou incliné pour les développés, droit pour le développé épaules et le tirage vertical",
+"Réglez la hauteur de départ du bras de développé avec sa goupille",
+"Suivez en douceur l'arc fixe du levier sur toute l'amplitude",
+"Gardez le dos sur le banc et les pieds ancrés",
+"placer le banc trop en avant ou en arrière : les poignées ne sont plus alignées avec la poitrine"
+],
+"treadmill": [
+"Placez-vous sur les repose-pieds latéraux, accrochez la clé de sécurité à vos vêtements et appuyez sur start",
+"Montez sur le tapis quand il avance lentement et augmentez la vitesse progressivement",
+"Réglez l'inclinaison et la vitesse avec les boutons de la console ou des poignées",
+"Restez au milieu du tapis, le buste droit et le regard devant",
+"Laissez les bras bouger librement le long du corps au lieu de tenir les barres",
+"s'agripper aux barres ou à la console, surtout en forte pente"
+],
+"curved_treadmill": [
+"Tenez les barres et montez sur le point le plus bas de la courbe",
+"Commencez à marcher ; le tapis n'avance que si vos pieds l'entraînent",
+"Avancez un peu sur la courbe pour accélérer et laissez-vous reculer pour ralentir",
+"Courez bien droit, les hanches au-dessus des pieds, en posant le milieu du pied",
+"Faites des foulées courtes et rapides et repoussez le tapis derrière vous",
+"courir trop haut sur l'avant de la courbe, ce qui fait filer le tapis"
+],
+"sled_treadmill": [
+"Choisissez la résistance avec le levier ou la molette de frein avant de monter",
+"Placez-vous sur le tapis et prenez les poignées de poussée (prise haute ou basse) ou attachez le harnais",
+"Penchez-vous et entraînez le tapis avec les jambes ; il n'avance qu'avec votre force",
+"Pour pousser, penchez tout le corps en une ligne droite de la tête aux talons",
+"Poussez avec l'avant des pieds, en tendant fortement et complètement les jambes",
+"arrondir le dos ou laisser les hanches monter d'un coup en poussant"
+],
+"elliptical": [
+"Tenez les poignées fixes et montez d'abord sur la pédale la plus basse",
+"Commencez à pédaler pour allumer la console, puis choisissez la résistance et, si possible, l'inclinaison",
+"Prenez les poignées mobiles à peu près à hauteur de poitrine",
+"Tenez-vous droit, les hanches au-dessus des pieds et la poitrine haute",
+"Gardez tout le pied en contact avec la pédale et poussez dans le talon",
+"se voûter et s'appuyer de tout son poids sur les poignées ou la console"
+],
+"arc_trainer": [
+"Montez par l'arrière sur les plateaux en tenant les poignées",
+"Commencez à faire des foulées pour allumer la console",
+"Choisissez une inclinaison (basse pour glisser, moyenne pour la foulée, haute pour grimper) et une résistance",
+"Restez droit, les hanches sous les épaules",
+"Gardez les pieds à plat sur les plateaux et poussez vers le bas et l'arrière avec tout le pied",
+"se pencher en avant et appuyer le haut du corps sur les poignées"
+],
+"adaptive_motion_trainer": [
+"Tenez les poignées fixes et montez sur les pédales, qui sont au même niveau à l'arrêt",
+"Commencez par de petits pas de haut en bas pour allumer la console",
+"Pour allonger ou raccourcir la foulée, allez plus loin ou faites des pas plus courts ; aucun bouton n'est nécessaire",
+"Tenez-vous droit et changez la longueur de foulée avec les hanches, sans vous pencher",
+"Gardez tout le pied sur la pédale pendant toute la foulée",
+"rester dans un tout petit piétinement sans jamais ouvrir la foulée"
+],
+"lateral_trainer": [
+"Tenez les poignées fixes et montez sur les deux pédales",
+"Commencez à faire des pas pour allumer la console",
+"Réglez la résistance et l'écartement latéral : étroit pour le stepper, large pour un mouvement de patinage",
+"Gardez la poitrine haute et les hanches de niveau pendant que les jambes partent sur le côté",
+"Poussez vers l'extérieur et le bas avec tout le pied, comme en patinant",
+"laisser les genoux rentrer vers l'intérieur en réglage large"
+],
+"stair_climber": [
+"Montez sur les marches en tenant les barres, pendant que les marches sont bloquées",
+"Placez-vous sur les marches du haut et appuyez sur start à un niveau bas",
+"Augmentez progressivement la vitesse des marches jusqu'à un rythme tenable sans vous appuyer",
+"Tenez-vous droit, les hanches sous les épaules",
+"Posez tout le pied sur chaque marche et poussez dans le talon",
+"se pencher et s'affaler de tout son poids sur les barres ou la console"
+],
+"stepper": [
+"Tenez les barres et posez un pied sur chaque pédale",
+"Commencez à faire des pas pour allumer la console et choisissez un niveau",
+"Trouvez une amplitude où les pédales ne touchent ni la butée basse ni la butée haute",
+"Tenez-vous droit et gardez le poids du corps au-dessus des pieds",
+"Gardez tout le pied sur la pédale et poussez dans le talon",
+"verrouiller les bras et s'appuyer sur les barres pour soulager les jambes"
+],
+"recumbent_stepper": [
+"Asseyez-vous (beaucoup de sièges pivotent sur le côté) et réglez le siège pour que le genou reste un peu fléchi en poussant à fond",
+"Posez les pieds sur les pédales et attachez les sangles, s'il y en a",
+"Réglez la longueur des bras mobiles pour garder les coudes un peu fléchis en extension maximale",
+"Calez le dos contre le dossier, la poitrine haute",
+"Poussez avec tout le pied et arrêtez-vous juste avant de verrouiller le genou",
+"un siège trop près ou trop loin : les genoux sont comprimés ou se tendent d'un coup"
+],
+"upright_bike": [
+"Debout à côté du vélo, réglez la selle à peu près à hauteur de l'os de la hanche",
+"Asseyez-vous et vérifiez que le genou reste un peu fléchi en bas du coup de pédale",
+"Serrez les sangles des pédales sur la partie la plus large du pied",
+"Asseyez-vous bien droit, le dos long, en vous penchant un peu depuis les hanches",
+"Gardez les genoux bien dans l'axe des pieds",
+"une selle trop basse : les genoux restent très pliés et partent vers l'extérieur"
+],
+"recumbent_bike": [
+"Enjambez le cadre bas et asseyez-vous bien au fond du siège",
+"Faites glisser le siège pour avoir le genou un peu fléchi quand la pédale est au plus loin",
+"Sanglez les pieds sur les pédales",
+"Gardez le bas du dos et les épaules contre le dossier",
+"Poussez avec tout le pied sans verrouiller le genou en extension maximale",
+"un siège trop reculé : les hanches bougent et le genou se verrouille pour atteindre la pédale"
+],
+"indoor_cycle": [
+"Réglez la selle à peu près à hauteur de hanche et vérifiez que le genou reste un peu fléchi en bas du coup de pédale",
+"Avancez ou reculez la selle pour que le genou avant soit à l'aplomb de l'axe de la pédale, manivelles à l'horizontale",
+"Réglez le guidon au niveau de la selle ou un peu plus haut",
+"Penchez-vous depuis les hanches, le dos plat et les coudes souples",
+"Gardez les genoux dans l'axe et un coup de pédale bien rond",
+"pédaler très vite sans résistance et rebondir sur la selle"
+],
+"air_bike": [
+"Réglez la hauteur de selle pour que le genou reste un peu fléchi en bas du coup de pédale",
+"Faites glisser la selle pour atteindre les poignées bras tendus sans verrouiller les coudes",
+"Posez les pieds sur les pédales et prenez les deux poignées",
+"Asseyez-vous droit, tronc gainé, les hanches bien posées sur la selle",
+"Poussez une poignée en tirant l'autre, au rythme des jambes",
+"une selle trop basse ou trop haute, qui fait souffrir les genoux"
+],
+"rowing_machine": [
+"Asseyez-vous sur le siège et sanglez les pieds, la sangle sur la partie la plus large du pied",
+"Réglez la résistance : levier de clapet sur les rameurs à air, niveau sur les magnétiques ; à eau, elle dépend du remplissage du réservoir",
+"Prenez la poignée en pronation sans la serrer, les bras tendus",
+"Poussez dans l'ordre : d'abord les jambes, puis le buste part en arrière, puis les bras tirent",
+"Revenez dans l'ordre inverse : tendez les bras, penchez le buste en avant depuis les hanches, puis pliez les genoux",
+"tirer avec les bras ou ouvrir le dos avant que les jambes aient poussé"
+],
+"ski_ergometer": [
+"Réglez le levier de clapet sur le boîtier du ventilateur à un niveau modéré",
+"Placez-vous face à l'appareil à environ un demi-mètre, les pieds à la largeur des épaules",
+"Levez les bras et prenez une poignée dans chaque main, coudes pliés, mains juste au-dessus des yeux",
+"Commencez chaque tirage en enroulant le tronc et en baissant la poitrine, puis laissez suivre les bras",
+"Pliez aux hanches, genoux souples ; reculez les hanches au lieu de faire un squat",
+"tirer seulement avec les bras sans utiliser le tronc ni les hanches"
+],
+"vertical_climber": [
+"Réglez la hauteur des poignées selon votre allonge",
+"Montez sur les pédales et attachez les sangles de pieds",
+"Prenez les poignées mobiles (paumes vers l'avant ou vers vous) ou les barres latérales fixes",
+"Restez près de la colonne, le poids du corps au-dessus des pédales",
+"Bougez le bras et la jambe du même côté ensemble, au rythme de l'escalade",
+"se pencher en arrière et se suspendre aux poignées les bras tendus"
+],
+"ladder_climber": [
+"Attachez la ceinture et réglez la longe pour que la ceinture soit horizontale à votre taille",
+"Montez sur les barreaux du bas et tenez un barreau à peu près à hauteur de poitrine",
+"Commencez à grimper ; l'échelle suit votre rythme et accélère quand vous montez plus haut",
+"Grimpez en bougeant ensemble la main et le pied opposés",
+"Gardez le dos plat et le tronc gainé dans l'axe de l'échelle",
+"tirer surtout avec les bras au lieu de pousser avec les jambes"
+],
+"upper_body_ergometer": [
+"Réglez la distance du siège, ou retirez-le pour travailler debout ou en fauteuil roulant",
+"Réglez la hauteur du pédalier pour que son axe soit à peu près au niveau des épaules",
+"Réglez la longueur ou la distance des manivelles pour garder les coudes un peu fléchis en extension maximale",
+"Asseyez-vous ou tenez-vous droit, tronc gainé, bien face aux manivelles",
+"Gardez le coude souple au point le plus éloigné du cercle",
+"balancer ou tourner le buste pour lancer les manivelles"
+],
+"rope_trainer": [
+"Choisissez le sens ou le mode de tirage (vertical, rowing haut ou rowing bas), si la machine le permet",
+"Réglez le niveau de résistance",
+"Asseyez-vous sur le siège ou placez-vous face à la corde, pieds décalés et bien gainé",
+"Tirez une main après l'autre avec de grands mouvements complets",
+"Gardez la poitrine haute et ramenez les omoplates en arrière et en bas à chaque tirage",
+"faire des petits tirages saccadés avec les avant-bras seulement"
+],
+"dumbbell": [
+"Choisissez une paire maîtrisable sur toutes les répétitions prévues et vérifiez que les têtes tiennent bien sur les poignées",
+"Sortez-les du rack avec le dos plat et les genoux fléchis, pas les jambes tendues",
+"Prenez votre position de départ (debout, assis ou allongé sur un banc), les poignets à l'aplomb des poignées",
+"Gardez les poignets droits, les phalanges tournées dans le sens où va la charge",
+"Bougez les deux côtés à la même vitesse sur toute l'amplitude",
+"balancer le buste pour lancer les haltères vers le haut"
+],
+"adjustable_dumbbell": [
+"Posez l'haltère bien à fond dans son socle avant de changer la charge",
+"Réglez la goupille, la molette ou le sélecteur sur le poids voulu aux deux extrémités, ou enfilez les disques et bloquez les colliers",
+"Soulevez tout droit hors du socle et vérifiez qu'aucun disque n'est lâche",
+"Vérifiez que les deux extrémités ont la même charge avant de soulever",
+"Gardez un mouvement fluide ; ces haltères sont plus encombrants que les fixes, alors laissez-leur plus de place près du corps",
+"changer le poids avec la poignée à moitié sortie du socle : les disques se coincent ou tombent"
+],
+"dumbbell_rack": [
+"Trouvez la paire voulue ; les poids sont normalement rangés du plus léger au plus lourd et marqués sur la tête",
+"Placez-vous tout près, pliez les genoux et soulevez un haltère à la fois, le dos droit",
+"Éloignez-vous bien du rack avant de commencer pour laisser l'accès aux autres",
+"Soulevez depuis le rack avec les jambes, la charge près du corps",
+"En reposant un haltère, gardez les doigts uniquement sur la poignée, loin du support",
+"s'exercer juste devant le rack et le bloquer"
+],
+"olympic_barbell": [
+"Posez la barre sur les crochets du rack ou au sol et sachez son poids à vide (souvent 20 kg, ou 15 kg pour la barre femme, plus fine)",
+"Enfilez des disques identiques sur les deux manchons, les plus grands d'abord, et mettez un collier de chaque côté",
+"Placez les mains à égale distance du centre en vous aidant des repères sur le moletage",
+"Gardez la barre sur une trajectoire presque verticale au-dessus du milieu du pied",
+"Gardez la colonne neutre et les abdos serrés tout du long",
+"charger les deux côtés de façon inégale ou oublier les colliers"
+],
+"ez_curl_bar": [
+"Chargez des disques identiques aux deux extrémités et fixez-les avec des colliers",
+"Choisissez les courbures intérieures ou extérieures de la barre pour avoir les poignets à l'aise, à moitié tournés",
+"Tenez-vous droit (ou installez-vous au pupitre ou sur le banc), les coudes près du corps",
+"Gardez les bras immobiles ; seuls les avant-bras bougent",
+"Descendez jusqu'à avoir les coudes presque tendus",
+"balancer les hanches et le dos pour monter la barre"
+],
+"trap_bar": [
+"Chargez des disques identiques sur les deux manchons latéraux et mettez les colliers",
+"Entrez dans le cadre, les pieds écartés à la largeur des hanches et les tibias au milieu",
+"Choisissez les poignées hautes ou basses, pliez aux hanches et saisissez chaque poignée en son centre",
+"Repoussez le sol et relevez-vous en montant les hanches et les épaules ensemble",
+"Gardez les bras longs et les poignées à la même hauteur devant et derrière",
+"une prise décentrée, qui fait basculer le cadre vers l'avant ou l'arrière"
+],
+"safety_squat_bar": [
+"Posez la barre dans un rack à hauteur du haut de la poitrine et chargez des disques identiques avec des colliers",
+"Passez dessous pour placer le coussin de nuque sur le haut du dos et les coussins d'épaules devant les épaules",
+"Tenez légèrement les poignées à l'avant, redressez-vous pour sortir la barre et reculez",
+"Gardez la poitrine haute et résistez à la barre qui cherche à vous faire pencher en avant",
+"Descendez les hanches entre les jambes, les genoux dans l'axe des orteils",
+"laisser le haut du dos s'arrondir quand la barre tire vers l'avant"
+],
+"fixed_barbell": [
+"Choisissez la barre selon le poids inscrit sur ses embouts ; pas besoin de disques ni de colliers",
+"Sortez-la du rack à deux mains, genoux fléchis et dos plat",
+"Prenez-la avec les mains à égale distance, un peu plus larges que les hanches, et éloignez-vous du rack",
+"Placez les mains à la même distance de chaque extrémité pour garder la barre horizontale",
+"Gardez les coudes près des côtes pour les curls et sous la barre pour les développés",
+"balancer le corps pour bouger une barre trop lourde"
+],
+"studio_barbell_set": [
+"Prenez au rack du studio une barre légère, quelques paires de petits disques et deux clips",
+"Enfilez des disques identiques à chaque extrémité et fixez les clips",
+"Commencez plus léger qu'en salle de musculation, car les séries sont longues",
+"Gardez la colonne neutre et les genoux souples pour les exercices debout",
+"Bougez à un rythme régulier et contrôlé",
+"charger trop lourd pour des répétitions nombreuses et perdre la technique"
+],
+"weight_plate": [
+"Lisez le poids marqué sur le disque et prenez des disques identiques pour les deux côtés",
+"Portez-en un seul à la fois contre le corps, par les poignées découpées s'il en a",
+"Enfilez-le à fond sur le manchon, les plus lourds à l'intérieur, et ajoutez un collier",
+"Ramassez les disques au sol genoux fléchis et dos droit",
+"Chargez et déchargez les deux côtés en alternance pour que la barre ne bascule pas",
+"charger des disques différents de chaque côté"
+],
+"bumper_plate": [
+"Utilisez-les sur une plateforme d'haltérophilie ou un sol en caoutchouc prévu pour les barres lâchées",
+"Mettez la même couleur et le même poids sur chaque manchon ; tous les bumpers ont le même diamètre, donc la barre est à hauteur standard",
+"Serrez bien les colliers, car les disques rebondissent à l'impact",
+"En descendant ou en lâchant la barre depuis au-dessus de la tête, gardez les mains dessus jusqu'à ce qu'elle passe les hanches",
+"Lâchez la barre à l'horizontale pour que les deux côtés touchent le sol ensemble",
+"lâcher une barre à vide, ou avec seulement de petits disques fins, ce qui les abîme"
+],
+"barbell_collar": [
+"Chargez les disques et poussez-les bien contre la butée intérieure du manchon",
+"Écartez un collier à ressort, ou ouvrez le levier d'un collier à serrage, et glissez-le contre les disques",
+"Relâchez-le ou refermez-le, puis tirez sur les disques pour vérifier qu'ils ne bougent pas",
+"Mettez un collier de chaque côté à chaque fois",
+"Revérifiez les colliers après chaque série, surtout quand la barre est lâchée",
+"soulever sans colliers : les disques glissent et la barre bascule"
+],
+"kettlebell": [
+"Choisissez un poids que vous pouvez balancer en pliant aux hanches sans arrondir le dos",
+"Posez-la au sol à environ un pied devant vos orteils, les pieds un peu plus larges que les hanches",
+"Pliez aux hanches, saisissez la poignée à deux mains et inclinez la kettlebell vers vous",
+"Lancez le swing par une extension sèche des hanches ; les bras ne font que guider la kettlebell",
+"Gardez le dos plat et les tibias presque verticaux quand vous pliez aux hanches",
+"faire un squat au lieu d'un swing et soulever avec les épaules"
+],
+"medicine_ball": [
+"Prenez un ballon assez léger pour le bouger vite (le poids est inscrit dessus)",
+"Vérifiez l'espace autour de vous et, pour les lancers, que le mur ou le partenaire est prêt",
+"Tenez-le à deux mains, bien écartées sur les côtés, les coudes détendus",
+"Lancez à partir des jambes et des hanches et laissez suivre les bras",
+"Gardez le tronc gainé à la réception",
+"lancer avec les bras seulement"
+],
+"slam_ball": [
+"Prenez une zone dégagée de sol en caoutchouc, loin des miroirs et des gens",
+"Placez les pieds à la largeur des épaules, le ballon au sol entre eux",
+"Accroupissez-vous, le dos plat, et ramassez-le à deux mains",
+"Lancez le ballon au sol juste devant les pieds avec tout le tronc",
+"Pliez les hanches et les genoux en suivant le ballon vers le bas",
+"arrondir le dos à chaque ramassage"
+],
+"wall_ball": [
+"Placez-vous à environ une longueur de bras d'un mur solide ou d'une cible sur le rig",
+"Tenez le ballon à hauteur de poitrine, les mains dessous et un peu derrière, les coudes vers le bas",
+"Placez les pieds à la largeur des épaules, pointes un peu ouvertes",
+"Descendez en squat complet, la poitrine haute et le ballon près du menton",
+"Remontez avec force et laissez la poussée des jambes se prolonger dans le lancer",
+"se placer trop près ou trop loin, et le ballon ne revient pas dans les mains"
+],
+"sandbag": [
+"Vérifiez que le sac et ses sacs de lest intérieurs sont fermés et choisissez un poids gérable",
+"Placez-vous au-dessus du sac, un pied de chaque côté",
+"Pliez aux hanches, le dos plat, et saisissez les poignées ou glissez les mains sous le sac",
+"Gardez le sac serré contre le corps en permanence",
+"Soulevez avec les jambes et les hanches et gardez la poitrine haute",
+"arrondir le dos pour arracher le sac du sol avec les bras"
+],
+"bulgarian_bag": [
+"Commencez par un sac léger ; la charge en mouvement paraît plus lourde que son poids affiché",
+"Tenez les deux poignées principales (les extrémités effilées), le sac pendant devant les hanches",
+"Placez les pieds à la largeur des épaules, les genoux un peu fléchis",
+"Gardez le tronc gainé et laissez les hanches lancer les balancements et les rotations",
+"Gardez les coudes près du corps et faites passer le sac près de la tête pendant les rotations",
+"cambrer le bas du dos quand le sac passe derrière"
+],
+"battle_ropes": [
+"Vérifiez que la corde passe dans un ancrage solide au sol ou sur le rig, avec deux moitiés égales",
+"Reculez jusqu'à ce que la corde soit presque tendue mais garde un peu de mou",
+"Tenez un bout dans chaque main, les pouces vers vous ou sur le dessus",
+"Gardez les hanches basses et le tronc immobile pendant que les bras bougent vite",
+"Faites des vagues qui vont jusqu'à l'ancrage",
+"rester debout tout droit, les genoux verrouillés"
+],
+"push_pull_sled": [
+"Placez le traîneau au début de la piste de gazon et chargez des disques sur le ou les montants centraux",
+"Vérifiez que la piste est dégagée jusqu'au bout",
+"Pour pousser, saisissez les montants verticaux en haut ou en bas ; pour tirer, accrochez la sangle ou le harnais à l'avant",
+"Gardez une ligne droite de la tête au talon arrière, en passant par les hanches",
+"Faites des pas puissants en repoussant le sol derrière vous",
+"laisser les hanches s'affaisser ou monter au point d'arrondir le dos"
+],
+"training_tire": [
+"Posez le pneu à plat avec de l'espace libre devant lui",
+"Accroupissez-vous tout près, poitrine contre le pneu, pieds en arrière des hanches et mains sous le bord, plus écartées que les épaules",
+"Gardez les bras tendus et le dos plat avant de soulever",
+"Poussez vers l'avant et vers le haut avec les jambes, la poitrine restant contre le pneu",
+"Quand il arrive à hauteur de hanches, avancez, retournez les mains et poussez",
+"soulever le pneu comme au soulevé de terre, mais le dos rond et les hanches hautes"
+],
+"plyo_box": [
+"Tournez la box sur la face qui donne la hauteur voulue (les box trois-en-un ont trois hauteurs)",
+"Posez-la sur un sol antidérapant et poussez-la pour vérifier qu'elle ne bascule pas",
+"Placez-vous à environ un demi-pas, pieds écartés à la largeur des hanches",
+"Lancez les bras et réceptionnez-vous en douceur, le pied entier sur la box",
+"Réceptionnez-vous genoux fléchis, dans l'axe des orteils, puis redressez-vous complètement",
+"atterrir avec les talons dans le vide, au bord de la box"
+],
+"suspension_trainer": [
+"Vérifiez que la sangle est bien verrouillée à un point d'ancrage solide en hauteur et tirez une fois fort dessus",
+"Réglez les deux sangles à la même longueur selon l'exercice (courtes pour le tirage, à mi-mollet pour le travail pieds dans les sangles)",
+"Prenez une poignée dans chaque main, ou placez les pieds dans les étriers",
+"Gardez le corps bien aligné, de la tête aux talons",
+"Gardez les sangles toujours tendues, sans aucun mou",
+"laisser les hanches s'affaisser ou pointer vers le haut"
+],
+"resistance_band": [
+"Choisissez un élastique selon sa couleur ou sa largeur ; plus il est large, plus la résistance est forte",
+"Vérifiez qu'il n'a ni entailles ni déchirures et n'utilisez pas un élastique abîmé",
+"Fixez-le à un montant de la cage ou sous vos pieds pour qu'il ne puisse pas glisser, ou passez-le autour de la barre de traction",
+"Freinez le retour au lieu de laisser l'élastique revenir d'un coup sec",
+"Gardez les poignets droits et les articulations dans l'axe de la traction",
+"accrocher l'élastique à un support coupant ou instable"
+],
+"mini_band": [
+"Choisissez la résistance selon la couleur ; commencez léger",
+"Passez les deux pieds dedans et placez l'élastique bien à plat au-dessus des genoux, ou autour des chevilles pour plus de difficulté",
+"Écartez les pieds à la largeur des hanches pour que l'élastique soit déjà légèrement tendu",
+"Poussez les genoux vers l'extérieur contre l'élastique pendant tout l'exercice",
+"Gardez le bassin horizontal et les orteils vers l'avant quand vous faites des pas de côté",
+"laisser les genoux rentrer vers l'intérieur"
+],
+"resistance_tube": [
+"Vérifiez que le tube et les attaches des poignées ne sont pas fissurés",
+"Fixez le milieu à une ancre de porte ou à un montant de la cage à la bonne hauteur, ou placez les deux pieds dessus",
+"Prenez une poignée dans chaque main, poignets droits",
+"Faites l'aller et le retour de façon fluide, à la même vitesse",
+"Gardez les épaules basses et le buste immobile",
+"laisser les poignées revenir d'un coup sec"
+],
+"gymnastic_rings": [
+"Vérifiez que les deux sangles sont bien passées dans les boucles et accrochées à une poutre ou une cage solide",
+"Réglez les deux anneaux à la même hauteur : à la poitrine pour le tirage, aux hanches pour les appuis et les dips, au-dessus de la tête pour les tractions",
+"Tirez vers le bas sur chaque anneau pour tester la boucle",
+"Gardez les anneaux près du corps et empêchez-les de trembler",
+"Gardez le corps gainé, droit ou légèrement creusé",
+"laisser les anneaux s'écarter loin des côtés du corps"
+],
+"parallettes": [
+"Posez les deux barres parallèles sur un sol plat et antidérapant, écartées à peu près à la largeur des épaules",
+"Appuyez dessus pour vérifier qu'elles ne basculent pas et ne glissent pas",
+"Saisissez chaque barre en son milieu, poignets droits",
+"Poussez fort sur les épaules pour vous grandir, au lieu de vous affaisser entre elles",
+"Gardez les poignets bien à la verticale des barres",
+"placer les barres trop écartées ou orientées dans des directions différentes"
+],
+"dip_bars": [
+"Vérifiez que les barres sont stables et, si elles sont réglables, écartées un peu plus que la largeur des épaules",
+"Saisissez les poignées et sautez ou montez jusqu'à avoir les bras tendus",
+"Abaissez les épaules et tirez-les en arrière, puis croisez ou pliez les jambes derrière vous",
+"Descendez jusqu'à ce que le haut des bras soit à peu près parallèle au sol",
+"Gardez les coudes orientés vers l'arrière, sans les écarter",
+"descendre trop bas et forcer sur l'avant de l'épaule"
+],
+"push_up_handles": [
+"Posez les deux poignées sur un sol antidérapant, un peu plus écartées que les épaules",
+"Orientez-les parallèles ou légèrement tournées vers l'extérieur, selon le confort des poignets",
+"Saisissez-les en leur centre et reculez les pieds pour vous mettre en planche, corps droit",
+"Gardez le corps bien aligné, de la tête aux talons",
+"Gardez les coudes à environ 45 degrés du corps",
+"laisser les hanches s'affaisser ou les lever trop haut"
+],
+"ab_wheel": [
+"Mettez-vous à genoux sur un tapis, la roue au sol sous les épaules",
+"Saisissez les deux poignées, poignets et bras droits",
+"Basculez légèrement le bassin et serrez les abdos et les fessiers",
+"Gardez le buste gainé et légèrement arrondi pendant tout l'aller-retour",
+"Ne roulez que jusqu'où vous pouvez sans que le bas du dos s'affaisse",
+"laisser le bas du dos se creuser"
+],
+"ab_mat": [
+"Posez le coussin au sol ou sur un tapis, le bord le plus haut et épais du côté de vos hanches",
+"Asseyez-vous juste devant et allongez-vous pour que la courbe remplisse le creux du bas du dos",
+"Placez les pieds (plantes l'une contre l'autre et genoux ouverts, ou à plat au sol)",
+"Faites le mouvement complet, des épaules au sol jusqu'à la position assise",
+"Enroulez-vous vertèbre par vertèbre avec les abdos, sans lancer les bras",
+"placer le coussin à l'envers ou trop haut dans le dos"
+],
+"stability_ball": [
+"Choisissez une taille qui met les hanches à hauteur des genoux ou un peu au-dessus quand vous êtes assis dessus (souvent 55, 65 ou 75 cm)",
+"Vérifiez qu'il est bien gonflé et que le sol est dégagé et non glissant",
+"Asseyez-vous ou allongez-vous sur le ballon et avancez les pieds jusqu'à la position de départ",
+"Bougez lentement et gardez le ballon aussi immobile que possible",
+"Gardez les hanches et les côtes alignées, sans cambrer ni vous affaisser",
+"rebondir ou utiliser l'élan"
+],
+"balance_trainer_bosu": [
+"Posez-le sur un sol plat et dégagé, le dôme vers le haut pour la plupart des exercices debout",
+"Vérifiez que le dôme est bien gonflé",
+"Montez un pied après l'autre près du centre, à côté d'un mur ou d'un rack si vous débutez",
+"Gardez les genoux souples et dans l'axe des orteils",
+"Fixez un point devant vous et gardez le buste droit",
+"monter ou descendre en sautant"
+],
+"balance_pad": [
+"Posez le coussin à plat sur un sol antidérapant",
+"La première fois, placez-vous près d'un mur ou d'une rampe",
+"Montez au centre avec un pied, puis l'autre, idéalement pieds nus ou en chaussures plates",
+"Répartissez le poids sur tout le pied",
+"Gardez les hanches à la même hauteur et le buste droit",
+"se tenir tout au bord, ce qui fait plier le coussin"
+],
+"balance_board": [
+"Posez la planche sur un sol ferme ou un tapis fin, près d'un appui auquel vous tenir",
+"Montez avec les pieds à égale distance de chaque côté du centre",
+"Lâchez l'appui une fois stable, genoux légèrement fléchis",
+"Gardez le buste immobile et corrigez avec les chevilles",
+"Regardez droit devant vous",
+"garder les genoux raides et tendus"
+],
+"step_platform": [
+"Posez le step sur un sol plat et ajoutez ou retirez des rehausses autant à chaque extrémité pour changer la hauteur",
+"Vérifiez que chaque rehausse est bien emboîtée et que le step ne bascule pas",
+"Placez-vous tout près, face au grand côté",
+"Posez tout le pied sur le step, talon compris",
+"Redressez-vous complètement en haut, sans bloquer le genou brusquement",
+"laisser le talon dépasser dans le vide à l'arrière"
+],
+"agility_ladder": [
+"Déroulez l'échelle à plat sur du gazon ou un sol antidérapant et remettez les barreaux bien droits",
+"Laissez quelques mètres libres après l'extrémité opposée",
+"Placez-vous à un bout, sur l'avant des pieds, coudes fléchis",
+"Restez léger sur l'avant des pieds, avec des appuis brefs au sol",
+"Balancez les bras au rythme des pieds",
+"marcher sur les barreaux au point de faire plisser l'échelle"
+],
+"cones_and_hurdles": [
+"Disposez les plots ou les haies selon le schéma de l'exercice, sur du gazon ou un sol antidérapant",
+"Espacez-les régulièrement, en commençant par des écarts larges et des haies basses",
+"Dégagez la zone de freinage après le dernier repère",
+"Fléchissez les genoux et abaissez les hanches avant de changer de direction",
+"Après chaque haie, réceptionnez-vous en douceur sur l'avant des pieds",
+"changer de direction avec les jambes tendues et raides"
+],
+"skipping_rope": [
+"Posez un pied au milieu de la corde ; le haut des poignées doit arriver à peu près aux aisselles. Raccourcissez-la si elle est plus longue",
+"Trouvez un espace dégagé, avec assez de hauteur sous plafond et un sol ferme et un peu souple",
+"Tenez une poignée dans chaque main à côté des hanches, la corde derrière les talons",
+"Faites tourner la corde avec les poignets, coudes près du corps",
+"Sautez de quelques centimètres seulement, en retombant sur l'avant des pieds",
+"sauter trop haut ou ramener les talons vers l'arrière"
+],
+"foam_roller": [
+"Posez le rouleau sur un tapis",
+"Asseyez-vous ou allongez-vous de façon que le muscle à masser repose sur le rouleau",
+"Soutenez-vous avec les mains ou l'autre jambe pour doser le poids mis sur le rouleau",
+"Roulez lentement, quelques centimètres par seconde, le long du muscle",
+"Sur les points sensibles, arrêtez-vous et respirez au lieu de passer vite",
+"rouler vite d'avant en arrière"
+],
+"massage_ball": [
+"Placez la balle entre le muscle tendu et un mur ou le sol",
+"Appuyez doucement jusqu'à sentir une pression ferme mais supportable",
+"Utilisez un mur plutôt que le sol si la pression est trop forte",
+"Faites de petits mouvements lents ou restez immobile sur un point tendu pendant 20 à 30 secondes",
+"Respirez lentement et laissez le muscle se relâcher",
+"appuyer sur des os, des articulations ou des nerfs qui provoquent des picotements"
+],
+"exercise_mat": [
+"Prenez un tapis propre et posez-le à plat sur un sol dégagé, face antidérapante vers le bas",
+"Laissez de la place autour pour les bras et les jambes",
+"Prenez un tapis épais pour le travail à genoux ou allongé, et un tapis fin et adhérent pour l'équilibre debout",
+"Gardez la colonne neutre ou légèrement plaquée contre le tapis, selon l'exercice",
+"Bougez lentement et respirez régulièrement",
+"laisser le tapis glisser sur un sol poussiéreux ou mouillé"
+],
+"heavy_punching_bag": [
+"Bandez vos mains et mettez des gants de sac ou de boxe",
+"Vérifiez la chaîne, l'émerillon et la fixation, puis stabilisez le sac",
+"Mettez-vous en garde à distance d'un bras, pied avant devant et mains levées près des joues",
+"À chaque coup, tournez les hanches et pivotez sur le pied arrière",
+"Frappez avec les deux premières jointures, poignet droit",
+"pousser le sac au lieu de donner des coups secs"
+],
+"freestanding_punching_bag": [
+"Assurez-vous que le socle est rempli d'eau ou de sable et qu'il repose à plat",
+"Dégagez tout autour pour pouvoir vous déplacer",
+"Mettez des gants et mettez-vous en garde à distance d'un bras",
+"Frappez au moment où le sac revient à la verticale",
+"Tournez les hanches et gardez les poignets droits",
+"pousser le sac au point qu'il bascule ou se déplace sur le sol"
+],
+"speed_bag": [
+"Réglez la plateforme pour que la partie la plus large de la poire soit à hauteur de votre bouche ou de votre nez",
+"Placez-vous bien de face, assez près pour que les coudes restent fléchis",
+"Levez les deux poings près de la poire, coudes à hauteur d'épaules",
+"Faites de petits cercles avec les poings et frappez avec le côté ou le devant de la main",
+"Gardez les coudes hauts et le mouvement compact",
+"frapper trop fort et perdre le contrôle de la poire"
+],
+"double_end_bag": [
+"Vérifiez que les deux élastiques sont accrochés (plafond et sol) et que le ballon est à peu près à hauteur du menton",
+"Tendez les élastiques pour un rebond plus rapide ou détendez-les pour un rebond plus lent",
+"Mettez des gants ou des bandes et placez-vous en garde, à distance de direct",
+"Frappez droit au centre pour que le ballon revienne droit",
+"Gardez les mains hautes et bougez la tête après chaque coup",
+"frapper en grands coups larges et faire partir le ballon sur le côté"
+],
+"focus_mitts": [
+"Le porteur glisse une main dans chaque patte d'ours et serre la sangle au poignet",
+"Le frappeur bande ses mains et met des gants",
+"Placez-vous face à face, à distance d'un bras du frappeur, et convenez du numéro de chaque coup",
+"Le porteur accompagne chaque coup d'une petite poussée ferme, sans aller le chercher bras tendu",
+"Le frappeur vise le point central et ramène vite la main en garde",
+"tenir les pattes d'ours trop écartées ou trop loin du corps"
+],
+"kick_pad": [
+"Le porteur attache le pao à l'avant-bras, ou saisit les poignées d'un bouclier, et le tient fermement contre son corps",
+"Le porteur se place en appui, un pied devant l'autre, bien gainé",
+"Le frappeur se place à distance de coup de pied et convient de la technique et du côté",
+"Le frappeur tourne la hanche et frappe avec le tibia, pas avec le pied",
+"Le pied d'appui pivote et les mains restent hautes",
+"pour le porteur, tenir le pao éloigné du corps"
+],
+"boxing_gloves": [
+"Bandez d'abord les mains pour soutenir les poignets et les jointures",
+"Glissez la main à fond jusqu'à ce que les doigts touchent le bout, puis fermez le poing",
+"Serrez bien la sangle de poignet des deux gants",
+"Gardez le poing fermé et le poignet droit à l'impact",
+"Touchez avec l'avant des jointures",
+"frapper avec une sangle lâche et un poignet non soutenu"
+],
+"weighted_vest": [
+"Ajoutez ou retirez des plaques ou des blocs de poids pour régler la charge ; commencez avec environ 5 à 10 % du poids du corps",
+"Enfilez-le par la tête ou les épaules et centrez-le sur la poitrine",
+"Serrez les sangles latérales pour qu'il ne rebondisse pas tout en vous laissant respirer à fond",
+"Gardez une posture normale, sans laisser le poids tirer les épaules vers l'avant",
+"Réceptionnez-vous en douceur quand vous courez ou sautez",
+"prendre trop lourd trop tôt"
+],
+"ankle_wrist_weights": [
+"Choisissez une paire légère (souvent de 0,5 à 2 kg chacun)",
+"Enroulez un lest juste au-dessus de chaque os de la cheville ou autour de chaque poignet",
+"Passez la sangle dans la boucle et serrez bien pour que le lest ne puisse pas glisser",
+"Levez lentement et freinez le mouvement en haut avec les muscles",
+"Gardez le buste immobile pendant que le membre bouge",
+"balancer le membre avec de l'élan"
+],
+"climbing_rope": [
+"Vérifiez l'ancrage en haut et placez un tapis de réception en dessous s'il y en a un à disposition",
+"Tendez les bras et saisissez la corde à deux mains, l'une au-dessus de l'autre",
+"Sautez, montez les genoux et coincez la corde entre les pieds avec une clé de pieds",
+"Poussez sur les jambes pour vous redresser sur la clé de pieds, puis reprenez la corde plus haut",
+"Gardez la corde près du corps et les coudes fléchis",
+"grimper avec les bras seuls jusqu'à ce que la prise lâche en haut"
+],
+"mace_and_clubs": [
+"Commencez par l'outil le plus léger ; le long levier le fait paraître bien plus lourd que le poids indiqué",
+"Dégagez un large espace autour de vous et derrière vous",
+"Saisissez le manche près du bout, une main juste au-dessus de l'autre (masse) ou une massue dans chaque main",
+"Gardez les côtes basses et le buste gainé pendant que le poids passe derrière la tête",
+"Laissez le poids passer en balancier, tout près des épaules, comme un pendule",
+"cambrer le bas du dos quand le poids passe derrière"
+],
+"hand_gripper": [
+"Choisissez une résistance que vous pouvez fermer pendant plusieurs répétitions",
+"Placez une branche contre la base du pouce et la paume",
+"Enroulez les doigts autour de l'autre branche, auriculaire compris",
+"Serrez jusqu'à ce que les branches se touchent, ou le plus près possible",
+"Marquez une pause d'une seconde en position fermée",
+"faire de minuscules pressions partielles"
+],
+"wrist_roller": [
+"Accrochez un disque léger au bout de la corde",
+"Tenez la barre à deux mains, bras tendus devant vous à hauteur d'épaules, ou coudes fléchis le long du corps si les épaules fatiguent en premier",
+"Laissez la corde pendre entièrement déroulée",
+"Tournez la barre une main après l'autre, avec toute l'amplitude des poignets, jusqu'à ce que le poids arrive en haut",
+"Redescendez-le en déroulant de façon contrôlée",
+"laisser le poids redescendre en roue libre"
+],
+"farmers_walk_handles": [
+"Chargez des disques égaux aux deux bouts de chaque poignée et mettez les stop-disques",
+"Placez les poignées parallèles, avec la place de vous tenir entre elles et une piste dégagée devant",
+"Accroupissez-vous entre elles et saisissez chaque poignée haute en son centre",
+"Marchez à petits pas rapides, en vous tenant bien droit",
+"Gardez les épaules en arrière et basses et les poignées stables",
+"arrondir le dos au moment de soulever la charge"
+],
+"leg_press_45": [
+"Chargez des disques égaux des deux côtés du chariot",
+"Réglez l'inclinaison du dossier et les sécurités selon votre profondeur",
+"Asseyez-vous bien au fond du siège, hanches et dos contre les coussins, pieds écartés à peu près à la largeur des épaules au milieu du plateau",
+"Descendez jusqu'à ce que les genoux soient à peu près à angle droit, les hanches restant sur le coussin",
+"Les genoux suivent l'axe des orteils",
+"descendre si bas que le bassin décolle du siège et que le bas du dos s'arrondit"
+],
+"leg_press_horizontal": [
+"Choisissez la charge avec la goupille",
+"Réglez le siège ou le dossier pour démarrer genoux pliés à peu près à angle droit, pieds à plat sur le plateau",
+"Placez les pieds à mi-hauteur du plateau, écartés entre la largeur des hanches et celle des épaules",
+"Repoussez le plateau (ou vous-même) en douceur et revenez en contrôlant, sans laisser la pile de poids retomber brutalement",
+"Gardez les hanches et le dos plaqués contre le siège",
+"régler le siège trop près, si bien que les hanches décollent et que le dos s'arrondit en bas"
+],
+"leg_press_vertical": [
+"Chargez les disques de façon égale et réglez les sécurités assez haut pour que le plateau ne puisse pas atteindre votre poitrine",
+"Allongez-vous sur le dos sur le coussin au sol, les hanches juste sous le plateau",
+"Posez les pieds à plat sur le plateau, écartés à peu près à la largeur des épaules",
+"Descendez le plateau à la verticale jusqu'à ce que les genoux approchent de la poitrine, sans que le coccyx décolle du coussin",
+"Poussez à la verticale et arrêtez-vous avant de verrouiller les genoux",
+"laisser les hanches décoller du coussin en bas"
+],
+"hack_squat": [
+"Chargez les disques de façon égale des deux côtés",
+"Installez-vous, dos à plat contre le dossier et épaules bien calées sous les boudins",
+"Placez les pieds à la largeur des épaules sur le plateau incliné, un peu en avant des hanches",
+"Descendez les fesses entre les talons jusqu'à ce que les cuisses soient au moins parallèles au plateau",
+"Gardez tout le dos et les hanches contre le dossier",
+"décoller les talons du plateau"
+],
+"pendulum_squat": [
+"Chargez des disques sur le ou les bras de charge",
+"Réglez l'angle ou la position du plateau et la butée d'amplitude",
+"Montez sur le plateau, dos contre le dossier et épaules sous les boudins",
+"Descendez lentement en suivant l'arc, les genoux avançant et les talons restant au sol",
+"Gardez le dos et les hanches contre le dossier pendant tout le mouvement",
+"laisser les talons se soulever parce que les pieds sont trop bas sur le plateau"
+],
+"v_squat": [
+"Chargez les disques de façon égale sur les deux bras de levier",
+"Réglez la hauteur de départ pour que les genoux soient à peine fléchis quand les épaules touchent les boudins",
+"Montez sur le plateau, épaules sous les boudins et dos contre le dossier (ou poitrine contre le dossier pour la version inversée)",
+"Descendez en poussant les fesses vers l'arrière jusqu'à avoir les cuisses à peu près parallèles au sol, en suivant l'arc du levier",
+"Gardez les pieds à plat et le buste gainé",
+"monter sur la pointe des pieds"
+],
+"belt_squat": [
+"Chargez des disques sur les axes du levier",
+"Attachez la ceinture rembourrée bas autour des hanches et accrochez-la au point d'attache du levier",
+"Montez sur la plateforme, un pied de chaque côté du levier, écartés à peu près à la largeur des épaules",
+"Descendez en squat bien à la verticale, poitrine haute ; les mains sur les poignées servent seulement à vous stabiliser",
+"Gardez la ceinture sur les hanches, pas sur la taille",
+"se hisser en tirant sur les poignées"
+],
+"leg_extension": [
+"Choisissez le poids avec la goupille",
+"Déplacez le dossier pour que l'articulation du genou soit alignée avec l'axe de rotation et que l'arrière du genou soit au bord du siège",
+"Placez le boudin de jambe juste au-dessus de la cheville",
+"Tendez les genoux en douceur et marquez une courte pause en haut",
+"Redescendez en deux à trois secondes sans laisser les poids se reposer",
+"lancer le poids avec de l'élan"
+],
+"seated_leg_curl": [
+"Choisissez le poids",
+"Réglez le dossier pour que les genoux soient alignés avec l'axe de rotation",
+"Posez le bas des mollets sur le dessus du boudin, jambes presque tendues",
+"Tirez les talons vers le bas et sous le siège aussi loin que possible",
+"Revenez lentement jusqu'à ce que les jambes soient presque tendues",
+"laisser le coussin de cuisses desserré, si bien que les jambes se soulèvent"
+],
+"lying_leg_curl": [
+"Choisissez le poids",
+"Réglez le boudin pour qu'il soit juste au-dessus des talons, sur le bas du mollet",
+"Allongez-vous sur le ventre, les rotules juste au-delà du bord du banc et les genoux alignés avec l'axe de rotation",
+"Ramenez les talons vers les fessiers sans que les hanches se soulèvent",
+"Redescendez en contrôlant et arrêtez-vous juste avant que les genoux soient complètement tendus",
+"laisser les hanches se soulever et le bas du dos se cambrer"
+],
+"standing_leg_curl": [
+"Chargez un disque ou choisissez le poids",
+"Réglez la hauteur de l'appui de poitrine ou de cuisse et le boudin de talon selon la longueur de vos jambes",
+"Tenez-vous sur la jambe d'appui, l'avant de la cuisse qui travaille contre le coussin, le boudin derrière le bas du mollet",
+"Ramenez un talon vers le fessier, la cuisse restant contre le coussin",
+"Redescendez lentement jusqu'à la jambe presque tendue",
+"balancer la cuisse vers l'arrière pour vous aider"
+],
+"kneeling_leg_curl": [
+"Chargez un disque sur le levier",
+"Placez le genou d'appui sur le coussin de genou et les avant-bras ou la poitrine sur le coussin avant",
+"Passez le talon de la jambe qui travaille sous le boudin, cette cuisse contre le coussin de cuisse",
+"Ramenez le talon vers le fessier sur toute l'amplitude",
+"Redescendez lentement jusqu'à ce que la jambe soit presque tendue",
+"laisser la hanche de la jambe qui travaille se soulever ou pivoter"
+],
+"leg_extension_leg_curl_combo": [
+"Choisissez le poids",
+"Avec le sélecteur de bras, placez le levier en bas pour les extensions ou en haut pour les flexions",
+"Réglez le dossier pour que les genoux soient alignés avec l'axe de rotation, puis placez le boudin de jambe",
+"Pour les extensions, tendez les genoux puis redescendez lentement",
+"Pour les flexions, ramenez les talons sous le siège puis revenez lentement",
+"laisser le levier sur la mauvaise position de départ pour l'exercice choisi"
+],
+"hip_abductor": [
+"Choisissez le poids",
+"Avec le levier, rapprochez les coussins pour partir jambes serrées",
+"Asseyez-vous, dos contre le dossier et pieds sur les repose-pieds",
+"Écartez les genoux à partir des hanches et maintenez un instant la position ouverte",
+"Refermez lentement sans que les poids se posent",
+"écarter les jambes d'un coup et les laisser revenir brusquement"
+],
+"hip_adductor": [
+"Choisissez le poids",
+"Avec le levier d'amplitude, n'ouvrez les coussins qu'autant que c'est confortable pour vos hanches",
+"Asseyez-vous au fond du siège, pieds sur les repose-pieds et coussins contre l'intérieur des genoux",
+"Serrez les genoux l'un vers l'autre et marquez une pause quand les coussins se touchent",
+"Laissez les jambes s'ouvrir lentement jusqu'à l'écart de départ",
+"régler le départ plus écarté que votre souplesse ne le permet"
+],
+"hip_abductor_adductor_combo": [
+"Choisissez le poids",
+"Tournez ou basculez les coussins de genoux à l'extérieur des genoux (abduction) ou à l'intérieur (adduction)",
+"Réglez l'écart de départ avec le levier d'amplitude : serré pour l'abduction, large pour l'adduction",
+"Bougez uniquement au niveau des hanches, lentement dans les deux sens",
+"Marquez une pause à la fin de chaque répétition",
+"laisser les coussins du mauvais côté pour l'exercice voulu"
+],
+"standing_hip_abductor": [
+"Chargez des disques ou choisissez le poids",
+"Réglez l'écart de départ des coussins de jambe",
+"Montez sur les repose-pieds, les coussins contre l'extérieur des cuisses ou des genoux",
+"Écartez les deux jambes à partir des hanches et marquez une pause",
+"Revenez lentement sans que la charge se pose",
+"rebondir de haut en bas avec les genoux"
+],
+"glute_kickback_standing": [
+"Choisissez le poids ou chargez des disques",
+"Réglez la hauteur du coussin de poitrine ou de bassin pour que les hanches soient au bord du coussin",
+"Montez sur la plateforme, penchez le buste sur le coussin et tenez les poignées",
+"Poussez le pied vers l'arrière et vers le haut jusqu'à l'extension complète de la hanche",
+"Revenez lentement en ramenant le genou vers l'avant, sous le corps",
+"cambrer le bas du dos pour monter la jambe plus haut"
+],
+"glute_kickback_kneeling": [
+"Choisissez le poids ou chargez des disques",
+"Mettez-vous à quatre pattes, genou sur le coussin de genou et avant-bras sur les coussins avant",
+"Posez la plante du pied qui travaille contre le plateau situé derrière et au-dessus de vous",
+"Poussez le pied vers l'arrière et vers le haut jusqu'à ce que la cuisse soit alignée avec le buste",
+"Redescendez lentement jusqu'à ramener le genou sous la hanche",
+"laisser le bas du dos s'affaisser ou se cambrer en haut"
+],
+"hip_thrust_machine": [
+"Chargez des disques ou choisissez le poids",
+"Asseyez-vous sur le siège bas, les omoplates contre le dossier",
+"Attachez la ceinture rembourrée ou abaissez le coussin de bassin sur le pli des hanches",
+"Montez les hanches jusqu'à ce que le buste et les cuisses forment une ligne droite",
+"Menton rentré et côtes basses pour que le bas du dos ne se cambre pas",
+"cambrer le bas du dos en haut au lieu de faire l'extension avec les hanches"
+],
+"standing_calf_raise": [
+"Choisissez le poids ou chargez des disques",
+"Réglez la hauteur des épaulières de façon à devoir fléchir légèrement les genoux pour passer dessous",
+"Posez l'avant des pieds au bord de la marche, talons dans le vide",
+"Montez le plus haut possible sur la pointe des pieds et marquez une pause",
+"Descendez les talons sous la marche pour un étirement complet",
+"rebondir en bas"
+],
+"seated_calf_raise": [
+"Chargez des disques sur le levier",
+"Asseyez-vous et posez l'avant des pieds sur la barre repose-pieds",
+"Réglez les coussins pour qu'ils soient bien calés sur le bas des cuisses, juste au-dessus des genoux",
+"Levez les talons le plus haut possible et tenez brièvement",
+"Descendez lentement les talons sous la barre",
+"faire rebondir le poids"
+],
+"calf_press": [
+"Choisissez le poids",
+"Réglez la distance du siège ou du dossier pour avoir les jambes presque tendues et les chevilles fléchies",
+"Posez l'avant des pieds sur la pédale, talons libres",
+"Repoussez la pédale en pointant les pieds",
+"Laissez la pointe des pieds revenir vers vous pour un étirement complet",
+"plier les genoux et transformer l'exercice en presse à cuisses"
+],
+"donkey_calf_raise": [
+"Chargez des disques ou choisissez le poids",
+"Réglez la hauteur du coussin de hanches ou de bas du dos",
+"Placez l'avant des pieds sur la marche, penchez-vous en avant à partir des hanches et posez les avant-bras sur le coussin avant",
+"Montez le plus haut possible sur la pointe des pieds",
+"Descendez lentement les talons sous la marche",
+"plier les genoux pour pousser"
+],
+"tibialis_machine": [
+"Chargez un petit disque",
+"Réglez la hauteur du siège pour que les genoux soient pliés à environ 90 degrés",
+"Posez les talons sur le repose-pieds et glissez le dessus des pieds sous la barre rembourrée",
+"Relevez la pointe des pieds vers les tibias aussi loin que possible",
+"Redescendez lentement jusqu'à avoir les pieds pointés",
+"lever les genoux ou pencher en arrière pour vous aider"
+],
+"sissy_squat_bench": [
+"Réglez la hauteur du coussin de mollets pour qu'il soit derrière le haut des mollets",
+"Réglez le boudin de pieds pour qu'il bloque le devant des chevilles ou le dessus des pieds",
+"Tenez-vous droit sur le repose-pieds, les pieds accrochés sous le boudin",
+"Descendez en vous asseyant vers l'arrière, le coussin de mollets gardant les tibias verticaux",
+"Gardez les hanches, le buste et la tête alignés",
+"casser au niveau des hanches comme dans un squat classique"
+],
+"multi_hip": [
+"Choisissez le poids",
+"Montez ou descendez la plateforme jusqu'à ce que l'articulation de la hanche soit à la hauteur de l'axe de rotation",
+"Réglez l'angle de départ du bras de levier selon la direction choisie",
+"Balancez lentement la jambe qui travaille dans la direction choisie, genou presque tendu",
+"Gardez le buste droit et le bassin immobile",
+"pencher le buste pour gagner en amplitude"
+],
+"nordic_curl_machine": [
+"Chargez des disques sur le bras de contrepoids (plus de poids = plus d'aide)",
+"Mettez-vous à genoux sur les coussins et calez les chevilles sous les boudins arrière",
+"Réglez le coussin de poitrine pour qu'il arrive contre le haut de la poitrine",
+"Penchez lentement le corps vers l'avant à partir des genoux, hanches, buste et tête alignés",
+"Utilisez les ischio-jambiers pour remonter",
+"casser au niveau des hanches et sortir les fesses"
+],
+"seated_chest_press_machine": [
+"Réglez la hauteur du siège pour que les poignées soient alignées avec le milieu de la poitrine",
+"Mettez la goupille dans la pile de poids sur une charge que vous maîtrisez",
+"Asseyez-vous, dos et tête contre le dossier et pieds à plat au sol",
+"Poussez vers l'avant jusqu'à avoir les bras presque tendus, sans verrouiller brusquement les coudes",
+"Gardez les poignets droits, dans l'axe des avant-bras",
+"régler le siège trop bas ou trop haut, si bien que les poignées arrivent au cou ou au ventre"
+],
+"incline_chest_press_machine": [
+"Réglez le siège pour que les poignées partent à hauteur du haut de la poitrine, juste sous les clavicules",
+"Choisissez le poids avec la goupille",
+"Calez-vous bien contre le dossier incliné, pieds ancrés au sol",
+"Poussez vers le haut et vers l'avant en suivant la trajectoire de la machine, jusqu'à avoir les bras presque tendus",
+"Gardez les coudes un peu sous le niveau des épaules, sans les écarter haut",
+"régler le siège si bas que le mouvement devient un développé épaules"
+],
+"plate_loaded_chest_press": [
+"Enfilez les mêmes disques sur l'axe de chaque bras de levier",
+"Réglez la hauteur du siège pour que les poignées soient à mi-poitrine",
+"Asseyez-vous bien contre le dossier, pieds à plat, et saisissez les deux poignées",
+"Poussez les deux bras vers l'avant de façon égale ; les poignées se rapprochent un peu pendant le mouvement",
+"Gardez les omoplates serrées contre le dossier",
+"charger des poids différents de chaque côté"
+],
+"plate_loaded_incline_chest_press": [
+"Chargez des disques égaux sur les deux bras de levier",
+"Réglez le siège pour que les poignées partent à hauteur du haut de la poitrine",
+"Installez-vous contre le dossier incliné, pieds bien ancrés au sol",
+"Poussez les poignées vers le haut et un peu vers l'intérieur jusqu'à avoir les bras presque tendus",
+"Gardez la poitrine haute et les omoplates plaquées contre le dossier",
+"écarter les coudes droit sur les côtés à hauteur d'épaules"
+],
+"plate_loaded_decline_chest_press": [
+"Chargez des disques égaux sur les deux bras de levier",
+"Réglez le siège pour que les poignées partent à hauteur du bas de la poitrine",
+"Asseyez-vous droit contre le dossier et attachez la ceinture si la machine en a une",
+"Poussez vers l'avant et vers le bas en suivant la trajectoire de la machine",
+"Gardez le dos contre le dossier et restez assis ; la ceinture est là pour vous empêcher de décoller",
+"pencher le corps en avant sur les poignées pour utiliser le poids du corps"
+],
+"plate_loaded_lying_chest_press": [
+"Chargez des disques égaux sur les deux bras de levier",
+"Allongez-vous sur le banc pour que les poignées soient à hauteur du milieu de la poitrine",
+"Posez bien les pieds au sol ou sur les repose-pieds",
+"Poussez les poignées vers le haut jusqu'à avoir les bras presque tendus",
+"Gardez les omoplates serrées et à plat contre le banc",
+"soulever les hanches pour aider à pousser"
+],
+"pec_deck_machine": [
+"Réglez le siège pour que les poignées ou les appuis de coudes soient à hauteur de poitrine et le haut des bras à peu près parallèle au sol",
+"Réglez la position de départ des bras (si elle est réglable) pour sentir un léger étirement, sans forcer",
+"Choisissez le poids avec la goupille",
+"Rapprochez les deux bras devant la poitrine en décrivant un grand arc",
+"Gardez le même angle aux coudes ; le mouvement vient des épaules",
+"laisser les bras partir trop loin en arrière et trop étirer les épaules"
+],
+"pec_fly_rear_delt_machine": [
+"Choisissez votre exercice : dos contre le dossier pour les écartés pectoraux, poitrine contre le dossier pour l'arrière d'épaule",
+"Mettez les deux sélecteurs de bras sur la position de départ voulue (bras écartés pour les pectoraux, bras réunis devant pour l'oiseau)",
+"Réglez le siège pour que les mains soient à hauteur d'épaules",
+"Gardez les coudes légèrement fléchis, sans changer l'angle, et bougez seulement au niveau des épaules",
+"Pour les pectoraux, rapprochez les poignées devant la poitrine et revenez lentement",
+"laisser les deux bras réglés sur des positions de départ différentes"
+],
+"reverse_fly_machine": [
+"Réglez le siège pour que les poignées ou les appuis de bras soient à hauteur d'épaules",
+"Asseyez-vous face à la machine, poitrine contre le coussin",
+"Choisissez un poids léger avec la goupille",
+"Écartez les bras vers l'arrière en un grand arc jusqu'à ce qu'ils soient dans l'alignement des épaules",
+"Gardez la poitrine sur le coussin et le cou détendu",
+"pencher en arrière et décoller la poitrine du coussin"
+],
+"plate_loaded_chest_fly_machine": [
+"Chargez des disques égaux sur les deux bras",
+"Réglez les butées d'amplitude (s'il y en a) pour que la position de départ donne un étirement que vous maîtrisez",
+"Choisissez la position à plat ou déclinée si la machine propose les deux",
+"Refermez les bras en un grand arc jusqu'à ce que les mains se rejoignent au-dessus de la poitrine",
+"Gardez les coudes légèrement fléchis, sans changer l'angle",
+"régler une position de départ trop basse pour les épaules"
+],
+"standing_multi_flight_machine": [
+"Réglez la hauteur des deux bras selon l'exercice et votre taille",
+"Réglez la position de départ des poignées",
+"Choisissez le poids avec la goupille",
+"Gardez le buste immobile et ne bougez que les bras",
+"Levez ou refermez les bras en douceur, sans balancer",
+"lancer le mouvement avec un élan du corps"
+],
+"shoulder_press_machine": [
+"Réglez le siège pour que les poignées partent à peu près à hauteur d'épaules ou d'oreilles",
+"Choisissez le poids avec la goupille",
+"Asseyez-vous, dos à plat contre le dossier droit et pieds au sol",
+"Poussez à la verticale jusqu'à avoir les bras presque tendus",
+"Gardez le bas du dos et la tête contre le dossier",
+"cambrer le bas du dos en le décollant du dossier"
+],
+"plate_loaded_shoulder_press": [
+"Chargez des disques égaux sur les deux bras de levier",
+"Réglez la hauteur du siège pour que les poignées soient alignées avec les épaules",
+"Installez-vous contre le dossier légèrement incliné, pieds bien ancrés",
+"Poussez les deux poignées au-dessus de la tête jusqu'à avoir les bras presque tendus",
+"Gardez le dos et les hanches en contact avec le coussin",
+"cambrer le dos et transformer le mouvement en développé incliné"
+],
+"viking_press_machine": [
+"Chargez des disques sur le ou les bras de levier",
+"Réglez la butée d'amplitude pour que les poignées partent vers la hauteur des épaules",
+"Placez-vous entre les poignées, pieds écartés à peu près à la largeur des hanches",
+"Poussez au-dessus de la tête jusqu'à avoir les bras presque tendus",
+"Gardez les côtes basses et les fessiers serrés pour que le dos ne se cambre pas",
+"se pencher loin en arrière pour pousser le poids"
+],
+"behind_the_neck_press_machine": [
+"Réglez la hauteur du siège pour que les poignées partent à peu près à hauteur des oreilles",
+"Choisissez un poids modéré avec la goupille",
+"Asseyez-vous droit et saisissez la poignée large",
+"Poussez à la verticale jusqu'à avoir les bras presque tendus",
+"Gardez le buste droit et le cou en position neutre",
+"descendre la poignée trop loin derrière la tête"
+],
+"lateral_raise_machine": [
+"Réglez le siège pour que les articulations des épaules soient alignées avec les axes de rotation de la machine",
+"Choisissez un poids léger avec la goupille",
+"Asseyez-vous contre le dossier et placez le haut des bras ou les coudes contre les appuis, en tenant les poignées sans serrer",
+"Levez les coudes sur les côtés jusqu'à ce que les bras soient à hauteur d'épaules",
+"Poussez avec les coudes contre les appuis, sans tirer avec les mains",
+"hausser les épaules quand les bras montent"
+],
+"plate_loaded_lateral_raise_machine": [
+"Chargez de petits disques égaux sur les deux bras",
+"Réglez le siège pour que les épaules soient alignées avec les axes de rotation",
+"Asseyez-vous contre le coussin incliné et placez les avant-bras ou les coudes contre les appuis",
+"Levez les deux bras sur les côtés jusqu'à hauteur d'épaules",
+"Menez le mouvement avec les coudes et gardez les poignets détendus",
+"charger trop lourd et soulever le poids par à-coups"
+],
+"standing_lateral_raise_machine": [
+"Réglez la hauteur du repose-pieds pour que les épaules soient alignées avec les axes des bras",
+"Réglez les butées d'amplitude sur la position de départ",
+"Choisissez le poids avec la goupille (ou chargez des disques sur la version à disques)",
+"Levez les bras sur les côtés jusqu'à hauteur d'épaules",
+"Gardez le buste droit et immobile",
+"balancer le corps pour démarrer chaque répétition"
+],
+"biceps_curl_machine": [
+"Réglez le siège pour que le haut des bras repose à plat sur le pupitre et que les coudes soient alignés avec l'axe de rotation",
+"Choisissez le poids avec la goupille",
+"Asseyez-vous, poitrine contre le coussin, et saisissez les poignées paumes vers le haut",
+"Ramenez les poignées vers les épaules",
+"Gardez les coudes et le haut des bras plaqués sur le pupitre",
+"décoller les coudes du pupitre"
+],
+"plate_loaded_preacher_curl_machine": [
+"Chargez des disques sur le bras de levier",
+"Réglez le siège pour que les aisselles soient près du bord supérieur du pupitre incliné et les coudes alignés avec l'axe de rotation",
+"Asseyez-vous, posez le haut des bras sur le pupitre et saisissez les poignées paumes vers le haut",
+"Montez les poignées sans soulever les coudes",
+"Gardez la poitrine contre le coussin",
+"redescendre vite jusqu'à verrouiller complètement les coudes en bas"
+],
+"triceps_extension_machine": [
+"Réglez le siège pour que le haut des bras repose à plat sur le coussin et que les coudes soient alignés avec l'axe de rotation",
+"Choisissez le poids avec la goupille",
+"Asseyez-vous contre le dossier et saisissez les poignées, coudes fléchis",
+"Tendez les bras en poussant les poignées vers l'avant et vers le bas",
+"Gardez le haut des bras plaqué sur le coussin",
+"laisser les coudes se décoller ou glisser vers l'extérieur sur le coussin"
+],
+"overhead_triceps_extension_machine": [
+"Réglez la hauteur du siège pour que la poignée soit derrière la tête, les coudes pointés vers le haut et l'avant",
+"Choisissez le poids avec la goupille",
+"Asseyez-vous contre le dossier et allez saisir la poignée fixe derrière vous",
+"Tendez les bras pour amener la poignée vers le haut et l'avant",
+"Gardez le haut des bras immobile à côté de la tête",
+"écarter largement les coudes"
+],
+"seated_dip_machine": [
+"Réglez la hauteur du siège pour que les coudes soient pliés à environ 90 degrés, les mains sur les poignées à côté des côtes",
+"Choisissez le poids avec la goupille",
+"Asseyez-vous contre le dossier, attachez la ceinture ou le boudin de cuisses s'il y en a, et saisissez les poignées",
+"Poussez les poignées bien vers le bas jusqu'à avoir les bras presque tendus",
+"Gardez les coudes pointés vers l'arrière, près du corps",
+"décoller du siège quand la charge est lourde"
+],
+"plate_loaded_seated_dip_machine": [
+"Chargez des disques égaux sur les deux bras de levier",
+"Asseyez-vous (face au coussin, c'est généralement conseillé sur les machines utilisables dans les deux sens) et attachez le boudin de cuisses ou la ceinture",
+"Saisissez les poignées, coudes fléchis et près du corps",
+"Poussez les poignées vers le bas jusqu'à avoir les bras presque tendus",
+"Gardez le buste immobile et les coudes serrés",
+"ne pas utiliser la retenue de cuisses et décoller du siège"
+],
+"assisted_dip_chin_machine": [
+"Choisissez l'aide avec la goupille : plus il y a de poids sur la pile, plus l'exercice est facile",
+"Dépliez le coussin de genoux ou la plateforme s'il est replié",
+"Montez par les marches, saisissez les poignées à dips ou les prises en hauteur, puis posez les genoux (ou les pieds) sur le coussin un à la fois",
+"Pour les dips, descendez jusqu'à ce que le haut des bras soit à peu près parallèle au sol, puis remontez",
+"Pour les tractions, amenez la poitrine vers la barre puis redescendez jusqu'à avoir les bras presque tendus",
+"croire qu'un chiffre plus élevé sur la pile rend l'exercice plus dur, alors qu'ici il donne plus d'aide"
+],
+"biceps_triceps_combo_machine": [
+"Placez le bras mobile sur la position de départ de l'exercice voulu (basse pour les flexions, haute pour les extensions)",
+"Réglez le siège pour que les coudes soient alignés avec l'axe de rotation et que le haut des bras repose sur le coussin",
+"Choisissez le poids avec la goupille",
+"Gardez le haut des bras sur le coussin pour les deux exercices",
+"Fléchissez ou poussez vers le bas sur toute l'amplitude, sans à-coups",
+"oublier de changer la position de départ en changeant d'exercice"
+],
+"multi_press_machine": [
+"Choisissez l'angle de poussée en déplaçant le siège, le dossier ou le bras de poussée sur la position poitrine, incliné ou épaules",
+"Réglez le siège pour que les poignées soient à hauteur de poitrine (développé pectoraux) ou d'épaules (développé épaules)",
+"Choisissez le poids avec la goupille",
+"Poussez selon la trajectoire du réglage choisi jusqu'à avoir les bras presque tendus",
+"Gardez le dos et la tête contre le dossier",
+"garder l'angle réglé par la personne précédente sans le vérifier"
+],
+"forearm_machine": [
+"Réglez les poignées sur la position de l'exercice voulu",
+"Choisissez un poids léger avec la goupille",
+"Posez les avant-bras sur le support pour que seuls les poignets bougent",
+"Bougez uniquement au niveau des poignets",
+"Utilisez toute l'amplitude confortable dans les deux sens",
+"plier les coudes pour vous aider"
+],
+"plate_loaded_grip_machine": [
+"Chargez des disques sur le ou les axes",
+"Asseyez-vous sur le siège incliné vers l'avant, face aux poignées de préhension",
+"Placez les mains sur la barre fixe et la barre mobile avec la prise choisie (paumes vers le bas ou vers le haut)",
+"Serrez la barre mobile vers la barre fixe avec les doigts",
+"Gardez les bras et les épaules immobiles",
+"tirer avec les bras ou pencher en arrière"
+],
+"plate_loaded_chest_back_combo": [
+"Chargez des disques égaux sur les deux bras ; les mêmes disques servent aux deux exercices",
+"Asseyez-vous du côté de la machine qui correspond à l'exercice (côté développé ou côté tirage)",
+"Réglez ce siège pour que les poignées soient à hauteur de poitrine pour pousser ou à portée de main au-dessus de vous pour tirer",
+"Pour le développé, poussez vers l'avant jusqu'à avoir les bras presque tendus, le dos contre le dossier",
+"Pour le tirage, amenez les poignées vers le haut de la poitrine et contrôlez le retour",
+"s'asseoir du mauvais côté pour l'exercice voulu"
+],
+"jammer_press_machine": [
+"Chargez des disques égaux sur les deux bras de poussée",
+"Placez-vous entre les poignées, en fente ou en position athlétique, genoux légèrement fléchis",
+"Saisissez les poignées à peu près à hauteur de poitrine ou d'épaules",
+"Poussez vers l'avant et vers le haut jusqu'à tendre complètement les bras",
+"Pour travailler la puissance, lancez la poussée avec les jambes et les hanches et finissez avec les bras",
+"pousser uniquement avec les bras pendant que le corps part en arrière"
+]
+}

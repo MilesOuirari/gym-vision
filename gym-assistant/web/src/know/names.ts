@@ -14,12 +14,12 @@ const LANGS: readonly Lang[] = ['en', 'de', 'fr', 'ar']
 /** What people say and no list has. English unless marked by its script. */
 const ALSO: Readonly<Record<string, readonly string[]>> = {
   push_up: ['press up', 'pompes', 'ضغط'], pull_up: ['klimmzuge', 'pullup', 'chins up overhand', 'tractions', 'عقلة', 'عقله'], chin_up: ['chins', 'chinup', 'underhand pull up', 'supinated pull up'],
-  dip: ['dips', 'parallel bar dip', 'barrenstutz'], squat: ['air squat', 'bodyweight squat', 'kniebeugen', 'سكوات', 'قرفصاء'], reverse_lunge: ['lunge', 'ausfallschritt', 'fente', 'طعن', 'اندفاع'],
-  bulgarian_split_squat: ['rear foot elevated split squat', 'bulgarian squat', 'bulgarians'], plank: ['planche', 'unterarmstutz', 'planche abdominale', 'gainage', 'بلانك'], side_plank: ['seitstutz'],
+  dip: ['متوازي', 'غطس', 'dips', 'parallel bar dip', 'barrenstutz'], squat: ['air squat', 'bodyweight squat', 'kniebeugen', 'سكوات', 'قرفصاء'], reverse_lunge: ['lunge', 'ausfallschritt', 'fente', 'طعن', 'اندفاع'],
+  bulgarian_split_squat: ['قرفصاء بلغاري', 'سكوات بلغاري', 'rear foot elevated split squat', 'bulgarian squat', 'bulgarians'], plank: ['planche', 'unterarmstutz', 'planche abdominale', 'gainage', 'بلانك'], side_plank: ['seitstutz'],
   nordic_curl: ['nordic hamstring curl', 'nordics'], glute_bridge: ['hip bridge', 'bridge'], jump_rope: ['skipping rope', 'springseil', 'corde a sauter', 'نط الحبل', 'skipping', 'rope jumping', 'seilspringen'], jumping_jack: ['star jump', 'hampelmann'],
   handstand: ['handstand hold'], full_planche: ['planche'], wall_sit: ['wall squat hold'], calf_raise: ['heel raise', 'calves raise'], inverted_row: ['australian pull up', 'rowing australien', 'australian row', 'traction australienne', 'australische klimmzuge', 'bodyweight row'],
-  pistol_squat: ['single leg squat', 'one legged squat', 'pistols'], hanging_leg_raise: ['leg raise'], run: ['running', 'jogging', 'jog', 'joggen'], walk: ['walking'], burpee: ['burpees'],
-  dumbbell_deadlift: ['deadlift', 'romanian deadlift', 'rdl', 'kreuzheben', 'souleve de terre'], dumbbell_overhead_press: ['overhead press', 'shoulder press', 'military press'], dumbbell_row: ['one arm row', 'bent over row'], bicycle_crunch: ['crunch', 'sit up'],
+  pistol_squat: ['قرفصاء رجل واحدة', 'سكوات رجل واحدة', 'single leg squat', 'one legged squat', 'pistols'], hanging_leg_raise: ['leg raise'], run: ['running', 'jogging', 'jog', 'joggen'], walk: ['walking'], burpee: ['burpees'],
+  dumbbell_deadlift: ['deadlift', 'romanian deadlift', 'rdl', 'kreuzheben', 'souleve de terre'], dumbbell_overhead_press: ['ضغط عسكري', 'ضغط فوق الرأس', 'overhead press', 'shoulder press', 'military press'], dumbbell_row: ['one arm row', 'bent over row'], bicycle_crunch: ['crunch', 'sit up'],
   leg_press_45: ['leg press', 'beinpresse', 'presse a cuisses', 'ضغط الأرجل', 'مكبس الأرجل'], olympic_flat_bench: ['bench press', 'flat bench press', 'barbell bench press', 'bankdrucken', 'developpe couche'], lat_pulldown: ['pulldown', 'lat pull down', 'latzug'], seated_cable_row: ['cable row', 'seated row'],
   seated_leg_curl: ['leg curl', 'hamstring curl'], pec_deck_machine: ['butterfly', 'chest fly', 'pec fly'], rowing_machine: ['rower', 'rowing', 'ergometer'], treadmill: ['laufband'], elliptical: ['cross trainer', 'crosstrainer'], biceps_curl_machine: ['biceps curl machine'],
   dumbbell: ['biceps curl', 'bicep curl', 'dumbbell curl', 'hammer curl'], kettlebell: ['kettlebell swing', 'goblet squat'], olympic_barbell: ['barbell', 'barbell squat', 'back squat'], hip_thrust_machine: ['hip thrust'],
@@ -108,9 +108,15 @@ export const ENGLISH: readonly string[] = [...new Set([
   ...MOVES.flatMap((m) => [moveName(m.id, 'en'), m.id.replaceAll('_', ' ')]), ...EQUIPMENT.flatMap((e) => [e.name.en, e.id.replaceAll('_', ' '), ...e.aliases]), ...Object.values(ALSO).flat(),
 ].map((s) => plain(s).replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim()).filter((s) => s.length > 1 && s.length < 40))].filter((s) => resolve(s)).sort()
 
-/** What is surely named in a sentence, at most five things. */
+/** What is surely named in a sentence, at most five things. "Pistol squat" is not also a squat, unless that is said as well. */
 export function namedIn(text: string): string[] {
-  const ids = findNames(text, true).filter((h) => h.score >= 0.9).slice(0, 5).map((h) => h.id)
+  const said = wordsOf(text).map((w) => nearest(w) ?? '')
+  const times = (w: string): number => said.filter((x) => x === w).length
+  const hits = findNames(text, true).filter((h) => h.score >= 0.9).slice(0, 8).map((h) => {
+    const whole = NAMES.filter((n) => n.id === h.id && n.words.every((w) => said.includes(w))).sort((a, b) => b.words.length - a.words.length)[0]
+    return { id: h.id, words: [...new Set(whole?.words ?? [])] }
+  })
+  const ids = hits.filter((h) => !h.words.length || !hits.some((o) => o.words.length > h.words.length && h.words.every((w) => o.words.includes(w) && times(w) < 2))).slice(0, 5).map((h) => h.id)
   // In French "la planche" is the plank; the skill is said with its English name or "planche tendue".
   return /(?:^| )(?:une|la|en|de) planche(?! (?:tendue|complete|lean))/.test(plain(text)) ? ids.filter((x) => x !== 'full_planche') : ids
 }

@@ -1,18 +1,29 @@
 # Knowledge graph and Gemma 4 E2B: test
 
-Not in the app yet. The question: does a bigger language model on the phone, held in place by a graph
-of what the app knows, answer better than the key words version 2.6 uses?
+In the app since 2.8 ("Ask your coach"). The question was: does a bigger language model on the phone,
+held in place by a graph of what the app knows, understand better than the key words of version 2.6?
 
 How it works: the person's sentence → warning signs by key words → Gemma writes one short line in a
 small query language (`SPEC.md`), and a grammar made for that sentence lets only names from the graph
 through → `check.ts` compares joints, equipment and level with the words really said → `answer.ts`
-looks the answer up in the graph → Gemma puts the facts into one to three sentences. Warnings, and what
-is easier or harder, are said by the app word for word.
+looks the answer up in the graph and says it in the app's own sentences.
+
+The model does not word the answers. That was tried: for general advice it took 2 to 4 s longer and was
+no better than the app's text, and of 21 instructions for machines in German, French and Arabic several
+were clumsy or wrong. Those are now written texts (`web/src/know/machines`).
 
 The code is in `web/src/know`. The graph is built from the app's own lists: about 295 exercises and
 machines, over 1500 links (trains, loads, needs, easier/harder, skills), 19 short notes with sources.
 
 ## Results
+
+**Version 2.8**, through the app's own engine (`thinker_eval`), on 160 questions nobody had looked at
+before, 40 per language, one run: **139 understood completely (87 %)** — English 36, German 37, French 32,
+Arabic 34. Half a second per question (median) on this computer. All four warning signs were caught. The
+rules were improved once more afterwards (141 on the same recording, which is then no longer unseen).
+The questions include supplements and the person's own data, which the older sets below do not.
+
+**First test**, before it was built in:
 
 Gemma 4 E2B, Q4_0 (2.84 GB), llama.cpp, 4 threads of a 2.1 GHz server processor. **Not measured on a
 phone.** A question counts as understood only if the whole query is right.
@@ -37,5 +48,7 @@ collected from people.
 - Without the graph the same model suggested, for a sore shoulder, incline or overhead presses, and for a
   sore knee, lunges.
 
-Run it: start `llama-server` with the model, then in `web`
-`KNOW_URL=http://127.0.0.1:8099 KNOW_SET=test2 KNOW_OUT=out.jsonl KNOW_STYLE=turns npx vitest run tests/know-score.test.ts`
+Run it with the app's engine, in `web`:
+`KNOW_SET=test3 KNOW_JOBS=jobs.txt npx vitest run tests/know-score.test.ts`, then
+`thinker_eval model.gguf jobs.txt 4 folder > said.txt` (built from `talk/src/main/cpp`), then
+`KNOW_SET=test3 KNOW_SAID=said.txt KNOW_OUT=out.jsonl npx vitest run tests/know-score.test.ts`

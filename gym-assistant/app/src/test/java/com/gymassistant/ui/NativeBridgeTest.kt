@@ -46,6 +46,15 @@ class NativeBridgeTest {
         override fun skipLive(turn: Int) { live += "skip $turn" }
         override fun tapLive() { live += "tap" }
         override fun closeLive() { live += "close" }
+        val mind = mutableListOf<String>()
+        override fun mindFiles() = "{}"
+        override fun fetchMind(title: String) { mind += "fetch $title" }
+        override fun pauseMind() { mind += "pause" }
+        override fun deleteMind() { mind += "delete" }
+        override fun openMind(lessons: List<List<String>>) { mind += "open $lessons" }
+        override fun askMind(id: Int, slot: Int, text: String, grammar: String, most: Int) { mind += "ask $id $slot $text $grammar $most" }
+        override fun stopMind() { mind += "stop" }
+        override fun closeMind() { mind += "close" }
         override fun ears() = "device"
         override fun openEars(language: String) { coach += "listen $language" }
         override fun closeEars() { coach += "deaf" }
@@ -85,6 +94,30 @@ class NativeBridgeTest {
         assertEquals(listOf(ExerciseType.LUNGE), host.opened)
         bridge.openProcessorTest()
         assertEquals(1, host.processorTests)
+    }
+
+    @Test
+    fun `the bigger model is fetched, taught and asked through the bridge`() {
+        val host = FakeHost()
+        val bridge = NativeBridge(host)
+        assertEquals("{}", bridge.thinkState())
+        bridge.thinkGet("Gemma")
+        bridge.thinkPause()
+        bridge.thinkOpen("""[["rules","asked \"so\"","line"],["speak"]]""")
+        for (bad in listOf(null, "", "[]", "[[]]", "{}", """[["a"],["b"],["c"]]""")) bridge.thinkOpen(bad)
+        bridge.thinkAsk(1, 0, " what now ", "root ::= \"x\"", 60)
+        bridge.thinkAsk(2, 1, "facts", null, 9999)
+        bridge.thinkAsk(0, 0, "x", "", 60)
+        bridge.thinkAsk(3, 2, "x", "", 60)
+        bridge.thinkAsk(3, 0, " ", "", 60)
+        bridge.thinkAsk(3, 0, "x".repeat(6001), "", 60)
+        bridge.thinkStop()
+        bridge.thinkClose()
+        bridge.thinkDelete()
+        assertEquals(
+            listOf("fetch Gemma", "pause", "open [[rules, asked \"so\", line], [speak]]", "ask 1 0 what now root ::= \"x\" 60", "ask 2 1 facts  400", "stop", "close", "delete"),
+            host.mind,
+        )
     }
 
     @Test

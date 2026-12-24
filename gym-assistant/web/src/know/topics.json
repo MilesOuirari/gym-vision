@@ -59,21 +59,6 @@
       }
     ]
   },
-  "creatine": {
-    "text": "Creatine monohydrate is well studied: 3 to 5 grams a day is the usual dose, and a loading phase is optional. It's considered safe for healthy adults. If you have kidney problems, diabetes, high blood pressure or take regular medication, ask your doctor first.",
-    "sources": [
-      {
-        "title": "ISSN position stand: safety and efficacy of creatine (2017)",
-        "url": "https://jissn.biomedcentral.com/articles/10.1186/s12970-017-0173-z",
-        "checked": "search result"
-      },
-      {
-        "title": "Scripps: Is creatine safe for your kidneys?",
-        "url": "https://www.scripps.org/news_items/8225-is-creatine-safe-for-your-kidneys",
-        "checked": "opened"
-      }
-    ]
-  },
   "before_training": {
     "text": "Before a session longer than an hour, carbohydrate helps: about 1 to 4 grams per kilogram, eaten 1 to 4 hours beforehand. Take the smaller amount when you're closer to training. For shorter sessions, a normal meal or light snack is usually enough.",
     "sources": [
