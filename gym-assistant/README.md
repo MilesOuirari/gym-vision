@@ -16,15 +16,25 @@ one thing only: fetching the live voice or the coach's bigger language model, if
   working muscles light up; the figure can be turned with a finger, slowed down, and dragged through
   the rep. `web/src/machines/AUTHORING.md` says how a machine is made and checked.
 
-**Your coach** (the Today screen, once six short questions are answered)
+**One coach** (the button in the middle of the bar, on every page, and during workout and cardio)
+
+- Say or type what you want, in English, German, French or Arabic, and it is changed at once: training
+  days, days off, holiday and illness, session length, place, exercises that never come again or come
+  back, diet, allergies, fasting, meal times, goal weight, what was eaten or trained, language, units,
+  voice, any page. It says what it did, and "Undo" takes it back.
+- Works without a download, by key words. With Gemma 4 it understands more; what the model writes is
+  held against the words that were really said before anything is changed.
+- The Today screen shows **one next step**: weigh in, eat this, train now, rest, sleep. One button does it,
+  "Not now" moves it. A missed meal, a missed session, pain, a bad night or less time change what comes
+  next (`web/src/person/solve.ts`). Below it the day as a line and the week.
+
+**Your profile** (a few short questions, each can be changed later)
 
 - A profile: body, goals, days and time, places, what is at home, what you can do now, what hurts.
   It is kept on the phone and nowhere else, and every answer can be changed.
 - A week planned from it, and one session for today with the reason for it in a sentence. The plan
   looks at what was trained in the last days, moves a missed session to a day that is left, makes
   every fourth week lighter, and listens to how you slept and feel.
-- Tell the coach in your own words, in four languages: "my knee hurts", "I only have 15 minutes
-  today", "I bought a pull-up bar". It says what it understood and changes the plan after a yes.
 - All of this is plain rules (`web/src/person`, `web/src/session`), not a language model.
 - **Talk with your coach**: a live conversation, spoken both ways, in English only. The voice model
   is not in the APK; the screen has a button that downloads it once (1.23 GB), with pause, resume,
@@ -64,7 +74,7 @@ one thing only: fetching the live voice or the coach's bigger language model, if
   that load it. What you managed sets the weight of the next workout.
 - Everything can also be done by tapping, so a microphone is not needed.
 
-**Find your machine** (the button in the middle)
+**Find your machine** (under Library)
 
 - Point the camera at a machine and it is named while you look, with up to three alternatives and
   the way into its 3D how-to. Recognised on the phone; no picture is kept.
@@ -107,7 +117,7 @@ one thing only: fetching the live voice or the coach's bigger language model, if
 
 **Ask your coach**
 
-- A button on the first screen loads Gemma 4 E2B (2.84 GB, once) with progress, pause and delete. After
+- A line on the coach's page loads Gemma 4 E2B (2.84 GB, once) with progress, pause and delete. After
   that the coach answers typed or spoken questions in English, German, French and Arabic, without
   the internet: exercises, joints, equipment, skills, today's plan, food of the day, vitamins and
   supplements. The movement it talks about plays in 3D above the answer.
@@ -367,8 +377,9 @@ Changed since then, and **not yet re-run on the phone**:
   left out because the answers were not usable. Its free answers can be wrong.
 - "Ask your coach" (2.8) has been tried on a computer only, with the app's own engine; the results are in
   `tools/know/README.md`. Neither its speed and memory on a phone nor the download there have been
-  tried, and the `talk8` build has never been run: it is compiled only. The machine instructions in
-  German, French and Arabic were translated by a language model. It is no medical advice.
+  tried, and the `talk8` build has never been run: it is compiled only. The instructions for machines
+  and exercises in German, French and Arabic were translated by a language model. It is no medical advice.
+- The camera coach still speaks and writes English only.
 - The coach's plans follow common training guidelines. No trainer or doctor has checked them, and
   nobody has trained with them for weeks. Pulse zones come from a formula that can be off by 10
   beats and more. German, French and Arabic texts have not been read by a native speaker.

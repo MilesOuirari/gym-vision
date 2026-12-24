@@ -75,6 +75,9 @@ export function useDietDay(profile: Profile | null): DietDay | null {
   return useMemo(() => (d && profile ? dietDay(d, profile, t, t.log, ws, quarter * 900_000 + 1) : null), [d, profile, t, ws, quarter])
 }
 
+/** What a plan of the programme depends on. The calories only in steps, so that a short walk does not turn the menu over. */
+export const planKey = (x: DietDay, day: string): string => [day, x.diet.style, x.diet.pattern, x.today.low, x.profile.diet, x.profile.avoid.join(), x.profile.mealsPerDay, Math.round(x.today.kcal / 80)].join('|')
+
 /** What is on the plate today: out of several plans on target, the one with the most vitamins and minerals. */
 export function plateFor(x: Pick<DietDay, 'profile' | 'today' | 'meals' | 'diet'>, seed: number, region: Region, tries = 40): DayPlan | null {
   const n = x.today

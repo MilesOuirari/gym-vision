@@ -5,7 +5,7 @@
 import { AnimatePresence, motion } from 'motion/react'
 import { useState } from 'react'
 import { bestSide } from '../../app/catalogue'
-import { animationOf, exerciseById, heatTiers } from '../../app/exercises'
+import { animationOf, exerciseById, exerciseText, heatTiers } from '../../app/exercises'
 import { dayOf, useProgramme } from '../../app/programme'
 import { navigate } from '../../app/router'
 import { useReducedMotion } from '../../app/settings'
@@ -30,7 +30,8 @@ export function ExerciseScreen({ id, k, n }: { id: string; k?: number; n?: numbe
   if (!x) return <main className="screen"><TopBar /><div className="empty"><h3>{t('not_found')}</h3></div></main>
   const anim = animationOf(x)
   const tiers = heatTiers(x.heat)
-  const lines = tab === 'steps' ? x.steps : tab === 'cues' ? x.cues : x.mistakes
+  const text = exerciseText(x, lang)
+  const lines = text[tab]
   const day = dayOf(p)
   const next = k && k < day.items.length ? exerciseById(day.items[k].exercise) : undefined
 
@@ -84,7 +85,7 @@ export function ExerciseScreen({ id, k, n }: { id: string; k?: number; n?: numbe
 
         <section className="eq-block place">
           <div className="cam-rating"><Icon name="tripod" /><b>{t('camera_place')}</b></div>
-          <p className="t2">{x.cameraHint}.</p>
+          <p className="t2">{text.camera}.</p>
         </section>
         {!x.liveCoaching && <p className="note"><Icon name="info" />{t('not_coached')}</p>}
       </div>

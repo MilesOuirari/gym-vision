@@ -1,0 +1,268 @@
+{
+  "squat": {
+    "steps": [
+      "Placez les pieds un peu plus écartés que les hanches, pointes légèrement vers l’extérieur.",
+      "Inspirez, gainez le ventre et envoyez les hanches vers l’arrière et vers le bas.",
+      "Descendez jusqu’à avoir les cuisses parallèles au sol, genoux au-dessus des pointes de pieds.",
+      "Poussez dans tout le pied pour vous relever complètement."
+    ],
+    "cues": [
+      "Genoux dans l’axe des pieds",
+      "Buste fier, regard devant",
+      "Talons au sol"
+    ],
+    "mistakes": [
+      "Genoux qui rentrent à la remontée",
+      "S’arrêter avant la parallèle",
+      "Basculer vers l’avant, buste qui s’effondre"
+    ],
+    "camera": "Corps entier dans le cadre, de profil ou face à la caméra"
+  },
+  "push_up": {
+    "steps": [
+      "Placez les mains sous les épaules, un peu plus écartées que la largeur des épaules.",
+      "Reculez les pieds pour former une seule ligne droite de la tête aux talons.",
+      "Descendez la poitrine jusqu’à frôler le sol, coudes à environ 45° du corps.",
+      "Repoussez le sol jusqu’à avoir les bras tendus."
+    ],
+    "cues": [
+      "Une seule ligne, de la tête aux talons",
+      "Coudes vers l’arrière, pas sur les côtés",
+      "Poitrine jusqu’en bas"
+    ],
+    "mistakes": [
+      "Bassin qui s’affaisse vers le sol",
+      "Demi-répétitions sans descendre assez",
+      "Coudes écartés à l’horizontale"
+    ],
+    "camera": "Corps entier dans le cadre, de profil par rapport à la caméra"
+  },
+  "bicep_curl": {
+    "steps": [
+      "Tenez-vous bien droit, un haltère dans chaque main, paumes vers l’avant.",
+      "Collez les coudes le long du corps.",
+      "Montez les haltères jusqu’à avoir les avant-bras à la verticale.",
+      "Redescendez lentement jusqu’à tendre à nouveau les bras."
+    ],
+    "cues": [
+      "Coudes collés aux côtes",
+      "Lentement à la descente",
+      "Pas d’élan avec les hanches"
+    ],
+    "mistakes": [
+      "Balancer le corps pour monter la charge",
+      "Coudes qui partent vers l’avant",
+      "Ne pas tendre les bras en bas"
+    ],
+    "camera": "Haut du corps dans le cadre, de profil ou face à la caméra"
+  },
+  "shoulder_press": {
+    "steps": [
+      "Tenez les haltères à hauteur d’épaules, paumes vers l’avant, coudes sous les poignets.",
+      "Gainez le ventre et serrez les fessiers.",
+      "Poussez à la verticale jusqu’à verrouiller les bras au-dessus de la tête.",
+      "Redescendez en contrôlant jusqu’aux épaules."
+    ],
+    "cues": [
+      "Côtes rentrées",
+      "Poussez vers le haut, pas vers l’avant",
+      "Verrouillez en haut"
+    ],
+    "mistakes": [
+      "Cambrer le bas du dos",
+      "S’arrêter avant d’avoir les bras tendus",
+      "Laisser les coudes partir derrière le corps"
+    ],
+    "camera": "Haut du corps et bras levés dans le cadre, face à la caméra"
+  },
+  "boxing": {
+    "steps": [
+      "Placez-vous de profil, pied avant devant, mains hautes au niveau du menton.",
+      "Pivotez la hanche et l’épaule arrière pendant que la main arrière part tout droit.",
+      "Allez jusqu’à l’extension complète, poing tourné paume vers le bas.",
+      "Ramenez la main directement en garde."
+    ],
+    "cues": [
+      "Frappez sec, revenez sec",
+      "L’autre main reste au menton",
+      "Pivotez le pied arrière"
+    ],
+    "mistakes": [
+      "Baisser la main de garde",
+      "Se pencher au-dessus du pied avant",
+      "Bras pas complètement tendu"
+    ],
+    "camera": "Coups droits. Haut du corps dans le cadre, de profil, en frappant en travers de l’image"
+  },
+  "plank": {
+    "steps": [
+      "Posez les avant-bras au sol, coudes sous les épaules.",
+      "Reculez les pieds et soulevez-vous pour former une seule ligne droite.",
+      "Serrez les fessiers et rentrez le nombril.",
+      "Tenez la position en respirant régulièrement."
+    ],
+    "cues": [
+      "Ligne droite, des oreilles aux chevilles",
+      "Serrez les fessiers",
+      "Respirez"
+    ],
+    "mistakes": [
+      "Bassin qui s’affaisse",
+      "Fesses trop hautes",
+      "Bloquer la respiration"
+    ],
+    "camera": "Corps entier dans le cadre, de profil par rapport à la caméra"
+  },
+  "lunge": {
+    "steps": [
+      "Tenez-vous bien droit, pieds écartés à la largeur des hanches.",
+      "Faites un grand pas vers l’avant.",
+      "Descendez jusqu’à avoir la cuisse avant parallèle au sol et le genou arrière qui le frôle.",
+      "Poussez dans le talon avant pour vous relever."
+    ],
+    "cues": [
+      "Buste droit",
+      "Genou avant au-dessus de la cheville",
+      "Relevez-vous complètement"
+    ],
+    "mistakes": [
+      "Genou avant qui rentre vers l’intérieur",
+      "Pas trop court, talon qui décolle",
+      "Se pencher fortement vers l’avant"
+    ],
+    "camera": "Fente ou squat fendu. Corps entier dans le cadre, de profil par rapport à la caméra"
+  },
+  "deadlift": {
+    "steps": [
+      "Placez les pieds sous la barre, écartés à la largeur des hanches, la barre au-dessus du milieu des pieds.",
+      "Basculez au niveau des hanches et saisissez la barre juste à l’extérieur des jambes.",
+      "Poitrine sortie, dos plat, mettez la barre en tension.",
+      "Poussez le sol et redressez-vous complètement, puis redescendez de la même façon."
+    ],
+    "cues": [
+      "La barre reste près des jambes",
+      "Dos plat",
+      "Hanches et épaules montent ensemble"
+    ],
+    "mistakes": [
+      "Arrondir le bas du dos",
+      "Barre qui s’éloigne du corps",
+      "Se pencher en arrière en haut"
+    ],
+    "camera": "Soulevé de terre ou charnière de hanches. Corps entier dans le cadre, de profil par rapport à la caméra"
+  },
+  "lateral_raise": {
+    "steps": [
+      "Tenez-vous bien droit, haltères le long du corps, coudes légèrement fléchis.",
+      "Levez les bras sur les côtés.",
+      "Arrêtez-vous quand vos mains arrivent à hauteur d’épaules.",
+      "Redescendez lentement."
+    ],
+    "cues": [
+      "Menez le mouvement avec les coudes",
+      "Stop à hauteur d’épaules",
+      "Épaules basses, loin des oreilles"
+    ],
+    "mistakes": [
+      "Hausser les épaules pour monter la charge",
+      "Prendre de l’élan avec les hanches",
+      "Monter bien au-dessus des épaules"
+    ],
+    "camera": "Haut du corps et les deux bras dans le cadre, face à la caméra"
+  },
+  "bent_over_row": {
+    "steps": [
+      "Tenez la barre à hauteur de hanches, mains juste à l’extérieur des jambes.",
+      "Penchez-vous en avant jusqu’à avoir le buste à environ 45° du sol, genoux souples.",
+      "Tirez la barre vers le bas des côtes en serrant les omoplates.",
+      "Redescendez-la jusqu’à avoir les bras tendus."
+    ],
+    "cues": [
+      "Dos plat",
+      "Tirez les coudes vers l’arrière",
+      "Le buste reste immobile"
+    ],
+    "mistakes": [
+      "Se redresser en tirant",
+      "Arrondir le dos",
+      "Monter la charge par à-coups"
+    ],
+    "camera": "Corps entier dans le cadre, de profil par rapport à la caméra"
+  },
+  "glute_bridge": {
+    "steps": [
+      "Allongez-vous sur le dos, genoux fléchis, pieds à plat et écartés à la largeur des hanches.",
+      "Poussez dans les talons et montez le bassin.",
+      "Arrêtez-vous quand épaules, hanches et genoux sont alignés, puis serrez les fessiers.",
+      "Redescendez lentement."
+    ],
+    "cues": [
+      "Poussez dans les talons",
+      "Serrez en haut",
+      "Côtes rentrées"
+    ],
+    "mistakes": [
+      "Cambrer le bas du dos en haut",
+      "Ne monter qu’à mi-hauteur",
+      "Genoux qui s’écartent vers l’extérieur"
+    ],
+    "camera": "Pont fessier ou hip thrust. Allongé de profil par rapport à la caméra, corps entier dans le cadre"
+  },
+  "sit_up": {
+    "steps": [
+      "Allongez-vous sur le dos, genoux fléchis, pieds à plat.",
+      "Croisez les bras sur la poitrine.",
+      "Enroulez le buste, vertèbre par vertèbre, jusqu’à approcher la poitrine des cuisses.",
+      "Déroulez le dos vers le sol en contrôlant."
+    ],
+    "cues": [
+      "Enroulez, sans à-coups",
+      "Soufflez en montant",
+      "Pieds au sol"
+    ],
+    "mistakes": [
+      "Tirer sur la nuque",
+      "Se laisser retomber trop vite",
+      "Pieds qui décollent du sol"
+    ],
+    "camera": "Redressement assis ou crunch. Allongé de profil par rapport à la caméra, corps entier dans le cadre"
+  },
+  "jumping_jack": {
+    "steps": [
+      "Tenez-vous debout, pieds joints et bras le long du corps.",
+      "Sautez en écartant largement les pieds tout en montant les bras au-dessus de la tête.",
+      "Revenez en sautant à la position de départ.",
+      "Gardez un rythme régulier."
+    ],
+    "cues": [
+      "Réception en douceur",
+      "Bras tout en haut",
+      "Rythme régulier"
+    ],
+    "mistakes": [
+      "Bras qui s’arrêtent à hauteur d’épaules",
+      "Réception lourde, pieds à plat",
+      "Pieds qui s’écartent à peine"
+    ],
+    "camera": "Corps entier dans le cadre, avec de la place pour les bras au-dessus de la tête, face à la caméra"
+  },
+  "lat_pulldown": {
+    "steps": [
+      "Réglez le boudin pour que vos genoux soient bien calés dessous.",
+      "Saisissez la barre avec les mains écartées d’une largeur de main de plus que les épaules.",
+      "Penchez-vous légèrement en arrière et tirez jusqu’aux clavicules.",
+      "Laissez remonter la barre jusqu’à avoir les bras presque tendus."
+    ],
+    "cues": [
+      "D’abord, abaissez les omoplates",
+      "Coudes vers les côtes",
+      "Gardez l’inclinaison du buste"
+    ],
+    "mistakes": [
+      "Se balancer en arrière pour arracher la charge",
+      "Tirer derrière la nuque",
+      "Hausser les épaules vers les oreilles"
+    ],
+    "camera": "Assis, de profil ou de trois quarts dos"
+  }
+}

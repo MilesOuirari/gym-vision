@@ -1,0 +1,160 @@
+{"id":"o001","lang":"en","text":"can only do tuesdays and saturdays from now on","gold":{"do":["days_only tue,sat"]},"alt":[]}
+{"id":"o002","lang":"en","text":"Put Sunday on there too, I've got the time now","gold":{"do":["days_add sun"]},"alt":[]}
+{"id":"o003","lang":"en","text":"Fridays don't work for me anymore","gold":{"do":["days_drop fri"]},"alt":[]}
+{"id":"o004","lang":"en","text":"not gonna make it tommorow","gold":{"do":["off tomorrow"]},"alt":[]}
+{"id":"o005","lang":"en","text":"skip thursday this week, got a wedding","gold":{"do":["off thu"]},"alt":[]}
+{"id":"o006","lang":"en","text":"flying to Spain for 10 days so no workouts","gold":{"do":["away 10"]},"alt":[]}
+{"id":"o007","lang":"en","text":"ugh I've caught the flu","gold":{"do":["away 3"]},"alt":[]}
+{"id":"o008","lang":"en","text":"im back from holiday lets go","gold":{"do":["back_again"]},"alt":[]}
+{"id":"o009","lang":"en","text":"I joined a gym yesterday so I can use that as well as my living room","gold":{"do":["also gym"]},"alt":[]}
+{"id":"o010","lang":"en","text":"no more burpees ever, I hate them","gold":{"do":["never burpee"]},"alt":[]}
+{"id":"o011","lang":"en","text":"lunges are fine by me again, put them back in whenever","gold":{"do":["allow walking lunge"]},"alt":[]}
+{"id":"o012","lang":"en","text":"not feeling the pull ups today give me something else","gold":{"do":["swap pull up"]},"alt":[]}
+{"id":"o013","lang":"en","text":"make every session 25 minutes going forward","gold":{"do":["minutes_always 25"]},"alt":[]}
+{"id":"o014","lang":"en","text":"stopped eating meat, fish is still ok tho","gold":{"do":["diet pescatarian"]},"alt":[]}
+{"id":"o015","lang":"en","text":"im lactose intolerant so keep dairy out of it","gold":{"do":["avoid dairy"]},"alt":[]}
+{"id":"o016","lang":"en","text":"turns out the nut allergy was a false alarm, I can have them again","gold":{"do":["eats nuts"]},"alt":[]}
+{"id":"o017","lang":"en","text":"I'd rather spread my food over five smaller meals a day","gold":{"do":["meals 5"]},"alt":[]}
+{"id":"o018","lang":"en","text":"put me on a mediterranean style plan","gold":{"do":["style mediterranean"]},"alt":[]}
+{"id":"o019","lang":"en","text":"lets do 16 8 fasting","gold":{"do":["fasting h16"]},"alt":[]}
+{"id":"o020","lang":"en","text":"i usually work out around half six in the morning","gold":{"do":["train_at 06:30"]},"alt":[]}
+{"id":"o021","lang":"en","text":"I wanna get down to 72 kilos","gold":{"do":["goal_weight 72"]},"alt":[]}
+{"id":"o022","lang":"en","text":"the weight's coming off too quick for my liking, take it slow","gold":{"do":["pace slow"]},"alt":[]}
+{"id":"o023","lang":"en","text":"End the weight programme, I'm done cutting.","gold":{"do":["stop_diet"]},"alt":[]}
+{"id":"o024","lang":"en","text":"switch the weights to pounds","gold":{"do":["units lb"]},"alt":[]}
+{"id":"o025","lang":"en","text":"turned 46 last week, update that","gold":{"do":["age 46"]},"alt":[]}
+{"id":"o026","lang":"en","text":"my resting heart rate is 58 btw","gold":{"do":["pulse 58"]},"alt":[]}
+{"id":"o027","lang":"en","text":"managed 23 push ups in a row this morning","gold":{"do":["best push 23"]},"alt":[]}
+{"id":"o028","lang":"en","text":"just got off the bike, did 40 mins","gold":{"do":["did cardio 40"]},"alt":[]}
+{"id":"o029","lang":"en","text":"had two eggs on toast for breakfast","gold":{"do":["ate"]},"alt":[]}
+{"id":"o030","lang":"en","text":"alright lets start","gold":{"do":["start"]},"alt":[]}
+{"id":"o031","lang":"en","text":"oops no, undo that","gold":{"do":["undo"]},"alt":[]}
+{"id":"o032","lang":"en","text":"show me my progres","gold":{"do":["open progress"]},"alt":[]}
+{"id":"o033","lang":"en","text":"I'm vegan now and I can only train Mondays and Thursdays","gold":{"do":["diet vegan","days_only mon,thu"]},"alt":[]}
+{"id":"o034","lang":"en","text":"open the camera and turn the voice off","gold":{"do":["open camera","voice off"]},"alt":[]}
+{"id":"o035","lang":"en","text":"I'm pregnant, and please no planks anymore","gold":{"do":["pregnant","never plank"]},"alt":[]}
+{"id":"o036","lang":"en","text":"new goal is 80kg and just so you know i train at 7pm","gold":{"do":["goal_weight 80","train_at 19:00"]},"alt":[]}
+{"id":"o037","lang":"en","text":"feeling better now, but leave the jumping jacks out of todays session","gold":{"do":["back_again","swap jumping jack"]},"alt":[]}
+{"id":"o038","lang":"en","text":"my left shoulder is killing me","gold":{"do":["sore shoulder"]},"alt":[]}
+{"id":"o039","lang":"en","text":"only got fifteen minutes today","gold":{"do":["minutes 15"]},"alt":[]}
+{"id":"o040","lang":"en","text":"slept like 3 hours, im wrecked","gold":{"do":["tired"]},"alt":[]}
+{"id":"o041","lang":"de","text":"Ich kann ab jetzt nur noch montags, mittwochs und freitags","gold":{"do":["days_only mon,wed,fri"]},"alt":[]}
+{"id":"o042","lang":"de","text":"samstag geht bei mir jetzt auch","gold":{"do":["days_add sat"]},"alt":[]}
+{"id":"o043","lang":"de","text":"dienstags fällt bei mir ab sofort flach","gold":{"do":["days_drop tue"]},"alt":[]}
+{"id":"o044","lang":"de","text":"morgen wird das nix mit training","gold":{"do":["off tomorrow"]},"alt":[]}
+{"id":"o045","lang":"de","text":"Am Mittwoch bin ich ausnahmsweise raus","gold":{"do":["off wed"]},"alt":[]}
+{"id":"o046","lang":"de","text":"bin zwei wochen im urlaub","gold":{"do":["away 14"]},"alt":[]}
+{"id":"o047","lang":"de","text":"Mich hats erwischt, ich lieg mit Fieber im Bett","gold":{"do":["away 3"]},"alt":[]}
+{"id":"o048","lang":"de","text":"Bin wieder gesund!","gold":{"do":["back_again"]},"alt":[]}
+{"id":"o049","lang":"de","text":"ich trainier ab jetzt immer im park","gold":{"do":["always park"]},"alt":[]}
+{"id":"o050","lang":"de","text":"Streich Bankdrücken für immer aus meinem Plan","gold":{"do":["never bench press"]},"alt":[]}
+{"id":"o051","lang":"de","text":"Kniebeugen kannst du mir ruhig wieder reinnehmen","gold":{"do":["allow bodyweight squat"]},"alt":[]}
+{"id":"o052","lang":"de","text":"tausch mal die liegestütze für heute aus","gold":{"do":["swap push up"]},"alt":[]}
+{"id":"o053","lang":"de","text":"Plan künftig nur noch eine halbe Stunde pro Einheit ein","gold":{"do":["minutes_always 30"]},"alt":[]}
+{"id":"o054","lang":"de","text":"ich esse wieder alles, auch fleisch","gold":{"do":["diet none"]},"alt":[]}
+{"id":"o055","lang":"de","text":"Schweinefleisch mag ich überhaupt nicht, lass das weg","gold":{"do":["avoid pork"]},"alt":[]}
+{"id":"o056","lang":"de","text":"laut Arzt vertrag ich Gluten doch, kannst du wieder einplanen","gold":{"do":["eats gluten"]},"alt":[]}
+{"id":"o057","lang":"de","text":"mach mir bitte drei mahlzeiten am tag","gold":{"do":["meals 3"]},"alt":[]}
+{"id":"o058","lang":"de","text":"ich würd gern mal low carb probiern","gold":{"do":["style low_carb"]},"alt":[]}
+{"id":"o059","lang":"de","text":"Ich faste jetzt für Ramadan","gold":{"do":["fasting ramadan"]},"alt":[]}
+{"id":"o060","lang":"de","text":"vor 12 uhr ess ich nie was, das ist meine erste mahlzeit","gold":{"do":["first_meal 12:00"]},"alt":[]}
+{"id":"o061","lang":"de","text":"Meistens geh ich so gegen 18 Uhr trainieren","gold":{"do":["train_at 18:00"]},"alt":[]}
+{"id":"o062","lang":"de","text":"Mein Wunschgewicht sind 68 Kilo","gold":{"do":["goal_weight 68"]},"alt":[]}
+{"id":"o063","lang":"de","text":"das abnehmen darf ruhig schneller gehen","gold":{"do":["pace fast"]},"alt":[]}
+{"id":"o064","lang":"de","text":"Stell die App auf Englisch um","gold":{"do":["language en"]},"alt":[]}
+{"id":"o065","lang":"de","text":"bitte nichts mehr laut vorlesen","gold":{"do":["voice off"]},"alt":[]}
+{"id":"o066","lang":"de","text":"Die ganzen Animationen nerven, weniger Gezappel auf dem Bildschirm bitte","gold":{"do":["motion less"]},"alt":[]}
+{"id":"o067","lang":"de","text":"ich bin 1,83 groß","gold":{"do":["height 183"]},"alt":[]}
+{"id":"o068","lang":"de","text":"Bin totaler Anfänger was Sport angeht","gold":{"do":["level new"]},"alt":[]}
+{"id":"o069","lang":"de","text":"Klimmzüge schaff ich inzwischen 8 am Stück","gold":{"do":["best pull 8"]},"alt":[]}
+{"id":"o070","lang":"de","text":"war grad 45 minuten joggen","gold":{"do":["did cardio 45"]},"alt":[]}
+{"id":"o071","lang":"de","text":"hab mir eben nen döner reingezogen","gold":{"do":["ate"]},"alt":[]}
+{"id":"o072","lang":"de","text":"zeig mir die woche","gold":{"do":["open week"]},"alt":[]}
+{"id":"o073","lang":"de","text":"Ich bin jetzt Vegetarier und Nüsse vertrag ich auch nicht","gold":{"do":["diet vegetarian","avoid nuts"]},"alt":[]}
+{"id":"o074","lang":"de","text":"Öffne die Einstellungen und mach die Stimme wieder an","gold":{"do":["open settings","voice on"]},"alt":[]}
+{"id":"o075","lang":"de","text":"hab heute schon 20 minuten hanteln gestemmt und danach nen proteinshake getrunken","gold":{"do":["did strength 20","ate"]},"alt":[]}
+{"id":"o076","lang":"de","text":"Donnerstag streichen wir ganz, dafür kommt Sonntag dazu","gold":{"do":["days_drop thu","days_add sun"]},"alt":[]}
+{"id":"o077","lang":"de","text":"Springen ist wieder ok weil die Nachbarn ausgezogen sind, und Hampelmänner darfst du auch wieder einplanen","gold":{"do":["loud","allow jumping jack"]},"alt":[]}
+{"id":"o078","lang":"de","text":"Mein Knie tut wieder weh","gold":{"do":["sore knee"]},"alt":[]}
+{"id":"o079","lang":"de","text":"heut bin ich im fitnessstudio","gold":{"do":["place gym"]},"alt":[]}
+{"id":"o080","lang":"de","text":"hab mir jetzt kurzhanteln gekauft","gold":{"do":["have dumbbells"]},"alt":[]}
+{"id":"o081","lang":"fr","text":"je peux plus que le lundi et le jeudi maintenant","gold":{"do":["days_only mon,thu"]},"alt":[]}
+{"id":"o082","lang":"fr","text":"Rajoutez le dimanche, je suis libre ce jour-là désormais","gold":{"do":["days_add sun"]},"alt":[]}
+{"id":"o083","lang":"fr","text":"le mercredi c'est mort dorénavant","gold":{"do":["days_drop wed"]},"alt":[]}
+{"id":"o084","lang":"fr","text":"demain je zappe la séanse","gold":{"do":["off tomorrow"]},"alt":[]}
+{"id":"o085","lang":"fr","text":"Exceptionnellement, pas de sport pour moi samedi","gold":{"do":["off sat"]},"alt":[]}
+{"id":"o086","lang":"fr","text":"je pars en vacances","gold":{"do":["away 7"]},"alt":[]}
+{"id":"o087","lang":"fr","text":"Je suis cloué au lit avec une gastro depuis ce matin","gold":{"do":["away 3"]},"alt":[]}
+{"id":"o088","lang":"fr","text":"c'est bon je suis guéri","gold":{"do":["back_again"]},"alt":[]}
+{"id":"o089","lang":"fr","text":"À partir de maintenant je m'entraînerai chez moi","gold":{"do":["always home"]},"alt":[]}
+{"id":"o090","lang":"fr","text":"ne me mets plus jamais de mountain climbers","gold":{"do":["never mountain climber"]},"alt":[]}
+{"id":"o091","lang":"fr","text":"Vous pouvez remettre les tractions au programme","gold":{"do":["allow pull up"]},"alt":[]}
+{"id":"o092","lang":"fr","text":"pas envie de faire la chaise aujourdhui propose autre chose","gold":{"do":["swap wall sit"]},"alt":[]}
+{"id":"o093","lang":"fr","text":"Cale mes entraînements sur 45 minutes à chaque fois","gold":{"do":["minutes_always 45"]},"alt":[]}
+{"id":"o094","lang":"fr","text":"je mange halal","gold":{"do":["diet halal"]},"alt":[]}
+{"id":"o095","lang":"fr","text":"Les fruits de mer, j'y suis allergique","gold":{"do":["avoid shellfish"]},"alt":[]}
+{"id":"o096","lang":"fr","text":"finalement les œufs je peux en remanger","gold":{"do":["eats egg"]},"alt":[]}
+{"id":"o097","lang":"fr","text":"Je préférerais prendre quatre repas par jour","gold":{"do":["meals 4"]},"alt":[]}
+{"id":"o098","lang":"fr","text":"on passe sur du keto","gold":{"do":["style keto"]},"alt":[]}
+{"id":"o099","lang":"fr","text":"j'arrête le jeûne, ça me réussit pas","gold":{"do":["fasting none"]},"alt":[]}
+{"id":"o100","lang":"fr","text":"Mon premier repas, c'est vers 10h30","gold":{"do":["first_meal 10:30"]},"alt":[]}
+{"id":"o101","lang":"fr","text":"moi c'est à 12h15 que je vais m'entraîner d'habitude","gold":{"do":["train_at 12:15"]},"alt":[]}
+{"id":"o102","lang":"fr","text":"j'aimerais redescendre à 65 kg","gold":{"do":["goal_weight 65"]},"alt":[]}
+{"id":"o103","lang":"fr","text":"Pour la perte de poids, un rythme normal me convient très bien","gold":{"do":["pace normal"]},"alt":[]}
+{"id":"o104","lang":"fr","text":"mets l'appli en arabe stp","gold":{"do":["language ar"]},"alt":[]}
+{"id":"o105","lang":"fr","text":"Vous pouvez réactiver toutes les animations","gold":{"do":["motion full"]},"alt":[]}
+{"id":"o106","lang":"fr","text":"j'ai 52 ans au fait","gold":{"do":["age 52"]},"alt":[]}
+{"id":"o107","lang":"fr","text":"Ça fait des années que je fais de la muscu","gold":{"do":["level years"]},"alt":[]}
+{"id":"o108","lang":"fr","text":"je tiens la planche 90 secondes maintenant","gold":{"do":["best plank 90"]},"alt":[]}
+{"id":"o109","lang":"fr","text":"j'ai nagé une heure ce matin","gold":{"do":["did cardio 60"]},"alt":[]}
+{"id":"o110","lang":"fr","text":"je viens d'avaler une salade niçoise","gold":{"do":["ate"]},"alt":[]}
+{"id":"o111","lang":"fr","text":"Annule ce que tu viens de changer","gold":{"do":["undo"]},"alt":[]}
+{"id":"o112","lang":"fr","text":"ouvre la photo de repas, je vais prendre mon assiette","gold":{"do":["open meal_photo"]},"alt":[]}
+{"id":"o113","lang":"fr","text":"Je suis enceinte, donc arrêtez le régime s'il vous plaît","gold":{"do":["pregnant","stop_diet"]},"alt":[]}
+{"id":"o114","lang":"fr","text":"ok on démarre, et coupe ta voix","gold":{"do":["start","voice off"]},"alt":[]}
+{"id":"o115","lang":"fr","text":"Je me suis inscrit à une salle en plus de la maison, et passe les unités en kilos","gold":{"do":["also gym","units kg"]},"alt":[]}
+{"id":"o116","lang":"fr","text":"le vendredi je peux plus, et sans gluten stp","gold":{"do":["days_drop fri","avoid gluten"]},"alt":[]}
+{"id":"o117","lang":"fr","text":"Affichez les vitamines, et sachez que je ne tolère pas le soja","gold":{"do":["open vitamins","avoid soy"]},"alt":[]}
+{"id":"o118","lang":"fr","text":"j'ai trop mal au dos","gold":{"do":["sore back"]},"alt":[]}
+{"id":"o119","lang":"fr","text":"aujourd'hui ce sera au parc pour moi","gold":{"do":["place park"]},"alt":[]}
+{"id":"o120","lang":"fr","text":"la balance affiche 77 kilos ce matin","gold":{"do":["weight 77"]},"alt":[]}
+{"id":"o121","lang":"ar","text":"لا أستطيع التمرن من الآن إلا يومي الثلاثاء والأحد","gold":{"do":["days_only tue,sun"]},"alt":[]}
+{"id":"o122","lang":"ar","text":"ضيف السبت كمان انا بقيت فاضي فيه","gold":{"do":["days_add sat"]},"alt":[]}
+{"id":"o123","lang":"ar","text":"الجمعة ما عاد تزبط معي ابدا","gold":{"do":["days_drop fri"]},"alt":[]}
+{"id":"o124","lang":"ar","text":"بكرة مش هقدر اتمرن","gold":{"do":["off tomorrow"]},"alt":[]}
+{"id":"o125","lang":"ar","text":"ألغِ تمرين يوم الاثنين هذه المرة فقط","gold":{"do":["off mon"]},"alt":[]}
+{"id":"o126","lang":"ar","text":"مسافر عالأردن خمس ايام","gold":{"do":["away 5"]},"alt":[]}
+{"id":"o127","lang":"ar","text":"انا عيان وعندي دور برد جامد","gold":{"do":["away 3"]},"alt":[]}
+{"id":"o128","lang":"ar","text":"لقد عدت من إجازتي","gold":{"do":["back_again"]},"alt":[]}
+{"id":"o129","lang":"ar","text":"من الآن فصاعداً سأتمرن في النادي الرياضي","gold":{"do":["always gym"]},"alt":[]}
+{"id":"o130","lang":"ar","text":"ما عمرك تزيدلي البيربي","gold":{"do":["never burpee"]},"alt":[]}
+{"id":"o131","lang":"ar","text":"يمكنك إعادة الرفعة المميتة إلى خطتي","gold":{"do":["allow deadlift"]},"alt":[]}
+{"id":"o132","lang":"ar","text":"بدّلي تمرين البلانك اليوم بشي تاني","gold":{"do":["swap plank"]},"alt":[]}
+{"id":"o133","lang":"ar","text":"اجعل مدة كل حصة عشرين دقيقة دائماً","gold":{"do":["minutes_always 20"]},"alt":[]}
+{"id":"o134","lang":"ar","text":"بقيت نباتي صرف، لا لحمة ولا لبن ولا بيض","gold":{"do":["diet vegan"]},"alt":[]}
+{"id":"o135","lang":"ar","text":"لدي حساسية من السمسم","gold":{"do":["avoid sesame"]},"alt":[]}
+{"id":"o136","lang":"ar","text":"صرت آكل سمك من جديد رجّعه عالأكل","gold":{"do":["eats fish"]},"alt":[{"do":["diet pescatarian"]}]}
+{"id":"o137","lang":"ar","text":"أريد اتباع حمية داش","gold":{"do":["style dash"]},"alt":[]}
+{"id":"o138","lang":"ar","text":"سأبدأ صيام ٥:٢","gold":{"do":["fasting five_two"]},"alt":[]}
+{"id":"o139","lang":"ar","text":"أنا ديما نترينا مع 9 تاع الليل","gold":{"do":["train_at 21:00"]},"alt":[]}
+{"id":"o140","lang":"ar","text":"أريد أن يصبح وزني ٧٠ كيلوغراماً","gold":{"do":["goal_weight 70"]},"alt":[]}
+{"id":"o141","lang":"ar","text":"أوقف برنامج إنقاص الوزن","gold":{"do":["stop_diet"]},"alt":[]}
+{"id":"o142","lang":"ar","text":"حوّل لغة التطبيق إلى الفرنسية","gold":{"do":["language fr"]},"alt":[]}
+{"id":"o143","lang":"ar","text":"استخدم الرطل بدلاً من الكيلوغرام","gold":{"do":["units lb"]},"alt":[]}
+{"id":"o144","lang":"ar","text":"طولي متر وسبعين","gold":{"do":["height 170"]},"alt":[]}
+{"id":"o145","lang":"ar","text":"معدل نبضي أثناء الراحة ٦٤","gold":{"do":["pulse 64"]},"alt":[]}
+{"id":"o146","lang":"ar","text":"بلعب حديد بقالي سنين","gold":{"do":["level years"]},"alt":[]}
+{"id":"o147","lang":"ar","text":"أصبحت أؤدي ٤٠ قرفصاء متتالية","gold":{"do":["best squat 40"]},"alt":[]}
+{"id":"o148","lang":"ar","text":"درت نص ساعة تاع حديد فالصالة","gold":{"do":["did strength 30"]},"alt":[]}
+{"id":"o149","lang":"ar","text":"لسه واكل طبق كشري","gold":{"do":["ate"]},"alt":[]}
+{"id":"o150","lang":"ar","text":"ابدأ التمرين الآن","gold":{"do":["start"]},"alt":[]}
+{"id":"o151","lang":"ar","text":"رجّع آخر تغيير عملته","gold":{"do":["undo"]},"alt":[]}
+{"id":"o152","lang":"ar","text":"افتح صفحة ملفي الشخصي","gold":{"do":["open profile"]},"alt":[]}
+{"id":"o153","lang":"ar","text":"انا حامل، وشيل الجمبينج جاك من البرنامج للأبد","gold":{"do":["pregnant","never jumping jack"]},"alt":[]}
+{"id":"o154","lang":"ar","text":"بطلت ابقى نباتي ورجعت آكل كل حاجة، ومن هنا ورايح هتمرن في البيت","gold":{"do":["diet none","always home"]},"alt":[]}
+{"id":"o155","lang":"ar","text":"غيّر اللغة إلى العربية وقلّل الحركة على الشاشة","gold":{"do":["language ar","motion less"]},"alt":[]}
+{"id":"o156","lang":"ar","text":"دروك نقدر ننقز عادي، وحل لي المكتبة تاع التمارين","gold":{"do":["loud","open library"]},"alt":[]}
+{"id":"o157","lang":"ar","text":"أنا في الثلاثين من عمري ومبتدئ تماماً","gold":{"do":["age 30","level new"]},"alt":[]}
+{"id":"o158","lang":"ar","text":"ضهري واجعني النهارده","gold":{"do":["sore back"]},"alt":[]}
+{"id":"o159","lang":"ar","text":"لدي عشر دقائق فقط اليوم","gold":{"do":["minutes 10"]},"alt":[]}
+{"id":"o160","lang":"ar","text":"اشتريت حبل مطاط للتمرين","gold":{"do":["have band"]},"alt":[]}

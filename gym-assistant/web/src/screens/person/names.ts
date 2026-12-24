@@ -4,6 +4,7 @@ import { muscleName } from '../../i18n'
 import type { Need } from '../../moves/types'
 import { moveName } from '../../moves/words'
 import type { Place } from '../../person/person'
+import { sayOrder } from '../../person/orderWords'
 import type { Wish } from '../../person/tell'
 import type { DayFocus, Why } from '../../person/week'
 import type { P, PKey } from '../../person/words'
@@ -18,7 +19,7 @@ export const whyText = (p: P, w: Why, lang: Parameters<typeof muscleTitle>[1]): 
   w.k === 'aim' ? p(`why_aim_${w.aim}`) : w.k === 'done' ? '' : 'muscle' in w ? p(`why_${w.k}`, { muscle: muscleTitle(w.muscle, lang) }) : p(`why_${w.k}` as PKey)
 
 /** One understood wish, as the app says it back. */
-export function meaningOf(x: Wish, p: P, lang: Parameters<typeof moveName>[1], weight: string): string {
+export function meaningOf(x: Wish, p: P, lang: Parameters<typeof moveName>[1], weight: (kg: number) => string): string {
   switch (x.k) {
     case 'sore': return p('set_sore', { part: p(`part_${x.part}` as 'part_knee') })
     case 'fine': return p('set_fine', { part: p(`part_${x.part}` as 'part_knee') })
@@ -33,8 +34,9 @@ export function meaningOf(x: Wish, p: P, lang: Parameters<typeof moveName>[1], w
     case 'days': return p('set_days', { n: x.n })
     case 'quiet': return p('set_quiet')
     case 'loud': return p('set_loud')
-    case 'weight': return p('set_weight', { n: weight })
+    case 'weight': return p('set_weight', { n: weight(x.kg) })
     case 'aim': return p('set_aim', { aim: p(`aim_${x.aim}`) })
     case 'skill': return p('set_skill', { skill: moveName(x.skill, lang) })
+    default: return sayOrder(x, lang, weight)
   }
 }

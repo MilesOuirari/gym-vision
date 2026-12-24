@@ -124,7 +124,9 @@
   "id": "plate_loaded_lat_pulldown",
   "name": {
    "en": "Plate-loaded lat pulldown",
-   "de": "Rückenzugmaschine Dual (Plate Loaded)"
+   "de": "Rückenzugmaschine Dual (Plate Loaded)",
+   "fr": "Tirage vertical à disques",
+   "ar": "سحب علوي بالأقراص"
   },
   "aliases": [
    "Iso-lateral front lat pulldown",
@@ -179,7 +181,10 @@
  {
   "id": "lat_pulldown_low_row_combo",
   "name": {
-   "en": "Lat pulldown / low row combo"
+   "en": "Lat pulldown / low row combo",
+   "de": "Latzug mit Ruderzug",
+   "fr": "Tirage vertical et tirage bas combinés",
+   "ar": "جهاز السحب العالي والتجديف السفلي"
   },
   "aliases": [
    "Dual lat pulldown and row",
@@ -296,7 +301,8 @@
   "name": {
    "en": "Seated cable row station",
    "de": "Ruderstation (Ruderzug)",
-   "fr": "Tirage à la poulie basse (rowing assis)"
+   "fr": "Tirage à la poulie basse (rowing assis)",
+   "ar": "التجديف بالكابل جالسًا"
   },
   "aliases": [
    "Low row",
@@ -352,7 +358,10 @@
  {
   "id": "upper_back_row_machine",
   "name": {
-   "en": "Upper back machine (rear-delt row)"
+   "en": "Upper back machine (rear-delt row)",
+   "de": "Rudermaschine für den oberen Rücken",
+   "fr": "Machine haut du dos (rowing coudes ouverts)",
+   "ar": "جهاز أعلى الظهر (تجديف بمرفقين مفتوحين)"
   },
   "aliases": [
    "Upper back",
@@ -401,7 +410,9 @@
   "id": "plate_loaded_seated_row",
   "name": {
    "en": "Plate-loaded seated row",
-   "de": "Rudermaschine sitzend Dual (Plate Loaded)"
+   "de": "Rudermaschine sitzend Dual (Plate Loaded)",
+   "fr": "Rowing assis à disques",
+   "ar": "تجديف جالسًا بالأقراص"
   },
   "aliases": [
    "Iso-lateral row",
@@ -456,7 +467,9 @@
   "id": "plate_loaded_low_row",
   "name": {
    "en": "Plate-loaded low row",
-   "de": "Low Row (Plate Loaded)"
+   "de": "Low Row (Plate Loaded)",
+   "fr": "Rowing bas à disques",
+   "ar": "تجديف سفلي بالأقراص"
   },
   "aliases": [
    "Iso-lateral low row",
@@ -509,7 +522,9 @@
   "id": "plate_loaded_high_row",
   "name": {
    "en": "Plate-loaded high row",
-   "de": "High Row (Plate Loaded)"
+   "de": "High Row (Plate Loaded)",
+   "fr": "Rowing haut à disques",
+   "ar": "تجديف علوي بالأقراص"
   },
   "aliases": [
    "Iso-lateral high row",
@@ -623,7 +638,8 @@
   "name": {
    "en": "Standing T-bar row (platform)",
    "de": "Bodenhantel (T-Bar Rudern stehend)",
-   "fr": "Rowing à la T-bar (debout)"
+   "fr": "Rowing à la T-bar (debout)",
+   "ar": "تجديف تي بار واقفًا"
   },
   "aliases": [
    "T-bar row",
@@ -680,7 +696,9 @@
   "id": "pullover_machine",
   "name": {
    "en": "Pullover machine",
-   "de": "Überzugmaschine"
+   "de": "Überzugmaschine",
+   "fr": "Machine à pull-over",
+   "ar": "جهاز البول أوفر"
   },
   "aliases": [
    "Lat pullover",
@@ -789,7 +807,8 @@
   "name": {
    "en": "45-degree hyperextension bench",
    "de": "45-Grad-Rückenstrecker (Hyperextension)",
-   "fr": "Banc à lombaires 45°"
+   "fr": "Banc à lombaires 45°",
+   "ar": "مقعد تمديد الظهر بزاوية 45"
   },
   "aliases": [
    "45° back extension",
@@ -846,7 +865,8 @@
   "name": {
    "en": "Roman chair (horizontal back extension bench)",
    "de": "Hyperextension-Gerät (Roman Chair)",
-   "fr": "Banc à lombaires horizontal"
+   "fr": "Banc à lombaires horizontal",
+   "ar": "المقعد الروماني (تمديد الظهر أفقيًا)"
   },
   "aliases": [
    "Roman chair",
@@ -902,7 +922,8 @@
   "name": {
    "en": "Reverse hyperextension machine",
    "de": "Reverse Hyper (umgekehrte Hyperextension)",
-   "fr": "Hyperextension inversée (reverse hyper)"
+   "fr": "Hyperextension inversée (reverse hyper)",
+   "ar": "جهاز التمديد العكسي للظهر"
   },
   "aliases": [
    "Reverse hyper",
@@ -955,7 +976,8 @@
   "name": {
    "en": "Glute-ham developer (GHD)",
    "de": "Glute Ham Developer (GHD)",
-   "fr": "Banc GHD"
+   "fr": "Banc GHD",
+   "ar": "جهاز المؤخرة وخلفية الفخذ (GHD)"
   },
   "aliases": [
    "GHD",
@@ -1069,7 +1091,9 @@
   "id": "plate_loaded_ab_crunch",
   "name": {
    "en": "Plate-loaded abdominal / oblique crunch",
-   "de": "Bauchmuskelmaschine Crunch (Plate Loaded)"
+   "de": "Bauchmuskelmaschine Crunch (Plate Loaded)",
+   "fr": "Machine à abdominaux à disques",
+   "ar": "جهاز طحن البطن بالأقراص"
   },
   "aliases": [
    "Plate-loaded ab crunch",
@@ -1231,7 +1255,8 @@
   "name": {
    "en": "Captain's chair (vertical knee raise station)",
    "de": "Beinhebegerät",
-   "fr": "Chaise romaine"
+   "fr": "Chaise romaine",
+   "ar": "كرسي الكابتن (رفع الركبتين)"
   },
   "aliases": [
    "Vertical knee raise",
@@ -1349,7 +1374,9 @@
   "id": "ab_coaster",
   "name": {
    "en": "Ab coaster (kneeling ab glider)",
-   "de": "Bauchmuskelmaschine Ab Swing"
+   "de": "Bauchmuskelmaschine Ab Swing",
+   "fr": "Ab coaster (glisseur abdominal à genoux)",
+   "ar": "جهاز انزلاق البطن على الركبتين"
   },
   "aliases": [
    "Ab Coaster",
@@ -1401,7 +1428,9 @@
   "id": "deadlift_machine",
   "name": {
    "en": "Lever deadlift machine",
-   "de": "Deadlift-Maschine"
+   "de": "Deadlift-Maschine",
+   "fr": "Machine de soulevé de terre à leviers",
+   "ar": "جهاز الرفعة الميتة بالأذرع"
   },
   "aliases": [
    "Deadlift machine",
@@ -1458,7 +1487,10 @@
  {
   "id": "shrug_machine",
   "name": {
-   "en": "Shrug machine"
+   "en": "Shrug machine",
+   "de": "Shrug-Maschine (Nackenheben)",
+   "fr": "Machine à shrugs (haussements d'épaules)",
+   "ar": "جهاز رفع الكتفين (الترابيس)"
   },
   "aliases": [
    "Seated/standing shrug",
@@ -1827,7 +1859,8 @@
   "name": {
    "en": "Cable attachments (rope, straight bar, V-handle, ankle strap)",
    "de": "Kabelzug-Griffe (Trizepsseil, Latzugstange, Rudergriff)",
-   "fr": "Poignées de tirage (corde triceps, barre de tirage)"
+   "fr": "Poignées de tirage (corde triceps, barre de tirage)",
+   "ar": "مقابض الكابل (حبل، بار مستقيم، مقبض V، حزام كاحل)"
   },
   "aliases": [
    "cable handles",
@@ -1958,7 +1991,10 @@
  {
   "id": "multi_axis_smith_machine",
   "name": {
-   "en": "3D Smith machine (multi-axis Smith)"
+   "en": "3D Smith machine (multi-axis Smith)",
+   "de": "3D-Multipresse",
+   "fr": "Smith machine 3D (multiaxe)",
+   "ar": "سميث ثلاثي المحاور (3D)"
   },
   "aliases": [
    "3D Smith",
@@ -2084,7 +2120,8 @@
   "name": {
    "en": "Half rack",
    "de": "Half Rack",
-   "fr": "Demi-rack"
+   "fr": "Demi-rack",
+   "ar": "نصف قفص (هاف راك)"
   },
   "aliases": [
    "half cage",
@@ -2144,7 +2181,8 @@
   "name": {
    "en": "Squat stand",
    "de": "Kniebeugenständer (Squat Rack)",
-   "fr": "Rack à squat"
+   "fr": "Rack à squat",
+   "ar": "حامل السكوات"
   },
   "aliases": [
    "squat stands",
@@ -2262,7 +2300,10 @@
  {
   "id": "combo_rack",
   "name": {
-   "en": "Combo rack (powerlifting squat and bench rack)"
+   "en": "Combo rack (powerlifting squat and bench rack)",
+   "de": "Combo Rack (Kniebeuge und Bankdrücken)",
+   "fr": "Rack combiné squat et développé couché",
+   "ar": "حامل مشترك للسكوات وضغط الصدر"
   },
   "aliases": [
    "competition combo rack",
@@ -2377,7 +2418,8 @@
   "name": {
    "en": "Olympic incline bench press station",
    "de": "Olympia-Schrägbank",
-   "fr": "Banc olympique incliné"
+   "fr": "Banc olympique incliné",
+   "ar": "مقعد ضغط الصدر المائل بالبار"
   },
   "aliases": [
    "Olympic incline bench",
@@ -2429,7 +2471,8 @@
   "name": {
    "en": "Olympic decline bench press station",
    "de": "Olympia-Negativbank",
-   "fr": "Banc olympique décliné"
+   "fr": "Banc olympique décliné",
+   "ar": "مقعد ضغط الصدر المنحدر بالبار"
   },
   "aliases": [
    "Olympic decline bench",
@@ -2658,7 +2701,9 @@
   "id": "utility_bench",
   "name": {
    "en": "Utility bench (upright seat)",
-   "fr": "Banc utilitaire (banc droit)"
+   "de": "Sitzbank mit steiler Lehne",
+   "fr": "Banc utilitaire (banc droit)",
+   "ar": "مقعد بمسند ظهر عمودي"
   },
   "aliases": [
    "utility bench",
@@ -2717,7 +2762,8 @@
   "name": {
    "en": "Preacher curl bench",
    "de": "Curlbank (Scott Curl)",
-   "fr": "Pupitre à biceps"
+   "fr": "Pupitre à biceps",
+   "ar": "مقعد لاري لثني الذراعين"
   },
   "aliases": [
    "Scott bench",
@@ -2830,7 +2876,10 @@
  {
   "id": "hip_thrust_bench",
   "name": {
-   "en": "Hip thrust bench (glute bridge bench)"
+   "en": "Hip thrust bench (glute bridge bench)",
+   "de": "Hip-Thrust-Bank",
+   "fr": "Banc à hip thrust",
+   "ar": "مقعد دفع الورك"
   },
   "aliases": [
    "hip thruster bench",
@@ -2882,7 +2931,8 @@
   "name": {
    "en": "Landmine attachment",
    "de": "Landmine",
-   "fr": "Landmine"
+   "fr": "Landmine",
+   "ar": "قاعدة لاندماين للبار"
   },
   "aliases": [
    "landmine",
@@ -3071,7 +3121,8 @@
   "name": {
    "en": "Power tower (dip / chin / vertical knee raise station)",
    "de": "Power Tower (Klimmzug- und Dip-Station, Beinhebegerät)",
-   "fr": "Station de traction et dips (power tower)"
+   "fr": "Station de traction et dips (power tower)",
+   "ar": "برج التمرين (متوازي وعقلة ورفع الركبتين)"
   },
   "aliases": [
    "VKR",
@@ -3199,7 +3250,8 @@
   "name": {
    "en": "Wall bars (stall bars)",
    "de": "Sprossenwand",
-   "fr": "Espalier"
+   "fr": "Espalier",
+   "ar": "سلّم الحائط"
   },
   "aliases": [
    "stall bars",
@@ -3253,7 +3305,10 @@
  {
   "id": "rack_lever_arms",
   "name": {
-   "en": "Rack-mounted lever arms (jammer arms)"
+   "en": "Rack-mounted lever arms (jammer arms)",
+   "de": "Hebelarme fürs Rack (Jammer Arms)",
+   "fr": "Bras de levier pour rack (jammer arms)",
+   "ar": "أذرع رفع مثبّتة على القفص"
   },
   "aliases": [
    "jammer arms",
@@ -3311,7 +3366,10 @@
  {
   "id": "plate_loaded_lever_gym",
   "name": {
-   "en": "Plate-loaded lever gym (leverage multi-station)"
+   "en": "Plate-loaded lever gym (leverage multi-station)",
+   "de": "Hebelstation für Hantelscheiben",
+   "fr": "Station multifonction à leviers et disques",
+   "ar": "محطة تمارين بأذرع وأقراص"
   },
   "aliases": [
    "leverage gym",
@@ -3494,7 +3552,10 @@
  {
   "id": "sled_treadmill",
   "name": {
-   "en": "Sled treadmill"
+   "en": "Sled treadmill",
+   "de": "Schlitten-Laufband",
+   "fr": "Tapis de course mode traîneau",
+   "ar": "جهاز مشي بمقاومة الزلاجة"
   },
   "aliases": [
    "push treadmill",
@@ -3624,7 +3685,8 @@
   "name": {
    "en": "Arc trainer",
    "de": "Arc Trainer",
-   "fr": "Arc Trainer"
+   "fr": "Arc Trainer",
+   "ar": "جهاز آرك ترينر"
   },
   "aliases": [
    "Cybex Arc Trainer",
@@ -3684,7 +3746,10 @@
  {
   "id": "adaptive_motion_trainer",
   "name": {
-   "en": "Adaptive motion trainer"
+   "en": "Adaptive motion trainer",
+   "de": "Adaptive Motion Trainer (AMT)",
+   "fr": "Adaptive Motion Trainer (AMT)",
+   "ar": "جهاز الحركة المتكيّفة (AMT)"
   },
   "aliases": [
    "AMT",
@@ -3746,7 +3811,10 @@
  {
   "id": "lateral_trainer",
   "name": {
-   "en": "Lateral trainer"
+   "en": "Lateral trainer",
+   "de": "Seitwärts-Crosstrainer",
+   "fr": "Elliptique latéral",
+   "ar": "جهاز الحركة الجانبية"
   },
   "aliases": [
    "lateral elliptical",
@@ -3869,7 +3937,8 @@
   "name": {
    "en": "Stepper",
    "de": "Stepper",
-   "fr": "Stepper"
+   "fr": "Stepper",
+   "ar": "جهاز الستيبر"
   },
   "aliases": [
    "stair stepper",
@@ -3924,7 +3993,10 @@
  {
   "id": "recumbent_stepper",
   "name": {
-   "en": "Recumbent stepper"
+   "en": "Recumbent stepper",
+   "de": "Liege-Stepper",
+   "fr": "Stepper assis (semi-allongé)",
+   "ar": "ستيبر بمقعد وظهر مسنود"
   },
   "aliases": [
    "recumbent cross trainer",
@@ -4175,7 +4247,8 @@
   "name": {
    "en": "Air bike",
    "de": "Air Bike",
-   "fr": "Air bike"
+   "fr": "Air bike",
+   "ar": "دراجة الهواء"
   },
   "aliases": [
    "fan bike",
@@ -4308,7 +4381,9 @@
   "id": "ski_ergometer",
   "name": {
    "en": "Ski ergometer",
-   "de": "Ski-Ergometer"
+   "de": "Ski-Ergometer",
+   "fr": "Ergomètre de ski",
+   "ar": "جهاز التزلج"
   },
   "aliases": [
    "SkiErg",
@@ -4370,7 +4445,10 @@
  {
   "id": "vertical_climber",
   "name": {
-   "en": "Vertical climber"
+   "en": "Vertical climber",
+   "de": "Vertikaler Klettertrainer",
+   "fr": "Grimpeur vertical",
+   "ar": "جهاز التسلق العمودي"
   },
   "aliases": [
    "VersaClimber",
@@ -4432,7 +4510,10 @@
  {
   "id": "ladder_climber",
   "name": {
-   "en": "Ladder climber"
+   "en": "Ladder climber",
+   "de": "Leiter-Klettermaschine",
+   "fr": "Machine échelle sans fin",
+   "ar": "جهاز تسلق السلّم"
   },
   "aliases": [
    "Jacobs Ladder",
@@ -4558,7 +4639,10 @@
  {
   "id": "rope_trainer",
   "name": {
-   "en": "Rope trainer"
+   "en": "Rope trainer",
+   "de": "Endlosseil-Trainer",
+   "fr": "Machine à corde sans fin",
+   "ar": "جهاز سحب الحبل اللانهائي"
   },
   "aliases": [
    "endless rope machine",
@@ -4684,6 +4768,8 @@
   "id": "adjustable_dumbbell",
   "name": {
    "en": "Adjustable Dumbbell",
+   "de": "Verstellbare Kurzhantel",
+   "fr": "Haltère réglable",
    "ar": "دمبل قابل للتعديل"
   },
   "aliases": [
@@ -4743,7 +4829,8 @@
   "name": {
    "en": "Dumbbell Rack",
    "de": "Kurzhantelständer",
-   "fr": "Rack de rangement pour haltères"
+   "fr": "Rack de rangement pour haltères",
+   "ar": "حامل الدمبلز"
   },
   "aliases": [
    "dumbbell storage rack",
@@ -4850,7 +4937,8 @@
   "name": {
    "en": "EZ Curl Bar",
    "de": "SZ-Curlstange",
-   "fr": "Barre EZ"
+   "fr": "Barre EZ",
+   "ar": "بار متعرج (EZ)"
   },
   "aliases": [
    "curl bar",
@@ -4964,7 +5052,10 @@
  {
   "id": "safety_squat_bar",
   "name": {
-   "en": "Safety Squat Bar"
+   "en": "Safety Squat Bar",
+   "de": "Safety Squat Bar (Kniebeugenstange mit Polster)",
+   "fr": "Safety squat bar (barre à squat avec mousses)",
+   "ar": "بار السكوات الآمن"
   },
   "aliases": [
    "SSB",
@@ -5016,7 +5107,10 @@
  {
   "id": "fixed_barbell",
   "name": {
-   "en": "Fixed-Weight Barbell"
+   "en": "Fixed-Weight Barbell",
+   "de": "Langhantel mit festem Gewicht",
+   "fr": "Barre à poids fixe",
+   "ar": "بار بوزن ثابت"
   },
   "aliases": [
    "fixed barbell",
@@ -5075,7 +5169,10 @@
  {
   "id": "studio_barbell_set",
   "name": {
-   "en": "Studio Barbell Set"
+   "en": "Studio Barbell Set",
+   "de": "Studio-Langhantelset",
+   "fr": "Kit barre et disques de cours collectif",
+   "ar": "طقم بار للحصص الجماعية"
   },
   "aliases": [
    "group-exercise barbell",
@@ -5199,7 +5296,8 @@
   "name": {
    "en": "Bumper Plate",
    "de": "Bumper Plate",
-   "fr": "Disque bumper"
+   "fr": "Disque bumper",
+   "ar": "قرص مطاطي (بامبر)"
   },
   "aliases": [
    "bumpers",
@@ -5257,7 +5355,8 @@
   "name": {
    "en": "Barbell Collar",
    "de": "Verschluss",
-   "fr": "Collier de serrage"
+   "fr": "Collier de serrage",
+   "ar": "مشبك البار"
   },
   "aliases": [
    "collars",
@@ -5486,7 +5585,8 @@
   "name": {
    "en": "Wall Ball",
    "de": "Wall Ball",
-   "fr": "Wall ball"
+   "fr": "Wall ball",
+   "ar": "كرة الحائط (وول بول)"
   },
   "aliases": [
    "soft medicine ball",
@@ -5604,6 +5704,8 @@
   "id": "bulgarian_bag",
   "name": {
    "en": "Bulgarian Bag / Core Bag",
+   "de": "Bulgarian Bag",
+   "fr": "Sac bulgare",
    "ar": "كيس بلغاري"
   },
   "aliases": [
@@ -5725,7 +5827,8 @@
   "name": {
    "en": "Push / Pull Sled",
    "de": "Schlitten",
-   "fr": "Traîneau de résistance"
+   "fr": "Traîneau de résistance",
+   "ar": "زلاجة الدفع والسحب"
   },
   "aliases": [
    "prowler",
@@ -5783,7 +5886,10 @@
  {
   "id": "training_tire",
   "name": {
-   "en": "Training Tyre (Flip Tyre)"
+   "en": "Training Tyre (Flip Tyre)",
+   "de": "Trainingsreifen",
+   "fr": "Pneu d'entraînement",
+   "ar": "إطار التمرين"
   },
   "aliases": [
    "tire",
@@ -5902,7 +6008,8 @@
   "name": {
    "en": "Suspension Trainer",
    "de": "Schlingentrainer",
-   "fr": "Sangles de suspension"
+   "fr": "Sangles de suspension",
+   "ar": "أحزمة التعليق"
   },
   "aliases": [
    "TRX",
@@ -6027,7 +6134,10 @@
  {
   "id": "mini_band",
   "name": {
-   "en": "Mini Loop Band"
+   "en": "Mini Loop Band",
+   "de": "Mini-Loop-Band",
+   "fr": "Mini-bande élastique",
+   "ar": "حلقة مطاطية صغيرة"
   },
   "aliases": [
    "mini band",
@@ -6086,6 +6196,8 @@
   "id": "resistance_tube",
   "name": {
    "en": "Resistance Tube with Handles",
+   "de": "Widerstandstube mit Griffen",
+   "fr": "Tube élastique avec poignées",
    "ar": "أنابيب المقاومة"
   },
   "aliases": [
@@ -6206,7 +6318,8 @@
   "name": {
    "en": "Parallettes",
    "de": "Paralletten",
-   "fr": "Parallettes"
+   "fr": "Parallettes",
+   "ar": "باراليت (متوازي أرضي صغير)"
   },
   "aliases": [
    "parallette bars",
@@ -6318,7 +6431,8 @@
   "name": {
    "en": "Push-Up Handles",
    "de": "Liegestützgriffe",
-   "fr": "Poignées de pompes"
+   "fr": "Poignées de pompes",
+   "ar": "مقابض الضغط"
   },
   "aliases": [
    "push-up bars",
@@ -6424,7 +6538,10 @@
  {
   "id": "ab_mat",
   "name": {
-   "en": "Abdominal Mat (Sit-Up Pad)"
+   "en": "Abdominal Mat (Sit-Up Pad)",
+   "de": "Sit-up-Kissen (AbMat)",
+   "fr": "Coussin pour abdos (AbMat)",
+   "ar": "وسادة تمارين البطن"
   },
   "aliases": [
    "AbMat",
@@ -6598,7 +6715,8 @@
   "name": {
    "en": "Balance Pad",
    "de": "Balance Pad",
-   "fr": "Tapis d'équilibre"
+   "fr": "Tapis d'équilibre",
+   "ar": "وسادة التوازن"
   },
   "aliases": [
    "foam balance pad",
@@ -6651,7 +6769,8 @@
   "name": {
    "en": "Balance Board",
    "de": "Balance Board",
-   "fr": "Planche d'équilibre"
+   "fr": "Planche d'équilibre",
+   "ar": "لوح التوازن"
   },
   "aliases": [
    "wobble board",
@@ -6757,7 +6876,8 @@
   "name": {
    "en": "Agility Ladder",
    "de": "Koordinationsleiter",
-   "fr": "Échelle de rythme"
+   "fr": "Échelle de rythme",
+   "ar": "سلّم الرشاقة"
   },
   "aliases": [
    "speed ladder",
@@ -6812,7 +6932,10 @@
  {
   "id": "cones_and_hurdles",
   "name": {
-   "en": "Training Cones and Mini Hurdles"
+   "en": "Training Cones and Mini Hurdles",
+   "de": "Hütchen und Mini-Hürden",
+   "fr": "Cônes et mini-haies",
+   "ar": "أقماع وحواجز صغيرة"
   },
   "aliases": [
    "agility cones",
@@ -6984,7 +7107,10 @@
  {
   "id": "massage_ball",
   "name": {
-   "en": "Massage Ball"
+   "en": "Massage Ball",
+   "de": "Massageball",
+   "fr": "Balle de massage",
+   "ar": "كرة التدليك"
   },
   "aliases": [
    "mobility ball",
@@ -7162,7 +7288,10 @@
  {
   "id": "freestanding_punching_bag",
   "name": {
-   "en": "Free-Standing Punching Bag"
+   "en": "Free-Standing Punching Bag",
+   "de": "Freistehender Boxsack",
+   "fr": "Sac de frappe sur pied",
+   "ar": "كيس ملاكمة قائم"
   },
   "aliases": [
    "standing bag",
@@ -7217,7 +7346,9 @@
   "id": "speed_bag",
   "name": {
    "en": "Speed Bag",
-   "de": "Boxbirne"
+   "de": "Boxbirne",
+   "fr": "Poire de vitesse",
+   "ar": "كرة السرعة للملاكمة"
   },
   "aliases": [
    "speed ball",
@@ -7271,6 +7402,7 @@
   "name": {
    "en": "Double-End Bag",
    "de": "Doppelendball",
+   "fr": "Ballon à double élastique",
    "ar": "كرة سرعة بطرفين"
   },
   "aliases": [
@@ -7323,7 +7455,8 @@
   "name": {
    "en": "Focus Mitts",
    "de": "Handpratzen",
-   "fr": "Pattes d'ours"
+   "fr": "Pattes d'ours",
+   "ar": "قفازات التدريب على اللكم"
   },
   "aliases": [
    "punch mitts",
@@ -7379,7 +7512,10 @@
  {
   "id": "kick_pad",
   "name": {
-   "en": "Kick Pad / Strike Shield"
+   "en": "Kick Pad / Strike Shield",
+   "de": "Schlagpolster (Kick Pad)",
+   "fr": "Pao de frappe",
+   "ar": "وسادة الركل واللكم"
   },
   "aliases": [
    "Thai pads",
@@ -7489,7 +7625,8 @@
   "name": {
    "en": "Weighted Vest",
    "de": "Gewichtsweste",
-   "fr": "Gilet lesté"
+   "fr": "Gilet lesté",
+   "ar": "سترة الأثقال"
   },
   "aliases": [
    "weight vest",
@@ -7661,7 +7798,10 @@
  {
   "id": "mace_and_clubs",
   "name": {
-   "en": "Steel Mace and Clubs"
+   "en": "Steel Mace and Clubs",
+   "de": "Steel Mace und Clubs (Schwungkeulen)",
+   "fr": "Mace et massues en acier",
+   "ar": "صولجان وهراوات فولاذية"
   },
   "aliases": [
    "macebell",
@@ -7767,7 +7907,10 @@
  {
   "id": "wrist_roller",
   "name": {
-   "en": "Wrist Roller"
+   "en": "Wrist Roller",
+   "de": "Handgelenkroller",
+   "fr": "Rouleau à poignets",
+   "ar": "لفّافة الرسغ"
   },
   "aliases": [
    "forearm roller",
@@ -7815,7 +7958,10 @@
  {
   "id": "farmers_walk_handles",
   "name": {
-   "en": "Farmer's Walk Handles"
+   "en": "Farmer's Walk Handles",
+   "de": "Farmer's-Walk-Griffe",
+   "fr": "Poignées de marche du fermier",
+   "ar": "مقابض مشية المزارع"
   },
   "aliases": [
    "farmers carry handles",
@@ -8100,7 +8246,8 @@
   "name": {
    "en": "Pendulum Squat",
    "de": "Pendulum Squat",
-   "fr": "Machine à squat pendulaire"
+   "fr": "Machine à squat pendulaire",
+   "ar": "سكوات البندول"
   },
   "aliases": [
    "pendulum squat machine",
@@ -8151,7 +8298,10 @@
  {
   "id": "v_squat",
   "name": {
-   "en": "V-Squat Machine"
+   "en": "V-Squat Machine",
+   "de": "V-Squat-Maschine",
+   "fr": "Machine V-squat",
+   "ar": "جهاز سكوات V"
   },
   "aliases": [
    "V squat",
@@ -8210,7 +8360,8 @@
   "name": {
    "en": "Belt Squat Machine",
    "de": "Belt Squat",
-   "fr": "Belt squat"
+   "fr": "Belt squat",
+   "ar": "جهاز السكوات بالحزام"
   },
   "aliases": [
    "belt squat",
@@ -8424,7 +8575,8 @@
   "name": {
    "en": "Standing Leg Curl",
    "de": "Beinbeuger stehend",
-   "fr": "Leg curl debout"
+   "fr": "Leg curl debout",
+   "ar": "ثني الساق واقفًا"
   },
   "aliases": [
    "standing hamstring curl",
@@ -8474,7 +8626,10 @@
  {
   "id": "kneeling_leg_curl",
   "name": {
-   "en": "Kneeling Leg Curl"
+   "en": "Kneeling Leg Curl",
+   "de": "Beinbeuger kniend",
+   "fr": "Leg curl à genoux",
+   "ar": "ثني الساق على الركبة"
   },
   "aliases": [
    "iso-lateral kneeling leg curl",
@@ -8578,7 +8733,8 @@
   "name": {
    "en": "Hip Abductor Machine",
    "de": "Abduktionsmaschine",
-   "fr": "Machine à abducteurs"
+   "fr": "Machine à abducteurs",
+   "ar": "جهاز إبعاد الفخذين"
   },
   "aliases": [
    "hip abduction machine",
@@ -8681,7 +8837,8 @@
   "name": {
    "en": "Hip Abductor / Adductor Combo",
    "de": "Abduktion und Adduktion Combo",
-   "fr": "Machine abducteurs / adducteurs"
+   "fr": "Machine abducteurs / adducteurs",
+   "ar": "جهاز إبعاد الفخذين وضمّهما"
   },
   "aliases": [
    "hip abduction/adduction machine",
@@ -8733,7 +8890,8 @@
   "name": {
    "en": "Standing Hip Abductor",
    "de": "Stehende Abduktion",
-   "fr": "Machine à abduction debout"
+   "fr": "Machine à abduction debout",
+   "ar": "إبعاد الفخذ واقفًا"
   },
   "aliases": [
    "standing abduction machine",
@@ -8784,6 +8942,7 @@
   "name": {
    "en": "Standing Glute Kickback Machine",
    "de": "Gluteusmaschine",
+   "fr": "Machine à fessiers debout (kickback)",
    "ar": "جهاز تقوية عضلة الردف"
   },
   "aliases": [
@@ -8838,7 +8997,9 @@
   "id": "glute_kickback_kneeling",
   "name": {
    "en": "Kneeling Glute Kickback Machine",
-   "de": "Gluteus Kick kniend"
+   "de": "Gluteus Kick kniend",
+   "fr": "Machine à fessiers à genoux (kickback)",
+   "ar": "جهاز ركل المؤخرة على الركبة"
   },
   "aliases": [
    "kneeling glute kick",
@@ -8888,7 +9049,8 @@
   "name": {
    "en": "Hip Thrust Machine",
    "de": "Hip-Thrust-Maschine",
-   "fr": "Machine à hip thrust"
+   "fr": "Machine à hip thrust",
+   "ar": "جهاز دفع الورك"
   },
   "aliases": [
    "glute drive",
@@ -8946,7 +9108,8 @@
   "name": {
    "en": "Standing Calf Raise Machine",
    "de": "Wadenmaschine stehend",
-   "fr": "Machine à mollets debout"
+   "fr": "Machine à mollets debout",
+   "ar": "جهاز رفع السمانة واقفًا"
   },
   "aliases": [
    "standing calf",
@@ -8996,7 +9159,8 @@
   "name": {
    "en": "Seated Calf Raise Machine",
    "de": "Wadenmaschine sitzend",
-   "fr": "Machine à mollets assis"
+   "fr": "Machine à mollets assis",
+   "ar": "جهاز رفع السمانة جالسًا"
   },
   "aliases": [
    "seated calf",
@@ -9043,7 +9207,9 @@
   "id": "calf_press",
   "name": {
    "en": "Seated Calf Press",
-   "de": "Wadenpresse sitzend"
+   "de": "Wadenpresse sitzend",
+   "fr": "Presse à mollets assise",
+   "ar": "دفع السمانة جالسًا"
   },
   "aliases": [
    "horizontal calf",
@@ -9091,7 +9257,9 @@
   "id": "donkey_calf_raise",
   "name": {
    "en": "Donkey Calf Raise Machine",
-   "de": "Donkey Calf Raise"
+   "de": "Donkey Calf Raise",
+   "fr": "Machine à mollets buste penché (donkey)",
+   "ar": "رفع السمانة منحنيًا"
   },
   "aliases": [
    "donkey calf",
@@ -9136,7 +9304,9 @@
   "id": "tibialis_machine",
   "name": {
    "en": "Tibialis Machine",
-   "de": "Tibialismaschine"
+   "de": "Tibialismaschine",
+   "fr": "Machine pour tibial antérieur",
+   "ar": "جهاز عضلة الساق الأمامية"
   },
   "aliases": [
    "tibia dorsi-flexion machine",
@@ -9185,7 +9355,8 @@
   "name": {
    "en": "Sissy Squat Bench",
    "de": "Sissy Squat",
-   "fr": "Sissy squat"
+   "fr": "Sissy squat",
+   "ar": "مقعد سيسي سكوات"
   },
   "aliases": [
    "sissy squat machine",
@@ -9235,7 +9406,9 @@
   "id": "multi_hip",
   "name": {
    "en": "Multi-Hip Machine",
-   "de": "Kickmaschine"
+   "de": "Kickmaschine",
+   "fr": "Machine multi-hanches",
+   "ar": "جهاز الورك متعدد الاتجاهات"
   },
   "aliases": [
    "total hip machine",
@@ -9291,7 +9464,10 @@
  {
   "id": "nordic_curl_machine",
   "name": {
-   "en": "Assisted Nordic Curl Machine"
+   "en": "Assisted Nordic Curl Machine",
+   "de": "Nordic-Curl-Gerät mit Unterstützung",
+   "fr": "Machine à nordic curl assistée",
+   "ar": "جهاز الثني النوردي بالمساعدة"
   },
   "aliases": [
    "nordic ham curl machine",
@@ -9398,6 +9574,7 @@
   "id": "incline_chest_press_machine",
   "name": {
    "en": "Incline chest press machine",
+   "de": "Schrägbank-Brustpresse",
    "fr": "Développé incliné à la machine",
    "ar": "جهاز ضغط الصدر المائل"
   },
@@ -9450,7 +9627,9 @@
   "id": "plate_loaded_chest_press",
   "name": {
    "en": "Plate-loaded chest press",
-   "de": "Bankdrückmaschine sitzend"
+   "de": "Bankdrückmaschine sitzend",
+   "fr": "Presse pectorale à disques",
+   "ar": "ضغط الصدر بالأقراص"
   },
   "aliases": [
    "iso-lateral bench press",
@@ -9505,7 +9684,10 @@
  {
   "id": "plate_loaded_incline_chest_press",
   "name": {
-   "en": "Plate-loaded incline chest press"
+   "en": "Plate-loaded incline chest press",
+   "de": "Schrägbank-Brustpresse mit Hantelscheiben",
+   "fr": "Presse pectorale inclinée à disques",
+   "ar": "ضغط الصدر المائل بالأقراص"
   },
   "aliases": [
    "iso-lateral incline press",
@@ -9558,7 +9740,9 @@
   "id": "plate_loaded_decline_chest_press",
   "name": {
    "en": "Plate-loaded decline chest press",
-   "fr": "Développé décliné à la machine"
+   "de": "Negativ-Brustpresse mit Hantelscheiben",
+   "fr": "Développé décliné à la machine",
+   "ar": "ضغط الصدر المنحدر بالأقراص"
   },
   "aliases": [
    "iso-lateral decline press",
@@ -9610,7 +9794,9 @@
   "id": "plate_loaded_lying_chest_press",
   "name": {
    "en": "Plate-loaded lying chest press",
-   "de": "Drückbank liegend"
+   "de": "Drückbank liegend",
+   "fr": "Développé couché à disques (machine)",
+   "ar": "ضغط الصدر مستلقيًا بالأقراص"
   },
   "aliases": [
    "horizontal bench press machine",
@@ -9778,7 +9964,8 @@
   "name": {
    "en": "Reverse fly machine",
    "de": "Butterfly Reverse",
-   "fr": "Pec deck inversé"
+   "fr": "Pec deck inversé",
+   "ar": "جهاز الفراشة العكسي"
   },
   "aliases": [
    "rear delt fly machine",
@@ -9829,7 +10016,10 @@
  {
   "id": "plate_loaded_chest_fly_machine",
   "name": {
-   "en": "Plate-loaded chest fly machine"
+   "en": "Plate-loaded chest fly machine",
+   "de": "Butterfly mit Hantelscheiben",
+   "fr": "Pec deck à disques",
+   "ar": "جهاز الفراشة بالأقراص"
   },
   "aliases": [
    "plate-loaded pec fly",
@@ -9880,7 +10070,10 @@
  {
   "id": "standing_multi_flight_machine",
   "name": {
-   "en": "Standing multi-flight machine"
+   "en": "Standing multi-flight machine",
+   "de": "Stehende Multi-Flight-Maschine",
+   "fr": "Machine à écartés debout (multi-flight)",
+   "ar": "جهاز الفراشة واقفًا متعدد الاتجاهات"
   },
   "aliases": [
    "multi flight",
@@ -9994,6 +10187,7 @@
   "name": {
    "en": "Plate-loaded shoulder press",
    "de": "Schulterdrückmaschine",
+   "fr": "Développé épaules à disques",
    "ar": "جهاز ضغط الكتف المحمّل بالأقراص"
   },
   "aliases": [
@@ -10050,7 +10244,9 @@
   "id": "viking_press_machine",
   "name": {
    "en": "Viking press machine",
-   "de": "Viking Press"
+   "de": "Viking Press",
+   "fr": "Machine viking press",
+   "ar": "جهاز ضغط الفايكنغ"
   },
   "aliases": [
    "standing shoulder press machine",
@@ -10104,7 +10300,9 @@
   "id": "behind_the_neck_press_machine",
   "name": {
    "en": "Neck press machine",
-   "de": "Nackendrückmaschine"
+   "de": "Nackendrückmaschine",
+   "fr": "Développé nuque à la machine",
+   "ar": "جهاز الضغط خلف الرقبة"
   },
   "aliases": [
    "behind-the-neck press machine",
@@ -10157,7 +10355,8 @@
   "name": {
    "en": "Lateral raise machine",
    "de": "Seithebemaschine",
-   "fr": "Élévations latérales à la machine"
+   "fr": "Élévations latérales à la machine",
+   "ar": "جهاز الرفع الجانبي"
   },
   "aliases": [
    "side raise machine",
@@ -10211,7 +10410,9 @@
   "id": "plate_loaded_lateral_raise_machine",
   "name": {
    "en": "Plate-loaded lateral raise machine",
-   "de": "Seithebemaschine (Plate Loaded)"
+   "de": "Seithebemaschine (Plate Loaded)",
+   "fr": "Élévations latérales à disques",
+   "ar": "الرفع الجانبي بالأقراص"
   },
   "aliases": [
    "Hammer Strength lateral raise",
@@ -10264,7 +10465,9 @@
   "id": "standing_lateral_raise_machine",
   "name": {
    "en": "Standing lateral raise machine",
-   "de": "Seithebemaschine stehend"
+   "de": "Seithebemaschine stehend",
+   "fr": "Machine à élévations latérales debout",
+   "ar": "جهاز الرفع الجانبي واقفًا"
   },
   "aliases": [
    "standing side raise machine",
@@ -10371,7 +10574,8 @@
   "name": {
    "en": "Plate-loaded preacher curl machine",
    "de": "Bizepsmaschine (Plate Loaded)",
-   "fr": "Curl au pupitre à la machine"
+   "fr": "Curl au pupitre à la machine",
+   "ar": "جهاز لاري لثني الذراعين بالأقراص"
   },
   "aliases": [
    "plate-loaded biceps curl",
@@ -10478,7 +10682,9 @@
   "id": "overhead_triceps_extension_machine",
   "name": {
    "en": "Overhead triceps extension machine",
-   "de": "Trizeps Überkopf"
+   "de": "Trizeps Überkopf",
+   "fr": "Extension triceps au-dessus de la tête (machine)",
+   "ar": "جهاز مدّ التراي فوق الرأس"
   },
   "aliases": [
    "triceps overhead machine",
@@ -10584,7 +10790,8 @@
   "name": {
    "en": "Plate-loaded seated dip machine",
    "de": "Trizeps Dip Maschine",
-   "fr": "Dips assis à la machine"
+   "fr": "Dips assis à la machine",
+   "ar": "جهاز المتوازي جالسًا بالأقراص"
   },
   "aliases": [
    "Hammer Strength seated dip",
@@ -10637,7 +10844,8 @@
   "name": {
    "en": "Assisted dip / chin machine",
    "de": "Klimmzug-Barrenmaschine",
-   "fr": "Dips assistés à la machine"
+   "fr": "Dips assistés à la machine",
+   "ar": "جهاز المتوازي والعقلة بالمساعدة"
   },
   "aliases": [
    "assisted dip station",
@@ -10699,6 +10907,8 @@
   "id": "biceps_triceps_combo_machine",
   "name": {
    "en": "Biceps curl / triceps extension combo machine",
+   "de": "Bizeps-Trizeps-Kombimaschine",
+   "fr": "Machine combinée biceps et triceps",
    "ar": "جهاز العضلة ذات الرأسين / ثلاثية الرؤوس"
   },
   "aliases": [
@@ -10750,6 +10960,8 @@
   "id": "multi_press_machine",
   "name": {
    "en": "Multi-press machine",
+   "de": "Multi-Press-Maschine",
+   "fr": "Machine multi-développé",
    "ar": "جهاز ضغط متعدد"
   },
   "aliases": [
@@ -10803,7 +11015,9 @@
   "id": "forearm_machine",
   "name": {
    "en": "Forearm machine",
-   "de": "Unterarmmaschine"
+   "de": "Unterarmmaschine",
+   "fr": "Machine pour avant-bras",
+   "ar": "جهاز الساعد"
   },
   "aliases": [
    "wrist curl machine",
@@ -10850,6 +11064,8 @@
   "id": "plate_loaded_grip_machine",
   "name": {
    "en": "Plate-loaded grip machine",
+   "de": "Griffkraftmaschine mit Hantelscheiben",
+   "fr": "Machine de préhension à disques",
    "ar": "جهاز تقوية القبضة المحمّل بالأقراص"
   },
   "aliases": [
@@ -10898,7 +11114,10 @@
  {
   "id": "plate_loaded_chest_back_combo",
   "name": {
-   "en": "Plate-loaded chest / back combo machine"
+   "en": "Plate-loaded chest / back combo machine",
+   "de": "Brust-Rücken-Kombimaschine mit Hantelscheiben",
+   "fr": "Machine combinée pectoraux et dos à disques",
+   "ar": "جهاز الصدر والظهر بالأقراص"
   },
   "aliases": [
    "iso-lateral chest/back",
@@ -10951,7 +11170,10 @@
  {
   "id": "jammer_press_machine",
   "name": {
-   "en": "Jammer press machine"
+   "en": "Jammer press machine",
+   "de": "Jammer-Press-Maschine",
+   "fr": "Machine jammer press",
+   "ar": "جهاز الدفع المائل واقفًا (جامر)"
   },
   "aliases": [
    "jammer",

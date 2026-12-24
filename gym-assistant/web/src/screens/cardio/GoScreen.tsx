@@ -12,7 +12,7 @@ import { type CardioPlan, RUN_STEPS, totalSecs } from '../../cardio/plan'
 import { pulseIn, ZONES } from '../../cardio/zones'
 import { useI18n } from '../../i18n'
 import { preload } from '../../moves/useDemo'
-import { bridge } from '../../native/bridge'
+import { bridge, type CoachLink } from '../../native/bridge'
 import { note } from '../../person/log'
 import { change, usePersonOr } from '../../person/person'
 import { type P, cardioSentence, usePersonWords } from '../../person/words'
@@ -25,6 +25,7 @@ import { DUR, EASE, SPRING } from '../../ui/motion'
 import { Sheet } from '../../ui/Sheet'
 import { MoveStage } from '../person/parts'
 import { demoOf } from './CardioScreen'
+import { type Heard, RunTalk } from './RunTalk'
 import { PulseTap } from './PulseTap'
 import { ZoneShape } from './ZoneShape'
 import '../../styles/person.css'
@@ -41,16 +42,25 @@ function useCardio(plan: CardioPlan) {
   const { lang, units } = useSettings()
   const { voice } = useMemory()
   const [, redraw] = useReducer((n: number) => n + 1, 0)
-  const live = useRef({ lang, units, voice, quiet: false })
-  live.current = { ...live.current, lang, units, voice }
-  const link = useRef<ReturnType<typeof bridge.openVoice> | null>(null)
+  const [heard, setHeard] = useState<Heard | null>(null)
+  const [listening, setListening] = useState(false)
+  const live = useRef({ lang, units, voice, quiet: false, listening: false })
+  live.current = { ...live.current, lang, units, voice, listening }
+  const [link, setLink] = useState<CoachLink | null>(null)
+  const ear = useRef<CoachLink | null>(null)
   const [s] = useState(() => new Session(plan, (line: Line) => {
     const { lang: l, units: u, voice: v, quiet } = live.current
-    if (v && !quiet) link.current?.say(cardioSentence(line, l) ?? sentence(line, l, u), l, !!line.cue)
+    if (v && !quiet && !live.current.listening) ear.current?.say(cardioSentence(line, l) ?? sentence(line, l, u), l, !!line.cue)
     if (!quiet) bridge.haptic(/^say_\d$/.test(line.key) ? 'tick' : 'success')
   }))
   if (import.meta.env.DEV) (window as unknown as { __cardio: Session }).__cardio = s
-  useEffect(() => { const v = bridge.openVoice(); link.current = v; return () => { v.close(); link.current = null } }, [])
+  useEffect(() => {
+    // The microphone opens only when the coach is tapped.
+    const l = bridge.openEars((e) => { if (e.type === 'heard') setHeard({ text: e.text, final: e.final }); else if (e.type === 'mic') setListening(e.state === 'listening') })
+    ear.current = l
+    setLink(l)
+    return () => { l.close(); ear.current = null }
+  }, [])
   useEffect(() => {
     let frame = 0, before = performance.now(), version = -1
     const run = (now: number): void => {
@@ -66,7 +76,7 @@ function useCardio(plan: CardioPlan) {
     frame = requestAnimationFrame(run)
     return () => cancelAnimationFrame(frame)
   }, [s])
-  return { s, redraw, voice, hush: () => link.current?.hush() }
+  return { s, redraw, voice, hush: () => ear.current?.hush(), link, heard, listening, speak: (text: string) => { if (live.current.voice) ear.current?.say(text, live.current.lang, true) }, forget: () => { ear.current?.stopListening(); setHeard(null) } }
 }
 
 function Go({ plan }: { plan: CardioPlan }) {
@@ -74,15 +84,18 @@ function Go({ plan }: { plan: CardioPlan }) {
   const { lang } = useI18n()
   const reduced = useReducedMotion()
   const person = usePersonOr()
-  const { s, redraw, voice, hush } = useCardio(plan)
+  const { s, redraw, voice, hush, link, heard, listening, speak, forget } = useCardio(plan)
   const [leaving, setLeaving] = useState(false)
   const [tapping, setTapping] = useState(false)
+  const [talking, setTalking] = useState(false)
+  const closeTalk = (): void => { forget(); setTalking(false); redraw() }
+  const openTalk = (): void => { setTalking(true); if (link?.mic === 'device') { hush(); link.listen(lang) } }
   const going = s.state === 'going' || s.state === 'count'
   const now = s.now
   const breath = plan.style === 'circuit' && now.part === 'easy'
   const shown = breath ? s.next?.move ?? demoOf(plan.activity) : now.move ?? (plan.activity === 'run' && (now.zone === 1 || now.part !== 'work') && plan.style === 'walk_run' ? 'walk' : demoOf(plan.activity))
   useEffect(() => { preload(plan.stretches.flatMap((x) => (x.move ? [x.move] : []))); if (plan.activity === 'run') preload(['walk', 'run']) }, [plan])
-  useEffect(() => (going && !leaving && !tapping ? pushOverlay(() => setLeaving(true)) : undefined), [going, leaving, tapping])
+  useEffect(() => (going && !leaving && !tapping && !talking ? pushOverlay(() => setLeaving(true)) : undefined), [going, leaving, tapping, talking])
   const along = useCallback(() => s.along, [s])
   const [lo, hi] = pulseIn(now.zone, person.basics.age, person.pulse)
   const { n, of } = s.turn
@@ -121,14 +134,15 @@ function Go({ plan }: { plan: CardioPlan }) {
           : <div className="train-ctl">
             <button type="button" className="train-btn" onClick={() => { s.ease(); redraw() }}><i><Icon name="minus" /></i><span>{p('too_hard')}</span></button>
             <button type="button" className="train-btn big" onClick={() => { s.pause(); redraw() }}><i><Icon name={s.paused ? 'play' : 'pause'} /></i><span>{p(s.paused ? 'resume' : 'pause')}</span></button>
-            <button type="button" className="train-btn" onClick={() => setTapping(true)}><i><Icon name="prog" /></i><span>{p('my_pulse')}</span></button>
+            <button type="button" className="train-btn" onClick={openTalk}><i><Icon name="coach" /></i><span>{p('coach')}</span></button>
           </div>}
-        {s.state === 'going' && <button type="button" className="link pgo-skip" onClick={() => { s.skip(); redraw() }}>{p('skip')}</button>}
+        {s.state === 'going' && <div className="pgo-links"><button type="button" className="link" onClick={() => { s.skip(); redraw() }}>{p('skip')}</button><button type="button" className="link" onClick={() => setTapping(true)}>{p('my_pulse')}</button></div>}
       </div>
       <Sheet open={leaving && going} onClose={() => setLeaving(false)} title={p('end_title')}>
         <p className="t2">{p('end_text')}</p>
         <div className="train-two"><GhostButton onClick={() => { setLeaving(false); s.finish(); redraw() }}>{p('end_yes')}</GhostButton><Pill small onClick={() => setLeaving(false)}>{p('end_no')}</Pill></div>
       </Sheet>
+      <Sheet open={talking && going} onClose={closeTalk}><RunTalk s={s} link={link} heard={heard} listening={listening} speak={speak} onDid={closeTalk} onEnd={() => { closeTalk(); setLeaving(true) }} /></Sheet>
       <Sheet open={tapping} onClose={() => setTapping(false)} title={p('my_pulse')}><PulseTap zone={[lo, hi]} /></Sheet>
     </main>
   )

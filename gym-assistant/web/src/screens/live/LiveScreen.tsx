@@ -95,7 +95,7 @@ export function LiveScreen() {
   const live: LiveState = state ?? 'closed'
   const fetching = files?.state === 'loading' || files?.state === 'checking'
   const part = files ? files.have / files.size : 0
-  const change = useMemo(() => done?.wishes.map((w) => meaningOf(w, p, lang, 'kg' in w ? `${loadText(w.kg, units, lang)} ${t(units === 'kg' ? 'kg' : 'lb')}` : '')) ?? [], [done, p, lang, units, t])
+  const change = useMemo(() => done?.wishes.map((w) => meaningOf(w, p, lang, (kg) => `${loadText(kg, units, lang)} ${t(units === 'kg' ? 'kg' : 'lb')}`)) ?? [], [done, p, lang, units, t])
 
   return (
     <main className={`screen live ${talking ? 'talking' : ''}`} aria-labelledby="live-title">

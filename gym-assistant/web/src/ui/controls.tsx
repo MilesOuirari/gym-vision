@@ -1,4 +1,6 @@
 /** Buttons, the segmented control, the stepper and the top bar of pushed screens. */
+import { navigate } from '../app/router'
+import { usePersonWords } from '../person/words'
 import { motion } from 'motion/react'
 import { type ButtonHTMLAttributes, type ReactNode, useId } from 'react'
 import { back } from '../app/router'
@@ -86,7 +88,13 @@ export function Stepper({ value, onChange, min = 0, max = 999, step = 1, format,
 }
 
 /** Back button, a two-line title, and an optional trailing slot. */
-export function TopBar({ title, sub, trailing, onBack, titleId }: { title?: ReactNode; sub?: ReactNode; trailing?: ReactNode; onBack?: () => void; titleId?: string }) {
+/** The one way to the coach, the same on every page. */
+export function CoachButton({ className }: { className?: string }) {
+  const p = usePersonWords()
+  return <RoundButton className={`coach-btn ${className ?? ''}`} label={p('tell')} onClick={() => navigate('/ask')}><Icon name="coach" /></RoundButton>
+}
+
+export function TopBar({ title, sub, trailing, onBack, titleId, coach = true }: { coach?: boolean; title?: ReactNode; sub?: ReactNode; trailing?: ReactNode; onBack?: () => void; titleId?: string }) {
   const { t } = useI18n()
   return (
     <div className="bar">
@@ -94,7 +102,7 @@ export function TopBar({ title, sub, trailing, onBack, titleId }: { title?: Reac
         <Icon name="back" className="flip-rtl" />
       </RoundButton>
       <h2 id={titleId}>{title}{sub && <small>{sub}</small>}</h2>
-      <div>{trailing}</div>
+      <div className="bar-end">{trailing}{coach && <CoachButton />}</div>
     </div>
   )
 }

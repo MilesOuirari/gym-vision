@@ -1,0 +1,2 @@
+/** Lower case, without accents and Arabic vowel signs, one form of each Arabic letter, Western digits. */
+export const plain = (s: string): string => s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f\u064b-\u0655\u0640]/g, '').replace(/ß/g, 'ss').replace(/œ/g, 'oe').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x660)).replace(/[’'`-]/g, ' ').replace(/\s+/g, ' ').trim()

@@ -23,6 +23,8 @@ import { type BodyPart, machine } from './machines'
 import { memory, useMemory } from './memory'
 import { SecondsLine, TempoLine } from './TempoLine'
 import { thing } from './things'
+import { usePersonWords } from '../person/words'
+import { useAskWords } from '../know/askWords'
 import { FIRST_SESSION, type Talk, useTraining } from './useTraining'
 import { moveText } from '../moves/words'
 import { loadText, machineName, meaning, type W, wordsIn } from './words'
@@ -49,7 +51,7 @@ export function TrainScreen({ session = FIRST_SESSION }: { session?: Session }) 
   // Back, in the middle of a workout, asks first.
   useEffect(() => (running && !leaving && !talking ? pushOverlay(() => setLeaving(true)) : undefined), [running, leaving, talking])
   // Once a sentence has been acted on, the talk closes and the coach's answer is what is read.
-  useEffect(() => { if (talk.ears === 'off' && talk.text && !talk.unsure) { const t = window.setTimeout(() => setTalking(false), 700); return () => window.clearTimeout(t) } }, [talk])
+  useEffect(() => { if (talk.ears === 'off' && talk.text && !talk.unsure && !talk.reply) { const t = window.setTimeout(() => setTalking(false), 700); return () => window.clearTimeout(t) } }, [talk])
 
   const closeTalk = useCallback(() => { training.stopListening(); training.forget(); setTalking(false) }, [training])
   const openTalk = (): void => {
@@ -151,6 +153,7 @@ type Training = ReturnType<typeof useTraining>
 
 function Floor({ training, w, onLeave, onTalk }: { training: Training; w: W; onLeave: () => void; onTalk: () => void }) {
   const { workout, act, caption, voice, setVoice } = training
+  const p = usePersonWords()
   const { lang, t } = useI18n()
   const reduced = useReducedMotion()
   const load = useLoad()
@@ -228,7 +231,7 @@ function Floor({ training, w, onLeave, onTalk }: { training: Training; w: W; onL
           {stage === 'ready' && <Pill onClick={() => act([{ do: 'resume' }])}>{w('im_ready')}</Pill>}
           {working && <CtlButton label={w(workout.paused ? 'resume' : 'pause')} icon={workout.paused ? 'play' : 'pause'} strong={workout.paused} onClick={() => act([{ do: workout.paused ? 'resume' : 'pause' }])} />}
           {stage === 'rest' && <CtlButton label={w('skip_rest')} icon="fwd" onClick={() => act([{ do: 'restSkip' }])} />}
-          <CtlButton label={w('talk_short')} icon="mic" big={stage !== 'ready'} onClick={onTalk} />
+          <CtlButton label={p('coach')} icon="coach" big={stage !== 'ready'} onClick={onTalk} />
           {working && <CtlButton label={w('end_set')} icon="check" onClick={() => { workout.endSet(); training.redraw() }} />}
           {stage === 'rest' && <CtlButton label="+30 s" icon="plus" onClick={() => act([{ do: 'restMore' }])} />}
         </div>
@@ -328,6 +331,7 @@ function Rest({ workout, w, act }: { workout: Workout; w: W; act: Training['act'
 function TalkPanel({ training, w, onClose }: { training: Training; w: W; onClose: () => void }) {
   const { talk, tell, listen, confirm, mic, brain, act } = training
   const { micService } = useMemory()
+  const l = useAskWords()
   const { lang } = useI18n()
   const { units } = useSettings()
   const [typed, setTyped] = useState('')
@@ -344,6 +348,7 @@ function TalkPanel({ training, w, onClose }: { training: Training; w: W; onClose
     if (t.unsure) return w('did_you_mean', { what: t.unsure.actions.map((a) => meaning(a, lang, units)).join(lang === 'ar' ? '، ' : ', ') })
     if (t.ears === 'denied') return w('mic_denied')
     if (t.ears === 'failed') return w('mic_failed')
+    if (t.reply) return t.reply.text
     if (t.text) return t.text
     if (t.ears === 'listening') return w('listening')
     return w('try_saying')
@@ -352,14 +357,15 @@ function TalkPanel({ training, w, onClose }: { training: Training; w: W; onClose
   return (
     <div className="talk">
       <div className={`talk-ear ${talk.ears}`} aria-hidden="true"><i /><i /><i /><i /><i /></div>
-      <p className={`talk-text ${talk.text && !talk.unsure ? 'said' : ''}`} aria-live="polite">{head(talk)}</p>
+      <p className={`talk-text ${talk.text && !talk.unsure ? 'said' : ''} ${(talk.reply?.text.length ?? 0) > 90 ? 'long' : ''}`} aria-live="polite">{head(talk)}</p>
+      {talk.reply && <div className="talk-reply">{talk.reply.after.map((x) => <p key={x}>{x}</p>)}{talk.reply.undo && <button type="button" className="link" onClick={() => { talk.reply?.undo?.(); training.forget() }}>{l('undo')}</button>}</div>}
       {!talk.text && !talk.unsure && !askFirst && talk.ears !== 'denied' && <ul className="talk-eg">{(body ? ['eg_m_1', 'eg_m_2', 'eg_m_3', 'eg_m_4'] as const : ['eg_1', 'eg_2', 'eg_3', 'eg_4'] as const).map((k) => <li key={k}><button type="button" onClick={() => tell(w(k))}>{w(k)}</button></li>)}</ul>}
       {talk.unsure && (
         <div className="train-two"><GhostButton onClick={() => confirm(false)}>{w('no')}</GhostButton><Pill small onClick={() => { confirm(true); onClose() }}>{w('yes')}</Pill></div>
       )}
       {more === 'pain' && <div className="talk-chips"><h4>{w('where_hurts')}</h4>{PARTS.map((part) => <button key={part} type="button" onClick={() => tap([{ do: 'pain', part }])}>{w(`part_${part}`)}</button>)}</div>}
       {more === 'time' && <div className="talk-chips"><h4>{w('how_long')}</h4>{[10, 15, 20, 30].map((n) => <button key={n} type="button" onClick={() => tap([{ do: 'time', n }])}>{w('min', { n })}</button>)}</div>}
-      {!more && !talk.unsure && <div className="talk-chips">{quick.map(([k, go]) => <button key={k} type="button" onClick={go}>{w(k)}</button>)}</div>}
+      {!more && !talk.unsure && !talk.reply && <div className="talk-chips">{quick.map(([k, go]) => <button key={k} type="button" onClick={go}>{w(k)}</button>)}</div>}
       {askFirst && <div className="talk-notice"><p>{w('mic_service')}</p><GhostButton onClick={() => { memory.set((m) => ({ ...m, micService: true })); listen() }}>{w('mic_ok')}</GhostButton></div>}
       <form className="talk-type" onSubmit={(e) => { e.preventDefault(); tell(typed); setTyped('') }}>
         <input value={typed} onChange={(e) => setTyped(e.target.value)} placeholder={w('type_here')} aria-label={w('type_here')} maxLength={200} enterKeyHint="send" />

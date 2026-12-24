@@ -38,6 +38,10 @@ const PATHS = {
   sound: <><path d="M4.5 9.5v5h3.2L12 18.5v-13L7.7 9.5z" /><path d="M15.5 9a4.2 4.2 0 010 6M18 6.5a8 8 0 010 11" /></>,
   mute: <><path d="M4.5 9.5v5h3.2L12 18.5v-13L7.7 9.5z" /><path d="M16 9.8l4.4 4.4M20.4 9.8L16 14.2" /></>,
   body: <><circle cx="12" cy="5" r="2" /><path d="M8 9.5h8M12 9.5v5.5M12 15l-2.5 5.5M12 15l2.5 5.5M8 9.5l-1.5 5M16 9.5l1.5 5" /></>,
+  moon: <path d="M19.5 14.2A8 8 0 119.8 4.5a6.4 6.4 0 009.7 9.7z" />,
+  scales: <><rect x="4" y="5" width="16" height="14.5" rx="3" /><path d="M8.5 10.5a5 5 0 017 0M12 11l1.4-2.2" /></>,
+  user: <><circle cx="12" cy="8.5" r="3.6" /><path d="M5 19.5a7 7 0 0114 0" /></>,
+  coach: <path d="M4 10.5v3M8 7.5v9M12 4v16M16 8v8M20 10.5v3" strokeWidth={2.2} />,
 } as const
 
 export type IconName = keyof typeof PATHS

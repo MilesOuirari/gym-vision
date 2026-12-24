@@ -75,6 +75,7 @@ svg.g { width: 16px; height: 16px; flex: none; }
 
 /* top bar of a pushed screen: back button, title, trailing slot */
 .bar { display: grid; grid-template-columns: 56px 1fr auto; align-items: center; min-height: 56px; padding-inline: 8px 16px; position: relative; z-index: 4; }
+.bar-end { display: flex; align-items: center; gap: 6px; min-width: 0; }
 .bar h2 { font-size: 17px; font-weight: var(--fw-medium); line-height: 1.2; }
 .bar h2 small { display: block; font-size: var(--fs-small); color: var(--c-text-3); font-weight: var(--fw-regular); }
 

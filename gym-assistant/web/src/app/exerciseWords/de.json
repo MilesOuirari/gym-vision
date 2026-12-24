@@ -1,0 +1,156 @@
+{
+  "squat": {
+    "steps": [
+      "Stell dich etwas breiter als hüftbreit hin, die Zehen zeigen leicht nach außen.",
+      "Atme ein, spann den Rumpf an und schieb die Hüfte nach hinten unten.",
+      "Geh tief, bis die Oberschenkel parallel zum Boden sind, die Knie über den Zehen.",
+      "Drück dich über den ganzen Fuß bis ganz nach oben."
+    ],
+    "cues": ["Knie folgen den Zehen", "Brust raus, Blick nach vorn", "Fersen bleiben am Boden"],
+    "mistakes": ["Knie beim Hochkommen nach innen knicken", "Nicht bis zur Parallele runtergehen", "Nach vorn kippen, sodass die Brust absinkt"],
+    "camera": "Ganzer Körper im Bild, von der Seite oder frontal zur Kamera"
+  },
+  "push_up": {
+    "steps": [
+      "Setz die Hände unter den Schultern auf, etwas breiter als schulterbreit.",
+      "Geh mit den Füßen zurück, bis du von Kopf bis Fersen eine gerade Linie bildest.",
+      "Senk die Brust bis knapp über den Boden, die Ellbogen etwa 45° vom Körper.",
+      "Drück dich vom Boden weg, bis die Arme gestreckt sind."
+    ],
+    "cues": ["Eine Linie von Kopf bis Fersen", "Ellbogen nach hinten, nicht nach außen", "Mit der Brust ganz runter"],
+    "mistakes": ["Hüfte hängt Richtung Boden durch", "Halbe Wiederholungen, die oben stoppen", "Ellbogen gerade nach außen abspreizen"],
+    "camera": "Ganzer Körper im Bild, seitlich zur Kamera"
+  },
+  "bicep_curl": {
+    "steps": [
+      "Steh aufrecht, in jeder Hand eine Kurzhantel, die Handflächen zeigen nach vorn.",
+      "Fixiere die Ellbogen an den Körperseiten.",
+      "Curl die Gewichte hoch, bis die Unterarme senkrecht sind.",
+      "Lass sie langsam ab, bis die Arme wieder gestreckt sind."
+    ],
+    "cues": ["Ellbogen bleiben an den Rippen", "Langsam ablassen", "Kein Schwung aus der Hüfte"],
+    "mistakes": ["Gewicht mit Körperschwung hochreißen", "Ellbogen wandern nach vorn", "Unten die Arme nicht strecken"],
+    "camera": "Oberkörper im Bild, von der Seite oder frontal zur Kamera"
+  },
+  "shoulder_press": {
+    "steps": [
+      "Halte die Kurzhanteln auf Schulterhöhe, Handflächen nach vorn, Ellbogen unter den Handgelenken.",
+      "Spann den Rumpf und den Po fest an.",
+      "Drück senkrecht nach oben, bis die Arme über dem Kopf durchgestreckt sind.",
+      "Lass die Hanteln kontrolliert zurück zu den Schultern ab."
+    ],
+    "cues": ["Rippen unten halten", "Nach oben drücken, nicht nach vorn", "Oben ganz durchstrecken"],
+    "mistakes": ["Ins Hohlkreuz gehen", "Stoppen, bevor die Arme gestreckt sind", "Ellbogen hinter den Körper absinken lassen"],
+    "camera": "Oberkörper und gestreckte Arme im Bild, frontal zur Kamera"
+  },
+  "boxing": {
+    "steps": [
+      "Stell dich seitlich hin, Führfuß vorn, die Hände oben am Kinn.",
+      "Dreh die hintere Hüfte und Schulter ein, während die Schlaghand gerade nach vorn schnellt.",
+      "Streck den Arm ganz durch, die Faust mit der Handfläche nach unten gedreht.",
+      "Führ die Hand auf direktem Weg zurück in die Deckung."
+    ],
+    "cues": ["Raus schnappen, zurück schnappen", "Andere Hand bleibt am Kinn", "Hinteren Fuß mitdrehen"],
+    "mistakes": ["Deckungshand fallen lassen", "Über den vorderen Fuß lehnen", "Arm nicht ganz durchstrecken"],
+    "camera": "Gerade Schläge. Oberkörper im Bild, seitlich, Schläge quer durchs Bild"
+  },
+  "plank": {
+    "steps": [
+      "Leg die Unterarme auf den Boden, die Ellbogen unter den Schultern.",
+      "Setz die Füße nach hinten und heb dich in eine gerade Linie.",
+      "Spann den Po an und zieh den Bauchnabel ein.",
+      "Halte die Position und atme ruhig weiter."
+    ],
+    "cues": ["Gerade Linie von den Ohren bis zu den Knöcheln", "Po anspannen", "Weiteratmen"],
+    "mistakes": ["Hüfte durchhängen lassen", "Po zu weit nach oben", "Luft anhalten"],
+    "camera": "Ganzer Körper im Bild, seitlich zur Kamera"
+  },
+  "lunge": {
+    "steps": [
+      "Steh aufrecht, die Füße hüftbreit auseinander.",
+      "Mach einen großen Schritt nach vorn.",
+      "Geh runter, bis der vordere Oberschenkel parallel zum Boden ist und das hintere Knie fast den Boden berührt.",
+      "Drück dich über die vordere Ferse wieder in den Stand."
+    ],
+    "cues": ["Oberkörper aufrecht", "Vorderes Knie über dem Knöchel", "Ganz aufrichten"],
+    "mistakes": ["Vorderes Knie knickt nach innen", "Zu kurzer Schritt, Ferse hebt ab", "Weit nach vorn lehnen"],
+    "camera": "Ausfallschritt oder Split Squat. Ganzer Körper im Bild, seitlich zur Kamera"
+  },
+  "deadlift": {
+    "steps": [
+      "Stell die Füße hüftbreit unter die Stange; die Stange liegt über der Fußmitte.",
+      "Beug dich aus der Hüfte runter und greif die Stange knapp außerhalb der Beine.",
+      "Brust raus, Rücken gerade, und nimm die Spannung auf die Stange.",
+      "Drück den Boden weg und richte dich ganz auf, dann lass auf demselben Weg ab."
+    ],
+    "cues": ["Stange dicht an den Beinen", "Gerader Rücken", "Hüfte und Schultern kommen gleichzeitig hoch"],
+    "mistakes": ["Unteren Rücken rund machen", "Stange driftet vom Körper weg", "Oben nach hinten lehnen"],
+    "camera": "Kreuzheben oder Hip Hinge. Ganzer Körper im Bild, seitlich zur Kamera"
+  },
+  "lateral_raise": {
+    "steps": [
+      "Steh aufrecht, die Kurzhanteln seitlich am Körper, die Ellbogen leicht gebeugt.",
+      "Heb die Arme seitlich an.",
+      "Stopp, wenn die Hände auf Schulterhöhe sind.",
+      "Lass langsam ab."
+    ],
+    "cues": ["Ellbogen führen", "Stopp auf Schulterhöhe", "Schultern runter, weg von den Ohren"],
+    "mistakes": ["Gewicht mit den Schultern hochziehen", "Schwung aus der Hüfte holen", "Weit über Schulterhöhe heben"],
+    "camera": "Oberkörper und beide Arme im Bild, frontal zur Kamera"
+  },
+  "bent_over_row": {
+    "steps": [
+      "Halte die Stange auf Hüfthöhe, die Hände knapp außerhalb der Beine.",
+      "Beug dich aus der Hüfte vor, bis der Oberkörper etwa 45° zum Boden steht, die Knie leicht gebeugt.",
+      "Zieh die Stange zu den unteren Rippen und zieh dabei die Schulterblätter zusammen.",
+      "Lass sie ab, bis die Arme gestreckt sind."
+    ],
+    "cues": ["Gerader Rücken", "Ellbogen nach hinten ziehen", "Oberkörper bleibt ruhig"],
+    "mistakes": ["Beim Ziehen aufrichten", "Rücken rund machen", "Gewicht ruckartig hochreißen"],
+    "camera": "Ganzer Körper im Bild, seitlich zur Kamera"
+  },
+  "glute_bridge": {
+    "steps": [
+      "Leg dich auf den Rücken, Knie gebeugt, Füße flach und hüftbreit aufgestellt.",
+      "Drück dich über die Fersen ab und heb die Hüfte an.",
+      "Stopp, wenn Schultern, Hüfte und Knie eine Linie bilden, und spann den Po an.",
+      "Lass langsam ab."
+    ],
+    "cues": ["Über die Fersen drücken", "Oben fest anspannen", "Rippen unten halten"],
+    "mistakes": ["Oben ins Hohlkreuz gehen", "Nur halb hochkommen", "Knie fallen nach außen"],
+    "camera": "Glute Bridge oder Hip Thrust. Seitlich zur Kamera liegend, ganzer Körper im Bild"
+  },
+  "sit_up": {
+    "steps": [
+      "Leg dich auf den Rücken, Knie gebeugt, Füße flach aufgestellt.",
+      "Verschränk die Arme vor der Brust.",
+      "Roll dich Wirbel für Wirbel auf, bis die Brust nah an den Oberschenkeln ist.",
+      "Roll kontrolliert wieder ab."
+    ],
+    "cues": ["Aufrollen, nicht reißen", "Beim Hochkommen ausatmen", "Füße bleiben am Boden"],
+    "mistakes": ["Am Nacken ziehen", "Sich schnell zurückfallen lassen", "Füße heben vom Boden ab"],
+    "camera": "Sit-up oder Crunch. Seitlich zur Kamera liegend, ganzer Körper im Bild"
+  },
+  "jumping_jack": {
+    "steps": [
+      "Stell dich mit geschlossenen Füßen hin, die Arme seitlich am Körper.",
+      "Spring mit den Füßen weit auseinander und schwing dabei die Arme über den Kopf.",
+      "Spring zurück in die Ausgangsposition.",
+      "Halte einen gleichmäßigen Rhythmus."
+    ],
+    "cues": ["Weich landen", "Arme ganz nach oben", "Gleichmäßiger Rhythmus"],
+    "mistakes": ["Arme nur bis Schulterhöhe heben", "Schwer auf dem ganzen Fuß landen", "Füße kaum öffnen"],
+    "camera": "Ganzer Körper im Bild mit Platz für die Arme über dem Kopf, frontal zur Kamera"
+  },
+  "lat_pulldown": {
+    "steps": [
+      "Stell das Beinpolster so ein, dass deine Knie darunter fixiert sind.",
+      "Greif die Stange eine Handbreit weiter als schulterbreit.",
+      "Lehn dich leicht zurück und zieh zum Schlüsselbein.",
+      "Lass die Stange hoch, bis die Arme fast gestreckt sind."
+    ],
+    "cues": ["Zuerst Schulterblätter nach unten", "Ellbogen zu den Rippen", "Oberkörperwinkel halten"],
+    "mistakes": ["Zurückschaukeln, um das Gewicht hochzuwuchten", "Hinter den Nacken ziehen", "Schultern zu den Ohren hochziehen"],
+    "camera": "Sitzend, von der Seite oder schräg von hinten"
+  }
+}

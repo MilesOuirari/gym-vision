@@ -77,7 +77,7 @@
 .eq-stage, .ex-stage { position: relative; margin-top: 6px; }
 .eq-stage .how, .ex-stage .demo { position: relative; height: 320px; }
 .ex-stage .demo { height: 360px; }
-.ex-legend { position: absolute; inset-block-start: 14px; inset-inline-end: 20px; width: 120px; pointer-events: none; }
+.ex-legend { position: absolute; inset-block-start: 14px; inset-inline-end: 20px; width: 148px; pointer-events: none; }
 :root[dir="rtl"] .ex-legend .ramp { transform: scaleX(-1); }
 .stage-caption { display: flex; gap: 6px; align-items: center; justify-content: center; text-align: center; font-size: var(--fs-small); color: var(--c-text-3); padding: 2px var(--pad) 14px; }
 .stage-caption svg { width: 18px; height: 18px; }

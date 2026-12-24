@@ -32,3 +32,11 @@
 .ask-status i { position: absolute; inset-inline: 0; bottom: 0; height: 2px; background: var(--c-action); transform-origin: left; transition: transform .2s linear; }
 :root[dir="rtl"] .ask-status i { transform-origin: right; }
 @media (max-height: 640px) { .ask-stage { height: 34vh; min-height: 190px; } .ask .voice-line { height: 24px; } }
+
+.ask-more { position: relative; width: 100%; min-height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 14px; font-size: 14px; line-height: 1.3; color: var(--c-text-2); border-top: 1px solid var(--c-line); text-align: start; }
+.ask-more b { color: var(--c-text-1); font-size: 15px; font-weight: var(--fw-medium); }
+.ask-more i { position: absolute; inset-inline: 0; bottom: 4px; height: 2px; background: var(--c-action); transform-origin: left; }
+:root[dir="rtl"] .ask-more i { transform-origin: right; }
+.ask-live { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 15px; }
+.ask-live svg { width: 20px; height: 20px; }
+.ask-live { min-height: 52px; } .ask-live b { font-size: 16px; font-weight: var(--fw-medium); white-space: nowrap; } .ask-live small { font-size: 14px; color: var(--c-text-3); }

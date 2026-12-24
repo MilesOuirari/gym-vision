@@ -1,7 +1,7 @@
 /**
  * The exercises the app really has: the 13 the Android camera coach can follow, plus the lat
  * pulldown, which has a 3D demonstration but no live coaching. Names are translated; the
- * how-to text is English for now (marked for translation, like the equipment catalogue).
+ * how-to text is here in English and in exerciseWords/ in the other languages.
  *
  * NEEDS NATIVE REVIEW: German, French and Arabic exercise names.
  */
@@ -9,6 +9,10 @@ import type { MuscleId } from '../contracts/body'
 import type { Exercise } from '../contracts/catalogue'
 import type { ExerciseAnimation } from '../contracts/figure'
 import { exerciseAnimation } from '../data/exercises'
+import type { Lang } from '../contracts/catalogue'
+import ar from './exerciseWords/ar.json'
+import de from './exerciseWords/de.json'
+import fr from './exerciseWords/fr.json'
 
 export interface AppExercise extends Exercise {
   /** Id of the 3D animation in data/exercises, when there is one. */
@@ -229,6 +233,11 @@ export const EXERCISES: readonly AppExercise[] = [
     cameraHint: 'Seated, side-on or from behind at an angle',
   }),
 ]
+
+interface Text { steps: readonly string[]; cues: readonly string[]; mistakes: readonly string[]; camera: string }
+const WORDS: Partial<Record<Lang, Readonly<Record<string, Text>>>> = { ar, de, fr }
+/** What the page says about an exercise, in the language of the app. */
+export const exerciseText = (x: AppExercise, lang: Lang): Text => WORDS[lang]?.[x.id] ?? { steps: x.steps, cues: x.cues, mistakes: x.mistakes, camera: x.cameraHint }
 
 const BY_ID = new Map(EXERCISES.map((e) => [e.id, e]))
 const BY_NATIVE = new Map(EXERCISES.filter((e) => e.liveCoaching).map((e) => [e.liveCoaching as string, e]))

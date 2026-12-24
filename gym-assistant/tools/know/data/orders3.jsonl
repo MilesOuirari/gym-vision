@@ -1,0 +1,120 @@
+{"id": "q001", "lang": "en", "text": "i can only do mondays and thursdays from now on", "gold": {"do": ["days_only mon,thu"]}, "alt": []}
+{"id": "q002", "lang": "en", "text": "Fridays are out for good, my shifts changed.", "gold": {"do": ["days_drop fri"]}, "alt": []}
+{"id": "q003", "lang": "en", "text": "turns out im free saturdays too so put that in", "gold": {"do": ["days_add sat"]}, "alt": []}
+{"id": "q004", "lang": "en", "text": "cant make it tomorrow, got a dentist thing", "gold": {"do": ["off tomorrow"]}, "alt": []}
+{"id": "q005", "lang": "en", "text": "Skip Wednesday this week please", "gold": {"do": ["off wed"]}, "alt": []}
+{"id": "q006", "lang": "en", "text": "I've come down with the flu", "gold": {"do": ["away 3"]}, "alt": [{"do": ["rest"]}]}
+{"id": "q007", "lang": "en", "text": "off to Spain for ten days, pause everything", "gold": {"do": ["away 10"]}, "alt": []}
+{"id": "q008", "lang": "en", "text": "ok im back from holiday lets go", "gold": {"do": ["back_again"]}, "alt": []}
+{"id": "q009", "lang": "en", "text": "I've gone veggie", "gold": {"do": ["diet vegetarian"]}, "alt": []}
+{"id": "q010", "lang": "en", "text": "Heads up: peanuts make my throat swell, keep them out of my meals", "gold": {"do": ["avoid peanut"]}, "alt": []}
+{"id": "q011", "lang": "en", "text": "dairy is fine again for me, the doctor cleared it", "gold": {"do": ["eats dairy"]}, "alt": []}
+{"id": "q012", "lang": "en", "text": "never give me burpees again, i hate them", "gold": {"do": ["never burpee"]}, "alt": []}
+{"id": "q013", "lang": "en", "text": "you can put lunges back in", "gold": {"do": ["allow lunge"]}, "alt": []}
+{"id": "q014", "lang": "en", "text": "not feeling the deadlift today, give me something else", "gold": {"do": ["swap deadlift"]}, "alt": []}
+{"id": "q015", "lang": "en", "text": "make my workouts 30 minutes from now on", "gold": {"do": ["minutes_always 30"]}, "alt": []}
+{"id": "q016", "lang": "en", "text": "I want to do 16 8 fasting", "gold": {"do": ["fasting h16"]}, "alt": []}
+{"id": "q017", "lang": "en", "text": "my first meal is usually around half twelve", "gold": {"do": ["first_meal 12:30"]}, "alt": []}
+{"id": "q018", "lang": "en", "text": "I'd like to get down to 78 kilos", "gold": {"do": ["goal_weight 78"]}, "alt": []}
+{"id": "q019", "lang": "en", "text": "just did a 40 minute jog outside", "gold": {"do": ["did cardio 40"]}, "alt": []}
+{"id": "q020", "lang": "en", "text": "had a chicken wrap and a coffee for lunch", "gold": {"do": ["ate"]}, "alt": []}
+{"id": "q021", "lang": "en", "text": "right, lets get started", "gold": {"do": ["start"]}, "alt": []}
+{"id": "q022", "lang": "en", "text": "oops no, put it back how it was", "gold": {"do": ["undo"]}, "alt": []}
+{"id": "q023", "lang": "en", "text": "show me my progress", "gold": {"do": ["open progress"]}, "alt": []}
+{"id": "q024", "lang": "en", "text": "stop talking, read nothing out loud", "gold": {"do": ["voice off"]}, "alt": []}
+{"id": "q025", "lang": "en", "text": "i managed 25 press ups in a row yesterday", "gold": {"do": ["best push 25"]}, "alt": []}
+{"id": "q026", "lang": "en", "text": "No gym for me on Sundays anymore, and keep it to three quarters of an hour from now on", "gold": {"do": ["days_drop sun", "minutes_always 45"]}, "alt": []}
+{"id": "q027", "lang": "en", "text": "my shoulder is killing me and ive only got 20 mins", "gold": {"do": ["sore shoulder", "minutes 20"]}, "alt": []}
+{"id": "q028", "lang": "en", "text": "I've joined a gym, so I'll train there as well as at home", "gold": {"do": ["also gym"]}, "alt": []}
+{"id": "q029", "lang": "en", "text": "slept like rubbish and im shattered, plus no bench press today", "gold": {"do": ["tired", "swap bench press"]}, "alt": []}
+{"id": "q030", "lang": "en", "text": "Switch to pounds, and im 180 cm tall by the way", "gold": {"do": ["units lb", "height 180"]}, "alt": []}
+{"id": "q031", "lang": "de", "text": "ich kann ab jetzt nur noch dienstags und freitags", "gold": {"do": ["days_only tue,fri"]}, "alt": []}
+{"id": "q032", "lang": "de", "text": "Montags geht bei mir gar nicht mehr, nimm den Tag raus", "gold": {"do": ["days_drop mon"]}, "alt": []}
+{"id": "q033", "lang": "de", "text": "Sonntag passt mir neuerdings auch", "gold": {"do": ["days_add sun"]}, "alt": []}
+{"id": "q034", "lang": "de", "text": "morgen fällt bei mir aus", "gold": {"do": ["off tomorrow"]}, "alt": []}
+{"id": "q035", "lang": "de", "text": "Diesen Donnerstag schaff ich es ausnahmsweise nicht", "gold": {"do": ["off thu"]}, "alt": []}
+{"id": "q036", "lang": "de", "text": "bin krank, liege flach", "gold": {"do": ["away 3"]}, "alt": [{"do": ["rest"]}]}
+{"id": "q037", "lang": "de", "text": "Ich bin zwei Wochen auf Dienstreise.", "gold": {"do": ["away 14"]}, "alt": []}
+{"id": "q038", "lang": "de", "text": "so bin wieder gesund", "gold": {"do": ["back_again"]}, "alt": []}
+{"id": "q039", "lang": "de", "text": "Ich ernähre mich jetzt vegan", "gold": {"do": ["diet vegan"]}, "alt": []}
+{"id": "q040", "lang": "de", "text": "ich vertrage kein gluten", "gold": {"do": ["avoid gluten"]}, "alt": []}
+{"id": "q041", "lang": "de", "text": "Fisch mag ich überhaupt nicht, lass den weg", "gold": {"do": ["avoid fish"]}, "alt": []}
+{"id": "q042", "lang": "de", "text": "Kniebeugen bitte nie wieder einplanen", "gold": {"do": ["never squat"]}, "alt": []}
+{"id": "q043", "lang": "de", "text": "Plank darfst du wieder reinnehmen", "gold": {"do": ["allow plank"]}, "alt": []}
+{"id": "q044", "lang": "de", "text": "heute keine klimmzüge bitte, tausch die aus", "gold": {"do": ["swap pull up"]}, "alt": []}
+{"id": "q045", "lang": "de", "text": "Pro Einheit habe ich künftig eine Stunde", "gold": {"do": ["minutes_always 60"]}, "alt": []}
+{"id": "q046", "lang": "de", "text": "ich faste jetzt für ramadan", "gold": {"do": ["fasting ramadan"]}, "alt": []}
+{"id": "q047", "lang": "de", "text": "Ich trainier meistens so gegen 18 Uhr", "gold": {"do": ["train_at 18:00"]}, "alt": []}
+{"id": "q048", "lang": "de", "text": "mein Zielgewicht sind 65 Kilo", "gold": {"do": ["goal_weight 65"]}, "alt": []}
+{"id": "q049", "lang": "de", "text": "war gerade ne halbe stunde im kraftraum an der uni", "gold": {"do": ["did strength 30"]}, "alt": []}
+{"id": "q050", "lang": "de", "text": "Hab eben eine Schüssel Haferflocken mit Banane gegessen", "gold": {"do": ["ate"]}, "alt": []}
+{"id": "q051", "lang": "de", "text": "mach das rückgängig", "gold": {"do": ["undo"]}, "alt": []}
+{"id": "q052", "lang": "de", "text": "Öffne mal den Wochenplan", "gold": {"do": ["open week"]}, "alt": []}
+{"id": "q053", "lang": "de", "text": "Stell die App auf Englisch um", "gold": {"do": ["language en"]}, "alt": []}
+{"id": "q054", "lang": "de", "text": "Mein Knie tut nicht mehr weh, Ausfallschritte kannst du also wieder einbauen", "gold": {"do": ["fine knee", "allow lunge"]}, "alt": []}
+{"id": "q055", "lang": "de", "text": "ich hab mir zwei Kurzhanteln gekauft", "gold": {"do": ["have dumbbells"]}, "alt": []}
+{"id": "q056", "lang": "de", "text": "Heute trainier ich im Park und hab nur 25 Minuten", "gold": {"do": ["place park", "minutes 25"]}, "alt": []}
+{"id": "q057", "lang": "de", "text": "Ich wiege inzwischen 84 Kilo und will auf 77 runter", "gold": {"do": ["weight 84", "goal_weight 77"]}, "alt": []}
+{"id": "q058", "lang": "de", "text": "bin total platt heute, schlecht geschlafen", "gold": {"do": ["tired"]}, "alt": []}
+{"id": "q059", "lang": "de", "text": "Bitte weniger Animationen, davon wird mir schwindlig", "gold": {"do": ["motion less"]}, "alt": []}
+{"id": "q060", "lang": "de", "text": "Ich möchte nur noch drei Mahlzeiten am Tag und das Ganze eher mediterran", "gold": {"do": ["meals 3", "style mediterranean"]}, "alt": []}
+{"id": "q061", "lang": "fr", "text": "je peux plus venir que le mercredi et le samedi", "gold": {"do": ["days_only wed,sat"]}, "alt": []}
+{"id": "q062", "lang": "fr", "text": "Retirez le jeudi de mon programme, j'ai désormais cours ce soir-là.", "gold": {"do": ["days_drop thu"]}, "alt": []}
+{"id": "q063", "lang": "fr", "text": "ajoute le lundi, je suis dispo maintenant", "gold": {"do": ["days_add mon"]}, "alt": []}
+{"id": "q064", "lang": "fr", "text": "demain je saute la séance", "gold": {"do": ["off tomorrow"]}, "alt": []}
+{"id": "q065", "lang": "fr", "text": "Je voudrais perdre du poids plus en douceur, ça va trop vite.", "gold": {"do": ["pace slow"]}, "alt": []}
+{"id": "q066", "lang": "fr", "text": "jai une grosse angine", "gold": {"do": ["away 3"]}, "alt": [{"do": ["rest"]}]}
+{"id": "q067", "lang": "fr", "text": "Nous partons en vacances cinq jours, mettez le programme en pause.", "gold": {"do": ["away 5"]}, "alt": []}
+{"id": "q068", "lang": "fr", "text": "ça y est je suis guéri", "gold": {"do": ["back_again"]}, "alt": []}
+{"id": "q069", "lang": "fr", "text": "Désormais je mange halal.", "gold": {"do": ["diet halal"]}, "alt": []}
+{"id": "q070", "lang": "fr", "text": "je suis allergique aux crevettes et aux fruits de mer", "gold": {"do": ["avoid shellfish"]}, "alt": []}
+{"id": "q071", "lang": "fr", "text": "finalement je remange de tout, fini le végétarien", "gold": {"do": ["diet none"]}, "alt": []}
+{"id": "q072", "lang": "fr", "text": "plus jamais de mountain climbers stp", "gold": {"do": ["never mountain climber"]}, "alt": []}
+{"id": "q073", "lang": "fr", "text": "Vous pouvez remettre le soulevé de terre dans mes séances.", "gold": {"do": ["allow deadlift"]}, "alt": []}
+{"id": "q074", "lang": "fr", "text": "Pas de chaise contre le mur aujourd'hui, propose-moi autre chose.", "gold": {"do": ["swap wall sit"]}, "alt": []}
+{"id": "q075", "lang": "fr", "text": "dorénavant mes séances c'est 40 minutes max", "gold": {"do": ["minutes_always 40"]}, "alt": []}
+{"id": "q076", "lang": "fr", "text": "J'arrête le jeûne intermittent.", "gold": {"do": ["fasting none"]}, "alt": []}
+{"id": "q077", "lang": "fr", "text": "je mange pour la première fois vers 11h", "gold": {"do": ["first_meal 11:00"]}, "alt": []}
+{"id": "q078", "lang": "fr", "text": "Je viens de faire trois quarts d'heure de vélo pour aller au travail.", "gold": {"do": ["did cardio 45"]}, "alt": []}
+{"id": "q079", "lang": "fr", "text": "g bu un shake protéiné", "gold": {"do": ["ate"]}, "alt": []}
+{"id": "q080", "lang": "fr", "text": "c'est parti on commence", "gold": {"do": ["start"]}, "alt": []}
+{"id": "q081", "lang": "fr", "text": "Montrez-moi la page des vitamines.", "gold": {"do": ["open vitamins"]}, "alt": []}
+{"id": "q082", "lang": "fr", "text": "réactive la voix", "gold": {"do": ["voice on"]}, "alt": []}
+{"id": "q083", "lang": "fr", "text": "je tiens la planche 90 secondes maintenant", "gold": {"do": ["best plank 90"]}, "alt": []}
+{"id": "q084", "lang": "fr", "text": "Je suis enceinte, et je ne veux plus faire de sauts avec écart.", "gold": {"do": ["pregnant", "never jumping jack"]}, "alt": []}
+{"id": "q085", "lang": "fr", "text": "J'ai mal au poignet, remplacez les pompes pour cette fois.", "gold": {"do": ["sore wrist", "swap push up"]}, "alt": []}
+{"id": "q086", "lang": "fr", "text": "aujourd'hui je veux bosser que le haut du corps", "gold": {"do": ["focus upper"]}, "alt": []}
+{"id": "q087", "lang": "fr", "text": "j'ai plus mon élastique il a pété", "gold": {"do": ["havenot band"]}, "alt": []}
+{"id": "q088", "lang": "fr", "text": "Ce soir je m'entraîne à la maison.", "gold": {"do": ["place home"]}, "alt": []}
+{"id": "q089", "lang": "fr", "text": "J'ai 52 ans et mon pouls au repos est de 64.", "gold": {"do": ["age 52", "pulse 64"]}, "alt": []}
+{"id": "q090", "lang": "fr", "text": "Arrêtez le programme minceur, je voudrais plutôt prendre du muscle.", "gold": {"do": ["stop_diet", "aim muscle"]}, "alt": []}
+{"id": "q091", "lang": "ar", "text": "أستطيع التدرب يومي الأحد والأربعاء فقط من الآن", "gold": {"do": ["days_only wed,sun"]}, "alt": []}
+{"id": "q092", "lang": "ar", "text": "ما عاد فيني إجي نهار السبت أبداً", "gold": {"do": ["days_drop sat"]}, "alt": []}
+{"id": "q093", "lang": "ar", "text": "ضيف يوم الجمعة كمان، صرت فاضي", "gold": {"do": ["days_add fri"]}, "alt": []}
+{"id": "q094", "lang": "ar", "text": "مش هقدر أتمرن بكرة", "gold": {"do": ["off tomorrow"]}, "alt": []}
+{"id": "q095", "lang": "ar", "text": "لن أتمرن يوم الاثنين هذه المرة", "gold": {"do": ["off mon"]}, "alt": []}
+{"id": "q096", "lang": "ar", "text": "أنا عيان ومش قادر أقوم من السرير", "gold": {"do": ["away 3"]}, "alt": [{"do": ["rest"]}]}
+{"id": "q097", "lang": "ar", "text": "سأكون مسافراً لمدة أسبوع", "gold": {"do": ["away 7"]}, "alt": []}
+{"id": "q098", "lang": "ar", "text": "رجعت من السفر", "gold": {"do": ["back_again"]}, "alt": []}
+{"id": "q099", "lang": "ar", "text": "أنا نباتي لكنني آكل السمك", "gold": {"do": ["diet pescatarian"]}, "alt": []}
+{"id": "q100", "lang": "ar", "text": "عندي حساسية من البيض", "gold": {"do": ["avoid egg"]}, "alt": []}
+{"id": "q101", "lang": "ar", "text": "ما بقدر آكل سمسم، بيعملي حساسية", "gold": {"do": ["avoid sesame"]}, "alt": []}
+{"id": "q102", "lang": "ar", "text": "ما بغيتش ندير البيربي نهائيا", "gold": {"do": ["never burpee"]}, "alt": []}
+{"id": "q103", "lang": "ar", "text": "يمكنك إعادة تمرين الضغط إلى برنامجي", "gold": {"do": ["allow push up"]}, "alt": []}
+{"id": "q104", "lang": "ar", "text": "بلاش سكوات النهارده، اديني حاجة تانية", "gold": {"do": ["swap squat"]}, "alt": []}
+{"id": "q105", "lang": "ar", "text": "اجعل مدة كل تمرين نصف ساعة دائماً", "gold": {"do": ["minutes_always 30"]}, "alt": []}
+{"id": "q106", "lang": "ar", "text": "بدي أعمل صيام متقطع ١٨ ساعة", "gold": {"do": ["fasting h18"]}, "alt": []}
+{"id": "q107", "lang": "ar", "text": "عادة أتمرن في الساعة السابعة صباحاً", "gold": {"do": ["train_at 07:00"]}, "alt": []}
+{"id": "q108", "lang": "ar", "text": "عايز أوصل لوزن ٧٠ كيلو", "gold": {"do": ["goal_weight 70"]}, "alt": []}
+{"id": "q109", "lang": "ar", "text": "كليت طاجين دجاج قبيلة", "gold": {"do": ["ate"]}, "alt": []}
+{"id": "q110", "lang": "ar", "text": "يلا نبلش التمرين", "gold": {"do": ["start"]}, "alt": []}
+{"id": "q111", "lang": "ar", "text": "افتح الكاميرا", "gold": {"do": ["open camera"]}, "alt": []}
+{"id": "q112", "lang": "ar", "text": "غيّر لغة التطبيق إلى العربية", "gold": {"do": ["language ar"]}, "alt": []}
+{"id": "q113", "lang": "ar", "text": "بقيت بعمل ١٠ عقلة ورا بعض", "gold": {"do": ["best pull 10"]}, "alt": []}
+{"id": "q114", "lang": "ar", "text": "ظهري واجعني وكمان معنديش غير ربع ساعة", "gold": {"do": ["sore back", "minutes 15"]}, "alt": []}
+{"id": "q115", "lang": "ar", "text": "اليوم رح أتمرن بالنادي وبدي ركز على الرجلين", "gold": {"do": ["place gym", "focus lower"]}, "alt": []}
+{"id": "q116", "lang": "ar", "text": "وزني صار ٩٢ كيلو", "gold": {"do": ["weight 92"]}, "alt": []}
+{"id": "q117", "lang": "ar", "text": "لم يعد لدي عقلة في البيت", "gold": {"do": ["havenot bar"]}, "alt": []}
+{"id": "q118", "lang": "ar", "text": "مشيت ساعة اليوم وتغديت كشري", "gold": {"do": ["did cardio 60", "ate"]}, "alt": []}
+{"id": "q119", "lang": "ar", "text": "لا أريد تمرين البلانك أبداً، وأريد خمس وجبات في اليوم", "gold": {"do": ["never plank", "meals 5"]}, "alt": []}
+{"id": "q120", "lang": "ar", "text": "الجيران اشتكوا، ممنوع النط من هلق ورايح", "gold": {"do": ["quiet"]}, "alt": []}

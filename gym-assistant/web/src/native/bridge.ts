@@ -211,17 +211,6 @@ export const bridge = {
   /** Speech in and out without loading the language model. */
   openEars(listener: (e: CoachEvent) => void): CoachLink { return bridge.openCoach(listener, false) },
 
-  /** Only the voice, with the screen kept on: for cardio, which has nobody to listen to. */
-  openVoice(): Pick<CoachLink, 'say' | 'hush' | 'close'> {
-    const n = native()
-    n?.keepAwake('1')
-    return {
-      say: (text, lang, now) => n?.speakIn(text, lang, now ? '1' : ''),
-      hush: () => n?.hush(),
-      close: () => { n?.hush(); n?.keepAwake('') },
-    }
-  },
-
   /** Whether this app and phone can have the live voice. The browser preview plays a sample. */
   livePossible(): boolean {
     const n = native()

@@ -103,10 +103,12 @@ function arrange(list: readonly DayFocus[], days: readonly number[], cost0: (f: 
 
 export type Why =
   | { k: 'aim'; aim: Aim } | { k: 'missed' } | { k: 'fresh'; muscle: MuscleId } | { k: 'less' } | { k: 'light' } | { k: 'lighter_week' }
-  | { k: 'care' } | { k: 'sore' } | { k: 'behind'; muscle: MuscleId } | { k: 'first' } | { k: 'rest' } | { k: 'done' } | { k: 'yours' }
+  | { k: 'care' } | { k: 'sore' } | { k: 'behind'; muscle: MuscleId } | { k: 'first' } | { k: 'rest' } | { k: 'done' } | { k: 'yours' } | { k: 'off' }
 export interface Day {
   at: number
   status: 'done' | 'missed' | 'today' | 'plan' | 'rest'
+  /** A training day the person cannot train on. */
+  off?: true
   focus: DayFocus | null
   place: Place | null
   done: Entry[]
@@ -115,7 +117,7 @@ export interface Day {
 export interface Week { days: Day[]; today: Day; amount: number; lighter: boolean; ready: Ready; needs: DayFocus[] }
 
 /** What the person has changed for one day themselves: something else, somewhere else, less time. */
-export interface Own { day: number; focus?: DayFocus | 'rest'; place?: Place; minutes?: number }
+export interface Own { day: number; focus?: DayFocus | 'rest'; place?: Place; minutes?: number; /** Exercises not wanted today. */ skip?: string[] }
 export const own = persisted<Own | null>('gym.today.v1', null, (v) => (v && typeof v === 'object' && typeof (v as Own).day === 'number' ? (v as Own) : null))
 export const useOwn = (now = Date.now()): Own | null => { const o = useStore(own); return o && o.day === dayStart(now) ? o : null }
 export const setOwn = (part: Omit<Own, 'day'>, now = Date.now()): void => own.set((o) => ({ ...(o && o.day === dayStart(now) ? o : {}), ...part, day: dayStart(now) }))
@@ -160,9 +162,10 @@ export function planWeek(p: Person, l: readonly Entry[], now: number, c: CheckIn
     if (at < 0) at = left.findIndex((x) => isCardio(x) === isCardio(f) && x !== 'light')
     if (at >= 0) left.splice(at, 1)
   }
+  const isOff = (d: number): boolean => p.off.includes(addDays(monday, d - 1))
   const joined = dayStart(p.since_at || now)
-  const missedDays = p.days.filter((d) => d < wd && addDays(monday, d - 1) >= joined && !week.some((e) => weekday(e.at) === d))
-  const ahead = p.days.filter((d) => d > wd || (d === wd && !doneToday.length))
+  const missedDays = p.days.filter((d) => d < wd && !isOff(d) && addDays(monday, d - 1) >= joined && !week.some((e) => weekday(e.at) === d))
+  const ahead = p.days.filter((d) => !isOff(d) && (d > wd || (d === wd && !doneToday.length)))
   const chosen = left.slice(0, ahead.length)
   const sleepy = tired(l, now)
   const tiredness = (f: DayFocus): number => (ahead[0] === wd ? Math.max(0, ...WORKS[f].map((m) => sleepy[m] ?? 0)) * 6 : 0)
@@ -179,6 +182,7 @@ export function planWeek(p: Person, l: readonly Entry[], now: number, c: CheckIn
     const done = week.filter((e) => weekday(e.at) === d)
     if (done.length) return { at, status: 'done', focus: focusOfEntry(done[0]), place: null, done, why: [{ k: 'done' }] }
     if (d < wd) return { at, status: missedDays.includes(d) ? 'missed' : 'rest', focus: null, place: null, done, why: [] }
+    if (isOff(d)) return { at, status: d === wd ? 'today' : 'rest', off: true, focus: null, place: null, done, why: [{ k: 'off' }] }
     const i = ahead.indexOf(d)
     const f = i < 0 ? undefined : order[i]
     if (!f) return { at, status: d === wd ? 'today' : 'rest', focus: null, place: null, done, why: [{ k: 'rest' }] }

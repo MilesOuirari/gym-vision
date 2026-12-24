@@ -19,6 +19,7 @@ topic T = a general question about food, recovery or training
 substance S = about one supplement, vitamin or mineral, or about sugar, salt, saturated fat, coffee: what it does, how much, when, is it any good
 mine today = what is planned for me; mine why = why this is planned; mine last = my last training; mine week = my week; mine goal = how far I am to my goal; mine food = what, when or how much I eat today, my calories, protein or fasting times today; mine vitamins = which vitamins or minerals I get enough of or too little
 do ... = tells something about today or themselves, no question: sore JOINT, fine JOINT, minutes N, place home/gym/park, have EQUIPMENT, havenot EQUIPMENT, tired, rest, focus full/upper/lower/core/cardio_easy, days N (a week), quiet, weight N, aim muscle/strength/fat/endurance, skill SKILL
+do ... also changes the plan, food or app: days_only mon,thu; days_add sat; days_drop fri; off tomorrow or off fri (not then, once); away N (holiday or ill for N days); back_again; always home/gym/park; never X; allow X; swap X (not in today's session); minutes_always N; diet vegan/vegetarian/halal/pescatarian/none; avoid FOOD (allergy, dislike); eats FOOD; meals N; style keto/low_carb/high_protein/mediterranean/low_fat/balanced; fasting h16/h14/h18/five_two/ramadan/none; first_meal HH:MM; train_at HH:MM; goal_weight N; pace slow/fast; stop_diet; language de/en/fr/ar; units kg/lb; voice on/off; age N; height N; pulse N; level new/some/years; best push/pull/squat/plank N; pregnant; did cardio N or did strength N (done already); ate; start; undo; open PAGE
 danger = chest pain, fainting, no breath, sudden numbness, racing heart, now
 other = anything else: greeting, thanks, not about training, or something a coach app cannot know
 
@@ -94,6 +95,56 @@ export const EXAMPLES: ReadonlyArray<readonly [string, string]> = [
   ['too much salt, is that bad', 'substance sodium'],
   ['قديش لازم اكل بروتين', 'topic protein'],
   ['est-ce que je mange assez de fer', 'mine vitamins'],
+  // changes
+  ['mondays and wednesdays are the only days i can make it', 'do days_only mon,wed'],
+  ['Morgen wird das nichts mit dem Training', 'do off tomorrow'],
+  ['je pars en vacances deux semaines', 'do away 14'],
+  ['انا مريض', 'do away 3'],
+  ['bitte nie wieder Bergsteiger', 'do never mountain climber'],
+  ['no wall sits today please', 'do swap wall sit'],
+  ['je suis vegan et allergique aux noix', 'do diet vegan; avoid nuts'],
+  ['ab jetzt immer nur 30 Minuten', 'do minutes_always 30'],
+  ['بدي صوم 16 ساعة', 'do fasting h16'],
+  ['i train at half past six in the morning', 'do train_at 06:30'],
+  ['ich will auf 80 Kilo runter', 'do goal_weight 80'],
+  ['j’ai couru 25 minutes ce matin', 'do did cardio 25'],
+  ['just had two eggs and toast', 'do ate'],
+  ['je fais 12 pompes d’affilée', 'do best push 12'],
+  ['احكي معي بالعربي', 'do language ar'],
+  ['nimm das wieder zurück', 'do undo'],
+  ['allez on commence', 'do start'],
+  ['zeig mir meine Woche', 'do open week'],
+  ['samstags geht jetzt auch', 'do days_add sat'],
+  ['i’m fit again', 'do back_again'],
+  ['fertig mit fasten, ich ess wieder normal', 'do fasting none'],
+  ['i skip breakfast, nothing before one o’clock', 'do first_meal 13:00'],
+  ['je déjeune toujours à onze heures', 'do first_meal 11:00'],
+  ['ich bring heute 78 kilo auf die waage', 'do weight 78'],
+  ['بدي اوصل ٦٥ كيلو', 'do goal_weight 65'],
+  ['hab vorhin 40 minuten eisen gestemmt', 'do did strength 40'],
+  ['مشيت نص ساعة الصبح', 'do did cardio 30'],
+  ['j’ai avalé un sandwich au thon', 'do ate'],
+  ['اكلت رز ودجاج', 'do ate'],
+  ['hatte grad ne pizza', 'do ate'],
+  ['halte die planke zwei minuten', 'do best plank 120'],
+  ['dienstag passt mir nie, dafür samstag', 'do days_drop tue; days_add sat'],
+  ['this thursday i’m out, but only this week', 'do off thu'],
+  ['ما بقدر ايام الاحد ابدا', 'do days_drop sun'],
+  ['bring back the leg press, i miss it', 'do allow leg press'],
+  ['remets les squats dans mon plan', 'do allow squat'],
+  ['ما بدي بيربي بنوب', 'do never burpee'],
+  ['à partir de maintenant 50 minutes par séance', 'do minutes_always 50'],
+  ['eggs are okay again', 'do eats egg'],
+  ['fisch kommt mir nicht mehr auf den teller', 'do avoid fish'],
+  ['ich nehme zu schnell ab', 'do pace slow'],
+  ['ما عاد عندي حبل المقاومة', 'do havenot band'],
+  ['i quit the gym, i work out in my flat now', 'do always home'],
+  ['mein nacken ist wieder gut aber die schulter zwickt', 'do fine neck; sore shoulder'],
+  ['je m’entraîne depuis dix ans', 'do level years'],
+  ['ich hab mit sport noch nie was gemacht', 'do level new'],
+  ['open the food page and stop talking', 'do open food; voice off'],
+  ['رجّع كل شي متل ما كان', 'do undo'],
+  ['ich möchte vor allem stärker werden', 'do aim strength'],
 ]
 
 /** What the engine learns before the first question: the rules, then question and line by turns. */

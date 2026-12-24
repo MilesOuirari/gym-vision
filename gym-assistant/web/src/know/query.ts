@@ -7,6 +7,7 @@ import { MUSCLES } from '../contracts/body'
 import { SKILLS, type SkillId } from '../moves/ladders'
 import type { Need } from '../moves/types'
 import type { BodyPart } from '../train/machines'
+import { inSessions, orderGrammar, orderOf } from '../person/orders'
 import { partsIn, plain, SKILL_WORDS, type Wish } from '../person/tell'
 import { SUBSTANCES, substancesIn } from './substances'
 import { gearIn } from './words'
@@ -67,6 +68,7 @@ export function grammarFor(text: string, last?: string): string {
   const skills = [...new Set([...names.filter((x) => (SKILLS as readonly string[]).includes(x)), ...SKILL_WORDS.filter(([, r]) => r.test(s)).map(([k]) => k)])]
   const parts = partsIn(text)
   const gear = gearIn(text)
+  const more = orderGrammar(alt)
   return `root ::= ("howto" | "muscles" | "easier" | "harder" | "needs") x | "find" muscle? spare? with? level? quiet? kind? | "instead" x spare? with? | "joints" x (" part=" joint)? | ${skills.length ? '"steps_to " skill | ' : ''} "compare " name " / " name | "topic " topic | "substance " substance | "mine " mine | "do " act ("; " act)? ("; " act)? | "danger" | "other"
 x ::= " exercise=" ${names.length ? `(${alt(names.map(wordName))})` : 'name'}
 name ::= ${alt(ENGLISH)}
@@ -82,7 +84,9 @@ skill ::= ${alt(skills.length ? skills : SKILLS)}
 topic ::= ${alt(TOPICS)}
 substance ::= ${alt((pills.length ? pills : SUBSTANCES).map((x) => x.replaceAll('_', ' ')))}
 mine ::= ${alt(MINE)}
-act ::= ("sore " | "fine ") joint | ("minutes " | "weight ") [1-9] [0-9]{0,2} | "place " ("home" | "gym" | "park") | ("have " | "havenot ") gear | "tired" | "rest" | "focus " ("full" | "upper" | "lower" | "core" | "cardio_easy") | "days " [1-7] | "quiet" | "aim " ("muscle" | "strength" | "fat" | "endurance") | "skill " skill
+act ::= ("sore " | "fine ") joint | ("minutes " | "minutes_always " | "weight ") [1-9] [0-9]{0,2} | "place " ("home" | "gym" | "park") | ("have " | "havenot ") gear | "tired" | "rest" | "focus " ("full" | "upper" | "lower" | "core" | "cardio_easy") | "days " [1-7] | "quiet" | "aim " ("muscle" | "strength" | "fat" | "endurance") | "skill " skill | "loud" | ${more.act}
+it ::= ${names.length ? alt(names.map(wordName)) : 'name'}
+${more.rules}
 `
 }
 
@@ -117,6 +121,8 @@ export function readQuery(line: string): Query | null {
   return { ask: word as 'how', of }
 }
 
+/** A movement or machine that can be in a session, by its name. */
+const thing = (name: string): string | null => { const id = resolve(name)?.replace('machine:', ''); return id && inSessions(id) ? id : null }
 /** The things to do as the app's own wishes, so that both ways of understanding end in the same place. */
 export function wishesOf(acts: readonly string[]): Wish[] {
   return acts.flatMap((a): Wish[] => {
@@ -124,6 +130,7 @@ export function wishesOf(acts: readonly string[]): Wish[] {
     switch (w) {
       case 'sore': case 'fine': return [{ k: w, part: x as BodyPart }]
       case 'minutes': return [{ k: 'minutes_today', n: Math.min(90, Math.max(10, Number(x))) }]
+      case 'minutes_always': return [{ k: 'minutes', n: Math.min(90, Math.max(10, Number(x))) }]
       case 'place': return [{ k: 'place', place: x as 'home' }]
       case 'have': case 'havenot': return [{ k: w, thing: x as Need }]
       case 'tired': case 'rest': case 'quiet': return [{ k: w }]
@@ -132,7 +139,8 @@ export function wishesOf(acts: readonly string[]): Wish[] {
       case 'weight': return Number(x) >= 35 && Number(x) <= 220 ? [{ k: 'weight', kg: Number(x) }] : []
       case 'aim': return [{ k: 'aim', aim: x as 'fat' }]
       case 'skill': return [{ k: 'skill', skill: x as SkillId }]
-      default: return []
+      case 'loud': return [{ k: 'loud' }]
+      default: { const o = orderOf(a, thing); return o ? [o] : [] }
     }
   })
 }

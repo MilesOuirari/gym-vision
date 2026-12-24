@@ -10,10 +10,10 @@ import { type CheckIn, checkIn as checkInStore, isCardio, type Own, own as ownSt
 export interface Today { person: Person; log: Entry[]; week: Week; own: Own | null; minutes: number; session: Session | null; cardio: CardioPlan | null; lasts: number }
 
 /** The strength session for a day of the week. */
-export function sessionFor(p: Person, week: Week, l: readonly Entry[], known: Readonly<Record<string, { reps: number }>>, minutes: number): Session | null {
+export function sessionFor(p: Person, week: Week, l: readonly Entry[], known: Readonly<Record<string, { reps: number }>>, minutes: number, skip?: readonly string[]): Session | null {
   const { focus, place } = week.today
   if (!focus || !place || isCardio(focus)) return null
-  return buildSession(p, { focus: focus as Focus, place, minutes, amount: week.amount, known, tired: tired(l, Date.now()), turn: l.length })
+  return buildSession(p, { focus: focus as Focus, place, minutes, amount: week.amount, known, tired: tired(l, Date.now()), turn: l.length, skip })
 }
 export function cardioFor(p: Person, week: Week, minutes: number): CardioPlan | null {
   const { focus, place } = week.today
@@ -27,7 +27,7 @@ export function cardioFor(p: Person, week: Week, minutes: number): CardioPlan | 
 function todayFrom(p: Person, l: Entry[], checkIn: CheckIn | null, own: Own | null, machines: Readonly<Record<string, { reps: number }>>): Today {
   const week = planWeek(p, l, Date.now(), checkIn, own)
   const minutes = own?.minutes ?? (week.today.focus === 'light' ? Math.min(20, p.minutes) : p.minutes)
-  const session = sessionFor(p, week, l, machines, minutes)
+  const session = sessionFor(p, week, l, machines, minutes, own?.skip)
   const cardio = cardioFor(p, week, minutes)
   return { person: p, log: l, week, own, minutes, session, cardio, lasts: session ? minutesOf(session) : cardio ? Math.round(totalSecs(cardio) / 60) : 0 }
 }

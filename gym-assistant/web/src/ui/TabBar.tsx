@@ -1,7 +1,8 @@
-/** Four tabs and the centre button, which opens "Find your machine". */
+/** Four tabs and the centre button, which is the coach. */
 import { motion } from 'motion/react'
 import { navigate, type TabName } from '../app/router'
 import { useI18n, type MessageKey } from '../i18n'
+import { usePersonWords } from '../person/words'
 import { Icon, type IconName } from './icons'
 import { DUR, SPRING } from './motion'
 
@@ -14,6 +15,7 @@ const TABS: ReadonlyArray<{ name: TabName; icon: IconName; label: MessageKey; pa
 
 export function TabBar({ current }: { current: TabName }) {
   const { t } = useI18n()
+  const p = usePersonWords()
   const tab = (x: (typeof TABS)[number]) => (
     <motion.button
       key={x.name}
@@ -37,12 +39,12 @@ export function TabBar({ current }: { current: TabName }) {
         <motion.button
           type="button"
           className="scan"
-          aria-label={t('tab_scan')}
-          onClick={() => navigate('/find')}
+          aria-label={p('tell')}
+          onClick={() => navigate('/ask')}
           whileTap={{ scale: 0.9 }}
           transition={SPRING.ui}
         >
-          <Icon name="scan" />
+          <Icon name="coach" />
         </motion.button>
       </div>
       {tab(TABS[2])}

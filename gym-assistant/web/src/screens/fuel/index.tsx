@@ -7,7 +7,7 @@ import { addEntry, DISCLAIMER, dayTotals, FOODS, mealPlan, swap, targets as comp
 import type { DayPlan, MealSlot, Region } from '../../nutrition'
 import { clock } from '../../diet/fasting'
 import { diet as dietStore, type Diet, weigh } from '../../diet/store'
-import { type DietDay, plateFor, useDietDay, weekPlates } from '../../diet/today'
+import { planKey, plateFor, useDietDay, weekPlates } from '../../diet/today'
 import { dietWords } from '../../diet/words'
 import './fuel.css'
 import './diet/diet.css'
@@ -41,9 +41,6 @@ function initial(): { s: Stored; error: string | null } {
   }
   return { s, error: null }
 }
-
-/** What a plan of the programme depends on. The calories only in steps, so that a short walk does not turn the menu over. */
-const planKey = (x: DietDay, day: string): string => [day, x.diet.style, x.diet.pattern, x.today.low, x.profile.diet, x.profile.avoid.join(), x.profile.mealsPerDay, Math.round(x.today.kcal / 80)].join('|')
 
 const NOBODY: Profile = { sex: 'male', age: 30, heightCm: 175, weightKg: 75, activity: 'light', trainingDays: 3, goal: 'maintain', pace: 'normal', diet: 'none', avoid: [], mealsPerDay: 4 }
 const NO_LOG = { entries: [], done: [] as number[] }

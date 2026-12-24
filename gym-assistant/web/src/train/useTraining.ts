@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react'
 import { useSettings } from '../app/settings'
 import type { CoachEvent } from '../contracts/bridge'
+import { translate } from '../i18n'
 import { bridge, type CoachLink } from '../native/bridge'
 import type { Action } from './actions'
 import { type Line, Workout } from './engine'
@@ -11,13 +12,16 @@ import { aroundOf, newlyPassed, type Session, validSession } from '../session/bu
 import { FIRST_WORKOUT } from './machines'
 import { memory, useMemory } from './memory'
 import { type Heard, needsAsking, promptFor, understand } from './understand'
-import { sentence } from './words'
+import { loadText, sentence } from './words'
+import { aside } from '../know/aside'
+import type { Reply } from '../know/coach'
+import { alarm } from './rules'
 
 /** How long the model may think before the key words answer instead. */
 const PATIENCE_MS = 5000
 
 export type Ears = 'off' | 'listening' | 'thinking' | 'denied' | 'failed'
-export interface Talk { ears: Ears; /** What was heard or typed. */ text: string; /** Understood, but not surely: waits for yes or no. */ unsure: Heard | null }
+export interface Talk { ears: Ears; /** What was heard or typed. */ text: string; /** Understood, but not surely: waits for yes or no. */ unsure: Heard | null; /** Said beside the workout, and answered. */ reply?: Reply | null }
 const SILENT: Talk = { ears: 'off', text: '', unsure: null }
 
 /** The first workout on machines, for someone who has not planned anything. */
@@ -66,7 +70,19 @@ export function useTraining(session: Session) {
   if (import.meta.env.DEV) (window as unknown as { __workout: Workout }).__workout = workout
   const act = useCallback((actions: readonly Action[]): void => { workout.act(actions); redraw() }, [workout])
 
+  /** What has nothing to do with the set goes to the coach of the whole app. */
+  const beside = useCallback((text: string, lost: boolean): boolean => {
+    if (alarm(text)) return false
+    const { lang: l, units: u, voice: v } = live.current
+    const r = aside(text, l, lost, (workout.next ?? workout.now).id, (kg) => `${loadText(kg, u, l)} ${translate(l, u)}`)
+    if (!r) return false
+    setTalk({ ears: 'off', text, unsure: null, reply: r })
+    if (v) link.current?.say([r.text, ...r.after].join(' '), l, true)
+    return true
+  }, [workout])
+
   const settle = useCallback((heard: Heard, text: string): void => {
+    if (heard.actions.every((a) => a.do === 'none') && beside(text, true)) return
     if (needsAsking(heard)) {
       if (heard.actions.some((a) => a.do === 'unwell')) { workout.hold(); redraw() }
       setTalk({ ears: 'off', text, unsure: heard })
@@ -74,7 +90,7 @@ export function useTraining(session: Session) {
     }
     setTalk({ ears: 'off', text, unsure: null })
     act(heard.actions)
-  }, [act, workout])
+  }, [act, workout, beside])
 
   /** Takes a sentence, spoken or typed. */
   const tell = useCallback((text: string): void => {
@@ -83,6 +99,7 @@ export function useTraining(session: Session) {
     const { units: u, brain: b } = live.current
     const asked = workout.asked
     const l = link.current
+    if (beside(said, false)) return
     if (!l || b !== 'model') { settle(understand(said, asked, u, null), said); return }
     const id = ++ids.current
     if (heardFor.current) window.clearTimeout(heardFor.current.timer)
@@ -90,7 +107,7 @@ export function useTraining(session: Session) {
     heardFor.current = { id, text: said, timer }
     setTalk({ ears: 'thinking', text: said, unsure: null })
     l.ask(id, promptFor(workout.phase, asked, said))
-  }, [settle, workout])
+  }, [settle, workout, beside])
 
   const tellRef = useRef(tell)
   tellRef.current = tell

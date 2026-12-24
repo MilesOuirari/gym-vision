@@ -1,5 +1,5 @@
 /**
- * Six short questions. The figure answers along: it shows the body you are building, the skill
+ * A few short questions. The figure answers along: it shows the body you are building, the skill
  * you want, what is at home, and the movement you are asked about.
  */
 import { AnimatePresence, motion } from 'motion/react'
@@ -11,16 +11,22 @@ import { useI18n } from '../../i18n'
 import { SKILLS, type SkillId } from '../../moves/ladders'
 import { moveName } from '../../moves/words'
 import { type Aim, AIMS, type Best, change, GEAR, type Person, PLACES, rungsFrom, type Since, usePersonOr } from '../../person/person'
+import { AVOID, DIETS, foodProfile, followAim } from '../../person/orders'
 import { usePersonWords } from '../../person/words'
 import type { BodyPart } from '../../train/machines'
 import { BodyStage } from '../../ui/BodyStage'
 import { GhostButton, Pill, RoundButton, Segmented } from '../../ui/controls'
 import { Icon } from '../../ui/icons'
 import { DUR, EASE } from '../../ui/motion'
+import { load as loadFuel } from '../fuel/store'
+import { makeT } from '../fuel/strings'
+import type { Profile } from '../../contracts/nutrition'
 import { Dial, gearName, Many, MoveStage, Pick, placeName, Switch } from './parts'
 import '../../styles/person.css'
 
-export const STEPS = ['you', 'aim', 'when', 'have', 'level', 'health'] as const
+export const STEPS = ['you', 'aim', 'when', 'have', 'food', 'health', 'level'] as const
+/** The best sets are not asked for in the beginning: they are guessed from the experience and learnt from training. */
+const ASKED: readonly Step[] = STEPS.filter((s) => s !== 'level')
 export type Step = (typeof STEPS)[number]
 const SORE: readonly BodyPart[] = ['knee', 'back', 'shoulder', 'elbow', 'wrist', 'neck', 'hip', 'ankle']
 const SORE_AT: Partial<Record<BodyPart, readonly MuscleId[]>> = { knee: ['quads'], back: ['lower_back'], shoulder: ['front_delts', 'rear_delts'], elbow: ['forearms'], wrist: ['forearms'], neck: ['upper_traps'], hip: ['hip_flexors', 'glutes'], ankle: ['calves'] }
@@ -33,21 +39,27 @@ const AIM_HEAT: Record<Aim, Partial<Record<MuscleId, number>>> = {
   health: { quads: 0.6, chest: 0.6, mid_back: 0.6, abs: 0.6, glutes: 0.6 },
 }
 const GEAR_SHOWS: Record<string, string> = { bar: 'pull_up', band: 'band_row', dumbbells: 'dumbbell_row', backpack: 'backpack_squat', rope: 'jump_rope', parallettes: 'l_sit', rings: 'ring_dip', anchor: 'nordic_curl' }
+interface Eats { diet: Profile['diet']; avoid: string[]; mealsPerDay: Profile['mealsPerDay'] }
+/** A usual best set for the experience, a little on the low side. */
+const bestFor = (since: Since, sex: 'male' | 'female'): Best => { const m = sex === 'male'; return since === 'new' ? { push: m ? 5 : 2, pull: 0, squat: 15, plank: 20 } : since === 'some' ? { push: m ? 15 : 8, pull: m ? 4 : 1, squat: 30, plank: 60 } : { push: m ? 30 : 18, pull: m ? 10 : 4, squat: 50, plank: 120 } }
 const TESTS = [['push', 'push_up', 0, 60, 1], ['pull', 'pull_up', 0, 25, 1], ['squat', 'squat', 0, 100, 5], ['plank', 'plank', 0, 180, 5]] as const
 
-export function PersonSetup({ only }: { only?: Step }) {
+/** `leave`: it stands in the place of a tab's page and says when that page can come. */
+export function PersonSetup({ only, leave }: { only?: Step; leave?: () => void }) {
   const p = usePersonWords()
   const { lang, rtl, t } = useI18n()
   const { units } = useSettings()
   const reduced = useReducedMotion()
   const known = usePersonOr()
   const [d, setD] = useState<Person>(known)
-  const steps = only ? [only] : STEPS.filter((s) => s !== 'have' || d.places.includes('home'))
+  const steps = only ? [only] : ASKED.filter((s) => s !== 'have' || d.places.includes('home'))
   const [at, setAt] = useState(0)
   const [dir, setDir] = useState(1)
   const [test, setTest] = useState<(typeof TESTS)[number][0]>('push')
   const [gear, setGear] = useState<string>(d.gear[0] ?? 'backpack')
   const step = steps[Math.min(at, steps.length - 1)]
+  const [eats, setEats] = useState<Eats>(() => { const f = loadFuel().profile; return { diet: f?.diet ?? 'none', avoid: f?.avoid ?? [], mealsPerDay: f?.mealsPerDay ?? 4 } })
+  const fuel = makeT(lang)
   // Nobody is healthy by default: the health question waits for an answer.
   const [answered, setAnswered] = useState(known.asked)
   const set = (part: Partial<Person>): void => setD((x) => ({ ...x, ...part }))
@@ -58,7 +70,9 @@ export function PersonSetup({ only }: { only?: Step }) {
     const best = JSON.stringify(d.best) !== JSON.stringify(known.best) || !known.asked
     const passed = best ? [...new Set([...d.passed, ...rungsFrom(d.best, d.since)])] : d.passed
     change({ ...d, passed, asked: true, since_at: known.since_at || Date.now(), aims: d.aims.length ? d.aims : ['health'], days: d.days.length ? [...d.days].sort() : [1, 3, 5], places: d.places.length ? d.places : ['home'] })
-    if (only) back()
+    if (only === 'food' || !only) { foodProfile(eats); followAim() }
+    if (leave) leave()
+    else if (only) back()
     else navigate('/today', { replace: true })
   }
   const next = (): void => (last ? finish() : go(at + 1))
@@ -74,9 +88,9 @@ export function PersonSetup({ only }: { only?: Step }) {
   const dayName = (n: number): string => new Intl.DateTimeFormat(lang === 'ar' ? 'ar-TN-u-nu-latn' : lang, { weekday: 'short' }).format(new Date(2024, 0, n))
 
   return (
-    <main className="screen fixed psetup">
+    <main className={`screen fixed psetup ${leave ? 'in-tab' : ''}`}>
       <div className="bar">
-        <RoundButton label={p(at && !only ? 'back' : 'close')} onClick={() => (at && !only ? go(at - 1) : back())}><Icon name={at && !only ? 'back' : 'x'} className="flip-rtl" /></RoundButton>
+        {leave ? <div /> : <RoundButton label={p(at && !only ? 'back' : 'close')} onClick={() => (at && !only ? go(at - 1) : back())}><Icon name={at && !only ? 'back' : 'x'} className="flip-rtl" /></RoundButton>}
         {!only && <div className="psetup-prog" role="progressbar" aria-valuemin={1} aria-valuemax={steps.length} aria-valuenow={at + 1} aria-label={p('step_of', { n: at + 1, total: steps.length })}>{steps.map((s, i) => <i key={s}><motion.u initial={false} animate={{ scaleX: i <= at ? 1 : 0 }} transition={{ duration: DUR.sheet, ease: EASE.out }} /></i>)}</div>}
         <div />
       </div>
@@ -104,6 +118,13 @@ export function PersonSetup({ only }: { only?: Step }) {
               <>
                 <Many hide label={p('q_aim')} max={2} value={d.aims} options={AIMS.map((a) => ({ value: a, label: p(`aim_${a}`) }))} onChange={(aims) => set({ aims, skill: aims.includes('skills') ? d.skill ?? 'handstand' : d.skill })} />
                 {d.aims.includes('skills') && <Pick<SkillId> label={p('q_skill')} value={d.skill} options={SKILLS.map((s) => ({ value: s, label: moveName(s, lang) }))} onChange={(skill) => set({ skill })} />}
+                {!only && <Pick<Since> label={p('q_since')} value={d.since} options={(['new', 'some', 'years'] as const).map((s) => ({ value: s, label: p(`since_${s}`) }))} onChange={(since) => set({ since, best: bestFor(since, d.basics.sex) })} />}
+              </>
+            )}
+            {step === 'food' && (
+              <>
+                <Pick label={fuel('diet')} hide value={eats.diet} options={DIETS.map((x) => ({ value: x, label: fuel(`diet_${x}`) }))} onChange={(diet) => setEats({ ...eats, diet })} />
+                <Many label={fuel('avoid')} value={eats.avoid} options={AVOID.map((x) => ({ value: x, label: fuel(`av_${x}`) }))} onChange={(avoid) => setEats({ ...eats, avoid: [...avoid] })} />
               </>
             )}
             {step === 'when' && (
@@ -143,7 +164,7 @@ export function PersonSetup({ only }: { only?: Step }) {
         </AnimatePresence>
       </div>
       <footer className="psetup-foot">
-        {only ? <><GhostButton onClick={() => back()}>{p('close')}</GhostButton><Pill onClick={finish}>{p('save')}</Pill></> : <Pill disabled={step === 'health' && !answered} onClick={next}>{p(last ? 'finish' : 'next')}</Pill>}
+        {leave ? <Pill onClick={finish}>{p('save')}</Pill> : only ? <><GhostButton onClick={() => back()}>{p('close')}</GhostButton><Pill onClick={finish}>{p('save')}</Pill></> : <Pill disabled={step === 'health' && !answered} onClick={next}>{p(last ? 'finish' : 'next')}</Pill>}
       </footer>
     </main>
   )

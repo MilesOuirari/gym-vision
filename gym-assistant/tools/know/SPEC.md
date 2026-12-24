@@ -67,3 +67,32 @@ Rules
 - "Upper back" is `mid_back`. A cardio machine is `"kind":"cardio"`.
 - Creatine is a `substance`, no topic. "How much protein do I need" in general is the topic; "how much protein today" or "have I got left" is `mine food`.
 - `level` only if easy, light, for beginners, hard, tough or the like is said.
+
+### Changing the app (since 2.9)
+
+The same `do` list. Days are `mon tue wed thu fri sat sun`; times `HH:MM`; X is an exercise or machine.
+
+| act | the person says |
+|---|---|
+| `"days_only mon,thu"`, `"days_add sat"`, `"days_drop fri"` | can train only on these days; also on; no longer ever on |
+| `"off tomorrow"`, `"off thu"` | this one time not on that day |
+| `"away N"`, `"back_again"` | on holiday, travelling or ill for N days (ill without a number: 3; holiday without a number: 7); is back or well again |
+| `"always home/gym/park"`, `"also home/gym/park"` | from now on trains there; there as well (joined a gym) |
+| `"never X"`, `"allow X"`, `"swap X"` | never plan X again; X may be planned again; no X in today's session, something else |
+| `"minutes_always N"` | N minutes per session from now on |
+| `"diet none/vegetarian/vegan/halal/pescatarian"` | what they eat; `none` = eats everything again |
+| `"avoid F"`, `"eats F"` | F = pork fish shellfish dairy egg gluten nuts peanut sesame soy: allergy or dislike; eats it again |
+| `"meals 3/4/5"` | meals per day |
+| `"style balanced/high_protein/mediterranean/low_carb/keto/low_fat/plant_rich/dash/paleo"` | the kind of diet programme wanted |
+| `"fasting none/h12/h14/h16/h18/five_two/ramadan"` | wants to fast like this (h16 = 16 hours, 16:8) ; stops fasting |
+| `"first_meal HH:MM"`, `"train_at HH:MM"` | when they first eat; when they usually train |
+| `"goal_weight N"`, `"pace slow/normal/fast"`, `"stop_diet"` | wants to weigh N kg; lose weight at this pace; ends the weight programme |
+| `"language en/de/fr/ar"`, `"units kg/lb"`, `"voice on/off"`, `"motion less/full"` | the app's language, units, reading aloud, less animation |
+| `"age N"`, `"height N"` (cm), `"pulse N"` (resting), `"level new/some/years"` | about the person |
+| `"best push/pull/squat/plank N"` | can do N push-ups, pull-ups, squats in a row, or hold a plank N seconds |
+| `"pregnant"` | is pregnant |
+| `"did cardio N"`, `"did strength N"` | has already done N minutes of it outside the app |
+| `"ate"` | has eaten or drunk something: only this word, the app finds the foods itself |
+| `"start"`, `"undo"` | begin the training now; take the last change back |
+| `"open today/week/food/progress/profile/settings/library/camera/meal_photo/skills/cardio/vitamins"` | wants to see that page |
+| `"loud"` | jumping is fine again |

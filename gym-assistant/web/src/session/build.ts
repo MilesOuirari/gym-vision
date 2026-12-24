@@ -31,6 +31,8 @@ export interface Wish {
   known?: Readonly<Record<string, { reps: number }>>
   /** How tired each muscle is, 0 … 1. */
   tired?: Partial<Record<MuscleId, number>>
+  /** Exercises not wanted this time. */
+  skip?: readonly string[]
   /** Changes the choice among equals from one session to the next. */
   turn?: number
   /** The skill to work on; the person's own goal if left out. */
@@ -83,7 +85,7 @@ function pick(p: Person, slot: Slot, used: readonly string[], a: Around, w: Wish
   const job: Job = slot === 'calves' ? 'legs' : slot
   const can = p.care ? Math.min(2, levelIn(p, job)) : levelIn(p, job)
   const passed = new Set(p.passed)
-  const free = MOVES.filter((m) => m.job === job && !used.includes(m.id) && m.level <= can && possible(m, a, p.sore) && (slot === 'calves') === (m.id === 'calf_raise')
+  const free = MOVES.filter((m) => m.job === job && !used.includes(m.id) && wanted(p, w, m.id) && m.level <= can && possible(m, a, p.sore) && (slot === 'calves') === (m.id === 'calf_raise')
     // a skill that has not been opened is not something to throw into a normal session
     && (!isSkill(m.id) || stateOf(m.id, passed) !== 'locked'))
   // three push-ups are not the time for sets of six, unless there is nothing else
@@ -100,6 +102,7 @@ function pick(p: Person, slot: Slot, used: readonly string[], a: Around, w: Wish
     + (((hash(m.id) + (w.turn ?? 0)) % 3) * 0.5)
   return [...(within.length ? within : free)].sort((x, y) => score(y) - score(x) || (x.id < y.id ? -1 : 1))[0] ?? null
 }
+const wanted = (p: Person, w: Pick<Wish, 'skip'>, id: string): boolean => !p.never.includes(id) && !w.skip?.includes(id)
 const hash = (s: string): number => { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h }
 
 /** Seconds a session takes, with walking and setting up. */
@@ -156,10 +159,10 @@ export function buildSession(p: Person, w: Wish): Session {
   const kind: Kind = gym ? 'gym' : w.focus === 'skill' || w.place !== 'home' ? 'calisthenics' : 'home'
   const amount = w.amount ?? 1
   const budget = w.minutes * 60
-  if (w.focus === 'light') return { v: 1, kind: kind === 'gym' ? 'home' : kind, focus: 'light', place: w.place, style: 'sets', steps: looseSession(p, a, budget) }
+  if (w.focus === 'light') return { v: 1, kind: kind === 'gym' ? 'home' : kind, focus: 'light', place: w.place, style: 'sets', steps: looseSession(p, a, budget, w) }
   const style = gym ? 'sets' : w.style ?? (w.focus !== 'skill' && (p.aims[0] === 'fat' || p.aims[0] === 'endurance' || w.minutes <= 15) ? 'circuit' : 'sets')
 
-  const warm = warmUp(p, w.focus, a, Math.min(210, budget * 0.14), !gym)
+  const warm = warmUp(p, w.focus, a, Math.min(210, budget * 0.14), !gym).filter((x) => wanted(p, w, x.id))
   const steps: Step[] = []
   const used: string[] = warm.map((x) => x.id)
   const rest = Math.round((REST[p.aims[0]] * (w.minutes <= 20 ? 0.75 : 1)) / 5) * 5
@@ -178,12 +181,12 @@ export function buildSession(p: Person, w: Wish): Session {
     const goal = w.skill ?? p.skill ?? 'handstand'
     const work = skillWork(p, goal, a)
     // the goal while fresh: nerves and joints before muscles are tired
-    for (const m of work.slice(0, w.minutes >= 40 ? 3 : 2)) put(m.id, least, 90)
+    for (const m of work.filter((x) => wanted(p, w, x.id)).slice(0, w.minutes >= 40 ? 3 : 2)) put(m.id, least, 90)
   }
   for (const slot of SLOTS[w.focus]) {
     if (style === 'circuit' && steps.length >= 6) break
     if (steps.length >= 8) break
-    const id = gym ? machineFor(slot, used, p) : (pick(p, slot, used, a, w) ?? (ELSE[slot] ? pick(p, ELSE[slot], used, a, w) : null))?.id
+    const id = gym ? machineFor(slot, [...used, ...(w.skip ?? [])], p) : (pick(p, slot, used, a, w) ?? (ELSE[slot] ? pick(p, ELSE[slot], used, a, w) : null))?.id
     if (id && !put(id, least, style === 'circuit' ? 20 : thing(id).job === 'core' ? Math.min(60, rest) : rest)) break
   }
   if (style === 'circuit' && (p.aims.includes('fat') || p.aims.includes('endurance') || p.aims.includes('health')) && w.focus === 'full') {
@@ -206,12 +209,12 @@ export function buildSession(p: Person, w: Wish): Session {
 }
 
 function machineFor(slot: Slot, used: readonly string[], p: Person): string | undefined {
-  return [...(AT_MACHINES[slot] ?? []), ...(ELSE[slot] ? AT_MACHINES[ELSE[slot]] ?? [] : [])].find((id) => !used.includes(id) && !thing(id).loads.some((x) => p.sore.includes(x)))
+  return [...(AT_MACHINES[slot] ?? []), ...(ELSE[slot] ? AT_MACHINES[ELSE[slot]] ?? [] : [])].find((id) => !used.includes(id) && !p.never.includes(id) && !thing(id).loads.some((x) => p.sore.includes(x)))
 }
 
 /** Loosening up on a light day: everything moves once, nothing is hard. */
-function looseSession(p: Person, a: Around, budget: number): Step[] {
-  const ids = ['march', 'cat_cow', 'arm_circles', 'lunge_reach', 'deep_squat_hold', 'bird_dog', 'glute_bridge', 'inchworm', 'dead_bug', 'wrist_rocks'].filter((id) => possible(move(id), a, p.sore))
+function looseSession(p: Person, a: Around, budget: number, w: Wish): Step[] {
+  const ids = ['march', 'cat_cow', 'arm_circles', 'lunge_reach', 'deep_squat_hold', 'bird_dog', 'glute_bridge', 'inchworm', 'dead_bug', 'wrist_rocks'].filter((id) => possible(move(id), a, p.sore) && wanted(p, w, id))
   const steps: Step[] = []
   for (let round = 0; round < 3; round++) for (const id of ids) {
     const known = steps.find((x) => x.id === id)

@@ -144,3 +144,6 @@
 .train-opened svg { color: var(--c-grade-on); }
 .train-opened b { font-weight: var(--fw-semibold); font-size: 18px; }
 .train-opened span { grid-column: 2; color: var(--c-text-2); font-size: 15px; }
+.talk-reply { display: grid; gap: 8px; justify-items: center; text-align: center; font-size: 16px; line-height: 1.42; color: var(--c-text-2); max-height: 34vh; overflow-y: auto; }
+.talk-text.said.long { font-size: 17px; line-height: 1.45; text-align: start; text-wrap: pretty; }
+.talk-text.long + .talk-reply { justify-items: start; text-align: start; font-size: 15px; }

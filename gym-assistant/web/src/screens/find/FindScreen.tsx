@@ -1,6 +1,7 @@
 /**
  * Finding a machine without the camera: narrow by body area, then match the written description.
  */
+import { machineText } from '../../know/machineWords'
 import { motion } from 'motion/react'
 import { useMemo } from 'react'
 import { AREA_MUSCLES, AREAS, areaCounts, areaKey, bestSide, equipmentInArea, isArea } from '../../app/catalogue'
@@ -50,7 +51,7 @@ function AreaRow({ area, index, reduced, label, count }: { area: (typeof AREAS)[
 }
 
 export function FindAreaScreen({ area }: { area: string }) {
-  const { t } = useI18n()
+  const { t, lang } = useI18n()
   const reduced = useReducedMotion()
   const list = useMemo(() => (isArea(area) ? equipmentInArea(area) : []), [area])
   if (!isArea(area)) return <main className="screen"><TopBar /><div className="empty"><h3>{t('not_found')}</h3></div></main>
@@ -65,7 +66,7 @@ export function FindAreaScreen({ area }: { area: string }) {
         <ul className="items">
           {list.map((e, i) => (
             <EquipmentRow key={e.id} e={e} index={i} reduced={reduced} onOpen={() => navigate(`/equipment/${e.id}?from=find`)}
-              detail={<span className="looks">{e.looksLike}</span>} />
+              detail={<span className="looks">{machineText(e.id, lang)?.looks}</span>} />
           ))}
         </ul>
       </div>

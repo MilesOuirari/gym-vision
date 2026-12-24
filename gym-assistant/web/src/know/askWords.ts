@@ -15,7 +15,8 @@ const en = {
   placeholder: 'Ask your coach', about: 'About the model', aloud: 'Read answers aloud', quiet: 'Don’t read aloud', go_there: 'Open', open_it: 'All steps', wrong: 'Gemma can misunderstand. With pain, ask a doctor.',
   c_how: 'How do I do it?', c_easier: 'Easier', c_harder: 'Harder', c_instead: 'Something else', c_muscles: 'Which muscles?', c_why: 'Why?', c_food: 'My food today', c_vitamins: 'My vitamins', c_week: 'My week',
   no_mic: 'This phone has no offline speech recognition for this language. You can type.',
-  q1: 'My knee hurts. What can I do for my legs?', q2: 'What should I eat today?', q3: 'Do I need creatine?', q4: 'How much protein do I need?', q5: 'I can’t do a pull-up yet', q6: 'I only have 20 minutes today',
+  more: 'It understands more with Gemma, 2.8 GB', more_get: 'Load', more_coming: 'Loading Gemma: {n} %', wrong_plain: 'With pain, ask a doctor.',
+  q1: 'What should I eat today?', q2: 'My knee hurts', q3: 'I only have 20 minutes today', q4: 'I can’t train tomorrow', q5: 'I’m vegetarian now', q6: 'I can’t do a pull-up yet',
 }
 export type AskKey = keyof typeof en
 const de: Record<AskKey, string> = {
@@ -29,7 +30,8 @@ const de: Record<AskKey, string> = {
   placeholder: 'Frag deinen Coach', about: 'Über das Modell', aloud: 'Antworten vorlesen', quiet: 'Nicht vorlesen', go_there: 'Öffnen', open_it: 'Alle Schritte', wrong: 'Gemma kann sich irren. Mit Schmerzen zum Arzt.',
   c_how: 'Wie geht das?', c_easier: 'Leichter', c_harder: 'Schwerer', c_instead: 'Etwas anderes', c_muscles: 'Welche Muskeln?', c_why: 'Warum?', c_food: 'Mein Essen heute', c_vitamins: 'Meine Vitamine', c_week: 'Meine Woche',
   no_mic: 'Dieses Telefon versteht diese Sprache nicht ohne Internet. Du kannst tippen.',
-  q1: 'Mein Knie tut weh. Was geht für die Beine?', q2: 'Was soll ich heute essen?', q3: 'Brauche ich Kreatin?', q4: 'Wie viel Eiweiß brauche ich?', q5: 'Ich schaffe noch keinen Klimmzug', q6: 'Ich habe heute nur 20 Minuten',
+  more: 'Mit Gemma versteht er mehr, 2,8 GB', more_get: 'Laden', more_coming: 'Gemma wird geladen: {n} %', wrong_plain: 'Mit Schmerzen zum Arzt.',
+  q1: 'Was soll ich heute essen?', q2: 'Mein Knie tut weh', q3: 'Ich habe heute nur 20 Minuten', q4: 'Ich kann morgen nicht trainieren', q5: 'Ich bin jetzt Vegetarier', q6: 'Ich schaffe noch keinen Klimmzug',
 }
 const fr: Record<AskKey, string> = {
   ...LIVE_WORDS.fr,
@@ -42,7 +44,8 @@ const fr: Record<AskKey, string> = {
   placeholder: 'Votre question', about: 'À propos du modèle', aloud: 'Lire les réponses', quiet: 'Ne pas lire', go_there: 'Ouvrir', open_it: 'Toutes les étapes', wrong: 'Gemma peut mal comprendre. Douleur ? Voyez un médecin.',
   c_how: 'Comment faire ?', c_easier: 'Plus facile', c_harder: 'Plus dur', c_instead: 'Autre chose', c_muscles: 'Quels muscles ?', c_why: 'Pourquoi ?', c_food: 'Mes repas du jour', c_vitamins: 'Mes vitamines', c_week: 'Ma semaine',
   no_mic: 'Ce téléphone ne reconnaît pas cette langue sans internet. Vous pouvez écrire.',
-  q1: 'J’ai mal au genou. Que faire pour les jambes ?', q2: 'Je mange quoi aujourd’hui ?', q3: 'Faut-il prendre de la créatine ?', q4: 'Combien de protéines me faut-il ?', q5: 'Je n’arrive pas encore à faire une traction', q6: 'Je n’ai que 20 minutes aujourd’hui',
+  more: 'Il comprend mieux avec Gemma, 2,8 Go', more_get: 'Charger', more_coming: 'Gemma arrive : {n} %', wrong_plain: 'En cas de douleur, voyez un médecin.',
+  q1: 'Je mange quoi aujourd’hui ?', q2: 'J’ai mal au genou', q3: 'Je n’ai que 20 minutes aujourd’hui', q4: 'Je ne peux pas m’entraîner demain', q5: 'Je suis végétarien maintenant', q6: 'Je n’arrive pas encore à faire une traction',
 }
 const ar: Record<AskKey, string> = {
   ...LIVE_WORDS.ar,
@@ -55,7 +58,8 @@ const ar: Record<AskKey, string> = {
   placeholder: 'اسأل مدرّبك', about: 'عن النموذج', aloud: 'اقرأ الأجوبة بصوت', quiet: 'دون قراءة', go_there: 'افتح', open_it: 'كل الخطوات', wrong: 'قد يسيء Gemma الفهم. عند الألم اسأل طبيبًا.',
   c_how: 'كيف أؤديه؟', c_easier: 'أسهل', c_harder: 'أصعب', c_instead: 'شيء آخر', c_muscles: 'أي عضلات؟', c_why: 'لماذا؟', c_food: 'طعامي اليوم', c_vitamins: 'فيتاميناتي', c_week: 'أسبوعي',
   no_mic: 'لا يتعرّف هذا الهاتف على هذه اللغة دون إنترنت. يمكنك الكتابة.',
-  q1: 'ركبتي تؤلمني، ماذا أفعل للساقين؟', q2: 'ماذا آكل اليوم؟', q3: 'هل أحتاج إلى الكرياتين؟', q4: 'كم أحتاج من البروتين؟', q5: 'لا أستطيع أداء العقلة بعد', q6: 'لدي 20 دقيقة فقط اليوم',
+  more: 'يفهم أكثر مع Gemma، بحجم 2.8 غ.ب', more_get: 'تنزيل', more_coming: 'يجري تنزيل Gemma: {n}٪', wrong_plain: 'عند الألم اسأل طبيبًا.',
+  q1: 'ماذا آكل اليوم؟', q2: 'ركبتي تؤلمني', q3: 'لديّ اليوم 20 دقيقة فقط', q4: 'لا أستطيع التدرب غدًا', q5: 'أصبحت نباتيًا', q6: 'لا أستطيع أداء العقلة بعد',
 }
 export const ASK_WORDS: Record<Lang, Record<AskKey, string>> = { en, de, fr, ar }
 export type AskL = (key: AskKey, vars?: Record<string, string | number>) => string

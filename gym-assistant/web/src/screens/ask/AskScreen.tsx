@@ -24,6 +24,7 @@ import { Icon } from '../../ui/icons'
 import { DUR, EASE } from '../../ui/motion'
 import { type Levels, LiveFigure } from '../live/LiveFigure'
 import { Offer } from '../live/Offer'
+import { liveWords } from '../../live/words'
 import { VoiceLine } from '../live/VoiceLine'
 import { MoveStage, Picture } from '../person/parts'
 import '../../styles/live.css'
@@ -56,6 +57,7 @@ export function AskScreen() {
   const [about, setAbout] = useState(false)
   const turn = useRef(0)
   const link = useRef(thinker)
+  const [talkLive] = useState(() => bridge.livePossible())
   const box = useRef<HTMLDivElement>(null)
 
   useEffect(() => thinker.want(), [])
@@ -70,7 +72,11 @@ export function AskScreen() {
     kept = { you: text, answer: r, shown: first }
     setAnswer(r); setShown(first)
     if (r.kind === 'danger') bridge.haptic('warning')
-    if (out || r.kind === 'danger') say(r); else setState('listening')
+    const v = 'do' in r.query ? r.query.do.find((x) => x === 'voice on' || x === 'voice off') : undefined
+    if (v) aloud.set(v === 'voice on')
+    if ((out && v !== 'voice off') || r.kind === 'danger') say(r); else setState('listening')
+    // "Start", "show me my week": the words are seen, then it is there.
+    if (r.now && r.go) { const to = r.go; kept = null; window.setTimeout(() => { if (n === turn.current) navigate(to) }, 900) }
   }
   const weight = (kg: number): string => `${loadText(kg, units, lang)} ${t(units === 'kg' ? 'kg' : 'lb')}`
   const begin = (text: string): number => {
@@ -83,7 +89,7 @@ export function AskScreen() {
     if (!text) { setState('listening'); return }
     const last = answer?.items[0]
     const n = begin(text)
-    void reply(text, lang, last, mind?.state !== 'failed' ? engine : null, weight).then((r) => finish(n, text, r, heard || loud))
+    void reply(text, lang, last, mind?.files.state === 'ready' && mind.state !== 'failed' ? engine : null, weight).then((r) => finish(n, text, r, heard || loud))
   }
   const follow = (q: Query, label: string): void => {
     const n = begin(label)
@@ -124,11 +130,11 @@ export function AskScreen() {
     ears.current?.listen(lang)
   }
 
-  if (!mind) return <main className="screen live"><TopBar /></main>
+  if (!mind) return <main className="screen live"><TopBar coach={false} /></main>
   const files = mind.files
-  if (files.state !== 'ready' || about) return (
+  if (about) return (
     <main className="screen live" aria-labelledby="live-title">
-      <TopBar onBack={about ? () => setAbout(false) : undefined} />
+      <TopBar coach={false} onBack={() => setAbout(false)} />
       <LiveFigure state="closed" levels={levels} heat={{}} reduced={reduced} label={l('coach')} />
       <VoiceLine state={null} levels={levels} part={files.state === 'loading' || files.state === 'checking' || files.state === 'paused' ? files.have / files.size : undefined} reduced={reduced} rtl={rtl} />
       <Offer files={files} link={link} l={l as Parameters<typeof Offer>[0]['l']} start={() => setAbout(false)} licence={licence} />
@@ -138,12 +144,14 @@ export function AskScreen() {
   const words = answer?.text ?? ''
   const chips = answer ? nextAsks(answer) : []
   const items = answer?.items.filter(hasPage) ?? []
-  const waking = mind.state === 'loading' || mind.state === 'learning' || mind.state === 'closed'
-  const status = mind.state === 'failed' ? l('s_failed') : waking ? (mind.state === 'learning' && mind.part > 0 ? l('s_learning', { n: Math.round(mind.part * 100) }) : l('s_loading')) : ''
+  const has = files.state === 'ready'
+  const waking = has && (mind.state === 'loading' || mind.state === 'learning' || mind.state === 'closed')
+  const coming = files.state === 'loading' || files.state === 'checking'
+  const status = !has ? '' : mind.state === 'failed' ? l('s_failed') : waking ? (mind.state === 'learning' && mind.part > 0 ? l('s_learning', { n: Math.round(mind.part * 100) }) : l('s_loading')) : ''
   const figure: LiveState = state
   return (
     <main className="screen live talking ask" aria-labelledby="ask-title">
-      <TopBar trailing={<>
+      <TopBar coach={false} trailing={<>
         <RoundButton label={l(loud ? 'quiet' : 'aloud')} onClick={() => { if (loud) { ears.current?.hush(); setState((s) => (s === 'speaking' ? 'listening' : s)) } aloud.set(!loud) }}><Icon name={loud ? 'sound' : 'mute'} /></RoundButton>
         <RoundButton label={l('about')} onClick={() => setAbout(true)}><Icon name="info" /></RoundButton>
       </>} />
@@ -155,7 +163,7 @@ export function AskScreen() {
           </motion.div>
         </AnimatePresence>
         {shown && <button type="button" className="ask-open" onClick={() => navigate(pageOf(shown))}><b>{machineName(shown, lang)}</b><span>{l('open_it')}<Icon name="fwd" className="flip-rtl" /></span></button>}
-        {!shown && answer?.go && <button type="button" className="ask-open" onClick={() => navigate(answer.go!)}><b>{answer.go === '/fuel' ? t('tab_fuel') : l('c_week')}</b><span>{l('go_there')}<Icon name="fwd" className="flip-rtl" /></span></button>}
+        {!shown && answer?.go && !answer.now && <button type="button" className="ask-open" onClick={() => navigate(answer.go!)}><b>{answer.go === '/fuel' ? t('tab_fuel') : l('c_week')}</b><span>{l('go_there')}<Icon name="fwd" className="flip-rtl" /></span></button>}
       </div>
       <VoiceLine state={state === 'thinking' ? 'thinking' : shown && state === 'listening' ? null : state} levels={levels} reduced={reduced} rtl={rtl} />
 
@@ -172,12 +180,14 @@ export function AskScreen() {
           {!you && !answer && state === 'listening' && (
             <>
               <p className="live-coach">{l('s_ready')}</p>
+              {talkLive && <button type="button" className="ask-live" onClick={() => navigate('/live')}><Icon name="mic" /><b>{liveWords(lang)('open')}</b><small>{liveWords(lang)('row')}</small></button>}
               <ul className="ask-try">{TRY.map((k) => <li key={k}><button type="button" onClick={() => ask(l(k))}>{l(k)}</button></li>)}</ul>
             </>
           )}
           {state === 'hearing' && !you && <p className="live-coach quiet">{l('s_listening')}</p>}
         </div>
         <div className="ask-foot">
+          {!has && files.state !== 'impossible' && <button type="button" className="ask-more" onClick={() => setAbout(true)}><span>{coming ? l('more_coming', { n: Math.floor((files.have / files.size) * 100) }) : l('more')}</span>{!coming && <b>{l('more_get')}</b>}{coming && <i style={{ transform: `scaleX(${files.have / files.size})` }} />}</button>}
           {status && <p className="ask-status" role="status">{status}{mind.state === 'failed' && <button type="button" className="link" onClick={() => thinker.again()}>{l('again')}</button>}{waking && <i style={{ transform: `scaleX(${mind.state === 'learning' ? mind.part : 0})` }} />}</p>}
           <form className="ask-type" onSubmit={(e) => { e.preventDefault(); if (typed.trim()) ask(typed) }}>
             <input value={typed} onChange={(e) => setTyped(e.target.value)} placeholder={l('placeholder')} aria-label={l('placeholder')} maxLength={240} enterKeyHint="send" dir="auto" />
@@ -185,7 +195,7 @@ export function AskScreen() {
               ? <RoundButton label={w('send')} onClick={() => ask(typed)}><Icon name="fwd" className="flip-rtl" /></RoundButton>
               : <RoundButton label={state === 'speaking' ? l('b_stop') : state === 'hearing' ? l('b_done') : w('talk')} onClick={listen}><Icon name={state === 'speaking' || state === 'hearing' ? 'pause' : 'mic'} /></RoundButton>}
           </form>
-          <p className="live-small">{l('wrong')}</p>
+          <p className="live-small">{l(has ? 'wrong' : 'wrong_plain')}</p>
         </div>
       </section>
     </main>

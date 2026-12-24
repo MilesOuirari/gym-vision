@@ -13,11 +13,12 @@ import type { Equipment } from '../../contracts/catalogue'
 import { muscleList, type MessageKey, useI18n } from '../../i18n'
 import { bridge, isNative } from '../../native/bridge'
 import { BodyStage } from '../../ui/BodyStage'
-import { Pill, RoundButton, Segmented } from '../../ui/controls'
+import { CoachButton, Pill, RoundButton, Segmented } from '../../ui/controls'
 import { toast } from '../../ui/feedback'
 import { GradeMark } from '../../ui/grade'
 import { Icon } from '../../ui/icons'
 import { DUR, EASE, rowIn } from '../../ui/motion'
+import { machineText } from '../../know/machineWords'
 import { hasDemo } from '../../machines/registry'
 import { ExerciseRow } from '../shared'
 import { MachineHowTo } from './MachineHowTo'
@@ -51,7 +52,8 @@ function EquipmentDetail({ e, from }: { e: Equipment; from?: string }) {
   const kind = t(RES_KEY[e.resistance])
   const subtitle = area && area !== 'cardio' ? t('for_area', { kind, area: lang === 'de' ? t(areaKey(area)) : t(areaKey(area)).toLowerCase() }) : kind
   const cam = CAMERA[e.cameraCoaching]
-  const lines = tab === 'setup' ? e.setup : tab === 'cues' ? e.formCues : e.commonMistakes
+  const text = machineText(e.id, lang)!
+  const lines = tab === 'setup' ? text.setup : tab === 'cues' ? text.cues : text.mistakes
 
   const coach = (): void => {
     if (!coached?.liveCoaching) return
@@ -64,6 +66,7 @@ function EquipmentDetail({ e, from }: { e: Equipment; from?: string }) {
       <div className="eq-top">
         <RoundButton label={t('back')} className="filled" onClick={() => back()}><Icon name="back" className="flip-rtl" /></RoundButton>
         {from === 'find' && <button type="button" className="link" onClick={() => back()}>{t('not_this_one')}</button>}
+        <CoachButton className="filled" />
       </div>
       <header className="pad eq-title">
         <motion.h1 id="eq-title" dir="auto" className="disp" layoutId={`eq-name-${e.id}`}>{loc(e.name)}</motion.h1>
@@ -104,12 +107,12 @@ function EquipmentDetail({ e, from }: { e: Equipment; from?: string }) {
 
         <section className="eq-block" aria-label={t(cam.key)}>
           <div className="cam-rating"><GradeMark grade={cam.mark} size={18} /><b>{t(cam.key)}</b></div>
-          <p className="t2">{e.cameraNote}</p>
+          <p className="t2">{text.camera}</p>
         </section>
 
         <section className="eq-block">
           <h2 className="section-label">{t('looks_like')}</h2>
-          <p className="t2">{e.looksLike}</p>
+          <p className="t2">{text.looks}</p>
         </section>
 
         {fits.length > 0 && (
@@ -123,7 +126,7 @@ function EquipmentDetail({ e, from }: { e: Equipment; from?: string }) {
         {fits.length === 0 && e.mainExercises.length > 0 && (
           <section className="eq-block">
             <h2 className="section-label">{t('exercises_on_it')}</h2>
-            <ul className="plain-list">{e.mainExercises.map((m, i) => <motion.li key={m} {...rowIn(i, reduced)}>{m}</motion.li>)}</ul>
+            <ul className="plain-list">{text.exercises.map((m, i) => <motion.li key={m} {...rowIn(i, reduced)}>{m}</motion.li>)}</ul>
           </section>
         )}
       </div>

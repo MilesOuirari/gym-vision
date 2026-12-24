@@ -20,12 +20,15 @@ export interface Meal { slot: MealSlot; share: number; at: number }
 export interface Training { at: number; minutes: number; hard: boolean }
 
 export const DAY = 1440
+const BEDTIME = 22 * 60 + 15
 const quarter = (m: number): number => Math.round(m / 15) * 15
 
 /** The eating window. `open` is what the person chose; for Ramadan the sun decides. */
 export function windowOf(p: PatternId, open: number, sun: { fajr: number; maghrib: number }): Window {
   if (p === 'ramadan') return { open: sun.maghrib, close: DAY + sun.fajr }
-  return { open, close: open + EATING[p] * 60 }
+  const close = open + EATING[p] * 60
+  // Who starts late and does not fast on purpose still has dinner before the night.
+  return { open, close: isFast(p) && p !== 'five_two' ? close : Math.min(close, Math.max(open + 480, BEDTIME)) }
 }
 
 /** The meals of a day with their times. A low day (5:2) has two small ones. */

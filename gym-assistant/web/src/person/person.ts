@@ -50,6 +50,12 @@ export interface Person {
   /** Where the walk-to-run ladder stands, 0 … (cardio/plan.ts). */
   runStep: number
   since_at: number
+  /** Movements and machines this person does not want, by id. */
+  never: string[]
+  /** Days without training, by their midnight: travel, an illness, a day that does not work. */
+  off: number[]
+  /** When training usually starts, minutes after midnight; null: learnt from the log. */
+  trainAt: number | null
   /** The questions have been answered; until then these are only assumptions. */
   asked: boolean
 }
@@ -64,7 +70,7 @@ export const gearAt = (p: Person, place: Place): Need[] =>
 export const FRESH: Person = {
   v: 1, name: '', basics: { sex: 'male', age: 30, heightCm: 175, weightKg: 75 }, aims: ['health'], skill: null, since: 'new',
   days: [1, 3, 5], minutes: 30, places: ['home'], gear: [], quiet: false, sore: [], care: false, pulse: null,
-  best: { push: 5, pull: 0, squat: 15, plank: 20 }, passed: [], runStep: 0, since_at: 0, asked: false,
+  best: { push: 5, pull: 0, squat: 15, plank: 20 }, passed: [], runStep: 0, since_at: 0, never: [], off: [], trainAt: null, asked: false,
 }
 
 const PARTS: readonly BodyPart[] = ['knee', 'back', 'shoulder', 'elbow', 'wrist', 'neck', 'hip', 'ankle']
@@ -100,6 +106,10 @@ export function validPerson(v: unknown): Person | null {
     passed: Array.isArray(o.passed) ? [...new Set(o.passed.filter((x) => typeof x === 'string' && hasMove(x)))] : [],
     runStep: Math.round(num(o.runStep, 0, 40, 0)),
     since_at: num(o.since_at, 0, 1e14, 0),
+    never: Array.isArray(o.never) ? [...new Set(o.never.filter((x): x is string => typeof x === 'string'))].slice(0, 60) : [],
+    // days long past are of no use
+    off: Array.isArray(o.off) ? [...new Set(o.off.filter((x) => typeof x === 'number' && x > Date.now() - 40 * 86_400_000))].sort((a, b) => a - b).slice(0, 120) : [],
+    trainAt: typeof o.trainAt === 'number' && o.trainAt >= 0 && o.trainAt < 1440 ? Math.round(o.trainAt) : null,
     asked: o.asked === true,
   }
 }

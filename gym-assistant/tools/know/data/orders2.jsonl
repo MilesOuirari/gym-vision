@@ -1,0 +1,120 @@
+{"id":"p001","lang":"en","text":"i can only make it mondays and thursdays from now on","gold":{"do":["days_only mon,thu"]},"alt":[]}
+{"id":"p002","lang":"en","text":"Fridays are out for good, new shift pattern.","gold":{"do":["days_drop fri"]},"alt":[]}
+{"id":"p003","lang":"en","text":"cant do tomorrow, something came up","gold":{"do":["off tomorrow"]},"alt":[]}
+{"id":"p004","lang":"en","text":"Saturdays work for me now too, put one in","gold":{"do":["days_add sat"]},"alt":[]}
+{"id":"p005","lang":"en","text":"ive got the flu so count me out for about five days","gold":{"do":["away 5"]},"alt":[]}
+{"id":"p006","lang":"en","text":"ok I'm feeling human again, let's pick it back up","gold":{"do":["back_again"]},"alt":[]}
+{"id":"p007","lang":"en","text":"We're off to Portugal on holiday, gone ten days.","gold":{"do":["away 10"]},"alt":[]}
+{"id":"p008","lang":"en","text":"I've gone vegetarian, change my food plan","gold":{"do":["diet vegetarian"]},"alt":[]}
+{"id":"p009","lang":"en","text":"doctor says im allergic to shellfish","gold":{"do":["avoid shellfish"]},"alt":[]}
+{"id":"p010","lang":"en","text":"turns out dairy wasnt the problem so I'm having it again","gold":{"do":["eats dairy"]},"alt":[]}
+{"id":"p011","lang":"en","text":"Please never give me burpees, I hate them with a passion","gold":{"do":["never burpee"]},"alt":[]}
+{"id":"p012","lang":"en","text":"you can put lunges back in the plan","gold":{"do":["allow lunge"]},"alt":[]}
+{"id":"p013","lang":"en","text":"not feeling the wall sit today, gimme something else","gold":{"do":["swap wall sit"]},"alt":[]}
+{"id":"p014","lang":"en","text":"make my workouts 35 minutes from here on","gold":{"do":["minutes_always 35"]},"alt":[]}
+{"id":"p015","lang":"en","text":"barely slept and ive only got 15 minutes","gold":{"do":["tired","minutes 15"]},"alt":[]}
+{"id":"p016","lang":"en","text":"neighbours moved out so jumping is fine again","gold":{"do":["loud"]},"alt":[]}
+{"id":"p017","lang":"en","text":"I'll be doing 16:8 starting this week","gold":{"do":["fasting h16"]},"alt":[]}
+{"id":"p018","lang":"en","text":"breakfast is at half ten for me these days","gold":{"do":["first_meal 10:30"]},"alt":[]}
+{"id":"p019","lang":"en","text":"get me down to 78 kilos","gold":{"do":["goal_weight 78"]},"alt":[]}
+{"id":"p020","lang":"en","text":"already did a 40 min bike ride this mornign","gold":{"do":["did cardio 40"]},"alt":[]}
+{"id":"p021","lang":"en","text":"just had two eggs on toast and a coffee","gold":{"do":["ate"]},"alt":[]}
+{"id":"p022","lang":"en","text":"right, let's get cracking","gold":{"do":["start"]},"alt":[]}
+{"id":"p023","lang":"en","text":"oops undo that","gold":{"do":["undo"]},"alt":[]}
+{"id":"p024","lang":"en","text":"show me my progress","gold":{"do":["open progress"]},"alt":[]}
+{"id":"p025","lang":"en","text":"voice off please, I'm on the bus","gold":{"do":["voice off"]},"alt":[]}
+{"id":"p026","lang":"en","text":"I can bang out 25 push ups in a row now","gold":{"do":["best push 25"]},"alt":[]}
+{"id":"p027","lang":"en","text":"knee's fine again but now my shoulder's sore","gold":{"do":["fine knee","sore shoulder"]},"alt":[]}
+{"id":"p028","lang":"en","text":"I joined a gym on Monday, and I want to do four sessions a week","gold":{"do":["also gym","days 4"]},"alt":[{"do":["always gym","days 4"]}]}
+{"id":"p029","lang":"en","text":"no peanuts for me ever, and just three meals a day please","gold":{"do":["avoid peanut","meals 3"]},"alt":[]}
+{"id":"p030","lang":"en","text":"switch everything to pounds","gold":{"do":["units lb"]},"alt":[]}
+{"id":"p031","lang":"de","text":"Ich schaff's ab jetzt nur noch dienstags und samstags.","gold":{"do":["days_only tue,sat"]},"alt":[]}
+{"id":"p032","lang":"de","text":"streich mir den montag komplett, da hab ich jetzt immer chor","gold":{"do":["days_drop mon"]},"alt":[]}
+{"id":"p033","lang":"de","text":"Am Donnerstag fall ich diesmal aus, Elternabend.","gold":{"do":["off thu"]},"alt":[]}
+{"id":"p034","lang":"de","text":"Mich hat ne Grippe erwischt, ich lieg flach.","gold":{"do":["away 3"]},"alt":[]}
+{"id":"p035","lang":"de","text":"bin wieder gesund es kann weitergehen","gold":{"do":["back_again"]},"alt":[]}
+{"id":"p036","lang":"de","text":"Nächste Woche fahr ich in den Urlaub.","gold":{"do":["away 7"]},"alt":[]}
+{"id":"p037","lang":"de","text":"Ich lebe seit Neuestem vegan, pass das mal an.","gold":{"do":["diet vegan"]},"alt":[]}
+{"id":"p038","lang":"de","text":"Gluten vertrag ich nicht, bitte raus damit","gold":{"do":["avoid gluten"]},"alt":[]}
+{"id":"p039","lang":"de","text":"Fisch ess ich inzwischen wieder","gold":{"do":["eats fish"]},"alt":[]}
+{"id":"p040","lang":"de","text":"Klimmzüge will ich nie wieder sehen","gold":{"do":["never pull up"]},"alt":[]}
+{"id":"p041","lang":"de","text":"Kniebeugen darfst du wieder einplanen.","gold":{"do":["allow squat"]},"alt":[]}
+{"id":"p042","lang":"de","text":"heute bitte kein kreuzheben, nimm was anderes","gold":{"do":["swap deadlift"]},"alt":[]}
+{"id":"p043","lang":"de","text":"Plan für jede Einheit ab sofort ne halbe Stunde ein","gold":{"do":["minutes_always 30"]},"alt":[]}
+{"id":"p044","lang":"de","text":"Mein Knie tut weh.","gold":{"do":["sore knee"]},"alt":[]}
+{"id":"p045","lang":"de","text":"ich wieg jetzt 84 kilo","gold":{"do":["weight 84"]},"alt":[]}
+{"id":"p046","lang":"de","text":"Ab morgen mach ich Intervallfasten mit vierzehn Stunden Esspause.","gold":{"do":["fasting h14"]},"alt":[]}
+{"id":"p047","lang":"de","text":"Mit dem Fasten hör ich auf, das ist nix für mich","gold":{"do":["fasting none"]},"alt":[]}
+{"id":"p048","lang":"de","text":"normalerweise trainier ich abends um sechs","gold":{"do":["train_at 18:00"]},"alt":[]}
+{"id":"p049","lang":"de","text":"Ich will auf 70 Kilo runter.","gold":{"do":["goal_weight 70"]},"alt":[]}
+{"id":"p050","lang":"de","text":"War eben schon ne Dreiviertelstunde joggen","gold":{"do":["did cardio 45"]},"alt":[]}
+{"id":"p051","lang":"de","text":"hab grad n Müsli mit Jogurt gegessen","gold":{"do":["ate"]},"alt":[]}
+{"id":"p052","lang":"de","text":"Los geht's, starte das Training","gold":{"do":["start"]},"alt":[]}
+{"id":"p053","lang":"de","text":"ups mach das rückgängig","gold":{"do":["undo"]},"alt":[]}
+{"id":"p054","lang":"de","text":"zeig mir mal die Essensseite","gold":{"do":["open food"]},"alt":[]}
+{"id":"p055","lang":"de","text":"Stell die App auf Englisch um.","gold":{"do":["language en"]},"alt":[]}
+{"id":"p056","lang":"de","text":"Den Plank halte ich mittlerweile anderthalb Minuten.","gold":{"do":["best plank 90"]},"alt":[]}
+{"id":"p057","lang":"de","text":"Ich bin jetzt im Fitnessstudio angemeldet und hab mir außerdem Kurzhanteln gekauft","gold":{"do":["also gym","have dumbbells"]},"alt":[{"do":["always gym","have dumbbells"]}]}
+{"id":"p058","lang":"de","text":"Samstag geht ab sofort auch, und mach die Einheiten künftig 45 Minuten lang","gold":{"do":["days_add sat","minutes_always 45"]},"alt":[]}
+{"id":"p059","lang":"de","text":"Die Schulter ist wieder okay, heute will ich Oberkörper machen","gold":{"do":["fine shoulder","focus upper"]},"alt":[]}
+{"id":"p060","lang":"de","text":"Die Animationen machen mich kirre, weniger Bewegung aufm Bildschirm bitte","gold":{"do":["motion less"]},"alt":[]}
+{"id":"p061","lang":"fr","text":"Je ne peux plus venir que le lundi, le mercredi et le vendredi.","gold":{"do":["days_only mon,wed,fri"]},"alt":[]}
+{"id":"p062","lang":"fr","text":"enlève le dimanche, je le garde pour ma famille maintenant","gold":{"do":["days_drop sun"]},"alt":[]}
+{"id":"p063","lang":"fr","text":"Demain je saute la séance, j'ai un dîner.","gold":{"do":["off tomorrow"]},"alt":[]}
+{"id":"p064","lang":"fr","text":"Je suis cloué au lit avec une gastro pour quatre jours.","gold":{"do":["away 4"]},"alt":[]}
+{"id":"p065","lang":"fr","text":"ça y est je suis guéri on reprend","gold":{"do":["back_again"]},"alt":[]}
+{"id":"p066","lang":"fr","text":"Je pars deux semaines en vacances, mettez tout en pause.","gold":{"do":["away 14"]},"alt":[]}
+{"id":"p067","lang":"fr","text":"à partir de maintenant je mange halal","gold":{"do":["diet halal"]},"alt":[]}
+{"id":"p068","lang":"fr","text":"Notez que je suis allergique aux fruits à coque.","gold":{"do":["avoid nuts"]},"alt":[]}
+{"id":"p069","lang":"fr","text":"le porc c'est fini pour moi, en mets plus dans mes repas","gold":{"do":["avoid pork"]},"alt":[]}
+{"id":"p070","lang":"fr","text":"Supprimez définitivement les mountain climbers de mon programme.","gold":{"do":["never mountain climber"]},"alt":[]}
+{"id":"p071","lang":"fr","text":"tu peux remettre les pompes maintenant","gold":{"do":["allow push up"]},"alt":[]}
+{"id":"p072","lang":"fr","text":"Pas de développé couché aujourd'hui, propose-moi autre chose.","gold":{"do":["swap bench press"]},"alt":[]}
+{"id":"p073","lang":"fr","text":"fais-moi des séances d'une heure dorénavant","gold":{"do":["minutes_always 60"]},"alt":[]}
+{"id":"p074","lang":"fr","text":"jai que 25 min ce midi","gold":{"do":["minutes 25"]},"alt":[]}
+{"id":"p075","lang":"fr","text":"Aujourd'hui je m'entraîne au parc.","gold":{"do":["place park"]},"alt":[]}
+{"id":"p076","lang":"fr","text":"Ce que je vise désormais, c'est gagner en force.","gold":{"do":["aim strength"]},"alt":[]}
+{"id":"p077","lang":"fr","text":"Cette année je fais le ramadan, adaptez mes repas.","gold":{"do":["fasting ramadan"]},"alt":[]}
+{"id":"p078","lang":"fr","text":"je mange rien avant midi et demi","gold":{"do":["first_meal 12:30"]},"alt":[]}
+{"id":"p079","lang":"fr","text":"Mon objectif, c'est de peser 65 kilos.","gold":{"do":["goal_weight 65"]},"alt":[]}
+{"id":"p080","lang":"fr","text":"on arrête le régime, ça me prend trop la tête","gold":{"do":["stop_diet"]},"alt":[]}
+{"id":"p081","lang":"fr","text":"J'ai déjà fait vingt minutes de muscu chez moi ce matin.","gold":{"do":["did strength 20"]},"alt":[]}
+{"id":"p082","lang":"fr","text":"je viens de boire un smoothie à la banane","gold":{"do":["ate"]},"alt":[]}
+{"id":"p083","lang":"fr","text":"Ouvrez mes réglages.","gold":{"do":["open settings"]},"alt":[]}
+{"id":"p084","lang":"fr","text":"remets le son, je veux que tu me parles pendant la séance","gold":{"do":["voice on"]},"alt":[]}
+{"id":"p085","lang":"fr","text":"mon record c'est 8 tractions d'affilée","gold":{"do":["best pull 8"]},"alt":[]}
+{"id":"p086","lang":"fr","text":"J'ai déménagé : plus de sauts à cause des voisins, et dorénavant je m'entraîne à la maison.","gold":{"do":["quiet","always home"]},"alt":[]}
+{"id":"p087","lang":"fr","text":"mon élastique a craqué je l'ai plus, par contre j'ai acheté une barre de traction","gold":{"do":["havenot band","have bar"]},"alt":[]}
+{"id":"p088","lang":"fr","text":"Je suis enceinte, et je voudrais passer à trois séances par semaine.","gold":{"do":["pregnant","days 3"]},"alt":[]}
+{"id":"p089","lang":"fr","text":"j'ai 52 ans et je débute complètement","gold":{"do":["age 52","level new"]},"alt":[]}
+{"id":"p090","lang":"fr","text":"Il me faudrait une alimentation riche en protéines, s'il vous plaît.","gold":{"do":["style high_protein"]},"alt":[]}
+{"id":"p091","lang":"ar","text":"صار فيني اتمرن بس الأحد والتلاتا","gold":{"do":["days_only tue,sun"]},"alt":[]}
+{"id":"p092","lang":"ar","text":"لم يعد بإمكاني التمرين يوم الأربعاء إطلاقا","gold":{"do":["days_drop wed"]},"alt":[]}
+{"id":"p093","lang":"ar","text":"مش هقدر اتمرن بكرة عندي فرح","gold":{"do":["off tomorrow"]},"alt":[]}
+{"id":"p094","lang":"ar","text":"أضف يوم الجمعة إلى أيام تمريني.","gold":{"do":["days_add fri"]},"alt":[]}
+{"id":"p095","lang":"ar","text":"مرضت وغادي نبقى يومين فالفراش","gold":{"do":["away 2"]},"alt":[]}
+{"id":"p096","lang":"ar","text":"خلاص انا خفيت ورجعت","gold":{"do":["back_again"]},"alt":[]}
+{"id":"p097","lang":"ar","text":"سأسافر في رحلة عمل لمدة ستة أيام.","gold":{"do":["away 6"]},"alt":[]}
+{"id":"p098","lang":"ar","text":"صرت فيغن، لا لحمة ولا حليب ولا بيض","gold":{"do":["diet vegan"]},"alt":[]}
+{"id":"p099","lang":"ar","text":"لدي حساسية من السمسم.","gold":{"do":["avoid sesame"]},"alt":[]}
+{"id":"p100","lang":"ar","text":"البيض بقيت باكله تاني عادي","gold":{"do":["eats egg"]},"alt":[]}
+{"id":"p101","lang":"ar","text":"تمرين السكوات ما بدي ياه بحياتي مرة تانية","gold":{"do":["never squat"]},"alt":[]}
+{"id":"p102","lang":"ar","text":"يمكنك إعادة تمرين البلانك إلى برنامجي.","gold":{"do":["allow plank"]},"alt":[]}
+{"id":"p103","lang":"ar","text":"بلاش تمرين الضغط النهارده هاتلي حاجة تانية","gold":{"do":["swap push up"]},"alt":[]}
+{"id":"p104","lang":"ar","text":"من اليوم دير ليا ديما حصة ديال نص ساعة","gold":{"do":["minutes_always 30"]},"alt":[]}
+{"id":"p105","lang":"ar","text":"لن أتمرن اليوم، أحتاج إلى الراحة.","gold":{"do":["rest"]},"alt":[]}
+{"id":"p106","lang":"ar","text":"ما عاد عندي دمبلز، عطيتهن لخيي","gold":{"do":["havenot dumbbells"]},"alt":[]}
+{"id":"p107","lang":"ar","text":"أريد التركيز اليوم على الجزء السفلي من الجسم.","gold":{"do":["focus lower"]},"alt":[]}
+{"id":"p108","lang":"ar","text":"هصوم ١٨ ساعة كل يوم من هنا ورايح","gold":{"do":["fasting h18"]},"alt":[]}
+{"id":"p109","lang":"ar","text":"أتناول أول وجبة لي في الساعة الواحدة ظهرا.","gold":{"do":["first_meal 13:00"]},"alt":[]}
+{"id":"p110","lang":"ar","text":"بدي انزل ل ٧٥ كيلو","gold":{"do":["goal_weight 75"]},"alt":[]}
+{"id":"p111","lang":"ar","text":"أريد إنقاص وزني ببطء وعلى مهل.","gold":{"do":["pace slow"]},"alt":[]}
+{"id":"p112","lang":"ar","text":"لعبت حديد ساعة في جيم الشغل النهارده","gold":{"do":["did strength 60"]},"alt":[]}
+{"id":"p113","lang":"ar","text":"يالاه كليت طاجين ديال الدجاج","gold":{"do":["ate"]},"alt":[]}
+{"id":"p114","lang":"ar","text":"ابدأ التمرين الآن.","gold":{"do":["start"]},"alt":[]}
+{"id":"p115","lang":"ar","text":"رجعلي آخر تغيير","gold":{"do":["undo"]},"alt":[]}
+{"id":"p116","lang":"ar","text":"افتح صفحة الفيتامينات.","gold":{"do":["open vitamins"]},"alt":[]}
+{"id":"p117","lang":"ar","text":"ركبتي بقت كويسة بس ضهري واجعني","gold":{"do":["fine knee","sore back"]},"alt":[]}
+{"id":"p118","lang":"ar","text":"طولي ١٦٨ سنتيمترا، ونبضي أثناء الراحة ٥٨.","gold":{"do":["height 168","pulse 58"]},"alt":[]}
+{"id":"p119","lang":"ar","text":"ركبت عقلة بالبيت، وبدي اتعلم الوقوف عالإيدين","gold":{"do":["have bar","skill handstand"]},"alt":[]}
+{"id":"p120","lang":"ar","text":"غيّر لغة التطبيق إلى العربية وأوقف القراءة الصوتية.","gold":{"do":["language ar","voice off"]},"alt":[]}

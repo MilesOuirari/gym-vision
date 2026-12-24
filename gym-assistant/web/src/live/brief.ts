@@ -9,10 +9,11 @@ import { wayTo } from '../moves/ladders'
 import { MOVES } from '../moves/list'
 import { moveName, moveText } from '../moves/words'
 import { dayStart } from '../person/log'
-import { change, people, person, type Place } from '../person/person'
-import { carryOut, listen, plain, type Wish } from '../person/tell'
+import { undoable } from '../person/ledger'
+import { person, type Place } from '../person/person'
+import { carryOut, listen, plain, type Wish, type Told } from '../person/tell'
 import { type Today, todayNow } from '../person/use'
-import { type DayFocus, own } from '../person/week'
+import type { DayFocus } from '../person/week'
 import { personWords } from '../person/words'
 import { meaningOf, muscleTitle } from '../screens/person/names'
 import { MACHINES } from '../train/machines'
@@ -145,19 +146,18 @@ export function wishes(text: string): Wish[] {
   return listen(said).filter((w) => !loose.includes(w.k) || WANTS.test(plain(said)))
 }
 
-export interface Done { wishes: Wish[]; undo: () => void }
+export interface Done { wishes: Wish[]; notes: Told[]; undo: () => void }
 
 /** Carries them out, and can take them back. */
 export function doIt(ws: Wish[]): Done {
-  const before = { person: people.get(), own: own.get() }
-  carryOut(ws)
-  return { wishes: ws, undo: () => { if (before.person) change(before.person); else people.set(null); own.set(before.own) } }
+  const { result, undo } = undoable(() => carryOut(ws))
+  return { wishes: ws, notes: result, undo }
 }
 
 /** What was changed, said word for word: a confirmation has to be right. */
 export function confirm(ws: readonly Wish[]): string {
   const t = todayNow()
-  const did = ws.map((w) => meaningOf(w, p, 'en', 'kg' in w ? `${w.kg} kilos` : '')).filter((x) => !/^Today:|today$/.test(x))
+  const did = ws.map((w) => meaningOf(w, p, 'en', (kg) => `${kg} kilos`)).filter((x) => !/^Today:|today$/.test(x))
   const sore = ws.some((w) => w.k === 'sore')
   return [
     'Okay.', ...did.map((x) => `${x.replace(/\.$/, '')}.`),
