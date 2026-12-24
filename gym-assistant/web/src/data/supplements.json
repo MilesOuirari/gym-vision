@@ -1,0 +1,1830 @@
+[
+ {
+  "id": "creatine",
+  "name": {
+   "en": "Creatine (monohydrate)",
+   "de": "Kreatin (Monohydrat)",
+   "fr": "Créatine (monohydrate)",
+   "ar": "الكرياتين (أحادي الهيدرات)"
+  },
+  "grade": "works",
+  "what": {
+   "en": "Helps you do more in short, hard sets and gain more strength and muscle with training. It does not burn fat, and the scale can go up a little at first.",
+   "de": "Hilft dir, bei kurzen, harten Sätzen mehr zu schaffen und mit Training mehr Kraft und Muskeln aufzubauen. Es verbrennt kein Fett, und die Waage kann anfangs etwas steigen.",
+   "fr": "Vous aide à faire plus dans les séries courtes et dures et à gagner plus de force et de muscle avec l’entraînement. Elle ne brûle pas de graisse, et la balance peut monter un peu au début.",
+   "ar": "يساعدك على أداء أكثر في المجموعات القصيرة الشديدة وعلى زيادة القوة والعضلات مع التدريب. لا يحرق الدهون، وقد يرتفع الوزن قليلا في البداية."
+  },
+  "dose": {
+   "en": "3–5 g a day. A loading phase of 20 g a day for 5–7 days only makes it work sooner.",
+   "de": "3–5 g am Tag. Eine Ladephase mit 20 g am Tag für 5–7 Tage lässt es nur früher wirken.",
+   "fr": "3–5 g par jour. Une phase de charge de 20 g par jour pendant 5–7 jours fait seulement agir plus vite.",
+   "ar": "3–5 g يوميا. مرحلة التحميل بمقدار 20 g يوميا لمدة 5–7 أيام تجعل المفعول أسرع فقط."
+  },
+  "when": {
+   "en": "Every day, also on rest days. With a meal is fine.",
+   "de": "Jeden Tag, auch an Ruhetagen. Gern zu einer Mahlzeit.",
+   "fr": "Tous les jours, aussi les jours de repos. Avec un repas, c’est très bien.",
+   "ar": "كل يوم، حتى في أيام الراحة. ويمكن تناوله مع وجبة."
+  },
+  "care": {
+   "en": "With kidney disease take it only if your doctor agrees. It raises the blood value creatinine, so tell your doctor before a blood test. If you compete, buy only batches tested for banned substances.",
+   "de": "Bei einer Nierenkrankheit nur, wenn dein Arzt zustimmt. Es erhöht den Blutwert Kreatinin, sag das deinem Arzt vor einem Bluttest. Wenn du an Wettkämpfen teilnimmst, kaufe nur Chargen, die auf Dopingmittel geprüft sind.",
+   "fr": "En cas de maladie des reins, seulement avec l’accord de votre médecin. Elle augmente la créatinine dans le sang : dites-le à votre médecin avant une prise de sang. Si vous faites de la compétition, n’achetez que des lots testés pour les substances interdites.",
+   "ar": "عند وجود مرض في الكلى لا تتناوله إلا بموافقة طبيبك. يرفع قيمة الكرياتينين في الدم، فأخبر طبيبك قبل تحليل الدم. إذا كنت تشارك في منافسات، فاشتر فقط منتجات فُحصت دفعتها للتأكد من خلوها من المواد المحظورة."
+  },
+  "origin": "vegan",
+  "sources": [
+   {
+    "title": "ISSN position stand: creatine, 2017",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5469049/"
+   },
+   {
+    "title": "IOC consensus statement: dietary supplements and the high-performance athlete, 2018",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5867441/"
+   },
+   {
+    "title": "EU list of permitted health claims, Regulation 432/2012",
+    "url": "https://www.legislation.gov.uk/eur/2012/432/annex"
+   },
+   {
+    "title": "National Kidney Foundation: creatinine",
+    "url": "https://www.kidney.org/kidney-topics/creatinine"
+   },
+   {
+    "title": "Scripps: is creatine safe for your kidneys?",
+    "url": "https://www.scripps.org/news_items/8225-is-creatine-safe-for-your-kidneys"
+   },
+   {
+    "title": "Sport Integrity Australia: banned substances in untested sports supplements",
+    "url": "https://www.sportintegrity.gov.au/news/media-statements/2025-04/sport-supplements-survey"
+   }
+  ]
+ },
+ {
+  "id": "protein_powder",
+  "name": {
+   "en": "Protein powder",
+   "de": "Proteinpulver",
+   "fr": "Protéine en poudre",
+   "ar": "مسحوق البروتين"
+  },
+  "grade": "works",
+  "what": {
+   "en": "An easy way to reach your protein for the day, which helps to build muscle and to keep it while you lose weight. It is food, not magic: protein from meals works just as well.",
+   "de": "Ein einfacher Weg, dein Eiweiß für den Tag zu schaffen. Das hilft beim Muskelaufbau und beim Erhalt der Muskeln, wenn du abnimmst. Es ist Essen und kein Wundermittel: Eiweiß aus Mahlzeiten wirkt genauso.",
+   "fr": "Un moyen simple d’atteindre vos protéines du jour, ce qui aide à prendre du muscle et à le garder quand vous perdez du poids. C’est un aliment, pas un miracle : les protéines des repas agissent aussi bien.",
+   "ar": "طريقة سهلة للوصول إلى حاجتك اليومية من البروتين، وهذا يساعد على بناء العضلات والحفاظ عليها أثناء إنقاص الوزن. هو طعام وليس دواء سحريا، والبروتين من الوجبات ينفع بالقدر نفسه."
+  },
+  "dose": {
+   "en": "20–40 g of protein per portion. What counts is the whole day: 1.4–2.0 g per kg of body weight from food and powder together.",
+   "de": "20–40 g Eiweiß pro Portion. Entscheidend ist der ganze Tag: 1,4–2,0 g pro kg Körpergewicht aus Essen und Pulver zusammen.",
+   "fr": "20–40 g de protéines par portion. C’est la journée entière qui compte : 1,4–2,0 g par kg de poids, aliments et poudre compris.",
+   "ar": "20–40 g من البروتين في الحصة. المهم هو مجموع اليوم: 1.4–2.0 g لكل kg من وزن الجسم من الطعام والمسحوق معا."
+  },
+  "when": {
+   "en": "Any time you miss protein, for example after training or when a meal has little of it.",
+   "de": "Immer wenn dir Eiweiß fehlt, zum Beispiel nach dem Training oder wenn eine Mahlzeit wenig davon hat.",
+   "fr": "Quand il vous manque des protéines, par exemple après l’entraînement ou si un repas en contient peu.",
+   "ar": "في أي وقت ينقصك فيه البروتين، مثلا بعد التدريب أو عندما تكون الوجبة قليلة البروتين."
+  },
+  "care": {
+   "en": "With kidney disease ask your doctor first, because a lot of protein can harm weak kidneys. Whey and casein are not for people with a milk allergy. If you compete, buy only batches tested for banned substances.",
+   "de": "Bei einer Nierenkrankheit frag zuerst deinen Arzt, denn viel Eiweiß kann schwachen Nieren schaden. Molke und Casein sind nichts für Menschen mit Milchallergie. Wenn du an Wettkämpfen teilnimmst, kaufe nur Chargen, die auf Dopingmittel geprüft sind.",
+   "fr": "En cas de maladie des reins, demandez d’abord à votre médecin, car beaucoup de protéines peuvent nuire à des reins fragiles. Le lactosérum et la caséine ne conviennent pas en cas d’allergie au lait. Si vous faites de la compétition, n’achetez que des lots testés pour les substances interdites.",
+   "ar": "عند وجود مرض في الكلى اسأل طبيبك أولا، لأن كثرة البروتين قد تضر الكلى الضعيفة. بروتين مصل الحليب والكازين لا يناسبان من لديه حساسية من الحليب. إذا كنت تشارك في منافسات، فاشتر فقط منتجات فُحصت دفعتها للتأكد من خلوها من المواد المحظورة."
+  },
+  "origin": "both",
+  "sources": [
+   {
+    "title": "ISSN position stand: protein and exercise, 2017",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5477153"
+   },
+   {
+    "title": "Protein supplements and resistance training, meta-analysis, 2018",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5867436/"
+   },
+   {
+    "title": "High-protein diets and kidney health, review, 2020",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7460905"
+   },
+   {
+    "title": "AIS Sports Supplement Framework, group A",
+    "url": "https://www.ausport.gov.au/ais/nutrition/supplements/group_a"
+   },
+   {
+    "title": "Sport Integrity Australia: banned substances in untested sports supplements",
+    "url": "https://www.sportintegrity.gov.au/news/media-statements/2025-04/sport-supplements-survey"
+   }
+  ]
+ },
+ {
+  "id": "caffeine",
+  "name": {
+   "en": "Caffeine",
+   "de": "Koffein",
+   "fr": "Caféine",
+   "ar": "الكافيين"
+  },
+  "grade": "works",
+  "what": {
+   "en": "Makes hard training feel easier and helps endurance and strength a little. Coffee works too. It does not replace a calorie deficit.",
+   "de": "Lässt hartes Training leichter wirken und hilft Ausdauer und Kraft ein wenig. Kaffee geht auch. Es ersetzt kein Kaloriendefizit.",
+   "fr": "Rend l’effort moins dur et aide un peu l’endurance et la force. Le café convient aussi. Elle ne remplace pas un déficit de calories.",
+   "ar": "يجعل التدريب الشاق أسهل ويفيد التحمل والقوة قليلا. القهوة تفي بالغرض أيضا. ولا يغني عن تقليل السعرات."
+  },
+  "dose": {
+   "en": "In studies 3–6 mg per kg of body weight, sometimes 2 mg per kg is enough. Stay under 200 mg at once and 400 mg a day from everything.",
+   "de": "In Studien 3–6 mg pro kg Körpergewicht, manchmal reichen 2 mg pro kg. Bleib unter 200 mg auf einmal und 400 mg am Tag aus allen Quellen.",
+   "fr": "Dans les études 3–6 mg par kg de poids, parfois 2 mg par kg suffisent. Restez sous 200 mg en une fois et 400 mg par jour, toutes sources comprises.",
+   "ar": "في الدراسات 3–6 mg لكل kg من وزن الجسم، وقد تكفي أحيانا 2 mg لكل kg. لا تتجاوز 200 mg في المرة و400 mg في اليوم من كل المصادر."
+  },
+  "when": {
+   "en": "About 60 minutes before training. Not late in the day: even 100 mg close to bedtime can disturb your sleep.",
+   "de": "Etwa 60 Minuten vor dem Training. Nicht spät am Tag: Schon 100 mg kurz vor dem Schlafen können den Schlaf stören.",
+   "fr": "Environ 60 minutes avant l’entraînement. Pas tard dans la journée : même 100 mg près du coucher peuvent gêner le sommeil.",
+   "ar": "قبل التدريب بنحو 60 دقيقة. وليس في وقت متأخر: حتى 100 mg قرب موعد النوم قد تزعج نومك."
+  },
+  "care": {
+   "en": "In pregnancy and while breastfeeding not more than 200 mg a day. With heart trouble, high blood pressure or anxiety ask your doctor. Never use pure caffeine powder: a small mistake in measuring can kill. If you compete, buy only batches tested for banned substances.",
+   "de": "In Schwangerschaft und Stillzeit höchstens 200 mg am Tag. Bei Herzproblemen, hohem Blutdruck oder Angststörung frag deinen Arzt. Nimm nie reines Koffeinpulver: Ein kleiner Messfehler kann tödlich sein. Wenn du an Wettkämpfen teilnimmst, kaufe nur Chargen, die auf Dopingmittel geprüft sind.",
+   "fr": "Pendant la grossesse et l’allaitement, pas plus de 200 mg par jour. En cas de problème de cœur, de tension élevée ou d’anxiété, demandez à votre médecin. N’utilisez jamais de caféine pure en poudre : une petite erreur de dosage peut tuer. Si vous faites de la compétition, n’achetez que des lots testés pour les substances interdites.",
+   "ar": "أثناء الحمل والرضاعة لا أكثر من 200 mg يوميا. عند وجود مشكلة في القلب أو ارتفاع في ضغط الدم أو قلق اسأل طبيبك. لا تستخدم أبدا مسحوق الكافيين النقي، فخطأ صغير في القياس قد يكون قاتلا. إذا كنت تشارك في منافسات، فاشتر فقط منتجات فُحصت دفعتها للتأكد من خلوها من المواد المحظورة."
+  },
+  "origin": "vegan",
+  "sources": [
+   {
+    "title": "EFSA: caffeine",
+    "url": "https://www.efsa.europa.eu/en/topics/topic/caffeine"
+   },
+   {
+    "title": "ISSN position stand: caffeine, 2021",
+    "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7777221/"
+   },
+   {
+    "title": "IOC consensus statement: dietary supplements and the high-performance athlete, 2018",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5867441/"
+   },
+   {
+    "title": "FDA: pure and highly concentrated caffeine",
+    "url": "https://www.fda.gov/food/information-select-dietary-supplement-ingredients-and-other-substances/fda-warns-consumers-about-pure-and-highly-concentrated-caffeine"
+   },
+   {
+    "title": "Sport Integrity Australia: banned substances in untested sports supplements",
+    "url": "https://www.sportintegrity.gov.au/news/media-statements/2025-04/sport-supplements-survey"
+   }
+  ]
+ },
+ {
+  "id": "vitamin_d",
+  "name": {
+   "en": "Vitamin D",
+   "de": "Vitamin D",
+   "fr": "Vitamine D",
+   "ar": "فيتامين D"
+  },
+  "grade": "lack",
+  "what": {
+   "en": "Useful in autumn and winter or if you get little sun. If your level is fine, more does not make you stronger or prevent broken bones.",
+   "de": "Sinnvoll im Herbst und Winter oder wenn du wenig Sonne bekommst. Ist dein Wert gut, macht mehr dich nicht stärker und verhindert keine Knochenbrüche.",
+   "fr": "Utile en automne et en hiver ou si vous voyez peu le soleil. Si votre taux est bon, en prendre plus ne rend pas plus fort et n’évite pas les fractures.",
+   "ar": "مفيد في الخريف والشتاء أو عند قلة التعرض للشمس. إذا كان مستواه جيدا فالمزيد لا يزيد القوة ولا يمنع الكسور."
+  },
+  "dose": {
+   "en": "10–20 µg a day (400–800 IU). Never more than 100 µg (4000 IU) a day without a doctor.",
+   "de": "10–20 µg am Tag (400–800 IE). Nie mehr als 100 µg (4000 IE) am Tag ohne Arzt.",
+   "fr": "10–20 µg par jour (400–800 UI). Jamais plus de 100 µg (4000 UI) par jour sans médecin.",
+   "ar": "10–20 µg يوميا (400–800 وحدة دولية). لا تتجاوز أبدا 100 µg (4000 وحدة دولية) يوميا دون طبيب."
+  },
+  "when": {
+   "en": "With a meal that contains some fat.",
+   "de": "Zu einer Mahlzeit mit etwas Fett.",
+   "fr": "Avec un repas qui contient un peu de graisse.",
+   "ar": "مع وجبة تحتوي على بعض الدهون."
+  },
+  "care": {
+   "en": "Too much over a long time raises calcium in the blood and harms kidneys and heart. With kidney disease, kidney stones or high calcium ask your doctor first.",
+   "de": "Zu viel über lange Zeit erhöht das Calcium im Blut und schadet Nieren und Herz. Bei Nierenkrankheit, Nierensteinen oder hohem Calciumwert frag zuerst deinen Arzt.",
+   "fr": "Un excès prolongé augmente le calcium dans le sang et abîme les reins et le cœur. En cas de maladie des reins, de calculs rénaux ou de calcium élevé, demandez d’abord à votre médecin.",
+   "ar": "الإكثار منه لمدة طويلة يرفع الكالسيوم في الدم ويضر الكلى والقلب. عند وجود مرض أو حصى في الكلى أو ارتفاع في الكالسيوم اسأل طبيبك أولا."
+  },
+  "fills": "vit_d",
+  "origin": "both",
+  "sources": [
+   {
+    "title": "NHS: vitamin D",
+    "url": "https://www.nhs.uk/conditions/vitamins-and-minerals/vitamin-d/"
+   },
+   {
+    "title": "Verbraucherzentrale: maximum amounts in supplements, based on BfR",
+    "url": "https://www.verbraucherzentrale.de/wissen/lebensmittel/nahrungsergaenzungsmittel/mikronaehrstoffe-ab-wann-ist-es-zu-viel-13392"
+   },
+   {
+    "title": "EFSA 2023, upper intake level for vitamin D",
+    "url": "https://efsa.europa.eu/en/efsajournal/pub/8145"
+   },
+   {
+    "title": "Vitamin D and musculoskeletal health: VITAL and DO-HEALTH trials, 2023",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37325962/"
+   },
+   {
+    "title": "Dietary fat and vitamin D absorption, trial, 2015",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/25441954/"
+   },
+   {
+    "title": "NIH ODS: vitamin D",
+    "url": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/"
+   }
+  ]
+ },
+ {
+  "id": "vitamin_b12",
+  "name": {
+   "en": "Vitamin B12",
+   "de": "Vitamin B12",
+   "fr": "Vitamine B12",
+   "ar": "فيتامين B12"
+  },
+  "grade": "lack",
+  "what": {
+   "en": "A must if you eat vegan, and often useful for older people. If you have enough, extra B12 gives no energy.",
+   "de": "Pflicht, wenn du vegan isst, und oft sinnvoll für ältere Menschen. Wenn du genug hast, bringt mehr B12 keine Energie.",
+   "fr": "Indispensable si vous mangez végane, et souvent utile aux personnes âgées. Si vous en avez assez, plus de B12 ne donne pas d’énergie.",
+   "ar": "ضروري إذا كنت نباتيا صرفا، ومفيد غالبا لكبار السن. إذا كان لديك ما يكفي فالمزيد من B12 لا يعطي طاقة."
+  },
+  "dose": {
+   "en": "You need 4 µg a day. With one dose a day take more, because the body takes up only about 2 µg per meal; the German BfR advises up to 25 µg a day.",
+   "de": "Du brauchst 4 µg am Tag. Bei nur einer Dosis am Tag nimm mehr, denn der Körper nimmt pro Mahlzeit nur etwa 2 µg auf; das BfR rät zu höchstens 25 µg am Tag.",
+   "fr": "Il vous faut 4 µg par jour. Avec une seule dose par jour, prenez plus, car le corps n’absorbe qu’environ 2 µg par repas ; le BfR allemand conseille au plus 25 µg par jour.",
+   "ar": "تحتاج إلى 4 µg يوميا. عند تناول جرعة واحدة يوميا خذ كمية أكبر، لأن الجسم يمتص نحو 2 µg فقط في الوجبة. ينصح المعهد الألماني BfR بما لا يزيد على 25 µg يوميا."
+  },
+  "when": {
+   "en": "",
+   "de": "",
+   "fr": "",
+   "ar": ""
+  },
+  "care": {
+   "en": "If you eat vegan, have your blood checked regularly. With numb hands or feet, stomach or bowel disease, or the medicine metformin, see your doctor.",
+   "de": "Wenn du vegan isst, lass dein Blut regelmäßig prüfen. Bei tauben Händen oder Füßen, Magen- oder Darmkrankheit oder dem Medikament Metformin geh zum Arzt.",
+   "fr": "Si vous mangez végane, faites contrôler votre sang régulièrement. En cas de mains ou pieds engourdis, de maladie de l’estomac ou de l’intestin, ou de traitement par metformine, voyez votre médecin.",
+   "ar": "إذا كنت نباتيا صرفا فافحص دمك بانتظام. عند تنميل اليدين أو القدمين أو مرض في المعدة أو الأمعاء أو تناول دواء الميتفورمين راجع طبيبك."
+  },
+  "fills": "vit_b12",
+  "origin": "vegan",
+  "sources": [
+   {
+    "title": "BfR: vitamin B12 in a plant-based diet",
+    "url": "https://www.bfr.bund.de/fragen-und-antworten/thema/vitamin-b12-bei-pflanzenbasierter-ernaehrung-besonders-auf-eine-angemessene-versorgung-achten/"
+   },
+   {
+    "title": "Verbraucherzentrale: supplements in a vegan diet",
+    "url": "https://www.verbraucherzentrale.de/wissen/lebensmittel/nahrungsergaenzungsmittel/vegane-ernaehrung-welche-nahrungsergaenzung-ist-sinnvoll-13323"
+   },
+   {
+    "title": "EFSA, Dietary Reference Values, summary report 2017",
+    "url": "https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf"
+   },
+   {
+    "title": "NIH ODS: vitamin B12, consumer fact sheet",
+    "url": "https://ods.od.nih.gov/factsheets/VitaminB12-Consumer/"
+   }
+  ]
+ },
+ {
+  "id": "omega3",
+  "name": {
+   "en": "Omega-3 (fish or algae oil)",
+   "de": "Omega-3 (Fisch- oder Algenöl)",
+   "fr": "Oméga-3 (huile de poisson ou d’algues)",
+   "ar": "أوميغا-3 (زيت السمك أو الطحالب)"
+  },
+  "grade": "lack",
+  "what": {
+   "en": "Makes sense if you rarely eat fish. Algae oil gives the same EPA and DHA without fish. It does not build muscle or burn fat.",
+   "de": "Sinnvoll, wenn du selten Fisch isst. Algenöl liefert dasselbe EPA und DHA ohne Fisch. Es baut keine Muskeln auf und verbrennt kein Fett.",
+   "fr": "Utile si vous mangez rarement du poisson. L’huile d’algues apporte les mêmes EPA et DHA sans poisson. Elle ne fait pas de muscle et ne brûle pas de graisse.",
+   "ar": "مفيد إذا كنت نادرا ما تأكل السمك. زيت الطحالب يعطي EPA وDHA نفسهما دون سمك. لا يبني العضلات ولا يحرق الدهون."
+  },
+  "dose": {
+   "en": "250 mg EPA and DHA together a day. Read the label: the amount of oil is not the amount of EPA and DHA.",
+   "de": "250 mg EPA und DHA zusammen am Tag. Lies das Etikett: Die Menge Öl ist nicht die Menge EPA und DHA.",
+   "fr": "250 mg d’EPA et de DHA ensemble par jour. Lisez l’étiquette : la quantité d’huile n’est pas la quantité d’EPA et de DHA.",
+   "ar": "250 mg من EPA وDHA معا يوميا. اقرأ الملصق: كمية الزيت ليست كمية EPA وDHA."
+  },
+  "when": {
+   "en": "With a meal.",
+   "de": "Zu einer Mahlzeit.",
+   "fr": "Avec un repas.",
+   "ar": "مع وجبة."
+  },
+  "care": {
+   "en": "High doses can cause an irregular heartbeat in people with heart disease or risk factors, most of all at 4 g a day. If you have heart disease or take blood thinners, ask your doctor. Fish oil is not for people with a fish allergy.",
+   "de": "Hohe Dosen können bei Menschen mit Herzkrankheit oder Risikofaktoren Herzrhythmusstörungen auslösen, am meisten bei 4 g am Tag. Bei Herzkrankheit oder Blutverdünnern frag deinen Arzt. Fischöl ist nichts für Menschen mit Fischallergie.",
+   "fr": "De fortes doses peuvent dérégler le rythme du cœur chez les personnes cardiaques ou à risque, surtout à 4 g par jour. En cas de maladie du cœur ou d’anticoagulant, demandez à votre médecin. L’huile de poisson ne convient pas en cas d’allergie au poisson.",
+   "ar": "الجرعات العالية قد تسبب اضطراب نبض القلب لدى المصابين بأمراض القلب أو المعرضين لها، خاصة عند 4 g يوميا. إذا كان لديك مرض في القلب أو تتناول مميعات الدم فاسأل طبيبك. زيت السمك لا يناسب من لديه حساسية من السمك."
+  },
+  "fills": "omega3",
+  "origin": "both",
+  "sources": [
+   {
+    "title": "EFSA, Dietary Reference Values, summary report 2017",
+    "url": "https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf"
+   },
+   {
+    "title": "EFSA 2012, safety of long-chain omega-3 fatty acids",
+    "url": "https://www.efsa.europa.eu/en/press/news/120727"
+   },
+   {
+    "title": "EMA 2023: omega-3 medicines and atrial fibrillation",
+    "url": "https://www.ema.europa.eu/en/news/meeting-highlights-pharmacovigilance-risk-assessment-committee-prac-25-28-september-2023"
+   },
+   {
+    "title": "EPA and DHA from microalgae and fish oil compared, 2025",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12524788/"
+   },
+   {
+    "title": "AIS Sports Supplement Framework, group B",
+    "url": "https://ausport.gov.au/ais/nutrition/supplements/group_b"
+   }
+  ]
+ },
+ {
+  "id": "iron",
+  "name": {
+   "en": "Iron",
+   "de": "Eisen",
+   "fr": "Fer",
+   "ar": "الحديد"
+  },
+  "grade": "lack",
+  "what": {
+   "en": "Helps only if a blood test shows a lack. Then you get back strength and stamina. Without a lack it does nothing for training and can do harm.",
+   "de": "Hilft nur, wenn ein Bluttest einen Mangel zeigt. Dann kommen Kraft und Ausdauer zurück. Ohne Mangel bringt es dem Training nichts und kann schaden.",
+   "fr": "N’aide que si une prise de sang montre un manque. La force et l’endurance reviennent alors. Sans manque, il n’apporte rien à l’entraînement et peut nuire.",
+   "ar": "لا يفيد إلا إذا أظهر تحليل الدم نقصا، وعندها تعود القوة والتحمل. دون نقص لا يفيد التدريب وقد يضر."
+  },
+  "dose": {
+   "en": "Your doctor sets the amount after a blood test. Without advice, women who have periods should not take more than 6 mg a day, and men and older women none.",
+   "de": "Dein Arzt legt die Menge nach einem Bluttest fest. Ohne Rat sollten Frauen mit Regelblutung höchstens 6 mg am Tag nehmen, Männer und ältere Frauen gar keins.",
+   "fr": "Votre médecin fixe la quantité après une prise de sang. Sans avis, les femmes qui ont leurs règles ne devraient pas dépasser 6 mg par jour, et les hommes et les femmes plus âgées n’en prendre pas du tout.",
+   "ar": "يحدد طبيبك الكمية بعد تحليل الدم. دون استشارة لا ينبغي للنساء اللواتي لديهن دورة شهرية تجاوز 6 mg يوميا، ولا ينبغي للرجال والنساء الأكبر سنا تناوله."
+  },
+  "when": {
+   "en": "With water and something rich in vitamin C, away from meals if your stomach allows. Not together with coffee, tea or calcium.",
+   "de": "Mit Wasser und etwas Vitamin-C-Reichem, mit Abstand zu Mahlzeiten, wenn dein Magen es verträgt. Nicht zusammen mit Kaffee, Tee oder Calcium.",
+   "fr": "Avec de l’eau et un aliment riche en vitamine C, loin des repas si votre estomac le supporte. Pas en même temps que du café, du thé ou du calcium.",
+   "ar": "مع الماء وشيء غني بفيتامين C، بعيدا عن الوجبات إن تحمّلت معدتك ذلك. وليس مع القهوة أو الشاي أو الكالسيوم."
+  },
+  "care": {
+   "en": "Never take it without a blood test: some people store too much iron and damage their organs. Keep it away from children, an overdose can kill. Leave 4 hours to thyroid tablets (levothyroxine).",
+   "de": "Nimm es nie ohne Bluttest: Manche Menschen speichern zu viel Eisen und schädigen ihre Organe. Halte es von Kindern fern, eine Überdosis kann tödlich sein. Lass 4 Stunden Abstand zu Schilddrüsentabletten (Levothyroxin).",
+   "fr": "N’en prenez jamais sans prise de sang : certaines personnes stockent trop de fer et abîment leurs organes. Gardez-le loin des enfants, un surdosage peut tuer. Laissez 4 heures d’écart avec les comprimés pour la thyroïde (lévothyroxine).",
+   "ar": "لا تتناوله أبدا دون تحليل دم، فبعض الناس يخزنون الحديد بكثرة فتتضرر أعضاؤهم. أبعده عن الأطفال، فالجرعة الزائدة قد تكون قاتلة. اترك 4 ساعات بينه وبين حبوب الغدة الدرقية (ليفوثيروكسين)."
+  },
+  "fills": "iron",
+  "origin": "vegan",
+  "sources": [
+   {
+    "title": "NHS: iron",
+    "url": "https://www.nhs.uk/conditions/vitamins-and-minerals/iron/"
+   },
+   {
+    "title": "Verbraucherzentrale: maximum amounts in supplements, based on BfR",
+    "url": "https://www.verbraucherzentrale.de/wissen/lebensmittel/nahrungsergaenzungsmittel/mikronaehrstoffe-ab-wann-ist-es-zu-viel-13392"
+   },
+   {
+    "title": "NIH ODS: iron",
+    "url": "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/"
+   },
+   {
+    "title": "IOC consensus statement: dietary supplements and the high-performance athlete, 2018",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5867441/"
+   },
+   {
+    "title": "EFSA 2024, upper intake level for iron",
+    "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11167337/"
+   },
+   {
+    "title": "Patient.info: iron and levothyroxine",
+    "url": "https://patient.info/medication-interactions/iron-and-levothyroxine-interaction"
+   },
+   {
+    "title": "NHS: the vegan diet (iron, vitamin C, tea and coffee)",
+    "url": "https://www.nhs.uk/live-well/eat-well/how-to-eat-a-balanced-diet/the-vegan-diet/"
+   }
+  ]
+ },
+ {
+  "id": "magnesium",
+  "name": {
+   "en": "Magnesium",
+   "de": "Magnesium",
+   "fr": "Magnésium",
+   "ar": "المغنيسيوم"
+  },
+  "grade": "lack",
+  "what": {
+   "en": "Fills a gap if you eat few whole grains, nuts and vegetables. Against muscle cramps it probably does little, and extra does not improve training.",
+   "de": "Schließt eine Lücke, wenn du wenig Vollkorn, Nüsse und Gemüse isst. Gegen Muskelkrämpfe hilft es wohl kaum, und mehr verbessert das Training nicht.",
+   "fr": "Comble un manque si vous mangez peu de céréales complètes, de noix et de légumes. Contre les crampes, il aide sans doute très peu, et en prendre plus n’améliore pas l’entraînement.",
+   "ar": "يسد النقص إذا كنت تأكل القليل من الحبوب الكاملة والمكسرات والخضار. فائدته ضد تشنج العضلات ضئيلة على الأرجح، والمزيد منه لا يحسن التدريب."
+  },
+  "dose": {
+   "en": "Up to 250 mg a day from supplements, split into 2 portions.",
+   "de": "Bis zu 250 mg am Tag aus Präparaten, auf 2 Portionen verteilt.",
+   "fr": "Jusqu’à 250 mg par jour avec les compléments, en 2 prises.",
+   "ar": "حتى 250 mg يوميا من المكملات، مقسمة على 2 من الحصص."
+  },
+  "when": {
+   "en": "With meals, that is gentler on the stomach.",
+   "de": "Zu den Mahlzeiten, das ist besser für den Magen.",
+   "fr": "Avec les repas, c’est plus doux pour l’estomac.",
+   "ar": "مع الوجبات، فهذا ألطف على المعدة."
+  },
+  "care": {
+   "en": "With kidney disease only with your doctor, because it can build up in the blood. More than the limit often causes diarrhoea. It blocks some antibiotics and osteoporosis medicines, so ask your pharmacist about the gap.",
+   "de": "Bei einer Nierenkrankheit nur mit deinem Arzt, denn es kann sich im Blut anreichern. Mehr als die Obergrenze macht oft Durchfall. Es hemmt manche Antibiotika und Mittel gegen Osteoporose, frag in der Apotheke nach dem Abstand.",
+   "fr": "En cas de maladie des reins, seulement avec votre médecin, car il peut s’accumuler dans le sang. Au-delà de la limite, il donne souvent la diarrhée. Il gêne certains antibiotiques et médicaments contre l’ostéoporose : demandez l’écart à votre pharmacien.",
+   "ar": "عند وجود مرض في الكلى فقط مع طبيبك، لأنه قد يتراكم في الدم. تجاوز الحد يسبب الإسهال غالبا. يعيق بعض المضادات الحيوية وأدوية هشاشة العظام، فاسأل الصيدلي عن الفاصل الزمني."
+  },
+  "fills": "magnesium",
+  "origin": "vegan",
+  "sources": [
+   {
+    "title": "EFSA, Overview on Tolerable Upper Intake Levels, version 11, August 2025",
+    "url": "https://www.efsa.europa.eu/sites/default/files/2024-05/ul-summary-report.pdf"
+   },
+   {
+    "title": "Verbraucherzentrale: maximum amounts in supplements, based on BfR",
+    "url": "https://www.verbraucherzentrale.de/wissen/lebensmittel/nahrungsergaenzungsmittel/mikronaehrstoffe-ab-wann-ist-es-zu-viel-13392"
+   },
+   {
+    "title": "Cochrane: magnesium for muscle cramps",
+    "url": "https://www.cochrane.org/evidence/CD009402_magnesium-muscle-cramps"
+   },
+   {
+    "title": "NIH ODS: magnesium",
+    "url": "https://ods.od.nih.gov/factsheets/Magnesium-Consumer/"
+   },
+   {
+    "title": "Mayo Clinic: magnesium supplement, before using",
+    "url": "https://www.mayoclinic.org/drugs-supplements/magnesium-supplement-oral-route-parenteral-route/before-using/drg-20070730"
+   },
+   {
+    "title": "AIS Sports Supplement Framework, group C",
+    "url": "https://www.ausport.gov.au/ais/nutrition/supplements/group_c"
+   }
+  ]
+ },
+ {
+  "id": "calcium",
+  "name": {
+   "en": "Calcium",
+   "de": "Calcium",
+   "fr": "Calcium",
+   "ar": "الكالسيوم"
+  },
+  "grade": "lack",
+  "what": {
+   "en": "Only useful if you cannot get enough from milk products, enriched plant drinks, mineral water or green vegetables. Food first.",
+   "de": "Nur sinnvoll, wenn du mit Milchprodukten, angereicherten Pflanzendrinks, Mineralwasser oder grünem Gemüse nicht genug bekommst. Essen geht vor.",
+   "fr": "Utile seulement si les produits laitiers, les boissons végétales enrichies, l’eau minérale ou les légumes verts ne suffisent pas. Les aliments d’abord.",
+   "ar": "مفيد فقط إذا لم تحصل على ما يكفي من منتجات الألبان أو المشروبات النباتية المدعمة أو المياه المعدنية أو الخضار الخضراء. الطعام أولا."
+  },
+  "dose": {
+   "en": "Only the part that is missing, at most 500 mg a day.",
+   "de": "Nur das, was fehlt, höchstens 500 mg am Tag.",
+   "fr": "Seulement ce qui manque, au plus 500 mg par jour.",
+   "ar": "الكمية الناقصة فقط، وبحد أقصى 500 mg يوميا."
+  },
+  "when": {
+   "en": "With a meal, but not at the same time as iron.",
+   "de": "Zu einer Mahlzeit, aber nicht gleichzeitig mit Eisen.",
+   "fr": "Avec un repas, mais pas en même temps que du fer.",
+   "ar": "مع وجبة، ولكن ليس في وقت الحديد نفسه."
+  },
+  "care": {
+   "en": "High doses can favour kidney stones: with stones or kidney disease ask your doctor. It blocks iron. Leave 4 hours to thyroid tablets (levothyroxine).",
+   "de": "Hohe Dosen können Nierensteine fördern: Bei Steinen oder Nierenkrankheit frag deinen Arzt. Es hemmt Eisen. Lass 4 Stunden Abstand zu Schilddrüsentabletten (Levothyroxin).",
+   "fr": "De fortes doses peuvent favoriser les calculs rénaux : en cas de calculs ou de maladie des reins, demandez à votre médecin. Il bloque le fer. Laissez 4 heures d’écart avec les comprimés pour la thyroïde (lévothyroxine).",
+   "ar": "الجرعات العالية قد تزيد حصى الكلى: عند وجود حصى أو مرض في الكلى اسأل طبيبك. يعيق امتصاص الحديد. اترك 4 ساعات بينه وبين حبوب الغدة الدرقية (ليفوثيروكسين)."
+  },
+  "fills": "calcium",
+  "origin": "vegan",
+  "sources": [
+   {
+    "title": "Verbraucherzentrale: maximum amounts in supplements, based on BfR",
+    "url": "https://www.verbraucherzentrale.de/wissen/lebensmittel/nahrungsergaenzungsmittel/mikronaehrstoffe-ab-wann-ist-es-zu-viel-13392"
+   },
+   {
+    "title": "NIH ODS: calcium",
+    "url": "https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/"
+   },
+   {
+    "title": "NHS: calcium",
+    "url": "https://www.nhs.uk/conditions/vitamins-and-minerals/calcium/"
+   },
+   {
+    "title": "Patient.info: calcium and levothyroxine",
+    "url": "https://patient.info/medication-interactions/levothyroxine-and-calcium-interaction"
+   }
+  ]
+ },
+ {
+  "id": "zinc",
+  "name": {
+   "en": "Zinc",
+   "de": "Zink",
+   "fr": "Zinc",
+   "ar": "الزنك"
+  },
+  "grade": "lack",
+  "what": {
+   "en": "Fills a gap, for example with a vegan diet. It does not raise testosterone or build muscle if you already have enough.",
+   "de": "Schließt eine Lücke, zum Beispiel bei veganer Ernährung. Es erhöht weder Testosteron noch Muskelmasse, wenn du schon genug hast.",
+   "fr": "Comble un manque, par exemple avec une alimentation végane. Il n’augmente ni la testostérone ni le muscle si vous en avez déjà assez.",
+   "ar": "يسد النقص، مثلا في النظام النباتي الصرف. لا يرفع التستوستيرون ولا يبني العضلات إذا كان لديك ما يكفي."
+  },
+  "dose": {
+   "en": "Up to 6.5 mg a day from supplements. Not more than 25 mg a day from everything together.",
+   "de": "Bis zu 6,5 mg am Tag aus Präparaten. Aus allen Quellen zusammen nicht mehr als 25 mg am Tag.",
+   "fr": "Jusqu’à 6,5 mg par jour avec les compléments. Pas plus de 25 mg par jour, toutes sources comprises.",
+   "ar": "حتى 6.5 mg يوميا من المكملات. ولا أكثر من 25 mg يوميا من كل المصادر معا."
+  },
+  "when": {
+   "en": "With a meal if it upsets your stomach.",
+   "de": "Zu einer Mahlzeit, wenn es dir auf den Magen schlägt.",
+   "fr": "Avec un repas s’il vous gêne l’estomac.",
+   "ar": "مع وجبة إذا كان يزعج معدتك."
+  },
+  "care": {
+   "en": "Too much for a long time causes a lack of copper. It blocks some antibiotics, so ask your pharmacist about the gap.",
+   "de": "Zu viel über lange Zeit führt zu Kupfermangel. Es hemmt manche Antibiotika, frag in der Apotheke nach dem Abstand.",
+   "fr": "Un excès prolongé cause un manque de cuivre. Il gêne certains antibiotiques : demandez l’écart à votre pharmacien.",
+   "ar": "الإكثار منه لمدة طويلة يسبب نقص النحاس. يعيق بعض المضادات الحيوية، فاسأل الصيدلي عن الفاصل الزمني."
+  },
+  "fills": "zinc",
+  "origin": "vegan",
+  "sources": [
+   {
+    "title": "Verbraucherzentrale: maximum amounts in supplements, based on BfR",
+    "url": "https://www.verbraucherzentrale.de/wissen/lebensmittel/nahrungsergaenzungsmittel/mikronaehrstoffe-ab-wann-ist-es-zu-viel-13392"
+   },
+   {
+    "title": "EFSA, Overview on Tolerable Upper Intake Levels, version 11, August 2025",
+    "url": "https://www.efsa.europa.eu/sites/default/files/2024-05/ul-summary-report.pdf"
+   },
+   {
+    "title": "NIH ODS: zinc",
+    "url": "https://ods.od.nih.gov/factsheets/Zinc-Consumer/"
+   },
+   {
+    "title": "Testosterone boosters, systematic review, 2023",
+    "url": "https://www.nature.com/articles/s41443-023-00763-9"
+   }
+  ]
+ },
+ {
+  "id": "iodine",
+  "name": {
+   "en": "Iodine",
+   "de": "Jod",
+   "fr": "Iode",
+   "ar": "اليود"
+  },
+  "grade": "lack",
+  "what": {
+   "en": "Makes sense if you use no iodised salt and eat hardly any fish, milk or eggs. More than you need does not speed up your metabolism.",
+   "de": "Sinnvoll, wenn du kein Jodsalz verwendest und kaum Fisch, Milch oder Eier isst. Mehr als nötig regt deinen Stoffwechsel nicht an.",
+   "fr": "Utile si vous n’utilisez pas de sel iodé et mangez très peu de poisson, de lait ou d’œufs. En prendre plus que nécessaire n’accélère pas le métabolisme.",
+   "ar": "مفيد إذا كنت لا تستخدم الملح المدعم باليود ونادرا ما تأكل السمك أو الحليب أو البيض. تناول أكثر من حاجتك لا يسرع عملية الأيض."
+  },
+  "dose": {
+   "en": "100 µg a day. In pregnancy and while breastfeeding up to 150 µg after talking to your doctor.",
+   "de": "100 µg am Tag. In Schwangerschaft und Stillzeit bis zu 150 µg nach Rücksprache mit deinem Arzt.",
+   "fr": "100 µg par jour. Pendant la grossesse et l’allaitement, jusqu’à 150 µg après avis de votre médecin.",
+   "ar": "100 µg يوميا. أثناء الحمل والرضاعة حتى 150 µg بعد استشارة طبيبك."
+  },
+  "when": {
+   "en": "",
+   "de": "",
+   "fr": "",
+   "ar": ""
+  },
+  "care": {
+   "en": "With any thyroid disease or thyroid medicine take it only if your doctor agrees. Avoid kelp and other seaweed pills: their iodine varies a lot and can be far too much.",
+   "de": "Bei jeder Schilddrüsenkrankheit oder Schilddrüsenmedizin nur, wenn dein Arzt zustimmt. Meide Kelp und andere Algenpillen: Ihr Jodgehalt schwankt stark und kann viel zu hoch sein.",
+   "fr": "En cas de maladie ou de traitement de la thyroïde, seulement avec l’accord de votre médecin. Évitez le kelp et les autres pilules d’algues : leur teneur en iode varie beaucoup et peut être bien trop élevée.",
+   "ar": "عند وجود أي مرض في الغدة الدرقية أو تناول دواء لها لا تتناوله إلا بموافقة طبيبك. تجنب حبوب عشب البحر والطحالب الأخرى، فمحتواها من اليود متفاوت وقد يكون مرتفعا جدا."
+  },
+  "fills": "iodine",
+  "origin": "vegan",
+  "sources": [
+   {
+    "title": "BfR 2025: iodine in foods and supplements",
+    "url": "https://www.bfr.bund.de/stellungnahme/aktualisierung-2025-hoechstmengenvorschlaege-fuer-jod-in-lebensmitteln-inklusive-nahrungsergaenzungsmitteln/"
+   },
+   {
+    "title": "NHS: iodine",
+    "url": "https://www.nhs.uk/conditions/vitamins-and-minerals/iodine/"
+   },
+   {
+    "title": "NIH ODS: iodine",
+    "url": "https://ods.od.nih.gov/factsheets/Iodine-HealthProfessional/"
+   }
+  ]
+ },
+ {
+  "id": "folic_acid",
+  "name": {
+   "en": "Folic acid (vitamin B9)",
+   "de": "Folsäure (Vitamin B9)",
+   "fr": "Acide folique (vitamine B9)",
+   "ar": "حمض الفوليك (فيتامين B9)"
+  },
+  "grade": "lack",
+  "what": {
+   "en": "Important if you want to become pregnant or could be: it lowers the risk of damage to the baby’s spine and brain. It does nothing for training.",
+   "de": "Wichtig, wenn du schwanger werden willst oder könntest: Sie senkt das Risiko für Schäden an Rückenmark und Gehirn des Babys. Für das Training bringt sie nichts.",
+   "fr": "Important si vous voulez ou pouvez être enceinte : il réduit le risque d’atteinte de la moelle et du cerveau du bébé. Il n’apporte rien à l’entraînement.",
+   "ar": "مهم إذا كنت ترغبين في الحمل أو قد تحملين، فهو يقلل خطر تشوه الحبل الشوكي والدماغ لدى الجنين. ولا يفيد التدريب."
+  },
+  "dose": {
+   "en": "400 µg a day, ideally from 3 months before pregnancy until week 12.",
+   "de": "400 µg am Tag, am besten ab 3 Monate vor der Schwangerschaft bis Woche 12.",
+   "fr": "400 µg par jour, si possible dès 3 mois avant la grossesse et jusqu’à la semaine 12.",
+   "ar": "400 µg يوميا، ويفضل البدء قبل الحمل بنحو 3 أشهر والاستمرار حتى الأسبوع 12."
+  },
+  "when": {
+   "en": "",
+   "de": "",
+   "fr": "",
+   "ar": ""
+  },
+  "care": {
+   "en": "Not more than 1000 µg a day without a doctor: high doses can make nerve damage from a lack of B12 worse. Some women need a higher dose, and some epilepsy medicines do not mix well with it: ask your doctor.",
+   "de": "Nicht mehr als 1000 µg am Tag ohne Arzt: Hohe Dosen können Nervenschäden durch B12-Mangel verschlimmern. Manche Frauen brauchen eine höhere Dosis, und manche Epilepsie-Medikamente vertragen sich nicht gut damit: Frag deinen Arzt.",
+   "fr": "Pas plus de 1000 µg par jour sans médecin : de fortes doses peuvent aggraver les lésions des nerfs dues à un manque de B12. Certaines femmes ont besoin d’une dose plus forte, et certains médicaments contre l’épilepsie s’y associent mal : demandez à votre médecin.",
+   "ar": "لا تتجاوز 1000 µg يوميا دون طبيب: الجرعات العالية قد تزيد تضرر الأعصاب الناتج عن نقص B12. تحتاج بعض النساء إلى جرعة أعلى، وبعض أدوية الصرع لا تتوافق معه جيدا: اسأل طبيبك."
+  },
+  "fills": "vit_b9",
+  "origin": "vegan",
+  "sources": [
+   {
+    "title": "NHS: folic acid",
+    "url": "https://www.nhs.uk/medicines/folic-acid/"
+   },
+   {
+    "title": "UK government: folic acid",
+    "url": "https://www.gov.uk/government/publications/folic-acid/folic-acid"
+   },
+   {
+    "title": "EFSA 2023, upper intake level for folate",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10641704"
+   }
+  ]
+ },
+ {
+  "id": "vitamin_c",
+  "name": {
+   "en": "Vitamin C",
+   "de": "Vitamin C",
+   "fr": "Vitamine C",
+   "ar": "فيتامين C"
+  },
+  "grade": "lack",
+  "what": {
+   "en": "Fruit and vegetables almost always give enough. High doses do not burn fat, and with hard training they may even weaken some of the training effect.",
+   "de": "Obst und Gemüse liefern fast immer genug. Hohe Dosen verbrennen kein Fett und können bei hartem Training sogar einen Teil des Trainingseffekts schwächen.",
+   "fr": "Les fruits et légumes en apportent presque toujours assez. De fortes doses ne brûlent pas de graisse et peuvent même affaiblir une partie des effets d’un entraînement dur.",
+   "ar": "الفاكهة والخضار تكفي في أغلب الأحيان. الجرعات العالية لا تحرق الدهون، وقد تضعف جزءا من فائدة التدريب الشاق."
+  },
+  "dose": {
+   "en": "If food is not enough, up to 250 mg a day.",
+   "de": "Wenn das Essen nicht reicht, bis zu 250 mg am Tag.",
+   "fr": "Si l’alimentation ne suffit pas, jusqu’à 250 mg par jour.",
+   "ar": "إذا لم يكف الطعام، حتى 250 mg يوميا."
+  },
+  "when": {
+   "en": "Together with plant foods rich in iron it helps you take up the iron.",
+   "de": "Zusammen mit eisenreichen pflanzlichen Lebensmitteln hilft es, das Eisen aufzunehmen.",
+   "fr": "Prise avec des aliments végétaux riches en fer, elle aide à absorber ce fer.",
+   "ar": "عند تناوله مع أطعمة نباتية غنية بالحديد يساعد على امتصاص الحديد."
+  },
+  "care": {
+   "en": "More than 1000 mg a day can cause stomach pain and diarrhoea, and in men it was linked with more kidney stones. With kidney stones, kidney disease or too much iron in the body ask your doctor first.",
+   "de": "Mehr als 1000 mg am Tag können Bauchschmerzen und Durchfall machen und hingen bei Männern mit mehr Nierensteinen zusammen. Bei Nierensteinen, Nierenkrankheit oder zu viel Eisen im Körper frag zuerst deinen Arzt.",
+   "fr": "Plus de 1000 mg par jour peuvent donner des maux de ventre et la diarrhée, et étaient liés à plus de calculs rénaux chez les hommes. En cas de calculs, de maladie des reins ou d’excès de fer dans le corps, demandez d’abord à votre médecin.",
+   "ar": "أكثر من 1000 mg يوميا قد يسبب ألما في البطن وإسهالا، وارتبط لدى الرجال بزيادة حصى الكلى. عند وجود حصى أو مرض في الكلى أو زيادة الحديد في الجسم اسأل طبيبك أولا."
+  },
+  "fills": "vit_c",
+  "origin": "vegan",
+  "sources": [
+   {
+    "title": "NHS: vitamin C",
+    "url": "https://www.nhs.uk/conditions/vitamins-and-minerals/vitamin-c/"
+   },
+   {
+    "title": "Verbraucherzentrale: maximum amounts in supplements, based on BfR",
+    "url": "https://www.verbraucherzentrale.de/wissen/lebensmittel/nahrungsergaenzungsmittel/mikronaehrstoffe-ab-wann-ist-es-zu-viel-13392"
+   },
+   {
+    "title": "Vitamin C and E and endurance training, trial, 2014",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/24492839/"
+   },
+   {
+    "title": "Vitamin C intake and kidney stones, cohort studies, 2016",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/26463139/"
+   },
+   {
+    "title": "AIS Sports Supplement Framework, group B",
+    "url": "https://ausport.gov.au/ais/nutrition/supplements/group_b"
+   }
+  ]
+ },
+ {
+  "id": "vitamin_k2",
+  "name": {
+   "en": "Vitamin K2",
+   "de": "Vitamin K2",
+   "fr": "Vitamine K2",
+   "ar": "فيتامين K2"
+  },
+  "grade": "weak",
+  "what": {
+   "en": "Often sold together with vitamin D for bones and arteries. For healthy adults a benefit of K2 pills is not proven.",
+   "de": "Wird oft zusammen mit Vitamin D für Knochen und Gefäße verkauft. Für gesunde Erwachsene ist ein Nutzen von K2-Pillen nicht belegt.",
+   "fr": "Souvent vendue avec la vitamine D pour les os et les artères. Chez l’adulte en bonne santé, l’utilité des pilules de K2 n’est pas prouvée.",
+   "ar": "يباع غالبا مع فيتامين D للعظام والشرايين. لم تثبت فائدة حبوب K2 للبالغين الأصحاء."
+  },
+  "dose": {
+   "en": "The German BfR advises at most 25 µg K2 a day in supplements.",
+   "de": "Das BfR rät zu höchstens 25 µg K2 am Tag aus Präparaten.",
+   "fr": "Le BfR allemand conseille au plus 25 µg de K2 par jour avec les compléments.",
+   "ar": "ينصح المعهد الألماني BfR بما لا يزيد على 25 µg من K2 يوميا في المكملات."
+  },
+  "when": {
+   "en": "With a meal that contains some fat.",
+   "de": "Zu einer Mahlzeit mit etwas Fett.",
+   "fr": "Avec un repas qui contient un peu de graisse.",
+   "ar": "مع وجبة تحتوي على بعض الدهون."
+  },
+  "care": {
+   "en": "Never start or stop it on your own if you take blood thinners such as warfarin or phenprocoumon: it can weaken the medicine and lead to clots. Ask your doctor.",
+   "de": "Fang nie allein damit an und setz es nie allein ab, wenn du Blutverdünner wie Warfarin oder Phenprocoumon nimmst: Es kann das Mittel schwächen und zu Gerinnseln führen. Frag deinen Arzt.",
+   "fr": "Ne la commencez et ne l’arrêtez jamais seul si vous prenez un anticoagulant comme la warfarine ou la phenprocoumone : elle peut affaiblir le médicament et causer des caillots. Demandez à votre médecin.",
+   "ar": "إذا كنت تتناول مميعات الدم مثل الوارفارين أو الفينبروكومون فلا تبدأ به ولا توقفه من تلقاء نفسك، فقد يضعف الدواء ويؤدي إلى جلطات. اسأل طبيبك."
+  },
+  "fills": "vit_k",
+  "origin": "both",
+  "sources": [
+   {
+    "title": "Vitamin K for the prevention of cardiovascular disease, systematic review, 2020",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7598164"
+   },
+   {
+    "title": "Vitamin K and fractures, systematic review, 2019",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31076817/"
+   },
+   {
+    "title": "Verbraucherzentrale: maximum amounts in supplements, based on BfR",
+    "url": "https://www.verbraucherzentrale.de/wissen/lebensmittel/nahrungsergaenzungsmittel/mikronaehrstoffe-ab-wann-ist-es-zu-viel-13392"
+   },
+   {
+    "title": "BfR: proposed maximum levels for vitamin K",
+    "url": "https://www.bfr.bund.de/cm/349/proposed-maximum-levels-for-the-addition-of-vitamin-k-to-foods-including-food-supplements.pdf"
+   },
+   {
+    "title": "Verbraucherzentrale: vitamin K products",
+    "url": "https://www.verbraucherzentrale.de/wissen/lebensmittel/nahrungsergaenzungsmittel/vitaminkprodukte-was-ist-sinnvoll-26574"
+   }
+  ]
+ },
+ {
+  "id": "multivitamin",
+  "name": {
+   "en": "Multivitamin",
+   "de": "Multivitamin",
+   "fr": "Multivitamines",
+   "ar": "فيتامينات متعددة"
+  },
+  "grade": "lack",
+  "what": {
+   "en": "A safety net if you eat very little or leave out whole food groups. For healthy people who eat varied food it brings little or nothing, and it does not replace vegetables.",
+   "de": "Ein Sicherheitsnetz, wenn du sehr wenig isst oder ganze Lebensmittelgruppen weglässt. Wer gesund ist und abwechslungsreich isst, hat wenig oder nichts davon, und Gemüse ersetzt es nicht.",
+   "fr": "Un filet de sécurité si vous mangez très peu ou supprimez des groupes entiers d’aliments. Si vous êtes en bonne santé et mangez varié, il apporte peu ou rien, et il ne remplace pas les légumes.",
+   "ar": "شبكة أمان إذا كنت تأكل القليل جدا أو تستبعد مجموعات غذائية كاملة. من يتمتع بصحة جيدة ويأكل طعاما متنوعا لا يستفيد إلا قليلا أو لا يستفيد، ولا تغني عن الخضار."
+  },
+  "dose": {
+   "en": "One with about 100 % of the daily amount, not more.",
+   "de": "Eines mit etwa 100 % der Tagesmenge, nicht mehr.",
+   "fr": "Un produit avec environ 100 % de la quantité par jour, pas plus.",
+   "ar": "منتج يحتوي على نحو 100 % من الكمية اليومية، لا أكثر."
+  },
+  "when": {
+   "en": "With a meal.",
+   "de": "Zu einer Mahlzeit.",
+   "fr": "Avec un repas.",
+   "ar": "مع وجبة."
+  },
+  "care": {
+   "en": "Smokers and former smokers: no beta-carotene, it raises the risk of lung cancer. In pregnancy use only products made for it, because over 3000 µg of vitamin A (retinol) a day can harm the baby. Vitamin B6 over 12 mg a day for a long time can damage nerves. Do not add up several products.",
+   "de": "Raucher und frühere Raucher: kein Beta-Carotin, es erhöht das Risiko für Lungenkrebs. In der Schwangerschaft nur Produkte, die dafür gemacht sind, denn mehr als 3000 µg Vitamin A (Retinol) am Tag können dem Baby schaden. Vitamin B6 über 12 mg am Tag kann auf Dauer die Nerven schädigen. Nimm nicht mehrere Produkte zusammen.",
+   "fr": "Fumeurs et anciens fumeurs : pas de bêta-carotène, il augmente le risque de cancer du poumon. Pendant la grossesse, seulement des produits prévus pour cela, car plus de 3000 µg de vitamine A (rétinol) par jour peuvent nuire au bébé. La vitamine B6 à plus de 12 mg par jour peut à la longue abîmer les nerfs. Ne cumulez pas plusieurs produits.",
+   "ar": "للمدخنين والمدخنين السابقين: لا تتناولوا بيتا كاروتين، فهو يزيد خطر سرطان الرئة. أثناء الحمل استخدمي فقط المنتجات المخصصة له، لأن أكثر من 3000 µg من فيتامين A (الريتينول) يوميا قد يضر الجنين. فيتامين B6 بأكثر من 12 mg يوميا لمدة طويلة قد يضر الأعصاب. لا تجمع بين عدة منتجات."
+  },
+  "origin": "both",
+  "sources": [
+   {
+    "title": "NIH ODS: multivitamin/mineral supplements",
+    "url": "https://ods.od.nih.gov/factsheets/MVMS-HealthProfessional/"
+   },
+   {
+    "title": "NCCIH: vitamins and minerals",
+    "url": "https://www.nccih.nih.gov/health/vitamins-and-minerals"
+   },
+   {
+    "title": "EFSA 2024, vitamin A and beta-carotene",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11154838"
+   },
+   {
+    "title": "EFSA, Overview on Tolerable Upper Intake Levels, version 11, August 2025",
+    "url": "https://www.efsa.europa.eu/sites/default/files/2024-05/ul-summary-report.pdf"
+   },
+   {
+    "title": "AIS Sports Supplement Framework, group B",
+    "url": "https://ausport.gov.au/ais/nutrition/supplements/group_b"
+   }
+  ]
+ },
+ {
+  "id": "electrolytes",
+  "name": {
+   "en": "Electrolytes (salts for drinks)",
+   "de": "Elektrolyte (Salze für Getränke)",
+   "fr": "Électrolytes (sels pour boissons)",
+   "ar": "الأملاح المعدنية (إلكتروليتات)"
+  },
+  "grade": "works",
+  "what": {
+   "en": "Useful when you sweat a lot for a long time, for example on long runs or in heat. For a normal hour in the gym water and food are enough.",
+   "de": "Nützlich, wenn du lange und stark schwitzt, zum Beispiel bei langen Läufen oder Hitze. Für eine normale Stunde im Studio reichen Wasser und Essen.",
+   "fr": "Utiles quand vous transpirez beaucoup et longtemps, par exemple en course longue ou par forte chaleur. Pour une heure normale en salle, l’eau et les repas suffisent.",
+   "ar": "مفيدة عند التعرق الشديد لوقت طويل، مثلا في الجري الطويل أو الحر. لساعة عادية في النادي يكفي الماء والطعام."
+  },
+  "dose": {
+   "en": "460–1150 mg of sodium per litre of drink.",
+   "de": "460–1150 mg Natrium pro Liter Getränk.",
+   "fr": "460–1150 mg de sodium par litre de boisson.",
+   "ar": "460–1150 mg من الصوديوم لكل لتر من الشراب."
+  },
+  "when": {
+   "en": "During and after long, sweaty training.",
+   "de": "Während und nach langem, schweißtreibendem Training.",
+   "fr": "Pendant et après un entraînement long avec beaucoup de sueur.",
+   "ar": "أثناء التدريب الطويل مع التعرق وبعده."
+  },
+  "care": {
+   "en": "With high blood pressure, heart or kidney disease ask your doctor, because of the sodium and potassium. Do not drink far more than you sweat out: that can be dangerous even with salts.",
+   "de": "Bei hohem Blutdruck, Herz- oder Nierenkrankheit frag deinen Arzt, wegen Natrium und Kalium. Trink nicht viel mehr, als du ausschwitzt: Das kann auch mit Salzen gefährlich sein.",
+   "fr": "En cas de tension élevée, de maladie du cœur ou des reins, demandez à votre médecin, à cause du sodium et du potassium. Ne buvez pas beaucoup plus que ce que vous transpirez : cela peut être dangereux même avec des sels.",
+   "ar": "عند ارتفاع ضغط الدم أو مرض في القلب أو الكلى اسأل طبيبك بسبب الصوديوم والبوتاسيوم. لا تشرب أكثر بكثير مما تفقده بالتعرق، فقد يكون ذلك خطيرا حتى مع الأملاح."
+  },
+  "fills": "sodium",
+  "origin": "vegan",
+  "sources": [
+   {
+    "title": "EU list of permitted health claims, carbohydrate-electrolyte solutions",
+    "url": "https://www.legislation.gov.uk/eur/2012/432/annex"
+   },
+   {
+    "title": "AIS: electrolyte supplements, how and when",
+    "url": "https://www.ausport.gov.au/ais/nutrition/supplements/group_a/sports-foods2/electrolyte-supplement2/how-and-when-do-i-use-it"
+   },
+   {
+    "title": "AIS: electrolyte supplements, concerns",
+    "url": "https://www.ausport.gov.au/ais/nutrition/supplements/group_a/sports-foods2/electrolyte-supplement2/are-there-any-concerns-or-considerations"
+   },
+   {
+    "title": "NHS: other vitamins and minerals",
+    "url": "https://www.nhs.uk/conditions/vitamins-and-minerals/others/"
+   }
+  ]
+ },
+ {
+  "id": "beta_alanine",
+  "name": {
+   "en": "Beta-alanine",
+   "de": "Beta-Alanin",
+   "fr": "Bêta-alanine",
+   "ar": "بيتا ألانين"
+  },
+  "grade": "weak",
+  "what": {
+   "en": "Can help a little in all-out efforts of 1–4 minutes, such as rowing sprints. For normal strength sets and for losing weight it brings hardly anything.",
+   "de": "Kann bei voller Anstrengung von 1–4 Minuten etwas helfen, zum Beispiel bei Rudersprints. Für normale Kraftsätze und zum Abnehmen bringt es kaum etwas.",
+   "fr": "Peut aider un peu dans les efforts à fond de 1–4 minutes, comme des sprints au rameur. Pour des séries de force normales et pour maigrir, elle n’apporte presque rien.",
+   "ar": "قد يفيد قليلا في المجهود الأقصى لمدة 1–4 دقائق مثل سباقات التجديف القصيرة. لا يفيد تقريبا في مجموعات القوة العادية ولا في إنقاص الوزن."
+  },
+  "dose": {
+   "en": "Studies used 4–6 g a day for at least 2–4 weeks. The German BfR advises much less: under 0.4 g at once, under 1.2 g a day and less than 12 weeks.",
+   "de": "In Studien 4–6 g am Tag über mindestens 2–4 Wochen. Das BfR rät zu viel weniger: unter 0,4 g auf einmal, unter 1,2 g am Tag und weniger als 12 Wochen.",
+   "fr": "Dans les études 4–6 g par jour pendant au moins 2–4 semaines. Le BfR allemand conseille bien moins : moins de 0,4 g en une fois, moins de 1,2 g par jour et moins de 12 semaines.",
+   "ar": "في الدراسات 4–6 g يوميا لمدة 2–4 أسابيع على الأقل. ينصح المعهد الألماني BfR بأقل من ذلك بكثير: أقل من 0.4 g في المرة، وأقل من 1.2 g يوميا، ولمدة تقل عن 12 أسبوعا."
+  },
+  "when": {
+   "en": "In small portions over the day with meals. The time of training does not matter.",
+   "de": "In kleinen Portionen über den Tag zu den Mahlzeiten. Der Zeitpunkt des Trainings ist egal.",
+   "fr": "En petites portions dans la journée, avec les repas. L’heure de l’entraînement ne compte pas.",
+   "ar": "في حصص صغيرة على مدار اليوم مع الوجبات. وقت التدريب لا يهم."
+  },
+  "care": {
+   "en": "Often makes the skin tingle. Not for children and teenagers, in pregnancy, while breastfeeding or from age 65, because there are no safety data. If you compete, buy only batches tested for banned substances.",
+   "de": "Lässt oft die Haut kribbeln. Nichts für Kinder und Jugendliche, in Schwangerschaft und Stillzeit oder ab 65 Jahren, weil Daten zur Sicherheit fehlen. Wenn du an Wettkämpfen teilnimmst, kaufe nur Chargen, die auf Dopingmittel geprüft sind.",
+   "fr": "Donne souvent des picotements sur la peau. À éviter chez l’enfant et l’adolescent, pendant la grossesse et l’allaitement et dès 65 ans, car on manque de données de sécurité. Si vous faites de la compétition, n’achetez que des lots testés pour les substances interdites.",
+   "ar": "يسبب غالبا وخزا في الجلد. لا يناسب الأطفال والمراهقين ولا الحوامل والمرضعات ولا من بلغ 65 سنة فأكثر، لعدم وجود بيانات كافية عن السلامة. إذا كنت تشارك في منافسات، فاشتر فقط منتجات فُحصت دفعتها للتأكد من خلوها من المواد المحظورة."
+  },
+  "origin": "vegan",
+  "sources": [
+   {
+    "title": "ISSN position stand: beta-alanine, 2015",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4501114/"
+   },
+   {
+    "title": "BfR opinion 046/2026: beta-alanine in food supplements",
+    "url": "https://www.bfr.bund.de/stellungnahme/beta-alanin-in-nahrungsergaenzungsmitteln-und-angereicherten-lebensmitteln/"
+   },
+   {
+    "title": "IOC consensus statement: dietary supplements and the high-performance athlete, 2018",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5867441/"
+   },
+   {
+    "title": "NIH ODS: supplements for exercise and athletic performance",
+    "url": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/"
+   },
+   {
+    "title": "Sport Integrity Australia: banned substances in untested sports supplements",
+    "url": "https://www.sportintegrity.gov.au/news/media-statements/2025-04/sport-supplements-survey"
+   }
+  ]
+ },
+ {
+  "id": "citrulline",
+  "name": {
+   "en": "Citrulline (citrulline malate)",
+   "de": "Citrullin (Citrullin-Malat)",
+   "fr": "Citrulline (malate de citrulline)",
+   "ar": "السيترولين (سيترولين مالات)"
+  },
+  "grade": "weak",
+  "what": {
+   "en": "May allow a few more repetitions in a hard session. The effect is small and some studies find none.",
+   "de": "Kann in einer harten Einheit ein paar Wiederholungen mehr ermöglichen. Der Effekt ist klein, und manche Studien finden keinen.",
+   "fr": "Peut permettre quelques répétitions de plus dans une séance dure. L’effet est petit, et certaines études n’en trouvent aucun.",
+   "ar": "قد يتيح بضعة تكرارات إضافية في الحصة الشاقة. التأثير صغير وبعض الدراسات لم تجد أي تأثير."
+  },
+  "dose": {
+   "en": "6–8 g of citrulline malate.",
+   "de": "6–8 g Citrullin-Malat.",
+   "fr": "6–8 g de malate de citrulline.",
+   "ar": "6–8 g من سيترولين مالات."
+  },
+  "when": {
+   "en": "40–60 minutes before training.",
+   "de": "40–60 Minuten vor dem Training.",
+   "fr": "40–60 minutes avant l’entraînement.",
+   "ar": "قبل التدريب بمدة 40–60 دقيقة."
+  },
+  "care": {
+   "en": "Can upset the stomach. Do not combine it with nitrate medicines for the heart. With tablets for blood pressure or erection problems ask your doctor first, because blood pressure can fall too low. If you compete, buy only batches tested for banned substances.",
+   "de": "Kann den Magen reizen. Nicht zusammen mit Nitrat-Medikamenten für das Herz nehmen. Bei Blutdruck- oder Potenzmitteln frag zuerst deinen Arzt, denn der Blutdruck kann zu stark fallen. Wenn du an Wettkämpfen teilnimmst, kaufe nur Chargen, die auf Dopingmittel geprüft sind.",
+   "fr": "Peut gêner l’estomac. Ne l’associez pas à des médicaments nitrés pour le cœur. Avec un traitement pour la tension ou l’érection, demandez d’abord à votre médecin, car la tension peut trop baisser. Si vous faites de la compétition, n’achetez que des lots testés pour les substances interdites.",
+   "ar": "قد يزعج المعدة. لا تجمعه مع أدوية النترات للقلب. إذا كنت تتناول دواء لضغط الدم أو لضعف الانتصاب فاسأل طبيبك أولا، فقد ينخفض الضغط أكثر من اللازم. إذا كنت تشارك في منافسات، فاشتر فقط منتجات فُحصت دفعتها للتأكد من خلوها من المواد المحظورة."
+  },
+  "origin": "vegan",
+  "sources": [
+   {
+    "title": "Citrulline malate and repetitions, meta-analysis, 2021",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34010809/"
+   },
+   {
+    "title": "Citrulline, strength and power, meta-analysis, 2019",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30895562/"
+   },
+   {
+    "title": "RxList: L-citrulline, interactions",
+    "url": "https://www.rxlist.com/supplements/l-citrulline.htm"
+   },
+   {
+    "title": "NIH ODS: supplements for exercise and athletic performance",
+    "url": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/"
+   },
+   {
+    "title": "Sport Integrity Australia: banned substances in untested sports supplements",
+    "url": "https://www.sportintegrity.gov.au/news/media-statements/2025-04/sport-supplements-survey"
+   }
+  ]
+ },
+ {
+  "id": "beetroot_nitrate",
+  "name": {
+   "en": "Beetroot juice (nitrate)",
+   "de": "Rote-Bete-Saft (Nitrat)",
+   "fr": "Jus de betterave (nitrate)",
+   "ar": "عصير الشمندر (النترات)"
+  },
+  "grade": "works",
+  "what": {
+   "en": "Can make endurance efforts a little easier, mostly for recreational athletes and hardly for the very well trained. It does nothing for fat loss.",
+   "de": "Kann Ausdauerleistungen etwas leichter machen, vor allem bei Freizeitsportlern und kaum bei sehr gut Trainierten. Für den Fettabbau bringt er nichts.",
+   "fr": "Peut rendre les efforts d’endurance un peu plus faciles, surtout chez les sportifs de loisir et très peu chez les personnes très entraînées. Il n’aide pas à perdre de la graisse.",
+   "ar": "قد يسهل مجهود التحمل قليلا، خاصة لدى الهواة، ونادرا لدى ذوي التدريب العالي جدا. لا يفيد في حرق الدهون."
+  },
+  "dose": {
+   "en": "310–560 mg of nitrate, as a concentrated juice.",
+   "de": "310–560 mg Nitrat, als konzentrierter Saft.",
+   "fr": "310–560 mg de nitrate, en jus concentré.",
+   "ar": "310–560 mg من النترات على شكل عصير مركز."
+  },
+  "when": {
+   "en": "2–3 hours before a long session or a race, not every day.",
+   "de": "2–3 Stunden vor einer langen Einheit oder einem Wettkampf, nicht jeden Tag.",
+   "fr": "2–3 heures avant une longue séance ou une course, pas tous les jours.",
+   "ar": "قبل حصة طويلة أو سباق بمدة 2–3 ساعات، وليس كل يوم."
+  },
+  "care": {
+   "en": "This is more nitrate than the safe amount for every day (3.7 mg per kg of body weight), so use it only now and then. It lowers blood pressure: ask your doctor if you take blood pressure medicine, and also with kidney disease or kidney stones.",
+   "de": "Das ist mehr Nitrat als die sichere Menge für jeden Tag (3,7 mg pro kg Körpergewicht), nimm es also nur ab und zu. Er senkt den Blutdruck: Frag deinen Arzt, wenn du Blutdruckmittel nimmst, und auch bei Nierenkrankheit oder Nierensteinen.",
+   "fr": "C’est plus de nitrate que la quantité sûre pour tous les jours (3,7 mg par kg de poids) : à prendre seulement de temps en temps. Il fait baisser la tension : demandez à votre médecin si vous prenez un médicament pour la tension, et aussi en cas de maladie des reins ou de calculs rénaux.",
+   "ar": "هذه الكمية أعلى من الكمية الآمنة يوميا من النترات (3.7 mg لكل kg من وزن الجسم)، لذلك تناوله من حين إلى آخر فقط. يخفض ضغط الدم: اسأل طبيبك إذا كنت تتناول دواء للضغط، وكذلك عند وجود مرض أو حصى في الكلى."
+  },
+  "origin": "vegan",
+  "sources": [
+   {
+    "title": "IOC consensus statement: dietary supplements and the high-performance athlete, 2018",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5867441/"
+   },
+   {
+    "title": "AIS Sports Supplement Framework, group A",
+    "url": "https://www.ausport.gov.au/ais/nutrition/supplements/group_a"
+   },
+   {
+    "title": "NIH ODS: supplements for exercise and athletic performance",
+    "url": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/"
+   },
+   {
+    "title": "Nitrate and endurance performance, meta-analysis, 2021",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8268374"
+   },
+   {
+    "title": "Beetroot juice and blood pressure, meta-analysis, 2017",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5683004/"
+   },
+   {
+    "title": "EFSA 2017, re-evaluation of nitrates",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7010087"
+   },
+   {
+    "title": "Examine: main drawbacks of beetroot",
+    "url": "https://examine.com/faq/what-are-beetroots-main-drawbacks/"
+   }
+  ]
+ },
+ {
+  "id": "eaa_bcaa",
+  "name": {
+   "en": "Amino acids (EAA, BCAA)",
+   "de": "Aminosäuren (EAA, BCAA)",
+   "fr": "Acides aminés (EAA, BCAA)",
+   "ar": "الأحماض الأمينية (EAA وBCAA)"
+  },
+  "grade": "weak",
+  "what": {
+   "en": "Muscles need all essential amino acids, and enough protein from food or powder already brings them. BCAA contain only 3 of them and are not needed. EAA can help if you can hardly eat protein.",
+   "de": "Muskeln brauchen alle essenziellen Aminosäuren, und genug Eiweiß aus Essen oder Pulver liefert sie schon. BCAA enthalten nur 3 davon und sind unnötig. EAA können helfen, wenn du kaum Eiweiß essen kannst.",
+   "fr": "Les muscles ont besoin de tous les acides aminés essentiels, et assez de protéines par l’alimentation ou en poudre les apportent déjà. Les BCAA n’en contiennent que 3 et sont inutiles. Les EAA peuvent aider si vous arrivez à peine à manger des protéines.",
+   "ar": "تحتاج العضلات إلى كل الأحماض الأمينية الأساسية، والبروتين الكافي من الطعام أو المسحوق يوفرها. تحتوي BCAA على 3 منها فقط ولا حاجة إليها. قد تفيد EAA إذا كنت بالكاد تستطيع تناول البروتين."
+  },
+  "dose": {
+   "en": "EAA: 1.5–18 g per portion in studies. BCAA: the German BfR advises at most 8.2 g a day.",
+   "de": "EAA: 1,5–18 g pro Portion in Studien. BCAA: Das BfR rät zu höchstens 8,2 g am Tag.",
+   "fr": "EAA : 1,5–18 g par portion dans les études. BCAA : le BfR allemand conseille au plus 8,2 g par jour.",
+   "ar": "EAA: من 1.5–18 g في الحصة في الدراسات. BCAA: ينصح المعهد الألماني BfR بما لا يزيد على 8.2 g يوميا."
+  },
+  "when": {
+   "en": "",
+   "de": "",
+   "fr": "",
+   "ar": ""
+  },
+  "care": {
+   "en": "With kidney disease or on a diet low in protein, ask your doctor first. BCAA are not for children and teenagers, in pregnancy or while breastfeeding. If you compete, buy only batches tested for banned substances.",
+   "de": "Bei Nierenkrankheit oder eiweißarmer Ernährung frag zuerst deinen Arzt. BCAA sind nichts für Kinder und Jugendliche und nichts in Schwangerschaft und Stillzeit. Wenn du an Wettkämpfen teilnimmst, kaufe nur Chargen, die auf Dopingmittel geprüft sind.",
+   "fr": "En cas de maladie des reins ou d’alimentation pauvre en protéines, demandez d’abord à votre médecin. Les BCAA ne conviennent pas à l’enfant et à l’adolescent, ni pendant la grossesse et l’allaitement. Si vous faites de la compétition, n’achetez que des lots testés pour les substances interdites.",
+   "ar": "عند وجود مرض في الكلى أو اتباع نظام قليل البروتين اسأل طبيبك أولا. لا تناسب BCAA الأطفال والمراهقين ولا الحوامل والمرضعات. إذا كنت تشارك في منافسات، فاشتر فقط منتجات فُحصت دفعتها للتأكد من خلوها من المواد المحظورة."
+  },
+  "origin": "both",
+  "sources": [
+   {
+    "title": "ISSN position stand: essential amino acids, 2023",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10561576/"
+   },
+   {
+    "title": "BfR 2019: high intake of isolated branched-chain amino acids",
+    "url": "https://www.bfr.bund.de/cm/349/food-supplements-high-intake-of-isolated-branched-chain-amino-acids-can-lead-to-health-impairments.pdf"
+   },
+   {
+    "title": "AIS Sports Supplement Framework, group C",
+    "url": "https://www.ausport.gov.au/ais/nutrition/supplements/group_c"
+   },
+   {
+    "title": "Verbraucherzentrale: maximum amounts in supplements, based on BfR",
+    "url": "https://www.verbraucherzentrale.de/wissen/lebensmittel/nahrungsergaenzungsmittel/mikronaehrstoffe-ab-wann-ist-es-zu-viel-13392"
+   },
+   {
+    "title": "NIH ODS: supplements for exercise and athletic performance",
+    "url": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/"
+   },
+   {
+    "title": "Sport Integrity Australia: banned substances in untested sports supplements",
+    "url": "https://www.sportintegrity.gov.au/news/media-statements/2025-04/sport-supplements-survey"
+   }
+  ]
+ },
+ {
+  "id": "glutamine",
+  "name": {
+   "en": "Glutamine",
+   "de": "Glutamin",
+   "fr": "Glutamine",
+   "ar": "الغلوتامين"
+  },
+  "grade": "weak",
+  "what": {
+   "en": "Healthy people make enough of it and get more from food. In studies it did not help performance, muscle gain or defence against infection.",
+   "de": "Gesunde Menschen bilden genug davon und bekommen mehr über das Essen. In Studien half es weder Leistung noch Muskelaufbau noch Abwehr.",
+   "fr": "Une personne en bonne santé en fabrique assez et en reçoit par l’alimentation. Dans les études, elle n’a aidé ni la performance, ni la prise de muscle, ni les défenses.",
+   "ar": "ينتج الأصحاء ما يكفي منه ويحصلون على المزيد من الطعام. في الدراسات لم يفد الأداء ولا بناء العضلات ولا المناعة."
+  },
+  "dose": {
+   "en": "Not needed. Studies used very different amounts.",
+   "de": "Nicht nötig. Studien nutzten sehr verschiedene Mengen.",
+   "fr": "Pas nécessaire. Les études ont utilisé des quantités très différentes.",
+   "ar": "لا حاجة إليه. استخدمت الدراسات كميات متفاوتة جدا."
+  },
+  "when": {
+   "en": "",
+   "de": "",
+   "fr": "",
+   "ar": ""
+  },
+  "care": {
+   "en": "With kidney or liver disease ask your doctor first. If you compete, buy only batches tested for banned substances.",
+   "de": "Bei Nieren- oder Leberkrankheit frag zuerst deinen Arzt. Wenn du an Wettkämpfen teilnimmst, kaufe nur Chargen, die auf Dopingmittel geprüft sind.",
+   "fr": "En cas de maladie des reins ou du foie, demandez d’abord à votre médecin. Si vous faites de la compétition, n’achetez que des lots testés pour les substances interdites.",
+   "ar": "عند وجود مرض في الكلى أو الكبد اسأل طبيبك أولا. إذا كنت تشارك في منافسات، فاشتر فقط منتجات فُحصت دفعتها للتأكد من خلوها من المواد المحظورة."
+  },
+  "origin": "vegan",
+  "sources": [
+   {
+    "title": "Glutamine in athletes, meta-analysis, 2019",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29784526/"
+   },
+   {
+    "title": "Mayo Clinic: glutamine, before using",
+    "url": "https://www.mayoclinic.com/drugs-supplements/glutamine-oral-route/before-using/drg-20064099"
+   },
+   {
+    "title": "NIH ODS: supplements for exercise and athletic performance",
+    "url": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/"
+   },
+   {
+    "title": "Sport Integrity Australia: banned substances in untested sports supplements",
+    "url": "https://www.sportintegrity.gov.au/news/media-statements/2025-04/sport-supplements-survey"
+   }
+  ]
+ },
+ {
+  "id": "hmb",
+  "name": {
+   "en": "HMB",
+   "de": "HMB",
+   "fr": "HMB",
+   "ar": "HMB"
+  },
+  "grade": "weak",
+  "what": {
+   "en": "Is sold to protect muscle. In trained people it adds almost nothing when protein is right; beginners may recover a little faster.",
+   "de": "Wird zum Schutz der Muskeln verkauft. Bei Trainierten bringt es fast nichts, wenn das Eiweiß stimmt; Anfänger erholen sich vielleicht etwas schneller.",
+   "fr": "Vendu pour protéger le muscle. Chez les personnes entraînées, il n’ajoute presque rien si les protéines suffisent ; les débutants récupèrent peut-être un peu plus vite.",
+   "ar": "يباع لحماية العضلات. لا يضيف شيئا يذكر لدى المتدربين إذا كان البروتين كافيا، وقد يتعافى المبتدئون أسرع قليلا."
+  },
+  "dose": {
+   "en": "3 g a day.",
+   "de": "3 g am Tag.",
+   "fr": "3 g par jour.",
+   "ar": "3 g يوميا."
+  },
+  "when": {
+   "en": "",
+   "de": "",
+   "fr": "",
+   "ar": ""
+  },
+  "care": {
+   "en": "There are few long-term data. In pregnancy, while breastfeeding or with any illness ask your doctor first. If you compete, buy only batches tested for banned substances.",
+   "de": "Es gibt wenig Daten zur langen Einnahme. In Schwangerschaft und Stillzeit oder bei einer Krankheit frag zuerst deinen Arzt. Wenn du an Wettkämpfen teilnimmst, kaufe nur Chargen, die auf Dopingmittel geprüft sind.",
+   "fr": "Il y a peu de données sur la prise prolongée. Pendant la grossesse et l’allaitement ou en cas de maladie, demandez d’abord à votre médecin. Si vous faites de la compétition, n’achetez que des lots testés pour les substances interdites.",
+   "ar": "البيانات عن الاستخدام الطويل قليلة. أثناء الحمل والرضاعة أو عند وجود أي مرض اسأل طبيبك أولا. إذا كنت تشارك في منافسات، فاشتر فقط منتجات فُحصت دفعتها للتأكد من خلوها من المواد المحظورة."
+  },
+  "origin": "vegan",
+  "sources": [
+   {
+    "title": "HMB in trained and competitive athletes, meta-analysis, 2018",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29249685"
+   },
+   {
+    "title": "ISSN position stand: HMB, 2025",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39699070/"
+   },
+   {
+    "title": "IOC consensus statement: dietary supplements and the high-performance athlete, 2018",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5867441/"
+   },
+   {
+    "title": "AIS Sports Supplement Framework, group C",
+    "url": "https://www.ausport.gov.au/ais/nutrition/supplements/group_c"
+   },
+   {
+    "title": "Sport Integrity Australia: banned substances in untested sports supplements",
+    "url": "https://www.sportintegrity.gov.au/news/media-statements/2025-04/sport-supplements-survey"
+   }
+  ]
+ },
+ {
+  "id": "collagen",
+  "name": {
+   "en": "Collagen",
+   "de": "Kollagen",
+   "fr": "Collagène",
+   "ar": "الكولاجين"
+  },
+  "grade": "weak",
+  "what": {
+   "en": "May help tendons and sore joints a little together with training, but the evidence is still thin. For muscle, normal protein is the better choice.",
+   "de": "Kann Sehnen und schmerzenden Gelenken zusammen mit Training etwas helfen, die Belege sind aber noch dünn. Für Muskeln ist normales Eiweiß die bessere Wahl.",
+   "fr": "Peut aider un peu les tendons et les articulations douloureuses avec l’entraînement, mais les preuves restent minces. Pour le muscle, des protéines normales sont un meilleur choix.",
+   "ar": "قد يفيد الأوتار والمفاصل المؤلمة قليلا مع التدريب، لكن الأدلة ما زالت ضعيفة. للعضلات يبقى البروتين العادي خيارا أفضل."
+  },
+  "dose": {
+   "en": "5–15 g a day, in studies often with 50 mg of vitamin C.",
+   "de": "5–15 g am Tag, in Studien oft mit 50 mg Vitamin C.",
+   "fr": "5–15 g par jour, dans les études souvent avec 50 mg de vitamine C.",
+   "ar": "5–15 g يوميا، وفي الدراسات غالبا مع 50 mg من فيتامين C."
+  },
+  "when": {
+   "en": "",
+   "de": "",
+   "fr": "",
+   "ar": ""
+  },
+  "care": {
+   "en": "Made from animals such as cattle, pigs or fish, so mind allergies and food rules. Do not count it fully as protein. See a doctor if joint pain lasts. If you compete, buy only batches tested for banned substances.",
+   "de": "Stammt von Tieren wie Rind, Schwein oder Fisch, achte also auf Allergien und Speiseregeln. Zähle es nicht voll als Eiweiß. Geh zum Arzt, wenn Gelenkschmerzen bleiben. Wenn du an Wettkämpfen teilnimmst, kaufe nur Chargen, die auf Dopingmittel geprüft sind.",
+   "fr": "Vient d’animaux comme le bœuf, le porc ou le poisson : attention aux allergies et aux règles alimentaires. Ne le comptez pas entièrement comme protéine. Voyez un médecin si les douleurs articulaires durent. Si vous faites de la compétition, n’achetez que des lots testés pour les substances interdites.",
+   "ar": "مصدره حيوانات مثل البقر أو الخنزير أو السمك، فانتبه للحساسية وللأحكام الغذائية. لا تحسبه بروتينا كاملا. راجع الطبيب إذا استمر ألم المفاصل. إذا كنت تشارك في منافسات، فاشتر فقط منتجات فُحصت دفعتها للتأكد من خلوها من المواد المحظورة."
+  },
+  "origin": "animal",
+  "sources": [
+   {
+    "title": "IOC consensus statement: dietary supplements and the high-performance athlete, 2018",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5867441/"
+   },
+   {
+    "title": "Collagen peptides and training, meta-analysis, 2024",
+    "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11561013/"
+   },
+   {
+    "title": "Collagen peptides, systematic review, 2021",
+    "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8521576/"
+   },
+   {
+    "title": "AIS Sports Supplement Framework, group B",
+    "url": "https://ausport.gov.au/ais/nutrition/supplements/group_b"
+   },
+   {
+    "title": "Sport Integrity Australia: banned substances in untested sports supplements",
+    "url": "https://www.sportintegrity.gov.au/news/media-statements/2025-04/sport-supplements-survey"
+   }
+  ]
+ },
+ {
+  "id": "ashwagandha",
+  "name": {
+   "en": "Ashwagandha",
+   "de": "Ashwagandha (Schlafbeere)",
+   "fr": "Ashwagandha",
+   "ar": "الأشواغاندا"
+  },
+  "grade": "avoid",
+  "what": {
+   "en": "Is sold for stress, sleep and muscle. A few short studies see a small effect, but authorities in Germany and other European countries advise against it because of possible harm.",
+   "de": "Wird für Stress, Schlaf und Muskeln verkauft. Einige kurze Studien sehen einen kleinen Effekt, aber Behörden in Deutschland und anderen Ländern Europas raten wegen möglicher Schäden davon ab.",
+   "fr": "Vendue contre le stress, pour le sommeil et le muscle. Quelques études courtes voient un petit effet, mais des autorités en Allemagne et dans d’autres pays d’Europe la déconseillent à cause de risques possibles.",
+   "ar": "تباع للتوتر والنوم والعضلات. ترى بعض الدراسات القصيرة تأثيرا صغيرا، لكن الجهات الصحية في ألمانيا ودول أوروبية أخرى تنصح بعدم تناولها بسبب أضرار محتملة."
+  },
+  "dose": {
+   "en": "",
+   "de": "",
+   "fr": "",
+   "ar": ""
+  },
+  "when": {
+   "en": "",
+   "de": "",
+   "fr": "",
+   "ar": ""
+  },
+  "care": {
+   "en": "There are reports of serious liver damage, even liver failure, and it can change thyroid hormones, blood sugar and blood pressure. Never in pregnancy, while breastfeeding, for children, or with liver or thyroid disease. Yellow skin or dark urine: stop and see a doctor at once.",
+   "de": "Es gibt Berichte über schwere Leberschäden bis zum Leberversagen, und sie kann Schilddrüsenhormone, Blutzucker und Blutdruck verändern. Nie in Schwangerschaft und Stillzeit, für Kinder oder bei Leber- oder Schilddrüsenkrankheit. Bei gelber Haut oder dunklem Urin: absetzen und sofort zum Arzt.",
+   "fr": "Des lésions graves du foie, jusqu’à la défaillance, ont été signalées, et elle peut modifier les hormones de la thyroïde, le sucre dans le sang et la tension. Jamais pendant la grossesse et l’allaitement, chez l’enfant ou en cas de maladie du foie ou de la thyroïde. Peau jaune ou urine foncée : arrêtez et voyez tout de suite un médecin.",
+   "ar": "توجد تقارير عن أضرار شديدة في الكبد تصل إلى الفشل الكبدي، وقد تغير هرمونات الغدة الدرقية وسكر الدم وضغط الدم. لا تستخدم أبدا أثناء الحمل والرضاعة ولا للأطفال ولا عند مرض الكبد أو الغدة الدرقية. عند اصفرار الجلد أو البول الداكن: توقف وراجع الطبيب فورا."
+  },
+  "origin": "vegan",
+  "sources": [
+   {
+    "title": "BfR 2024: ashwagandha, food supplements with potential health risks",
+    "url": "https://mobil.bfr.bund.de/cm/349/ashwagandha-food-supplements-with-potential-health-risks.pdf"
+   },
+   {
+    "title": "NIH ODS: ashwagandha",
+    "url": "https://ods.od.nih.gov/factsheets/Ashwagandha-HealthProfessional/"
+   },
+   {
+    "title": "NCCIH: ashwagandha",
+    "url": "https://www.nccih.nih.gov/health/ashwagandha"
+   }
+  ]
+ },
+ {
+  "id": "melatonin",
+  "name": {
+   "en": "Melatonin",
+   "de": "Melatonin",
+   "fr": "Mélatonine",
+   "ar": "الميلاتونين"
+  },
+  "grade": "weak",
+  "what": {
+   "en": "A hormone that can help you fall asleep a little faster and helps with jet lag. It does not fix bad sleep habits and does nothing for muscle or fat.",
+   "de": "Ein Hormon, das dich etwas schneller einschlafen lässt und bei Jetlag hilft. Es behebt keine schlechten Schlafgewohnheiten und bringt nichts für Muskeln oder Fettabbau.",
+   "fr": "Une hormone qui peut aider à s’endormir un peu plus vite et en cas de décalage horaire. Elle ne corrige pas de mauvaises habitudes de sommeil et n’agit ni sur le muscle ni sur la graisse.",
+   "ar": "هرمون قد يساعدك على النوم أسرع قليلا وعلى تجاوز اختلاف التوقيت بعد السفر. لا يصلح عادات النوم السيئة ولا يفيد العضلات أو حرق الدهون."
+  },
+  "dose": {
+   "en": "1 mg, only for a short time. For jet lag at least 0.5 mg on the first evenings.",
+   "de": "1 mg, nur für kurze Zeit. Bei Jetlag mindestens 0,5 mg an den ersten Abenden.",
+   "fr": "1 mg, seulement pour peu de temps. En cas de décalage horaire, au moins 0,5 mg les premiers soirs.",
+   "ar": "1 mg لفترة قصيرة فقط. عند اختلاف التوقيت بعد السفر 0.5 mg على الأقل في الأمسيات الأولى."
+  },
+  "when": {
+   "en": "Shortly before going to bed.",
+   "de": "Kurz vor dem Schlafengehen.",
+   "fr": "Juste avant le coucher.",
+   "ar": "قبل النوم مباشرة."
+  },
+  "care": {
+   "en": "Do not drive afterwards; you can be tired and slow the next day too. Not in pregnancy, while breastfeeding or for children and teenagers. With medicines such as blood thinners, antidepressants or blood pressure tablets, or with epilepsy, liver, kidney or autoimmune disease, ask your doctor first. See a doctor if you sleep badly for weeks.",
+   "de": "Fahr danach nicht Auto; du kannst auch am nächsten Tag müde und langsam sein. Nicht in Schwangerschaft und Stillzeit oder für Kinder und Jugendliche. Bei Medikamenten wie Blutverdünnern, Antidepressiva oder Blutdruckmitteln oder bei Epilepsie, Leber-, Nieren- oder Autoimmunkrankheit frag zuerst deinen Arzt. Geh zum Arzt, wenn du wochenlang schlecht schläfst.",
+   "fr": "Ne conduisez pas ensuite ; vous pouvez aussi être fatigué et lent le lendemain. Pas pendant la grossesse et l’allaitement, ni chez l’enfant et l’adolescent. Avec des médicaments comme les anticoagulants, les antidépresseurs ou ceux pour la tension, ou en cas d’épilepsie, de maladie du foie, des reins ou auto-immune, demandez d’abord à votre médecin. Consultez si vous dormez mal pendant des semaines.",
+   "ar": "لا تقد السيارة بعده، وقد تشعر بالتعب والبطء في اليوم التالي أيضا. لا يستخدم أثناء الحمل والرضاعة ولا للأطفال والمراهقين. مع أدوية مثل مميعات الدم أو مضادات الاكتئاب أو أدوية الضغط، أو عند الصرع أو مرض في الكبد أو الكلى أو مرض مناعي ذاتي، اسأل طبيبك أولا. راجع الطبيب إذا استمر سوء النوم لأسابيع."
+  },
+  "origin": "vegan",
+  "sources": [
+   {
+    "title": "EU list of permitted health claims, Regulation 432/2012",
+    "url": "https://www.legislation.gov.uk/eur/2012/432/annex"
+   },
+   {
+    "title": "NHS: melatonin",
+    "url": "https://www.nhs.uk/medicines/melatonin/"
+   },
+   {
+    "title": "EFSA 2011, melatonin and time to fall asleep",
+    "url": "https://efsa.europa.eu/en/efsajournal/pub/2241"
+   },
+   {
+    "title": "BfR: melatonin in food supplements, not a gentle sleeping aid",
+    "url": "https://www.bfr.bund.de/en/press-release/melatonin-in-food-supplements-not-a-gentle-sleeping-aid/"
+   },
+   {
+    "title": "BfR opinion on melatonin supplements, 2024 (German)",
+    "url": "https://www.bfr.bund.de/stellungnahme/melatoninhaltige-nahrungsergaenzungsmittel-bfr-weist-auf-moegliche-gesundheitsrisiken-hin/"
+   }
+  ]
+ },
+ {
+  "id": "probiotics",
+  "name": {
+   "en": "Probiotics",
+   "de": "Probiotika",
+   "fr": "Probiotiques",
+   "ar": "البروبيوتيك"
+  },
+  "grade": "weak",
+  "what": {
+   "en": "Some strains may ease bowel complaints or make colds a little shorter. Each strain acts differently, and for weight loss or muscle there is no good proof.",
+   "de": "Manche Stämme können Darmbeschwerden lindern oder Erkältungen etwas verkürzen. Jeder Stamm wirkt anders, und für Abnehmen oder Muskeln gibt es keinen guten Beleg.",
+   "fr": "Certaines souches peuvent soulager l’intestin ou raccourcir un peu les rhumes. Chaque souche agit autrement, et il n’y a pas de bonne preuve pour maigrir ou prendre du muscle.",
+   "ar": "قد تخفف بعض السلالات متاعب الأمعاء أو تقصر مدة الزكام قليلا. كل سلالة تعمل بشكل مختلف، ولا يوجد دليل جيد على إنقاص الوزن أو بناء العضلات."
+  },
+  "dose": {
+   "en": "In studies on colds about 10 billion live bacteria a day.",
+   "de": "In Studien zu Erkältungen etwa 10 Milliarden lebende Bakterien am Tag.",
+   "fr": "Dans les études sur les rhumes, environ 10 milliards de bactéries vivantes par jour.",
+   "ar": "في الدراسات عن الزكام نحو 10 مليارات من البكتيريا الحية يوميا."
+  },
+  "when": {
+   "en": "",
+   "de": "",
+   "fr": "",
+   "ar": ""
+  },
+  "care": {
+   "en": "With a weak immune system or a serious illness ask your doctor first. Yoghurt and other fermented foods are a cheap choice.",
+   "de": "Bei schwacher Abwehr oder schwerer Krankheit frag zuerst deinen Arzt. Joghurt und andere fermentierte Lebensmittel sind eine günstige Wahl.",
+   "fr": "En cas de défenses affaiblies ou de maladie grave, demandez d’abord à votre médecin. Le yaourt et les autres aliments fermentés sont un choix bon marché.",
+   "ar": "عند ضعف المناعة أو وجود مرض شديد اسأل طبيبك أولا. اللبن الزبادي والأطعمة المخمرة الأخرى خيار رخيص."
+  },
+  "origin": "both",
+  "sources": [
+   {
+    "title": "NHS: probiotics",
+    "url": "https://www.nhs.uk/tests-and-treatments/probiotics/"
+   },
+   {
+    "title": "IOC consensus statement: dietary supplements and the high-performance athlete, 2018",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5867441/"
+   },
+   {
+    "title": "NIH ODS: supplements for weight loss, consumer fact sheet",
+    "url": "https://ods.od.nih.gov/factsheets/WeightLoss-Consumer/"
+   },
+   {
+    "title": "AIS Sports Supplement Framework, group B",
+    "url": "https://ausport.gov.au/ais/nutrition/supplements/group_b"
+   }
+  ]
+ },
+ {
+  "id": "psyllium",
+  "name": {
+   "en": "Fibre (psyllium husk)",
+   "de": "Ballaststoffe (Flohsamenschalen)",
+   "fr": "Fibres (psyllium)",
+   "ar": "الألياف (قشور السيليوم)"
+  },
+  "grade": "works",
+  "what": {
+   "en": "Helps against constipation and lowers LDL cholesterol a little. It can help you feel full, but for weight loss the studies disagree: about 2 kg in one analysis, almost nothing in another.",
+   "de": "Hilft gegen Verstopfung und senkt das LDL-Cholesterin etwas. Es kann satt machen, aber beim Abnehmen sind die Studien uneinig: etwa 2 kg in einer Auswertung, fast nichts in einer anderen.",
+   "fr": "Aide contre la constipation et fait un peu baisser le cholestérol LDL. Il peut aider à se sentir rassasié, mais pour maigrir les études divergent : environ 2 kg dans une analyse, presque rien dans une autre.",
+   "ar": "يفيد ضد الإمساك ويخفض كوليسترول LDL قليلا. قد يساعد على الشبع، لكن الدراسات مختلفة حول إنقاص الوزن: نحو 2 kg في تحليل، ولا شيء تقريبا في تحليل آخر."
+  },
+  "dose": {
+   "en": "About 10 g a day, split over the meals. Start with less. All fibre together should be 25 g a day, best from food.",
+   "de": "Etwa 10 g am Tag, auf die Mahlzeiten verteilt. Fang mit weniger an. Alle Ballaststoffe zusammen sollten 25 g am Tag sein, am besten aus dem Essen.",
+   "fr": "Environ 10 g par jour, répartis sur les repas. Commencez par moins. Toutes les fibres ensemble devraient faire 25 g par jour, de préférence par l’alimentation.",
+   "ar": "نحو 10 g يوميا موزعة على الوجبات. ابدأ بكمية أقل. ينبغي أن يبلغ مجموع الألياف 25 g يوميا، والأفضل من الطعام."
+  },
+  "when": {
+   "en": "With a meal, each portion stirred into at least 150 ml of water. Not shortly before bed.",
+   "de": "Zu einer Mahlzeit, jede Portion in mindestens 150 ml Wasser gerührt. Nicht kurz vor dem Schlafen.",
+   "fr": "Avec un repas, chaque portion mélangée à au moins 150 ml d’eau. Pas juste avant le coucher.",
+   "ar": "مع وجبة، وكل حصة ممزوجة في 150 ml من الماء على الأقل. وليس قبل النوم مباشرة."
+  },
+  "care": {
+   "en": "Never swallow it dry, it can block the throat or bowel. Not if you have trouble swallowing or a narrowed bowel. Take other medicines 1 hour apart. With thyroid medicine or diabetes medicine ask your doctor.",
+   "de": "Nie trocken schlucken, es kann Speiseröhre oder Darm verstopfen. Nicht bei Schluckproblemen oder verengtem Darm. Halte 1 Stunde Abstand zu anderen Medikamenten. Bei Schilddrüsen- oder Diabetesmitteln frag deinen Arzt.",
+   "fr": "Ne l’avalez jamais sec, il peut bloquer la gorge ou l’intestin. À éviter si vous avalez mal ou si l’intestin est rétréci. Gardez 1 heure d’écart avec les autres médicaments. Avec un traitement pour la thyroïde ou le diabète, demandez à votre médecin.",
+   "ar": "لا تبتلعه جافا أبدا، فقد يسد الحلق أو الأمعاء. لا يناسب من لديه صعوبة في البلع أو ضيق في الأمعاء. اترك 1 ساعة بينه وبين الأدوية الأخرى. مع أدوية الغدة الدرقية أو السكري اسأل طبيبك."
+  },
+  "origin": "vegan",
+  "sources": [
+   {
+    "title": "NHS: ispaghula husk",
+    "url": "https://www.nhs.uk/medicines/ispaghula-husk/"
+   },
+   {
+    "title": "Ispaghula husk, UK product information",
+    "url": "https://www.medicines.org.uk/emc/product/618/smpc"
+   },
+   {
+    "title": "Psyllium and LDL cholesterol, meta-analysis, 2018",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30239559/"
+   },
+   {
+    "title": "Psyllium before meals and weight, meta-analysis, 2023",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37163454/"
+   },
+   {
+    "title": "Psyllium and body weight, meta-analysis with no clear effect, 2020",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31919936/"
+   },
+   {
+    "title": "EFSA, Dietary Reference Values, summary report 2017",
+    "url": "https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf"
+   }
+  ]
+ },
+ {
+  "id": "green_tea_extract",
+  "name": {
+   "en": "Green tea extract",
+   "de": "Grüntee-Extrakt",
+   "fr": "Extrait de thé vert",
+   "ar": "مستخلص الشاي الأخضر"
+  },
+  "grade": "avoid",
+  "what": {
+   "en": "Slimming capsules with it bring about 1 kg more weight loss at best, too little to notice. The capsules can harm the liver; green tea as a drink is fine.",
+   "de": "Schlankheitskapseln damit bringen höchstens etwa 1 kg mehr Gewichtsverlust, zu wenig, um es zu merken. Die Kapseln können der Leber schaden; grüner Tee als Getränk ist in Ordnung.",
+   "fr": "Les gélules minceur qui en contiennent font perdre au mieux environ 1 kg de plus, trop peu pour le remarquer. Les gélules peuvent abîmer le foie ; le thé vert en boisson ne pose pas de problème.",
+   "ar": "كبسولات التنحيف التي تحتويه تزيد نقص الوزن بنحو 1 kg في أفضل الأحوال، وهو أقل من أن يُلاحظ. قد تضر الكبسولات الكبد، أما شرب الشاي الأخضر فلا بأس به."
+  },
+  "dose": {
+   "en": "",
+   "de": "",
+   "fr": "",
+   "ar": ""
+  },
+  "when": {
+   "en": "",
+   "de": "",
+   "fr": "",
+   "ar": ""
+  },
+  "care": {
+   "en": "From 800 mg of the active substance EGCG a day there are signs of liver damage, in single cases also with less, and no safe amount is known. Never with liver disease, in pregnancy or on an empty stomach. Yellow skin or dark urine: stop and see a doctor at once.",
+   "de": "Ab 800 mg des Wirkstoffs EGCG am Tag gibt es Zeichen für Leberschäden, in Einzelfällen auch bei weniger, und eine sichere Menge ist nicht bekannt. Nie bei Leberkrankheit, in der Schwangerschaft oder auf leeren Magen. Bei gelber Haut oder dunklem Urin: absetzen und sofort zum Arzt.",
+   "fr": "Dès 800 mg d’EGCG, la substance active, par jour, il y a des signes de lésions du foie, dans des cas isolés aussi avec moins, et aucune quantité sûre n’est connue. Jamais en cas de maladie du foie, pendant la grossesse ou à jeun. Peau jaune ou urine foncée : arrêtez et voyez tout de suite un médecin.",
+   "ar": "ابتداء من 800 mg من المادة الفعالة EGCG يوميا تظهر علامات ضرر في الكبد، وفي حالات فردية بكمية أقل، ولا تُعرف كمية آمنة. لا يستخدم أبدا عند مرض الكبد أو أثناء الحمل أو على معدة فارغة. عند اصفرار الجلد أو البول الداكن: توقف وراجع الطبيب فورا."
+  },
+  "origin": "vegan",
+  "sources": [
+   {
+    "title": "EFSA 2018, safety of green tea catechins",
+    "url": "https://www.efsa.europa.eu/en/press/news/180418"
+   },
+   {
+    "title": "EFSA 2018, scientific opinion on green tea catechins",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7009618/"
+   },
+   {
+    "title": "EU Regulation 2022/2340: green tea extracts with EGCG",
+    "url": "https://eur-lex.europa.eu/eli/reg/2022/2340/oj/eng"
+   },
+   {
+    "title": "Finnish Food Authority: restricted substances in food",
+    "url": "https://www.ruokavirasto.fi/en/foodstuffs/food-sector/ainesosat-ja-sisalto/addition-of-nutrients-to-food/prohibited-and-restricted-substances-in-food"
+   },
+   {
+    "title": "NIH ODS: supplements for weight loss",
+    "url": "https://ods.od.nih.gov/factsheets/WeightLoss-HealthProfessional/"
+   },
+   {
+    "title": "NIH ODS: supplements for weight loss, consumer fact sheet",
+    "url": "https://ods.od.nih.gov/factsheets/WeightLoss-Consumer/"
+   }
+  ]
+ },
+ {
+  "id": "l_carnitine",
+  "name": {
+   "en": "L-carnitine",
+   "de": "L-Carnitin",
+   "fr": "L-carnitine",
+   "ar": "إل-كارنيتين"
+  },
+  "grade": "weak",
+  "what": {
+   "en": "Sold as a fat burner, but it does not make you slim: in studies only about 1.3 kg more over months, and the effect fades with time. Your body makes enough of it. Save your money.",
+   "de": "Wird als Fettverbrenner verkauft, macht aber nicht schlank: In Studien nur etwa 1,3 kg mehr über Monate, und der Effekt lässt mit der Zeit nach. Dein Körper bildet genug davon. Spar dir das Geld.",
+   "fr": "Vendue comme brûleur de graisse, elle ne fait pas maigrir : dans les études, seulement environ 1,3 kg de plus en plusieurs mois, et l’effet diminue avec le temps. Votre corps en fabrique assez. Gardez votre argent.",
+   "ar": "يباع كحارق للدهون لكنه لا ينحف: في الدراسات نحو 1.3 kg إضافية فقط خلال أشهر، ويضعف التأثير مع الوقت. جسمك ينتج ما يكفي منه. وفر مالك."
+  },
+  "dose": {
+   "en": "Studies used about 2 g a day.",
+   "de": "In Studien etwa 2 g am Tag.",
+   "fr": "Dans les études, environ 2 g par jour.",
+   "ar": "في الدراسات نحو 2 g يوميا."
+  },
+  "when": {
+   "en": "",
+   "de": "",
+   "fr": "",
+   "ar": ""
+  },
+  "care": {
+   "en": "From 3 g a day it can cause nausea, diarrhoea and a fishy body smell. Not with epilepsy or kidney disease unless your doctor agrees. Gut bacteria turn it into TMAO, a substance that may be bad for the heart. If you compete, buy only batches tested for banned substances.",
+   "de": "Ab 3 g am Tag kann es Übelkeit, Durchfall und fischigen Körpergeruch machen. Bei Epilepsie oder Nierenkrankheit nur, wenn dein Arzt zustimmt. Darmbakterien machen daraus TMAO, einen Stoff, der dem Herzen schaden könnte. Wenn du an Wettkämpfen teilnimmst, kaufe nur Chargen, die auf Dopingmittel geprüft sind.",
+   "fr": "Dès 3 g par jour, elle peut donner des nausées, la diarrhée et une odeur de poisson. En cas d’épilepsie ou de maladie des reins, seulement avec l’accord de votre médecin. Les bactéries de l’intestin la transforment en TMAO, une substance peut-être mauvaise pour le cœur. Si vous faites de la compétition, n’achetez que des lots testés pour les substances interdites.",
+   "ar": "ابتداء من 3 g يوميا قد يسبب الغثيان والإسهال ورائحة جسم تشبه السمك. عند الصرع أو مرض الكلى فقط بموافقة طبيبك. تحوله بكتيريا الأمعاء إلى مادة TMAO التي قد تضر القلب. إذا كنت تشارك في منافسات، فاشتر فقط منتجات فُحصت دفعتها للتأكد من خلوها من المواد المحظورة."
+  },
+  "origin": "both",
+  "sources": [
+   {
+    "title": "L-carnitine and weight loss, meta-analysis, 2016",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/27335245/"
+   },
+   {
+    "title": "NIH ODS: carnitine",
+    "url": "https://ods.od.nih.gov/factsheets/Carnitine-Consumer/"
+   },
+   {
+    "title": "NIH ODS: supplements for weight loss",
+    "url": "https://ods.od.nih.gov/factsheets/WeightLoss-HealthProfessional/"
+   },
+   {
+    "title": "AIS Sports Supplement Framework, group B",
+    "url": "https://ausport.gov.au/ais/nutrition/supplements/group_b"
+   },
+   {
+    "title": "Sport Integrity Australia: banned substances in untested sports supplements",
+    "url": "https://www.sportintegrity.gov.au/news/media-statements/2025-04/sport-supplements-survey"
+   }
+  ]
+ },
+ {
+  "id": "cla",
+  "name": {
+   "en": "CLA (conjugated linoleic acid)",
+   "de": "CLA (konjugierte Linolsäure)",
+   "fr": "CLA (acide linoléique conjugué)",
+   "ar": "CLA (حمض اللينوليك المقترن)"
+  },
+  "grade": "weak",
+  "what": {
+   "en": "Sold for slimming, but useless in daily life: on average about 0.7 kg less weight than with a dummy pill. Not worth the money.",
+   "de": "Wird zum Abnehmen verkauft, ist im Alltag aber nutzlos: im Schnitt etwa 0,7 kg weniger Gewicht als mit einem Scheinmittel. Das Geld ist es nicht wert.",
+   "fr": "Vendu pour maigrir, mais inutile en pratique : en moyenne environ 0,7 kg de moins qu’avec un placebo. Il ne vaut pas son prix.",
+   "ar": "يباع للتنحيف لكنه بلا فائدة عملية: في المتوسط نحو 0.7 kg أقل مقارنة بدواء وهمي. لا يستحق ثمنه."
+  },
+  "dose": {
+   "en": "EFSA checked 3.5 g a day, and only for up to 6 months.",
+   "de": "Die EFSA hat 3,5 g am Tag geprüft, und nur für bis zu 6 Monate.",
+   "fr": "L’EFSA a évalué 3,5 g par jour, et seulement jusqu’à 6 mois.",
+   "ar": "قيّمت هيئة EFSA كمية 3.5 g يوميا، ولمدة لا تتجاوز 6 أشهر فقط."
+  },
+  "when": {
+   "en": "",
+   "de": "",
+   "fr": "",
+   "ar": ""
+  },
+  "care": {
+   "en": "Safety is not shown for longer use or for people with type 2 diabetes. It can upset the stomach and may worsen blood sugar. With diabetes, liver or heart disease leave it out.",
+   "de": "Für längere Einnahme und für Menschen mit Typ-2-Diabetes ist die Sicherheit nicht belegt. Es kann den Magen reizen und den Blutzucker vielleicht verschlechtern. Bei Diabetes, Leber- oder Herzkrankheit lass es weg.",
+   "fr": "La sécurité n’est pas prouvée pour une prise plus longue ni en cas de diabète de type 2. Il peut gêner l’estomac et peut-être faire monter le sucre dans le sang. En cas de diabète, de maladie du foie ou du cœur, n’en prenez pas.",
+   "ar": "لم تثبت سلامته للاستخدام الأطول ولا لمرضى السكري من النوع 2. قد يزعج المعدة وربما يرفع سكر الدم. عند السكري أو مرض الكبد أو القلب لا تتناوله."
+  },
+  "origin": "both",
+  "sources": [
+   {
+    "title": "NIH ODS: supplements for weight loss",
+    "url": "https://ods.od.nih.gov/factsheets/WeightLoss-HealthProfessional/"
+   },
+   {
+    "title": "NIH ODS: supplements for weight loss, consumer fact sheet",
+    "url": "https://ods.od.nih.gov/factsheets/WeightLoss-Consumer/"
+   },
+   {
+    "title": "EFSA 2012, statement on the safety of CLA oils",
+    "url": "https://www.efsa.europa.eu/en/efsajournal/pub/2700"
+   },
+   {
+    "title": "Memorial Sloan Kettering: conjugated linoleic acid",
+    "url": "https://www.mskcc.org/cancer-care/integrative-medicine/herbs/conjugated-linoleic-acid"
+   },
+   {
+    "title": "CLA as a functional food: beneficial or not? Review",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37689911/"
+   }
+  ]
+ },
+ {
+  "id": "fat_burners",
+  "name": {
+   "en": "Fat burners (yohimbine and others)",
+   "de": "Fettburner (Yohimbin und andere)",
+   "fr": "Brûleurs de graisse (yohimbine et autres)",
+   "ar": "حارقات الدهون (اليوهمبين وغيره)"
+  },
+  "grade": "avoid",
+  "what": {
+   "en": "No pill melts fat away. Yohimbine has no solid proof for weight loss, and yohimbe is banned in food and supplements in the EU because it can be harmful.",
+   "de": "Keine Pille schmilzt Fett weg. Für Yohimbin gibt es keinen soliden Beleg beim Abnehmen, und Yohimbe ist in der EU in Lebensmitteln und Nahrungsergänzungsmitteln verboten, weil es schaden kann.",
+   "fr": "Aucune pilule ne fait fondre la graisse. Pour la yohimbine, il n’y a pas de preuve solide de perte de poids, et le yohimbe est interdit dans les aliments et compléments de l’UE car il peut être nocif.",
+   "ar": "لا توجد حبة تذيب الدهون. لا دليل متينا على أن اليوهمبين ينقص الوزن، واليوهمبي محظور في الأغذية والمكملات في الاتحاد الأوروبي لأنه قد يكون ضارا."
+  },
+  "dose": {
+   "en": "",
+   "de": "",
+   "fr": "",
+   "ar": ""
+  },
+  "when": {
+   "en": "",
+   "de": "",
+   "fr": "",
+   "ar": ""
+  },
+  "care": {
+   "en": "Yohimbine can cause high blood pressure, a racing heart, panic, seizures and heart attack. Slimming pills from the internet often hide medicines such as sibutramine, which was withdrawn because of heart risks. Chest pain, racing heart or panic after a pill: get medical help at once. Many of these substances are also banned in sport.",
+   "de": "Yohimbin kann hohen Blutdruck, Herzrasen, Panik, Krampfanfälle und Herzinfarkt auslösen. In Schlankheitspillen aus dem Internet stecken oft Arzneistoffe wie Sibutramin, das wegen Herzrisiken vom Markt genommen wurde. Bei Brustschmerz, Herzrasen oder Panik nach einer Pille: sofort ärztliche Hilfe holen. Viele dieser Stoffe sind auch im Sport verboten.",
+   "fr": "La yohimbine peut causer une tension élevée, un cœur qui s’emballe, une panique, des convulsions et un infarctus. Les pilules minceur vendues sur internet cachent souvent des médicaments comme la sibutramine, retirée à cause de risques pour le cœur. Douleur à la poitrine, cœur qui s’emballe ou panique après une pilule : demandez tout de suite une aide médicale. Beaucoup de ces substances sont aussi interdites dans le sport.",
+   "ar": "قد يسبب اليوهمبين ارتفاع ضغط الدم وتسارع القلب والهلع والتشنجات والنوبة القلبية. كثيرا ما تخفي حبوب التنحيف على الإنترنت أدوية مثل السيبوترامين الذي سُحب بسبب مخاطره على القلب. عند ألم في الصدر أو تسارع القلب أو هلع بعد تناول حبة: اطلب المساعدة الطبية فورا. كثير من هذه المواد محظور أيضا في الرياضة."
+  },
+  "origin": "both",
+  "sources": [
+   {
+    "title": "EU Regulation 2019/650: yohimbe prohibited in food",
+    "url": "https://www.legislation.gov.uk/eur/2019/650/data.htm"
+   },
+   {
+    "title": "NCCIH: yohimbe",
+    "url": "https://www.nccih.nih.gov/health/yohimbe"
+   },
+   {
+    "title": "NIH ODS: supplements for weight loss, consumer fact sheet",
+    "url": "https://ods.od.nih.gov/factsheets/WeightLoss-Consumer/"
+   },
+   {
+    "title": "FDA: hidden drug ingredients in weight loss products",
+    "url": "https://www.fda.gov/Drugs/ResourcesForYou/Consumers/QuestionsAnswers/ucm136187.htm"
+   },
+   {
+    "title": "AIS Sports Supplement Framework, group D",
+    "url": "https://www.ausport.gov.au/ais/nutrition/supplements/group_d"
+   }
+  ]
+ },
+ {
+  "id": "testosterone_boosters",
+  "name": {
+   "en": "Testosterone boosters",
+   "de": "Testosteron-Booster",
+   "fr": "Boosters de testostérone",
+   "ar": "معززات التستوستيرون"
+  },
+  "grade": "avoid",
+  "what": {
+   "en": "Tribulus, maca and similar mixes: most do not raise testosterone, and even those that do bring no proven extra muscle. Sleep, enough food and strength training matter more.",
+   "de": "Tribulus, Maca und ähnliche Mischungen: Die meisten erhöhen Testosteron nicht, und mehr Muskeln sind auch bei den übrigen nicht belegt. Schlaf, genug Essen und Krafttraining zählen mehr.",
+   "fr": "Tribulus, maca et mélanges semblables : la plupart n’augmentent pas la testostérone, et même pour les autres, un gain de muscle n’est pas prouvé. Le sommeil, assez de nourriture et la musculation comptent plus.",
+   "ar": "التريبولوس والماكا والخلطات المشابهة: معظمها لا يرفع التستوستيرون، وحتى ما يرفعه لم يثبت أنه يزيد العضلات. النوم والطعام الكافي وتمارين القوة أهم."
+  },
+  "dose": {
+   "en": "",
+   "de": "",
+   "fr": "",
+   "ar": ""
+  },
+  "when": {
+   "en": "",
+   "de": "",
+   "fr": "",
+   "ar": ""
+  },
+  "care": {
+   "en": "Such products can secretly contain anabolic steroids or similar drugs, which can cause serious liver damage, heart attack and a positive doping test. If you have signs of low testosterone, such as lasting tiredness or low desire, have your blood tested by a doctor.",
+   "de": "Solche Produkte können heimlich Anabolika oder ähnliche Stoffe enthalten. Die können schwere Leberschäden, Herzinfarkt und einen positiven Dopingtest verursachen. Bei Zeichen für zu wenig Testosteron, etwa ständiger Müdigkeit oder wenig Lust, lass dein Blut beim Arzt testen.",
+   "fr": "Ces produits peuvent contenir en secret des stéroïdes anabolisants ou des substances proches, qui peuvent causer de graves lésions du foie, un infarctus et un contrôle antidopage positif. En cas de signes de testostérone basse, comme une fatigue durable ou une baisse du désir, faites faire une prise de sang par un médecin.",
+   "ar": "قد تحتوي هذه المنتجات سرا على ستيرويدات بنائية أو مواد مشابهة قد تسبب ضررا شديدا في الكبد ونوبة قلبية ونتيجة إيجابية في فحص المنشطات. إذا ظهرت علامات انخفاض التستوستيرون مثل التعب المستمر أو ضعف الرغبة، فافحص دمك لدى الطبيب."
+  },
+  "origin": "both",
+  "sources": [
+   {
+    "title": "Testosterone boosters, systematic review, 2023",
+    "url": "https://www.nature.com/articles/s41443-023-00763-9"
+   },
+   {
+    "title": "NCCIH: supplements for bodybuilding, what the science says",
+    "url": "https://www.nccih.nih.gov/health/providers/digest/dietary-supplements-marketed-for-weight-loss-bodybuilding-and-sexual-enhancement-science"
+   },
+   {
+    "title": "FDA: bodybuilding products can be risky",
+    "url": "https://www.fda.gov/consumers/consumer-updates/caution-bodybuilding-products-can-be-risky"
+   },
+   {
+    "title": "FDA: bodybuilding products, heart attack, stroke, liver damage",
+    "url": "https://www.fda.gov/drugs/fraudulent-products/certain-bodybuilding-products-put-consumers-risk-heart-attack-stroke-serious-liver-damage-and-more"
+   },
+   {
+    "title": "AIS Sports Supplement Framework, group D",
+    "url": "https://www.ausport.gov.au/ais/nutrition/supplements/group_d"
+   }
+  ]
+ }
+]

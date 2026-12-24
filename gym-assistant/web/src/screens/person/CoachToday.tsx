@@ -25,6 +25,7 @@ import { GhostButton, Pill, RoundButton } from '../../ui/controls'
 import { Icon } from '../../ui/icons'
 import { DUR, EASE } from '../../ui/motion'
 import { Sheet } from '../../ui/Sheet'
+import { FoodLine } from './FoodLine'
 import { Dial, focusName, muscleTitle, Pick, Picture, placeName } from './parts'
 import { Tell } from './Tell'
 import '../../styles/person.css'
@@ -97,6 +98,8 @@ export function CoachToday() {
           ? <><Pill onClick={start}>{p('start')}</Pill><button type="button" className="link" onClick={() => setChanging(true)}>{p('change_today')}</button></>
           : <GhostButton onClick={() => setChanging(true)}>{p('train_anyway')}</GhostButton>}
       </div>
+
+      <FoodLine />
 
       {!done && day.focus && <CheckInRow p={p} />}
 

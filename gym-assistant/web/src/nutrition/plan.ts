@@ -18,6 +18,7 @@ import type { Food, Profile } from '../contracts/nutrition'
 import { DISCLAIMER, PLAN_TOLERANCE } from './constants'
 import { ZERO, addNutrients, filterFoods, fitsRole, nutrientsOf, proteinDensity, roundNutrients, stepOf } from './foods'
 import { mulberry32, seedFrom } from './rng'
+import { STYLE, type Style } from './styles'
 import { targets as computeTargets } from './targets'
 import type { DayPlan, MealSlot, Nutrients, PlanItem, PlanMeal, PlanOptions, Region, Result, Role, Targets, WeekPlan } from './types'
 
@@ -62,6 +63,7 @@ const MAX_PORTIONS: Record<Role, number> = {
   oil: 3,
   dish: 2.2,
   dairy: 2,
+  fat_side: 2.5,
   snack_protein: 2.5,
   snack_carb: 3,
 }
@@ -100,6 +102,7 @@ interface Build {
   proteinTarget: number
   fatTarget: number
   mealTargets: number[]
+  style: Style | null
 }
 
 function roundTo(x: number, step: number): number {
@@ -116,7 +119,7 @@ function densityFit(pd: number, density: number, dish: boolean): number {
 }
 
 function weightOf(f: Food, role: Role, b: Build): number {
-  let w = 1
+  let w = b.style ? b.style.like(f) : 1
   if (b.regionTag && f.tags.includes(b.regionTag)) w *= 3.5
   else if (b.otherRegionTag && f.tags.includes(b.otherRegionTag)) w *= 0.15
   if (!b.plantBased && f.tags.includes('substitute')) w *= 0.15
@@ -190,6 +193,35 @@ function chooseFoods(b: Build, split: { slot: MealSlot; share: number }[]): Slot
     if (!f) return false
     slots.push(makeSlot(f, role, meal, optional, b))
     return true
+  }
+
+  const st = b.style
+  if (st) {
+    const starch = (meal: number): void => { if (st.noStarch || !add('starch', meal)) add('vegetable', meal) }
+    const one = (meal: number, ...roles: Role[]): void => { roles.some((x) => add(x, meal)) }
+    split.forEach((m, meal) => {
+      const kcal = b.mealTargets[meal]
+      if (m.slot === 'breakfast') {
+        one(meal, 'breakfast_protein', 'protein')
+        if (st.noStarch) one(meal, 'vegetable'); else one(meal, 'breakfast_starch', 'fruit')
+        if (st.noStarch || kcal >= 450) add(st.noStarch ? 'fat_side' : 'breakfast_fat', meal, !st.noStarch)
+        if (!st.noStarch) add('fruit', meal, kcal < 300)
+        if (kcal >= 750 || b.density >= 0.28) add('dairy', meal, true)
+      } else if (m.slot === 'snack') {
+        if (st.noStarch) { one(meal, 'dairy', 'snack_protein', 'fat_side'); if (kcal >= 200) add('fat_side', meal, true) }
+        else { add('fruit', meal, b.density >= 0.3); if (kcal >= 140) one(meal, 'snack_protein', 'fat_side') }
+        if (kcal >= 380 && !st.carbMax) add('snack_carb', meal, true)
+      } else {
+        // a big plate, as when the day has only two or three meals, gets more on it
+        add('protein', meal); starch(meal); add('vegetable', meal); add('oil', meal, true)
+        if (st.noStarch) add('fat_side', meal, true)
+        if (kcal >= 650) add(st.noStarch ? 'dairy' : 'fruit', meal, true)
+        if (kcal >= 900) add('fat_side', meal, true)
+        if (kcal >= 1000 && !st.carbMax) add('bread', meal, true)
+        if (kcal >= 1000) add('dairy', meal, true)
+      }
+    })
+    return slots
   }
 
   // At most one mixed dish a day, so the other meals can still be tuned freely.
@@ -266,6 +298,8 @@ interface Goal {
   protein: number
   fat: number
   floor: number
+  /** Most grams of carbohydrate, where the style has a limit. */
+  carbMax?: number
 }
 
 /**
@@ -281,16 +315,20 @@ function tune(slots: Slot[], mealTargets: number[], goal: Goal, anchor = 1): voi
   const kc = slots.map((s) => s.food.per100g.kcal / 100)
   const pr = slots.map((s) => s.food.per100g.protein / 100)
   const ft = slots.map((s) => s.food.per100g.fat / 100)
+  const cb = slots.map((s) => s.food.per100g.carbs / 100)
   const usual = slots.map((s) => s.food.portion.grams)
+  const fatHigh = Math.max(0.4, (fatTarget * 9) / kcalTarget + 0.05)
   const mealK = mealTargets.map(() => 0)
   let K = 0
   let P = 0
   let F = 0
+  let C = 0
   for (let i = 0; i < n; i++) {
     const s = slots[i]
     K += s.g * kc[i]
     P += s.g * pr[i]
     F += s.g * ft[i]
+    C += s.g * cb[i]
     mealK[s.meal] += s.g * kc[i]
   }
   const regOf = (i: number, g: number) => {
@@ -301,7 +339,7 @@ function tune(slots: Slot[], mealTargets: number[], goal: Goal, anchor = 1): voi
     const d = (k - mealTargets[m]) / mealTargets[m]
     return W_MEAL * d * d
   }
-  const globalCost = (k: number, p: number, f: number) => {
+  const globalCost = (k: number, p: number, f: number, ch: number) => {
     const dk = (k - kcalTarget) / kcalTarget
     const dp = (p - proteinTarget) / proteinTarget
     const df = (f - fatTarget) / fatTarget
@@ -310,7 +348,8 @@ function tune(slots: Slot[], mealTargets: number[], goal: Goal, anchor = 1): voi
     // The fixed part makes even one kcal under the floor worse than any amount over it that is still on target.
     if (k < floor) c += 8 + 40 * W_KCAL * ((floor - k) / floor) * ((floor - k) / floor)
     const share = k > 0 ? (f * 9) / k : 0
-    if (share > 0.4) c += W_FAT * (share - 0.4) * (share - 0.4)
+    if (share > fatHigh) c += W_FAT * (share - fatHigh) * (share - fatHigh)
+    if (goal.carbMax && ch > goal.carbMax) c += 2 + W_PROTEIN * ((ch - goal.carbMax) / goal.carbMax) ** 2
     else if (share < 0.18) c += W_FAT * (0.18 - share) * (0.18 - share)
     return c
   }
@@ -319,6 +358,7 @@ function tune(slots: Slot[], mealTargets: number[], goal: Goal, anchor = 1): voi
     let k = K + di * kc[i]
     let p = P + di * pr[i]
     let f = F + di * ft[i]
+    let ch = C + di * cb[i]
     let d = regOf(i, slots[i].g + di) - regOf(i, slots[i].g)
     const mi = slots[i].meal
     if (j < 0) {
@@ -327,6 +367,7 @@ function tune(slots: Slot[], mealTargets: number[], goal: Goal, anchor = 1): voi
       k += dj * kc[j]
       p += dj * pr[j]
       f += dj * ft[j]
+      ch += dj * cb[j]
       d += regOf(j, slots[j].g + dj) - regOf(j, slots[j].g)
       const mj = slots[j].meal
       if (mi === mj) {
@@ -336,7 +377,7 @@ function tune(slots: Slot[], mealTargets: number[], goal: Goal, anchor = 1): voi
         d += mealCost(mj, mealK[mj] + dj * kc[j]) - mealCost(mj, mealK[mj])
       }
     }
-    return d + globalCost(k, p, f) - globalCost(K, P, F)
+    return d + globalCost(k, p, f, ch) - globalCost(K, P, F, C)
   }
   const canMove = (i: number, d: number) => {
     const g = slots[i].g + d
@@ -351,6 +392,7 @@ function tune(slots: Slot[], mealTargets: number[], goal: Goal, anchor = 1): voi
     K += d * kc[i]
     P += d * pr[i]
     F += d * ft[i]
+    C += d * cb[i]
     mealK[slots[i].meal] += d * kc[i]
   }
 
@@ -504,6 +546,7 @@ interface PlanFrame {
   region: Region
   seed: number
   floorKcal: number
+  style: Style | null
 }
 
 function assemble(slots: Slot[], frame: PlanFrame, extraWarnings: string[]): DayPlan {
@@ -540,13 +583,14 @@ function assemble(slots: Slot[], frame: PlanFrame, extraWarnings: string[]): Day
     region: frame.region,
     seed: frame.seed,
     floorKcal: frame.floorKcal,
+    ...(frame.style ? { style: frame.style.id } : {}),
     warnings,
     disclaimer: DISCLAIMER,
   }
 }
 
 function indexByRole(pool: Food[]): Map<Role, Food[]> {
-  const roles: Role[] = ['breakfast_starch', 'breakfast_protein', 'breakfast_fat', 'protein', 'starch', 'bread', 'vegetable', 'fruit', 'oil', 'dish', 'dairy', 'snack_protein', 'snack_carb']
+  const roles: Role[] = ['breakfast_starch', 'breakfast_protein', 'breakfast_fat', 'protein', 'starch', 'bread', 'vegetable', 'fruit', 'oil', 'dish', 'dairy', 'fat_side', 'snack_protein', 'snack_carb']
   const map = new Map<Role, Food[]>()
   for (const r of roles) map.set(r, pool.filter((f) => fitsRole(f, r)))
   return map
@@ -554,13 +598,19 @@ function indexByRole(pool: Food[]): Map<Role, Food[]> {
 
 /** The roles a plan cannot be built without. */
 const REQUIRED: Role[] = ['breakfast_starch', 'breakfast_protein', 'protein', 'starch', 'vegetable', 'fruit']
+const REQUIRED_STYLE: Role[] = ['protein', 'vegetable', 'fat_side']
 
-function buildDay(profile: Profile, t: Targets, foods: Food[], seed: number, region: Region, recent: Map<string, number>): Result<DayPlan> {
+/** What the day is to be, beyond the profile: the way of eating, and when there are meals. */
+interface Form { style: Style | null; split: { slot: MealSlot; share: number }[] }
+
+function buildDay(profile: Profile, t: Pick<Targets, 'calories' | 'protein' | 'fat' | 'carbs' | 'floorKcal'>, foods: Food[], seed: number, region: Region, recent: Map<string, number>, form: Form = { style: null, split: SPLITS[profile.mealsPerDay] }): Result<DayPlan> {
+  const { style, split } = form
   const pool = filterFoods(foods, profile.diet, profile.avoid)
+    .filter((f) => !style || style.allow(f))
     .filter((f) => f.per100g.kcal > 0 && f.portion.grams > 0)
     .sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))
   const byRole = indexByRole(pool)
-  const missing = REQUIRED.filter((r) => (byRole.get(r) ?? []).length < 1)
+  const missing = (style ? REQUIRED_STYLE : REQUIRED).filter((r) => (byRole.get(r) ?? []).length < 1)
   if (missing.length > 0)
     return {
       ok: false,
@@ -572,7 +622,6 @@ function buildDay(profile: Profile, t: Targets, foods: Food[], seed: number, reg
       ],
     }
 
-  const split = SPLITS[profile.mealsPerDay]
   const mealTargets = split.map((m) => m.share * t.calories)
   const b: Build = {
     pool,
@@ -588,11 +637,12 @@ function buildDay(profile: Profile, t: Targets, foods: Food[], seed: number, reg
     proteinTarget: t.protein,
     fatTarget: t.fat,
     mealTargets,
+    style,
   }
   const slots = chooseFoods(b, split)
   seedAmounts(slots, mealTargets)
 
-  const goal: Goal = { kcal: t.calories, protein: t.protein, fat: t.fat, floor: t.floorKcal }
+  const goal: Goal = { kcal: t.calories, protein: t.protein, fat: t.fat, floor: t.floorKcal, ...(style?.carbMax ? { carbMax: style.carbMax } : {}) }
   for (let round = 0; round < 14; round++) {
     tune(slots, mealTargets, goal)
     const totals = totalsOf(slots)
@@ -612,6 +662,7 @@ function buildDay(profile: Profile, t: Targets, foods: Food[], seed: number, reg
     region,
     seed,
     floorKcal: t.floorKcal,
+    style,
   }
   return { ok: true, value: assemble(slots, frame, []) }
 }
@@ -640,6 +691,26 @@ export function mealPlan(profile: Profile, foods: Food[], options?: PlanOptions)
   const recent = new Map<string, number>()
   for (const id of options?.recentlyUsed ?? []) recent.set(id, 0.3)
   return buildDay(checkedProfile(profile), t.value, foods, seed, region, recent)
+}
+
+/**
+ * A day for given numbers, way of eating and meals: what the programme uses, where the numbers
+ * change with the training of the day. Of `tries` plans the one with the highest `score` is taken
+ * (the programme scores vitamins and minerals); plans on target come before plans that are not.
+ */
+export function planDay(profile: Profile, t: Pick<Targets, 'calories' | 'protein' | 'fat' | 'carbs' | 'floorKcal'>, foods: Food[], o: { style: Style; split: { slot: MealSlot; share: number }[]; seed: number; region: Region; recentlyUsed?: readonly string[]; tries?: number; score?: (p: DayPlan) => number }): Result<DayPlan> {
+  const recent = new Map<string, number>((o.recentlyUsed ?? []).map((id) => [id, 0.3]))
+  let best: DayPlan | null = null
+  let top = -Infinity
+  let failed: Result<DayPlan> | null = null
+  for (let i = 0; i < (o.tries ?? 1); i++) {
+    const r = buildDay(checkedProfile(profile), t, foods, o.seed * 31 + i, o.region, recent, { style: o.style, split: o.split })
+    if (!r.ok) { failed = r; break }
+    const carbs = o.style.carbMax && r.value.totals.carbs > o.style.carbMax * 1.1 ? 500 : 0
+    const s = (r.value.withinTolerance ? 1000 : 0) - carbs + (o.score?.(r.value) ?? 0)
+    if (s > top) { top = s; best = r.value }
+  }
+  return best ? { ok: true, value: best } : (failed ?? { ok: false, errors: [] })
 }
 
 /** The profile as the targets saw it (meals per day clamped, avoid list cleaned). */
@@ -715,7 +786,8 @@ export function swap(plan: DayPlan, mealIndex: number, itemIndex: number, foods:
   }
   const current = slots[at]
   const onPlan = new Set(slots.map((s) => s.food.id))
-  const allowed = filterFoods(foods, plan.diet, plan.avoid).filter((f) => f.per100g.kcal > 0 && f.group === current.food.group && !onPlan.has(f.id))
+  const style = plan.style ? STYLE[plan.style] : null
+  const allowed = filterFoods(foods, plan.diet, plan.avoid).filter((f) => (!style || style.allow(f)) && f.per100g.kcal > 0 && f.group === current.food.group && !onPlan.has(f.id))
   const sameJob = allowed.filter((f) => fitsRole(f, current.role))
   let candidates = sameJob.length > 0 ? sameJob : allowed.filter((f) => !f.tags.includes('alcohol'))
   const history = current.history ?? []
@@ -750,7 +822,7 @@ export function swap(plan: DayPlan, mealIndex: number, itemIndex: number, foods:
     if (!close(g)) continue
     const pinned = { step: l.step, least: l.least, min: close(g - l.step) ? g - l.step : g, max: close(g + l.step) ? g + l.step : g }
     trial[at] = { ...current, food: f, ...pinned, g, g0: g, history: restarted ? [current.food.id] : [...history, current.food.id] }
-    const goal: Goal = { kcal: plan.target.kcal, protein: plan.target.protein, fat: plan.target.fat, floor: plan.floorKcal }
+    const goal: Goal = { kcal: plan.target.kcal, protein: plan.target.protein, fat: plan.target.fat, floor: plan.floorKcal, ...(style?.carbMax ? { carbMax: style.carbMax } : {}) }
     let totals = totalsOf(trial)
     let dev = deviationOf(totals, plan.target.kcal, plan.target.protein)
     if (!inTolerance(dev) || totals.kcal < plan.floorKcal) {
@@ -772,6 +844,7 @@ export function swap(plan: DayPlan, mealIndex: number, itemIndex: number, foods:
       region: plan.region,
       seed: plan.seed,
       floorKcal: plan.floorKcal,
+      style,
     }
     return assemble(trial, frame, [])
   }

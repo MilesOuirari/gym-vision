@@ -1,0 +1,909 @@
+{
+ "vit_a": {
+  "kind": "pri",
+  "male": 750,
+  "female": 650,
+  "upper": 3000,
+  "upperFrom": "all",
+  "does": {
+   "en": "Needed for sight, skin and defence against infection. The limit counts only retinol from animal foods and supplements, not carotene from plants.",
+   "de": "Wichtig für Augen, Haut und Abwehr. Die Obergrenze gilt nur für Retinol aus tierischen Lebensmitteln und Präparaten, nicht für Carotin aus Pflanzen.",
+   "fr": "Nécessaire à la vue, à la peau et aux défenses. La limite ne compte que le rétinol des aliments d’origine animale et des compléments, pas le carotène des plantes.",
+   "ar": "ضروري للنظر والجلد ومقاومة العدوى. الحد الأعلى يخص الريتينول من الأطعمة الحيوانية والمكملات فقط، ولا يشمل الكاروتين من النباتات."
+  },
+  "short": [],
+  "sources": [
+   {
+    "title": "EFSA, Dietary Reference Values, summary report 2017",
+    "url": "https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf"
+   },
+   {
+    "title": "EFSA, Overview on Tolerable Upper Intake Levels, version 11, August 2025: preformed vitamin A only",
+    "url": "https://www.efsa.europa.eu/sites/default/files/2024-05/ul-summary-report.pdf"
+   },
+   {
+    "title": "EFSA 2024, upper intake level for preformed vitamin A and beta-carotene",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11154838"
+   },
+   {
+    "title": "NHS: vitamin A",
+    "url": "https://www.nhs.uk/conditions/vitamins-and-minerals/vitamin-a/"
+   }
+  ]
+ },
+ "vit_b1": {
+  "kind": "pri",
+  "male": 1.1,
+  "female": 0.9,
+  "upper": null,
+  "does": {
+   "en": "Helps turn carbohydrates into energy and keeps nerves working. If you eat more, you need more.",
+   "de": "Hilft, aus Kohlenhydraten Energie zu machen, und hält die Nerven gesund. Wer mehr isst, braucht mehr.",
+   "fr": "Aide à tirer l’énergie des glucides et au bon travail des nerfs. Plus on mange, plus on en a besoin.",
+   "ar": "يساعد الجسم على تحويل الكربوهيدرات إلى طاقة ويحافظ على عمل الأعصاب. من يأكل أكثر يحتاج إلى كمية أكبر."
+  },
+  "short": [
+   "keto"
+  ],
+  "sources": [
+   {
+    "title": "EFSA, Dietary Reference Values, summary report 2017: EFSA sets 0.1 mg per MJ; fixed here for 10.8 MJ (men) and 8.7 MJ (women), age 30-39, moderately active",
+    "url": "https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf"
+   },
+   {
+    "title": "EFSA, Overview on Tolerable Upper Intake Levels, version 11, August 2025: no upper level set",
+    "url": "https://www.efsa.europa.eu/sites/default/files/2024-05/ul-summary-report.pdf"
+   },
+   {
+    "title": "NHS: B vitamins and folic acid",
+    "url": "https://www.nhs.uk/conditions/vitamins-and-minerals/vitamin-b/"
+   },
+   {
+    "title": "Low thiamine status in adults following low-carbohydrate or ketogenic diets, 2024",
+    "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11490449/"
+   }
+  ]
+ },
+ "vit_b2": {
+  "kind": "pri",
+  "male": 1.6,
+  "female": 1.6,
+  "upper": null,
+  "does": {
+   "en": "Helps release energy from food and keeps skin and eyes healthy.",
+   "de": "Hilft, Energie aus dem Essen zu gewinnen, und hält Haut und Augen gesund.",
+   "fr": "Aide à libérer l’énergie des aliments et à garder la peau et les yeux en bonne santé.",
+   "ar": "يساعد على إطلاق الطاقة من الطعام ويحافظ على صحة الجلد والعينين."
+  },
+  "short": [
+   "vegan"
+  ],
+  "sources": [
+   {
+    "title": "EFSA, Dietary Reference Values, summary report 2017",
+    "url": "https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf"
+   },
+   {
+    "title": "EFSA, Overview on Tolerable Upper Intake Levels, version 11, August 2025: no upper level set",
+    "url": "https://www.efsa.europa.eu/sites/default/files/2024-05/ul-summary-report.pdf"
+   },
+   {
+    "title": "EFSA 2017, Dietary Reference Values for riboflavin",
+    "url": "https://efsa.europa.eu/en/efsajournal/pub/4919"
+   },
+   {
+    "title": "NHS: B vitamins and folic acid",
+    "url": "https://www.nhs.uk/conditions/vitamins-and-minerals/vitamin-b/"
+   },
+   {
+    "title": "Verbraucherzentrale: vegan diet and nutrients to watch",
+    "url": "https://www.verbraucherzentrale.de/wissen/lebensmittel/nahrungsergaenzungsmittel/vegane-ernaehrung-welche-nahrungsergaenzung-ist-sinnvoll-13323"
+   }
+  ]
+ },
+ "vit_b3": {
+  "kind": "pri",
+  "male": 17,
+  "female": 14,
+  "upper": 10,
+  "upperFrom": "supplements",
+  "does": {
+   "en": "Helps release energy from food; the body also makes some from protein. The limit is for nicotinic acid in supplements, for nicotinamide it is 900 mg.",
+   "de": "Hilft, Energie aus dem Essen zu gewinnen; der Körper bildet auch etwas davon aus Eiweiß. Die Obergrenze gilt für Nicotinsäure in Präparaten, für Nicotinamid liegt sie bei 900 mg.",
+   "fr": "Aide à libérer l’énergie des aliments ; le corps en fabrique aussi un peu à partir des protéines. La limite vaut pour l’acide nicotinique des compléments, pour le nicotinamide elle est de 900 mg.",
+   "ar": "يساعد على إطلاق الطاقة من الطعام، ويصنع الجسم جزءا منه من البروتين. الحد الأعلى يخص حمض النيكوتينيك في المكملات، أما النيكوتيناميد فحده 900 mg."
+  },
+  "short": [],
+  "sources": [
+   {
+    "title": "EFSA, Dietary Reference Values, summary report 2017: EFSA sets 1.6 mg niacin equivalents per MJ; fixed here for 10.8 MJ (men) and 8.7 MJ (women), age 30-39, moderately active",
+    "url": "https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf"
+   },
+   {
+    "title": "EFSA, Overview on Tolerable Upper Intake Levels, version 11, August 2025: 10 mg nicotinic acid, 900 mg nicotinamide",
+    "url": "https://www.efsa.europa.eu/sites/default/files/2024-05/ul-summary-report.pdf"
+   },
+   {
+    "title": "NHS: B vitamins and folic acid",
+    "url": "https://www.nhs.uk/conditions/vitamins-and-minerals/vitamin-b/"
+   }
+  ]
+ },
+ "vit_b5": {
+  "kind": "ai",
+  "male": 5,
+  "female": 5,
+  "upper": null,
+  "does": {
+   "en": "Helps the body use fat, carbohydrates and protein. It is found in almost all foods.",
+   "de": "Hilft dem Körper, Fett, Kohlenhydrate und Eiweiß zu nutzen. Es steckt in fast allen Lebensmitteln.",
+   "fr": "Aide le corps à utiliser les graisses, les glucides et les protéines. Presque tous les aliments en contiennent.",
+   "ar": "يساعد الجسم على استخدام الدهون والكربوهيدرات والبروتين. ويوجد في كل الأطعمة تقريبا."
+  },
+  "short": [],
+  "sources": [
+   {
+    "title": "EFSA, Dietary Reference Values, summary report 2017",
+    "url": "https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf"
+   },
+   {
+    "title": "EFSA, Overview on Tolerable Upper Intake Levels, version 11, August 2025: no upper level set",
+    "url": "https://www.efsa.europa.eu/sites/default/files/2024-05/ul-summary-report.pdf"
+   },
+   {
+    "title": "NHS: B vitamins and folic acid",
+    "url": "https://www.nhs.uk/conditions/vitamins-and-minerals/vitamin-b/"
+   }
+  ]
+ },
+ "vit_b6": {
+  "kind": "pri",
+  "male": 1.7,
+  "female": 1.6,
+  "upper": 12,
+  "upperFrom": "all",
+  "does": {
+   "en": "Helps use protein and make blood. Too much from supplements over a long time can damage nerves.",
+   "de": "Hilft, Eiweiß zu nutzen und Blut zu bilden. Zu viel aus Präparaten über lange Zeit kann die Nerven schädigen.",
+   "fr": "Aide à utiliser les protéines et à former le sang. Trop de compléments pendant longtemps peut abîmer les nerfs.",
+   "ar": "يساعد على استخدام البروتين وتكوين الدم. الإكثار منه في المكملات لمدة طويلة قد يضر الأعصاب."
+  },
+  "short": [],
+  "sources": [
+   {
+    "title": "EFSA, Dietary Reference Values, summary report 2017",
+    "url": "https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf"
+   },
+   {
+    "title": "EFSA, Overview on Tolerable Upper Intake Levels, version 11, August 2025",
+    "url": "https://www.efsa.europa.eu/sites/default/files/2024-05/ul-summary-report.pdf"
+   },
+   {
+    "title": "EFSA 2023, upper intake level for vitamin B6",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10189633"
+   },
+   {
+    "title": "NHS: B vitamins and folic acid",
+    "url": "https://www.nhs.uk/conditions/vitamins-and-minerals/vitamin-b/"
+   }
+  ]
+ },
+ "vit_b7": {
+  "kind": "ai",
+  "male": 40,
+  "female": 40,
+  "upper": null,
+  "does": {
+   "en": "Helps the body make and use fat. A lack is very rare. High doses can disturb blood tests.",
+   "de": "Hilft dem Körper, Fett zu bilden und zu nutzen. Ein Mangel ist sehr selten. Hohe Dosen können Bluttests stören.",
+   "fr": "Aide le corps à fabriquer et à utiliser les graisses. Un manque est très rare. De fortes doses peuvent fausser les analyses de sang.",
+   "ar": "يساعد الجسم على تكوين الدهون واستخدامها. نقصه نادر جدا. الجرعات العالية قد تؤثر في نتائج تحاليل الدم."
+  },
+  "short": [],
+  "sources": [
+   {
+    "title": "EFSA, Dietary Reference Values, summary report 2017",
+    "url": "https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf"
+   },
+   {
+    "title": "EFSA, Overview on Tolerable Upper Intake Levels, version 11, August 2025: no upper level set",
+    "url": "https://www.efsa.europa.eu/sites/default/files/2024-05/ul-summary-report.pdf"
+   },
+   {
+    "title": "NHS: B vitamins and folic acid",
+    "url": "https://www.nhs.uk/conditions/vitamins-and-minerals/vitamin-b/"
+   },
+   {
+    "title": "Verbraucherzentrale: maximum amounts and warnings, based on BfR",
+    "url": "https://www.verbraucherzentrale.de/wissen/lebensmittel/nahrungsergaenzungsmittel/mikronaehrstoffe-ab-wann-ist-es-zu-viel-13392"
+   }
+  ]
+ },
+ "vit_b9": {
+  "kind": "pri",
+  "male": 330,
+  "female": 330,
+  "upper": 1000,
+  "upperFrom": "supplements",
+  "does": {
+   "en": "Needed for new cells and blood, and very important before and in early pregnancy. The limit is for folic acid from supplements and enriched foods.",
+   "de": "Wichtig für neue Zellen und Blut, besonders vor und zu Beginn einer Schwangerschaft. Die Obergrenze gilt für Folsäure aus Präparaten und angereicherten Lebensmitteln.",
+   "fr": "Nécessaire aux nouvelles cellules et au sang, surtout avant et au début d’une grossesse. La limite vaut pour l’acide folique des compléments et des aliments enrichis.",
+   "ar": "ضروري لتكوين الخلايا الجديدة والدم، وهو مهم جدا قبل الحمل وفي بدايته. الحد الأعلى يخص حمض الفوليك من المكملات والأطعمة المدعمة."
+  },
+  "short": [
+   "women",
+   "keto"
+  ],
+  "sources": [
+   {
+    "title": "EFSA, Dietary Reference Values, summary report 2017: in dietary folate equivalents",
+    "url": "https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf"
+   },
+   {
+    "title": "EFSA, Overview on Tolerable Upper Intake Levels, version 11, August 2025: added folic acid only",
+    "url": "https://www.efsa.europa.eu/sites/default/files/2024-05/ul-summary-report.pdf"
+   },
+   {
+    "title": "EFSA 2023, upper intake level for folate",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10641704"
+   },
+   {
+    "title": "UK government: folic acid",
+    "url": "https://www.gov.uk/government/publications/folic-acid/folic-acid"
+   },
+   {
+    "title": "Micronutrient quality of weight-loss diets, A TO Z study, 2010",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/20573800/"
+   }
+  ]
+ },
+ "vit_b12": {
+  "kind": "ai",
+  "male": 4,
+  "female": 4,
+  "upper": null,
+  "does": {
+   "en": "Needed for blood and nerves. It is found almost only in animal foods, so vegans need a supplement.",
+   "de": "Wichtig für Blut und Nerven. Es steckt fast nur in tierischen Lebensmitteln, daher brauchst du bei veganer Ernährung ein Präparat.",
+   "fr": "Nécessaire au sang et aux nerfs. On la trouve presque seulement dans les aliments d’origine animale : si vous êtes végane, il vous faut un complément.",
+   "ar": "ضروري للدم والأعصاب. يوجد تقريبا في الأطعمة الحيوانية فقط، لذلك يحتاج النباتيون الصرف إلى مكمل."
+  },
+  "short": [
+   "vegan",
+   "vegetarian",
+   "over_65"
+  ],
+  "sources": [
+   {
+    "title": "EFSA, Dietary Reference Values, summary report 2017",
+    "url": "https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf"
+   },
+   {
+    "title": "EFSA, Overview on Tolerable Upper Intake Levels, version 11, August 2025: no harmful effects known",
+    "url": "https://www.efsa.europa.eu/sites/default/files/2024-05/ul-summary-report.pdf"
+   },
+   {
+    "title": "BfR: vitamin B12 in a plant-based diet",
+    "url": "https://www.bfr.bund.de/fragen-und-antworten/thema/vitamin-b12-bei-pflanzenbasierter-ernaehrung-besonders-auf-eine-angemessene-versorgung-achten/"
+   },
+   {
+    "title": "NHS: the vegan diet",
+    "url": "https://www.nhs.uk/live-well/eat-well/how-to-eat-a-balanced-diet/the-vegan-diet/"
+   }
+  ]
+ },
+ "vit_c": {
+  "kind": "pri",
+  "male": 110,
+  "female": 95,
+  "upper": null,
+  "does": {
+   "en": "Protects cells, helps wounds heal and helps the body take up iron from plants.",
+   "de": "Schützt die Zellen, hilft bei der Wundheilung und hilft, Eisen aus Pflanzen aufzunehmen.",
+   "fr": "Protège les cellules, aide les plaies à guérir et aide à absorber le fer des plantes.",
+   "ar": "يحمي الخلايا ويساعد على التئام الجروح وعلى امتصاص الحديد من النباتات."
+  },
+  "short": [
+   "keto"
+  ],
+  "sources": [
+   {
+    "title": "EFSA, Dietary Reference Values, summary report 2017",
+    "url": "https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf"
+   },
+   {
+    "title": "EFSA, Overview on Tolerable Upper Intake Levels, version 11, August 2025: no upper level set",
+    "url": "https://www.efsa.europa.eu/sites/default/files/2024-05/ul-summary-report.pdf"
+   },
+   {
+    "title": "NHS: vitamin C",
+    "url": "https://www.nhs.uk/conditions/vitamins-and-minerals/vitamin-c/"
+   },
+   {
+    "title": "NHS: the vegan diet",
+    "url": "https://www.nhs.uk/live-well/eat-well/how-to-eat-a-balanced-diet/the-vegan-diet/"
+   },
+   {
+    "title": "Micronutrient quality of weight-loss diets, A TO Z study, 2010",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/20573800/"
+   }
+  ]
+ },
+ "vit_d": {
+  "kind": "ai",
+  "male": 15,
+  "female": 15,
+  "upper": 100,
+  "upperFrom": "all",
+  "does": {
+   "en": "Helps the body take up calcium for bones and muscles. The skin makes it in the sun; the amount here is for days with little sun.",
+   "de": "Hilft, Calcium für Knochen und Muskeln aufzunehmen. Die Haut bildet es in der Sonne; die Menge hier gilt für Tage mit wenig Sonne.",
+   "fr": "Aide à absorber le calcium pour les os et les muscles. La peau en fabrique au soleil ; la quantité indiquée vaut pour les jours de faible soleil.",
+   "ar": "يساعد على امتصاص الكالسيوم للعظام والعضلات. يصنعه الجلد في الشمس، والكمية هنا للأيام القليلة الشمس."
+  },
+  "short": [
+   "little_sun",
+   "over_65",
+   "vegan",
+   "no_fish"
+  ],
+  "sources": [
+   {
+    "title": "EFSA, Dietary Reference Values, summary report 2017: assumes little vitamin D from the skin",
+    "url": "https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf"
+   },
+   {
+    "title": "EFSA, Overview on Tolerable Upper Intake Levels, version 11, August 2025",
+    "url": "https://www.efsa.europa.eu/sites/default/files/2024-05/ul-summary-report.pdf"
+   },
+   {
+    "title": "EFSA 2023, upper intake level for vitamin D",
+    "url": "https://efsa.europa.eu/en/efsajournal/pub/8145"
+   },
+   {
+    "title": "NHS: vitamin D",
+    "url": "https://www.nhs.uk/conditions/vitamins-and-minerals/vitamin-d/"
+   }
+  ]
+ },
+ "vit_e": {
+  "kind": "ai",
+  "male": 13,
+  "female": 11,
+  "upper": 300,
+  "upperFrom": "all",
+  "does": {
+   "en": "Protects the fat in your cells. Very high doses can make bleeding more likely.",
+   "de": "Schützt das Fett in deinen Zellen. Sehr hohe Dosen können Blutungen fördern.",
+   "fr": "Protège les graisses de vos cellules. De très fortes doses peuvent favoriser les saignements.",
+   "ar": "يحمي الدهون في خلايا الجسم. الجرعات العالية جدا قد تزيد خطر النزيف."
+  },
+  "short": [
+   "low_calorie"
+  ],
+  "sources": [
+   {
+    "title": "EFSA, Dietary Reference Values, summary report 2017: as alpha-tocopherol",
+    "url": "https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf"
+   },
+   {
+    "title": "EFSA, Overview on Tolerable Upper Intake Levels, version 11, August 2025",
+    "url": "https://www.efsa.europa.eu/sites/default/files/2024-05/ul-summary-report.pdf"
+   },
+   {
+    "title": "EFSA 2024, upper intake level for vitamin E (300 mg kept)",
+    "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11294871/"
+   },
+   {
+    "title": "Micronutrient gaps in three commercial weight-loss diet plans, Nutrients 2018",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29361684/"
+   }
+  ]
+ },
+ "vit_k": {
+  "kind": "ai",
+  "male": 70,
+  "female": 70,
+  "upper": null,
+  "does": {
+   "en": "Needed for blood clotting and good for bones. If you take blood thinners, keep your intake steady and ask your doctor.",
+   "de": "Wichtig für die Blutgerinnung und gut für die Knochen. Wenn du Blutverdünner nimmst, halte die Menge gleichmäßig und frag deinen Arzt.",
+   "fr": "Nécessaire à la coagulation du sang et utile aux os. Si vous prenez un anticoagulant, gardez un apport régulier et demandez conseil à votre médecin.",
+   "ar": "ضروري لتخثر الدم ومفيد للعظام. إذا كنت تتناول أدوية مميعة للدم، فحافظ على كمية ثابتة واسأل طبيبك."
+  },
+  "short": [],
+  "sources": [
+   {
+    "title": "EFSA, Dietary Reference Values, summary report 2017: vitamin K1 only",
+    "url": "https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf"
+   },
+   {
+    "title": "EFSA, Overview on Tolerable Upper Intake Levels, version 11, August 2025: no upper level set",
+    "url": "https://www.efsa.europa.eu/sites/default/files/2024-05/ul-summary-report.pdf"
+   },
+   {
+    "title": "NHS: vitamin K",
+    "url": "https://www.nhs.uk/conditions/vitamins-and-minerals/vitamin-k/"
+   },
+   {
+    "title": "NIH ODS: vitamin K, consumer fact sheet",
+    "url": "https://ods.od.nih.gov/factsheets/VitaminK-Consumer"
+   }
+  ]
+ },
+ "calcium": {
+  "kind": "pri",
+  "male": 1000,
+  "female": 1000,
+  "over": {
+   "age": 25,
+   "male": 950,
+   "female": 950
+  },
+  "upper": 2500,
+  "upperFrom": "all",
+  "does": {
+   "en": "Builds bones and teeth and is needed for muscles and blood clotting. Adults under 25 need slightly more.",
+   "de": "Baut Knochen und Zähne auf und wird für Muskeln und Blutgerinnung gebraucht. Erwachsene unter 25 brauchen etwas mehr.",
+   "fr": "Construit les os et les dents et sert aux muscles et à la coagulation. Les adultes de moins de 25 ans ont besoin d’un peu plus.",
+   "ar": "يبني العظام والأسنان وتحتاج إليه العضلات وتخثر الدم. البالغون دون 25 سنة يحتاجون إلى كمية أكبر قليلا."
+  },
+  "short": [
+   "vegan",
+   "dairy_free",
+   "low_calorie"
+  ],
+  "sources": [
+   {
+    "title": "EFSA, Dietary Reference Values, summary report 2017: 1000 mg at 18-24 years, 950 mg from 25 years",
+    "url": "https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf"
+   },
+   {
+    "title": "EFSA, Overview on Tolerable Upper Intake Levels, version 11, August 2025",
+    "url": "https://www.efsa.europa.eu/sites/default/files/2024-05/ul-summary-report.pdf"
+   },
+   {
+    "title": "NHS: calcium",
+    "url": "https://www.nhs.uk/conditions/vitamins-and-minerals/calcium/"
+   },
+   {
+    "title": "NHS: the vegan diet",
+    "url": "https://www.nhs.uk/live-well/eat-well/how-to-eat-a-balanced-diet/the-vegan-diet/"
+   },
+   {
+    "title": "Micronutrient gaps in three commercial weight-loss diet plans, Nutrients 2018",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29361684/"
+   }
+  ]
+ },
+ "copper": {
+  "kind": "ai",
+  "male": 1.6,
+  "female": 1.3,
+  "upper": 5,
+  "upperFrom": "all",
+  "does": {
+   "en": "Helps the body use iron and make energy. A lot of zinc over a long time can cause a lack of copper.",
+   "de": "Hilft dem Körper, Eisen zu nutzen und Energie zu gewinnen. Viel Zink über lange Zeit kann zu Kupfermangel führen.",
+   "fr": "Aide le corps à utiliser le fer et à produire de l’énergie. Beaucoup de zinc pendant longtemps peut causer un manque de cuivre.",
+   "ar": "يساعد الجسم على استخدام الحديد وإنتاج الطاقة. تناول الكثير من الزنك لمدة طويلة قد يسبب نقص النحاس."
+  },
+  "short": [],
+  "sources": [
+   {
+    "title": "EFSA, Dietary Reference Values, summary report 2017",
+    "url": "https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf"
+   },
+   {
+    "title": "EFSA, Overview on Tolerable Upper Intake Levels, version 11, August 2025: 5 mg; since 2023 EFSA also uses an acceptable daily intake of 0.07 mg per kg body weight",
+    "url": "https://www.efsa.europa.eu/sites/default/files/2024-05/ul-summary-report.pdf"
+   },
+   {
+    "title": "NIH ODS: zinc, consumer fact sheet",
+    "url": "https://ods.od.nih.gov/factsheets/Zinc-Consumer/"
+   }
+  ]
+ },
+ "iodine": {
+  "kind": "ai",
+  "male": 150,
+  "female": 150,
+  "upper": 600,
+  "upperFrom": "all",
+  "does": {
+   "en": "The thyroid needs it to make its hormones, which steer how much energy you burn. If you have a thyroid disease, ask your doctor.",
+   "de": "Die Schilddrüse braucht es für ihre Hormone, die deinen Energieverbrauch steuern. Bei einer Schilddrüsenkrankheit frag deinen Arzt.",
+   "fr": "La thyroïde en a besoin pour ses hormones, qui règlent votre dépense d’énergie. En cas de maladie de la thyroïde, demandez conseil à votre médecin.",
+   "ar": "تحتاج إليه الغدة الدرقية لصنع هرموناتها التي تنظم حرق الطاقة. إذا كان لديك مرض في الغدة الدرقية فاسأل طبيبك."
+  },
+  "short": [
+   "vegan",
+   "vegetarian",
+   "dairy_free",
+   "no_fish"
+  ],
+  "sources": [
+   {
+    "title": "EFSA, Dietary Reference Values, summary report 2017",
+    "url": "https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf"
+   },
+   {
+    "title": "EFSA, Overview on Tolerable Upper Intake Levels, version 11, August 2025",
+    "url": "https://www.efsa.europa.eu/sites/default/files/2024-05/ul-summary-report.pdf"
+   },
+   {
+    "title": "BfR 2025: iodine in foods and supplements",
+    "url": "https://www.bfr.bund.de/stellungnahme/aktualisierung-2025-hoechstmengenvorschlaege-fuer-jod-in-lebensmitteln-inklusive-nahrungsergaenzungsmitteln/"
+   },
+   {
+    "title": "Verbraucherzentrale: vegan diet and nutrients to watch",
+    "url": "https://www.verbraucherzentrale.de/wissen/lebensmittel/nahrungsergaenzungsmittel/vegane-ernaehrung-welche-nahrungsergaenzung-ist-sinnvoll-13323"
+   }
+  ]
+ },
+ "iron": {
+  "kind": "pri",
+  "male": 11,
+  "female": 11,
+  "femaleBefore50": 16,
+  "upper": 40,
+  "upperFrom": "all",
+  "does": {
+   "en": "Carries oxygen in the blood. Women who have periods need more. Take iron pills only after a blood test.",
+   "de": "Trägt den Sauerstoff im Blut. Frauen mit Regelblutung brauchen mehr. Nimm Eisentabletten nur nach einem Bluttest.",
+   "fr": "Transporte l’oxygène dans le sang. Les femmes qui ont leurs règles en ont davantage besoin. Ne prenez des comprimés de fer qu’après une prise de sang.",
+   "ar": "ينقل الأكسجين في الدم. النساء اللواتي لديهن دورة شهرية يحتجن إلى كمية أكبر. لا تتناول حبوب الحديد إلا بعد تحليل دم."
+  },
+  "short": [
+   "women",
+   "vegan",
+   "vegetarian",
+   "endurance",
+   "low_calorie"
+  ],
+  "sources": [
+   {
+    "title": "EFSA, Dietary Reference Values, summary report 2017: women: 16 mg before and 11 mg after the menopause",
+    "url": "https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf"
+   },
+   {
+    "title": "EFSA, Overview on Tolerable Upper Intake Levels, version 11, August 2025: a safe level of intake, not a full upper level",
+    "url": "https://www.efsa.europa.eu/sites/default/files/2024-05/ul-summary-report.pdf"
+   },
+   {
+    "title": "EFSA 2024, upper intake level for iron",
+    "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11167337/"
+   },
+   {
+    "title": "NHS: iron",
+    "url": "https://www.nhs.uk/conditions/vitamins-and-minerals/iron/"
+   },
+   {
+    "title": "Iron deficiency in female endurance athletes, 2022",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9778947/"
+   },
+   {
+    "title": "Verbraucherzentrale: vegan diet and nutrients to watch",
+    "url": "https://www.verbraucherzentrale.de/wissen/lebensmittel/nahrungsergaenzungsmittel/vegane-ernaehrung-welche-nahrungsergaenzung-ist-sinnvoll-13323"
+   },
+   {
+    "title": "Micronutrient quality of weight-loss diets, A TO Z study, 2010",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/20573800/"
+   }
+  ]
+ },
+ "magnesium": {
+  "kind": "ai",
+  "male": 350,
+  "female": 300,
+  "upper": 250,
+  "upperFrom": "supplements",
+  "does": {
+   "en": "Muscles, nerves and energy supply need it. The limit is only for supplements and enriched foods, not for what food contains naturally.",
+   "de": "Muskeln, Nerven und Energieversorgung brauchen es. Die Obergrenze gilt nur für Präparate und angereicherte Lebensmittel, nicht für das, was Essen von Natur aus enthält.",
+   "fr": "Les muscles, les nerfs et la production d’énergie en ont besoin. La limite ne vaut que pour les compléments et les aliments enrichis, pas pour ce que les aliments contiennent naturellement.",
+   "ar": "تحتاج إليه العضلات والأعصاب وإنتاج الطاقة. الحد الأعلى يخص المكملات والأطعمة المدعمة فقط، ولا يشمل الموجود طبيعيا في الطعام."
+  },
+  "short": [
+   "keto",
+   "low_calorie"
+  ],
+  "sources": [
+   {
+    "title": "EFSA, Dietary Reference Values, summary report 2017",
+    "url": "https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf"
+   },
+   {
+    "title": "EFSA, Overview on Tolerable Upper Intake Levels, version 11, August 2025: supplements, water and fortified foods only",
+    "url": "https://www.efsa.europa.eu/sites/default/files/2024-05/ul-summary-report.pdf"
+   },
+   {
+    "title": "Micronutrient quality of weight-loss diets, A TO Z study, 2010",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/20573800/"
+   },
+   {
+    "title": "Micronutrient gaps in three commercial weight-loss diet plans, Nutrients 2018",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29361684/"
+   }
+  ]
+ },
+ "manganese": {
+  "kind": "ai",
+  "male": 3,
+  "female": 3,
+  "upper": 8,
+  "upperFrom": "all",
+  "does": {
+   "en": "Helps with bones and energy use. Whole grains, nuts and pulses bring a lot. The limit is a cautious value, above it there is not automatically a risk.",
+   "de": "Hilft bei Knochen und Energiestoffwechsel. Vollkorn, Nüsse und Hülsenfrüchte liefern viel. Die Obergrenze ist ein vorsichtiger Wert, darüber besteht nicht automatisch ein Risiko.",
+   "fr": "Utile aux os et à l’utilisation de l’énergie. Les céréales complètes, les noix et les légumes secs en apportent beaucoup. La limite est une valeur prudente, la dépasser n’est pas forcément un risque.",
+   "ar": "مفيد للعظام ولاستخدام الطاقة. الحبوب الكاملة والمكسرات والبقوليات غنية به. الحد الأعلى قيمة حذرة، وتجاوزه لا يعني وجود خطر بالضرورة."
+  },
+  "short": [],
+  "sources": [
+   {
+    "title": "EFSA, Dietary Reference Values, summary report 2017",
+    "url": "https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf"
+   },
+   {
+    "title": "EFSA, Overview on Tolerable Upper Intake Levels, version 11, August 2025: a safe level of intake, not a full upper level",
+    "url": "https://www.efsa.europa.eu/sites/default/files/2024-05/ul-summary-report.pdf"
+   },
+   {
+    "title": "EFSA 2023, upper intake level for manganese",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10704406"
+   }
+  ]
+ },
+ "phosphorus": {
+  "kind": "ai",
+  "male": 550,
+  "female": 550,
+  "upper": null,
+  "does": {
+   "en": "Builds bones together with calcium and is part of the energy supply of every cell. A lack is rare.",
+   "de": "Baut zusammen mit Calcium die Knochen auf und gehört zur Energieversorgung jeder Zelle. Ein Mangel ist selten.",
+   "fr": "Construit les os avec le calcium et participe à l’énergie de chaque cellule. Un manque est rare.",
+   "ar": "يبني العظام مع الكالسيوم ويدخل في إمداد كل خلية بالطاقة. نقصه نادر."
+  },
+  "short": [],
+  "sources": [
+   {
+    "title": "EFSA, Dietary Reference Values, summary report 2017",
+    "url": "https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf"
+   },
+   {
+    "title": "EFSA, Overview on Tolerable Upper Intake Levels, version 11, August 2025: no upper level set",
+    "url": "https://www.efsa.europa.eu/sites/default/files/2024-05/ul-summary-report.pdf"
+   }
+  ]
+ },
+ "potassium": {
+  "kind": "ai",
+  "male": 3500,
+  "female": 3500,
+  "upper": null,
+  "does": {
+   "en": "Helps keep blood pressure low and lets muscles and nerves work. If you have kidney disease, ask your doctor about the right amount.",
+   "de": "Hilft, den Blutdruck niedrig zu halten, und lässt Muskeln und Nerven arbeiten. Bei einer Nierenkrankheit frag deinen Arzt nach der richtigen Menge.",
+   "fr": "Aide à garder une tension basse et permet aux muscles et aux nerfs de travailler. En cas de maladie des reins, demandez à votre médecin la bonne quantité.",
+   "ar": "يساعد على إبقاء ضغط الدم منخفضا وعلى عمل العضلات والأعصاب. إذا كان لديك مرض في الكلى فاسأل طبيبك عن الكمية المناسبة."
+  },
+  "short": [
+   "keto",
+   "low_calorie"
+  ],
+  "sources": [
+   {
+    "title": "EFSA, Dietary Reference Values, summary report 2017",
+    "url": "https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf"
+   },
+   {
+    "title": "EFSA, Overview on Tolerable Upper Intake Levels, version 11, August 2025: no upper level set",
+    "url": "https://www.efsa.europa.eu/sites/default/files/2024-05/ul-summary-report.pdf"
+   },
+   {
+    "title": "NHS: other vitamins and minerals",
+    "url": "https://www.nhs.uk/conditions/vitamins-and-minerals/others/"
+   },
+   {
+    "title": "Micronutrient gaps in three commercial weight-loss diet plans, Nutrients 2018",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29361684/"
+   }
+  ]
+ },
+ "selenium": {
+  "kind": "ai",
+  "male": 70,
+  "female": 70,
+  "upper": 255,
+  "upperFrom": "all",
+  "does": {
+   "en": "Protects cells and helps the thyroid. Too much can make hair and nails fall out; be careful with Brazil nuts and supplements.",
+   "de": "Schützt die Zellen und hilft der Schilddrüse. Zu viel kann Haare und Nägel ausfallen lassen; sei vorsichtig mit Paranüssen und Präparaten.",
+   "fr": "Protège les cellules et aide la thyroïde. Un excès peut faire tomber les cheveux et les ongles ; prudence avec les noix du Brésil et les compléments.",
+   "ar": "يحمي الخلايا ويساعد الغدة الدرقية. الإكثار منه قد يسبب تساقط الشعر والأظافر، فاحذر من الإفراط في الجوز البرازيلي والمكملات."
+  },
+  "short": [
+   "vegan"
+  ],
+  "sources": [
+   {
+    "title": "EFSA, Dietary Reference Values, summary report 2017",
+    "url": "https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf"
+   },
+   {
+    "title": "EFSA, Overview on Tolerable Upper Intake Levels, version 11, August 2025",
+    "url": "https://www.efsa.europa.eu/sites/default/files/2024-05/ul-summary-report.pdf"
+   },
+   {
+    "title": "EFSA 2023, upper intake level for selenium",
+    "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9854220/"
+   },
+   {
+    "title": "NHS: other vitamins and minerals",
+    "url": "https://www.nhs.uk/conditions/vitamins-and-minerals/others/"
+   },
+   {
+    "title": "NHS: the vegan diet",
+    "url": "https://www.nhs.uk/live-well/eat-well/how-to-eat-a-balanced-diet/the-vegan-diet/"
+   }
+  ]
+ },
+ "sodium": {
+  "kind": "max",
+  "male": 2000,
+  "female": 2000,
+  "upper": null,
+  "does": {
+   "en": "Keeps the fluid balance; it comes mostly from salt. Too much raises blood pressure. 2000 mg is about 5 g of salt.",
+   "de": "Hält den Flüssigkeitshaushalt; es kommt vor allem aus Salz. Zu viel erhöht den Blutdruck. 2000 mg sind etwa 5 g Salz.",
+   "fr": "Maintient l’équilibre des liquides ; il vient surtout du sel. Un excès fait monter la tension. 2000 mg correspondent à environ 5 g de sel.",
+   "ar": "يحافظ على توازن السوائل ويأتي أساسا من الملح. الإكثار منه يرفع ضغط الدم. 2000 mg تعادل نحو 5 g من الملح."
+  },
+  "short": [
+   "much_sweat",
+   "endurance"
+  ],
+  "sources": [
+   {
+    "title": "EFSA 2019, sodium: 2.0 g a day is safe and adequate for adults",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7009309"
+   },
+   {
+    "title": "WHO: salt reduction, less than 2000 mg sodium a day",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/salt-reduction"
+   },
+   {
+    "title": "EFSA, Overview on Tolerable Upper Intake Levels, version 11, August 2025: no upper level set",
+    "url": "https://www.efsa.europa.eu/sites/default/files/2024-05/ul-summary-report.pdf"
+   }
+  ]
+ },
+ "zinc": {
+  "kind": "pri",
+  "male": 11.7,
+  "female": 9.3,
+  "upper": 25,
+  "upperFrom": "all",
+  "does": {
+   "en": "Needed for healing, defence and new cells. With a lot of whole grains and pulses the body takes up less, so you need more.",
+   "de": "Wichtig für Heilung, Abwehr und neue Zellen. Bei viel Vollkorn und Hülsenfrüchten nimmt der Körper weniger auf, dann brauchst du mehr.",
+   "fr": "Nécessaire à la guérison, aux défenses et aux nouvelles cellules. Avec beaucoup de céréales complètes et de légumes secs, le corps en absorbe moins : il vous en faut alors plus.",
+   "ar": "ضروري للشفاء والمناعة والخلايا الجديدة. عند تناول الكثير من الحبوب الكاملة والبقوليات يمتص الجسم كمية أقل، فتحتاج إلى المزيد."
+  },
+  "short": [
+   "vegan",
+   "vegetarian",
+   "low_calorie"
+  ],
+  "sources": [
+   {
+    "title": "EFSA, Dietary Reference Values, summary report 2017: fixed here for a phytate intake of 600 mg a day (mixed diet); EFSA range 9.4-16.3 mg for men, 7.5-12.7 mg for women",
+    "url": "https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf"
+   },
+   {
+    "title": "EFSA, Overview on Tolerable Upper Intake Levels, version 11, August 2025",
+    "url": "https://www.efsa.europa.eu/sites/default/files/2024-05/ul-summary-report.pdf"
+   },
+   {
+    "title": "Nordic Nutrition Recommendations 2023, zinc: same 600 mg phytate baseline",
+    "url": "https://pub.norden.org/nord2023-003/files/68f20d36b5cf0_zinc.pdf"
+   },
+   {
+    "title": "Verbraucherzentrale: vegan diet and nutrients to watch",
+    "url": "https://www.verbraucherzentrale.de/wissen/lebensmittel/nahrungsergaenzungsmittel/vegane-ernaehrung-welche-nahrungsergaenzung-ist-sinnvoll-13323"
+   },
+   {
+    "title": "Micronutrient gaps in three commercial weight-loss diet plans, Nutrients 2018",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29361684/"
+   }
+  ]
+ },
+ "omega3": {
+  "kind": "ai",
+  "male": 250,
+  "female": 250,
+  "upper": null,
+  "does": {
+   "en": "The fats EPA and DHA from fish or algae support heart and brain. Linseed and walnuts contain another kind, which does not count here.",
+   "de": "Die Fette EPA und DHA aus Fisch oder Algen unterstützen Herz und Gehirn. Leinsamen und Walnüsse enthalten eine andere Art, die hier nicht zählt.",
+   "fr": "Les graisses EPA et DHA du poisson ou des algues soutiennent le cœur et le cerveau. Les graines de lin et les noix contiennent un autre type, qui ne compte pas ici.",
+   "ar": "دهون EPA وDHA من السمك أو الطحالب تدعم القلب والدماغ. بذور الكتان والجوز تحتوي على نوع آخر لا يُحسب هنا."
+  },
+  "short": [
+   "no_fish",
+   "vegan",
+   "vegetarian"
+  ],
+  "sources": [
+   {
+    "title": "EFSA, Dietary Reference Values, summary report 2017: EPA + DHA",
+    "url": "https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf"
+   },
+   {
+    "title": "EFSA, Overview on Tolerable Upper Intake Levels, version 11, August 2025: no upper level set",
+    "url": "https://www.efsa.europa.eu/sites/default/files/2024-05/ul-summary-report.pdf"
+   },
+   {
+    "title": "EFSA 2012, safety of long-chain omega-3 fatty acids",
+    "url": "https://www.efsa.europa.eu/en/press/news/120727"
+   },
+   {
+    "title": "Verbraucherzentrale: vegan diet and nutrients to watch",
+    "url": "https://www.verbraucherzentrale.de/wissen/lebensmittel/nahrungsergaenzungsmittel/vegane-ernaehrung-welche-nahrungsergaenzung-ist-sinnvoll-13323"
+   }
+  ]
+ },
+ "saturated": {
+  "kind": "max",
+  "male": 22,
+  "female": 22,
+  "upper": null,
+  "does": {
+   "en": "Mainly in fatty meat, butter, cheese and coconut oil. Too much is bad for blood fats. The limit is 10 % of your calories.",
+   "de": "Steckt vor allem in fettem Fleisch, Butter, Käse und Kokosöl. Zu viel ist schlecht für die Blutfette. Die Grenze sind 10 % deiner Kalorien.",
+   "fr": "Surtout dans la viande grasse, le beurre, le fromage et l’huile de coco. Un excès est mauvais pour les graisses du sang. La limite est de 10 % de vos calories.",
+   "ar": "توجد أساسًا في اللحم الدهني والزبدة والجبن وزيت جوز الهند. الإكثار منها يضر دهون الدم. الحد هو 10 % من سعراتك."
+  },
+  "short": [],
+  "sources": [
+   {
+    "title": "WHO: healthy diet, no more than 10 % of energy (200 of 2000 kcal at 9 kcal per g is 22 g)",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/healthy-diet"
+   },
+   {
+    "title": "WHO 2023, updated guidelines on fats and carbohydrates",
+    "url": "https://www.who.int/news/item//17-07-2023-who-updates-guidelines-on-fats-and-carbohydrates"
+   },
+   {
+    "title": "EFSA, Dietary Reference Values, summary report 2017: as low as possible",
+    "url": "https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf"
+   }
+  ]
+ },
+ "sugars": {
+  "kind": "max",
+  "male": 50,
+  "female": 50,
+  "upper": null,
+  "does": {
+   "en": "Added sugar, honey, syrup and juice. The sugar in whole fruit, vegetables and milk is not counted here. The limit is 10 % of your calories.",
+   "de": "Zugesetzter Zucker, Honig, Sirup und Saft. Der Zucker in ganzem Obst, Gemüse und Milch zählt hier nicht mit. Die Grenze sind 10 % deiner Kalorien.",
+   "fr": "Sucre ajouté, miel, sirop et jus. Le sucre des fruits entiers, des légumes et du lait n’est pas compté ici. La limite est de 10 % de vos calories.",
+   "ar": "السكر المضاف والعسل والشراب والعصير. لا يُحسب هنا سكر الفاكهة الكاملة والخضار والحليب. الحد هو 10 % من سعراتك."
+  },
+  "short": [],
+  "sources": [
+   {
+    "title": "WHO: healthy diet, free sugars under 10 % of energy, 50 g at 2000 kcal",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/healthy-diet"
+   },
+   {
+    "title": "WHO 2015, guideline on sugars intake for adults and children",
+    "url": "https://www.who.int/publications/i/Item/9789241549028"
+   }
+  ]
+ }
+}

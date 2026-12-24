@@ -24,7 +24,7 @@ export type Heat = Partial<Record<MuscleId, number>>
 
 interface BodyProps { heat: Heat; yaw: number; sweep: boolean; drift: boolean; onYaw?: (deg: number) => void }
 
-function Body({ heat, yaw, sweep, drift, onYaw }: BodyProps) {
+export function Body({ heat, yaw, sweep, drift, onYaw }: BodyProps) {
   const { reducedMotion, theme } = useStage()
   const invalidate = useThree((s) => s.invalidate)
   const solve = useMemo(() => solveRig(STAND), [])

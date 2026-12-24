@@ -14,6 +14,8 @@ export interface Stored {
   region: Region
   seed: number
   plan: DayPlan | null
+  /** Day and circumstances the plan was made for, while a programme runs. */
+  planFor?: string
   logs: Record<string, DayLog>
 }
 
@@ -43,7 +45,7 @@ export function parseStored(raw: string | null): Stored {
     for (const [k, v] of Object.entries(j.logs ?? {})) if (/^\d{4}-\d{2}-\d{2}$/.test(k) && isLog(v)) logs[k] = v
     const plan = profile && j.plan && Array.isArray(j.plan.meals) && j.plan.meals.length > 0 ? j.plan : null
     const region: Region = j.region === 'tunisia' || j.region === 'germany' ? j.region : 'any'
-    return { v: 1, profile, region, seed: Number.isInteger(j.seed) ? (j.seed as number) : 1, plan, logs }
+    return { v: 1, profile, region, seed: Number.isInteger(j.seed) ? (j.seed as number) : 1, plan, ...(typeof j.planFor === 'string' ? { planFor: j.planFor } : {}), logs }
   } catch {
     return { ...EMPTY, logs: {} }
   }

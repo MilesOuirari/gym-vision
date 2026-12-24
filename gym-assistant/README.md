@@ -81,6 +81,30 @@ one thing only: fetching the live voice, if you press its download button.
   typed in. If ARCore is missing, declined or fails, the app moves on to the card by itself. The
   width can be corrected at the end of each way.
 
+**Eat and train: losing weight with the training** (under Fuel)
+
+- Four questions: health, goal, way of eating, times. Nobody gets a programme who could be harmed by
+  one: pregnant, breastfeeding, an eating disorder now or earlier, kidney disease, under 18, or
+  already light. With medicine for diabetes there is no fasting and no keto.
+- **The training decides the day.** What a session costs is what that day may have more, mostly as
+  carbohydrate; days without training give it. The deficit and the protein stay the same every day.
+  Of what is burned beyond the plan, half is given back. In the other direction the food speaks up
+  on the training screen: a low day, hard training while fasting, strength that slips.
+- Nine ways of eating (balanced, Mediterranean, high protein, low carb, keto, low fat, paleo, DASH,
+  mostly plants), each with vegetarian, vegan, halal and pescatarian where that is possible, and
+  seven timetables: none, 12:12, 14:10, 16:8, 18:6, 5:2 and Ramadan. The low days of 5:2 never fall
+  on hard training. 20:4, one meal a day and carnivore are left out on purpose.
+- The day in 3D: the body stands in a ring of 24 hours, the meals as tall as their calories, the
+  training as tall as what it costs, and the muscles it works lit. The app says how training sits
+  between the meals and offers a better time for the first one.
+- The scales: a smoothed trend, and after two weeks (four for women before the menopause) a
+  correction by half of the difference, at most 150 kcal at a time and never below the floor.
+  Every ninth week is a week off, and after the goal it changes to holding the weight.
+- **Vitamins and minerals**: 24 of them, with saturated fat, sugar and salt as limits, for the plan
+  and for what was eaten. Values that are not known are shown as not known. Of forty plans on
+  target the app takes the one that covers most. **Supplements**: 32, graded by evidence, with
+  dose, time, cautions and sources, and a warning when food and pills together pass the safe limit.
+
 **Coaching screen**
 
 - Live camera picture with the detected skeleton drawn over it. Joints involved in a fault turn red.
@@ -326,6 +350,11 @@ Changed since then, and **not yet re-run on the phone**:
   nobody has trained with them for weeks. Pulse zones come from a formula that can be off by 10
   beats and more. German, French and Arabic texts have not been read by a native speaker.
 
+- The weight-loss programme (2.7) follows published guidelines and studies, but no doctor or dietitian
+  has checked it and nobody has followed it for weeks. It is no medical advice. Its rules, all
+  combinations of diet and timetable, and the 5:2 days are tested by computer only. The table has
+  iodine for about half of the foods and nothing for biotin.
+
 Measured for the camera search and the calorie estimate, on a computer, with the same model file:
 
 - **Machines.** 394 openly licensed photos of 15 kinds of equipment in real rooms (Open Images):
@@ -396,6 +425,9 @@ Not verified:
 
 ## Credits and licences
 
+- Vitamins and minerals per food: [ANSES-CIQUAL food composition table 2020](https://ciqual.anses.fr/),
+  Licence Ouverte (Etalab). Built with `web/src/nutrition/tools/build_micros.py`; 236 of 243 foods, 43 of them
+  from a near relative. Needs and safe limits: EFSA; the source of each number is in the app.
 - [Granite 4.0 350M](https://huggingface.co/ibm-granite/granite-4.0-350m): IBM, Apache 2.0, downloaded
   at build time. The adapter and its training sentences were made for this app.
 - [LFM3-Audio-2B](https://huggingface.co/LiquidAI/LFM3-Audio-2B-GGUF): Liquid AI, LFM Open License

@@ -1,4 +1,5 @@
 import type { Food, Profile } from '../contracts/nutrition'
+import type { StyleId } from './styles'
 
 export type { Food, Profile }
 
@@ -114,6 +115,8 @@ export type Role =
   | 'oil'
   | 'dish'
   | 'dairy'
+  /** Nuts, avocado, olives or seeds beside a main meal. */
+  | 'fat_side'
   | 'snack_protein'
   | 'snack_carb'
 
@@ -164,6 +167,8 @@ export interface DayPlan {
   seed: number
   /** The lowest calorie target allowed for this person, carried along for `swap`. */
   floorKcal: number
+  /** The way of eating it was built by, if it comes from a programme. */
+  style?: StyleId
   warnings: string[]
   disclaimer: string
 }

@@ -1,11 +1,12 @@
 import { motion } from 'motion/react'
+import { type ReactNode } from 'react'
 import type { BmiCategory, DayPlan, LogEntry, Targets, Nutrients } from '../../nutrition'
 import { bmiMark, dec, foodName, int, ratio, weekdayName } from './logic'
 import { Bar, CountUp, EASE, Icon, Warnings, useFuel } from './parts'
 import type { Profile } from '../../contracts/nutrition'
 import { FOODS } from '../../nutrition'
 
-export type View = 'home' | 'plan' | 'week' | 'log' | 'setup'
+export type View = 'home' | 'plan' | 'week' | 'log' | 'setup' | 'programme' | 'nutrients' | 'supplements'
 
 const SCALE_TICKS = [18.5, 25, 30]
 
@@ -77,6 +78,11 @@ export function Home(props: {
   onSwap: (meal: number) => void
   onOpen: (v: View) => void
   onRetryPlan: () => void
+  /** Shown instead of the BMI, and after the meals; the times of the planned meals. */
+  top?: ReactNode
+  middle?: ReactNode
+  bottom?: ReactNode
+  times?: string[]
 }) {
   const { t, lang } = useFuel()
   const { profile, targets, plan, entries, done, totals } = props
@@ -94,7 +100,8 @@ export function Home(props: {
         </p>
       </header>
 
-      <BmiBlock profile={profile} targets={targets} />
+      {props.top}
+      {props.times ? null : <BmiBlock profile={profile} targets={targets} />}
 
       <section className="fx-energy" aria-label={t('energyToday')}>
         <h3 className="fx-label">{t('energyToday')}</h3>
@@ -155,7 +162,7 @@ export function Home(props: {
                 <div className="fx-meal is-plan" key={`p${i}`}>
                   <span className="fx-meal-t">
                     <b>{shortNames(m.items, lang)}</b>
-                    <small>{t('planLine', { slot: t(m.slot), kcal: int(m.totals.kcal), p: int(m.totals.protein) })}</small>
+                    <small>{props.times?.[i] ? `${props.times[i]}  ` : null}{t('planLine', { slot: t(m.slot), kcal: int(m.totals.kcal), p: int(m.totals.protein) })}</small>
                   </span>
                   <button type="button" className="fx-swap" onClick={() => props.onSwap(i)}>
                     <Icon name="swap" size={16} />
@@ -176,6 +183,8 @@ export function Home(props: {
         ) : null}
       </section>
 
+      {props.middle}
+
       <nav className="fx-links" aria-label={t('title')}>
         <button type="button" onClick={() => props.onOpen('plan')}>
           <Icon name="list" size={20} />
@@ -190,6 +199,8 @@ export function Home(props: {
           {t('profile')}
         </button>
       </nav>
+
+      {props.bottom}
 
       <Warnings items={props.warnings} title={t('warnings')} />
 

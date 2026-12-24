@@ -111,6 +111,8 @@ export function fitsRole(f: Food, role: Role): boolean {
       return f.group === 'dish' && has(f, 'main')
     case 'dairy':
       return f.group === 'dairy' && has(f, 'snack')
+    case 'fat_side':
+      return f.group === 'fat' && !has(f, 'oil') && !['butter', 'mayonnaise', 'cream'].includes(f.id)
     case 'snack_protein':
       return has(f, 'snack') && (f.group === 'dairy' || f.group === 'protein' || f.group === 'legume' || (f.group === 'fat' && (has(f, 'nuts') || has(f, 'seeds') || has(f, 'peanut'))))
     case 'snack_carb':

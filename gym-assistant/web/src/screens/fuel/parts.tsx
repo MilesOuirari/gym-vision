@@ -1,7 +1,9 @@
 import { animate, AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { createContext, useCallback, useContext, useEffect, useId, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
+import { pushOverlay } from '../../app/router'
 import type { Lang, T } from './strings'
+import { warningText } from './warnings'
 
 export interface Ctx {
   t: T
@@ -116,6 +118,7 @@ export function Bar({ value, delay = 0, height = 8 }: { value: number; delay?: n
 
 // ---- warnings: a shape and a word, never colour alone -------------------------------------
 export function Warnings({ items, title }: { items: string[]; title: string }) {
+  const { lang } = useFuel()
   if (items.length === 0) return null
   return (
     <section className="fx-warns" aria-label={title}>
@@ -124,7 +127,7 @@ export function Warnings({ items, title }: { items: string[]; title: string }) {
         {items.map((w, i) => (
           <li key={i}>
             <Icon name="warn" size={18} className="fx-tri" />
-            <span>{w}</span>
+            <span>{warningText(w, lang)}</span>
           </li>
         ))}
       </ul>
@@ -295,6 +298,9 @@ export function Stepper({
 // ---- sheet ---------------------------------------------------------------------------------
 export function Sheet({ open, onClose, title, children }: { open: boolean; onClose: () => void; title: string; children: ReactNode }) {
   const { reduce, t } = useFuel()
+  const shut = useRef(onClose)
+  shut.current = onClose
+  useEffect(() => (open ? pushOverlay(() => shut.current()) : undefined), [open])
   return (
     <AnimatePresence>
       {open ? (
