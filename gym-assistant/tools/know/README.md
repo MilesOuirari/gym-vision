@@ -33,6 +33,8 @@ no longer new). A sentence counts only if every part of it is right. What the mo
 sentence act by act (`check.ts`, `proven` in `web/src/person/orders.ts`); that step first threw away good readings,
 which was the largest single gain when repaired.
 
+Questions did not suffer from the longer prompt: `test3` 140 of 160 (2.8: 141), `test2` 209 of 240 (207), practice 37 of 40 (37).
+
 **Version 2.8**, through the app's own engine (`thinker_eval`), on 160 questions nobody had looked at
 before, 40 per language, one run: **139 understood completely (87 %)** — English 36, German 37, French 32,
 Arabic 34. Half a second per question (median) on this computer. All four warning signs were caught. The
