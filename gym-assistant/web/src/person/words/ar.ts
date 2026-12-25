@@ -151,6 +151,7 @@ export const ar: PWords = {
   years_n: '{n} سنوات', less: 'أقل', more: 'أكثر', secs: '{n} ث', reps: '{n}',
 
   // ---- the profile
+  cameras: 'الكاميرا', cam_machine: 'تعرّف على الجهاز', cam_form: 'افحص أدائي', profile_change: 'عدّل ملفي', p_food: 'الطعام',
   profile: 'الملف الشخصي',
   strength_map: 'قوتك',
   strength_sub: 'حسب ما تستطيع فعله. الغامق: بداية. الفاتح: قوي.',

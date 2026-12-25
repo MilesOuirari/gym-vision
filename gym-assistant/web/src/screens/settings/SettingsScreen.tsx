@@ -1,5 +1,6 @@
 /** Settings: language, motion, units, the processor test, mirror mode (coming) and about. */
 import { useBodyWords } from '../../body/words'
+import { usePersonWords } from '../../person/words'
 import { type ReactNode, useMemo, useState } from 'react'
 import { type MotionPref, setSetting, type Units, useSettings } from '../../app/settings'
 import { LANGUAGES, useI18n } from '../../i18n'
@@ -44,6 +45,7 @@ export function SettingsScreen() {
   const device = useMemo(() => bridge.deviceInfo(), [])
   const native = isNative()
   const body = useBodyWords()
+  const person = usePersonWords()
 
   return (
     <main className="screen settings" aria-labelledby="st-title">
@@ -76,6 +78,7 @@ export function SettingsScreen() {
         <Group title={t('tools')}>
           <Line icon="chip" title={t('processor_test')} sub={t('processor_desc')}
             onClick={() => { if (!bridge.openProcessorTest()) toast(t('processor_browser')) }} />
+          <Line icon="user" title={person('profile_change')} onClick={() => navigate('/profile')} />
           <Line icon="cam" title={body('title')} sub={body('row_sub')} onClick={() => navigate('/body')} />
           <Line icon="phone" title={body('d_title')} sub={body('d_sub')} onClick={() => navigate('/downloads')} />
           {bridge.livePossible() && <Line icon="mic" title={live('open')} sub={live('row')} onClick={() => navigate('/live')} />}

@@ -6,6 +6,7 @@ import { MOVES } from '../../moves/list'
 import { moveName } from '../../moves/words'
 import { plain } from '../../person/tell'
 import { usePersonWords } from '../../person/words'
+import { Cameras } from '../person/Cameras'
 import { Ways } from '../person/CoachToday'
 import { Picture } from '../person/parts'
 import '../../styles/person.css'
@@ -111,10 +112,7 @@ export function LibraryScreen({ area: areaParam, q: initialQ }: { area?: string;
         ) : (
           <motion.section key="browse" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: DUR.std }}>
             <section className="pad pways lib-ways" aria-label={p('ways')}><h3>{p('ways')}</h3><Ways /></section>
-            <div className="pad lib-cams">
-            <button type="button" className="row coach-cam" onClick={() => navigate('/find')}><Icon name="scan" /><b>{t('tab_scan')}</b><Icon name="fwd" className="flip-rtl chev" /></button>
-            <button type="button" className="row coach-cam" onClick={() => navigate('/camera-plan')}><Icon name="cam" /><b>{p('m_camera')}</b><Icon name="fwd" className="flip-rtl chev" /></button>
-            </div>
+            <Cameras />
             <div className="filter">
               <BodyStage
                 className="filter-stage"

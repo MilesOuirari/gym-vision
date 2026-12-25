@@ -29,7 +29,7 @@ one thing only: fetching the live voice or the coach's bigger language model, if
   "Not now" moves it. A missed meal, a missed session, pain, a bad night or less time change what comes
   next (`web/src/person/solve.ts`). Below it the day as a line and the week.
 
-**Your profile** (a few short questions, each can be changed later)
+**Your profile** ("Profile" on Today, then "Change my profile"; a few short questions)
 
 - A profile: body, goals, days and time, places, what is at home, what you can do now, what hurts.
   It is kept on the phone and nowhere else, and every answer can be changed.
@@ -75,7 +75,7 @@ one thing only: fetching the live voice or the coach's bigger language model, if
   that load it. What you managed sets the weight of the next workout.
 - Everything can also be done by tapping, so a microphone is not needed.
 
-**Find your machine** (under Library)
+**Find your machine** ("Find a machine" on Today and under Library)
 
 - Point the camera at a machine and it is named while you look, with up to three alternatives and
   the way into its 3D how-to. Recognised on the phone; no picture is kept.

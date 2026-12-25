@@ -28,6 +28,7 @@ import { Icon, type IconName } from '../../ui/icons'
 import { DUR, EASE } from '../../ui/motion'
 import { foodName } from '../fuel/logic'
 import { makeT } from '../fuel/strings'
+import { Cameras } from './Cameras'
 import { whyText } from './names'
 import { Dial, focusName, Picture, placeName } from './parts'
 import '../../styles/person.css'
@@ -99,7 +100,7 @@ export function CoachToday() {
       <header className="today-head pad">
         <motion.div {...fade(0)}><div className="lab">{date}</div><h1 className="greet">{person.name ? p('hello_name', { name: person.name }) : t(greet)}</h1></motion.div>
         <div className="today-tools">
-          <RoundButton label={p('profile')} onClick={() => navigate('/profile')} style={{ width: 48, height: 48 }}><Icon name="user" /></RoundButton>
+          <button type="button" className="to-profile" onClick={() => navigate('/profile')}><Icon name="user" />{p('profile')}</button>
         </div>
       </header>
 
@@ -120,10 +121,12 @@ export function CoachToday() {
       <div className="pad start-wrap coach-go">
         {step.kind === 'weigh' && <div className="step-weigh"><Dial label={p('weight')} value={units === 'kg' ? kg : Math.round(kg / LB)} min={units === 'kg' ? 40 : 88} max={units === 'kg' ? 160 : 352} step={units === 'kg' ? 0.1 : 1} text={<>{units === 'kg' ? kg.toFixed(1) : Math.round(kg / LB)}<small>{t(units)}</small></>} onChange={(n) => setKg(units === 'kg' ? Math.round(n * 10) / 10 : n * LB)} /></div>}
         {step.kind === 'train' && <><Pill onClick={start}>{step.short ? p('do_short', { n: step.short }) : p('start')}</Pill><button type="button" className="link" onClick={() => navigate('/ask')}>{p('do_change')}</button></>}
-        {step.kind === 'meal' && <><Pill onClick={() => { eat(step.meal!); bridge.haptic('success'); after() }}>{p('do_eaten')}</Pill>{bridge.lensReady() && <GhostButton className="with-icon" onClick={() => navigate('/fuel/photo')}><Icon name="cam" />{fuel('photo')}</GhostButton>}<div className="step-two"><button type="button" className="link" onClick={() => navigate('/fuel')}>{p('do_other')}</button><button type="button" className="link" onClick={later}>{p('do_later')}</button></div></>}
+        {step.kind === 'meal' && <><Pill onClick={() => { eat(step.meal!); bridge.haptic('success'); after() }}>{p('do_eaten')}</Pill><div className="step-two"><button type="button" className="link" onClick={() => navigate('/fuel')}>{p('do_other')}</button><button type="button" className="link" onClick={later}>{p('do_later')}</button></div></>}
         {step.kind === 'weigh' && <><Pill onClick={() => { weigh(kg); bridge.haptic('success'); after() }}>{p('save')}</Pill><button type="button" className="link" onClick={later}>{p('do_later')}</button></>}
         {step.kind === 'rest' && <GhostButton onClick={() => navigate('/ask')}>{p('do_train')}</GhostButton>}
       </div>
+
+      <Cameras meal />
 
       {day.focus && day.status !== 'done' && <Feel p={p} />}
 

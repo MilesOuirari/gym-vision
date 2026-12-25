@@ -150,6 +150,7 @@ export const de: PWords = {
   years_n: '{n} Jahre', less: 'Weniger', more: 'Mehr', secs: '{n} s', reps: '{n}',
 
   // ---- the profile
+  cameras: 'Kamera', cam_machine: 'Gerät erkennen', cam_form: 'Technik prüfen', profile_change: 'Profil ändern', p_food: 'Essen',
   profile: 'Profil',
   strength_map: 'Deine Kraft',
   strength_sub: 'Aus dem, was du schaffst. Dunkel: am Anfang. Hell: stark.',

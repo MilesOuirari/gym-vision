@@ -151,6 +151,7 @@ export const fr: PWords = {
   years_n: '{n} ans', less: 'Moins', more: 'Plus', secs: '{n} s', reps: '{n}',
 
   // ---- the profile
+  cameras: 'Caméra', cam_machine: 'Scanner une machine', cam_form: 'Vérifier ma technique', profile_change: 'Modifier mon profil', p_food: 'Alimentation',
   profile: 'Profil',
   strength_map: 'Votre force',
   strength_sub: 'D’après ce que vous savez faire. Sombre : un début. Clair : solide.',

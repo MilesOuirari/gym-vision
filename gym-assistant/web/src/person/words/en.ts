@@ -149,6 +149,7 @@ export const en = {
   years_n: '{n} years', less: 'Less', more: 'More', secs: '{n} s', reps: '{n}',
 
   // ---- the profile
+  cameras: 'Camera', cam_machine: 'Find a machine', cam_form: 'Check my form', profile_change: 'Change my profile', p_food: 'Food',
   profile: 'Profile',
   strength_map: 'Your strength',
   strength_sub: 'From what you can do. Dark: a start. Bright: strong.',

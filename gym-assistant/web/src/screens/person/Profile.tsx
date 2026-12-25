@@ -1,4 +1,6 @@
 /** Who the coach thinks you are, drawn on the body: as bright as you are strong. Everything can be changed here. */
+import { makeT } from '../fuel/strings'
+import { load as loadFuel } from '../fuel/store'
 import { dropAll } from '../../body/scan'
 import { useBodyWords } from '../../body/words'
 import { useMemo, useState } from 'react'
@@ -46,6 +48,7 @@ export function ProfileScreen() {
   const dayName = useDayName()
   const [turned, setTurned] = useState(false)
   const [asking, setAsking] = useState(false)
+  const [changing, setChanging] = useState(false)
   const [tapping, setTapping] = useState(false)
   const levels = useMemo(() => AREAS.map((a) => ({ ...a, n: areaLevel(d, a.jobs) })), [d])
   const heat = useMemo(() => Object.fromEntries(levels.flatMap((a) => a.on.map((m) => [m, Math.min(1, 0.12 + a.n * 0.1)]))) as Partial<Record<MuscleId, number>>, [levels])
@@ -54,15 +57,18 @@ export function ProfileScreen() {
   const hours = entries.reduce((a, e) => a + e.minutes, 0) / 60
   const kg = `${loadText(d.basics.weightKg, units, lang)} ${t(units === 'kg' ? 'kg' : 'lb')}`
   const list = (xs: readonly string[]): string => new Intl.ListFormat(lang, { type: 'unit' }).format(xs)
+  const body = useBodyWords()
+  const foodT = makeT(lang)
+  const eats = loadFuel().profile
   const rows: ReadonlyArray<readonly [Step, string, string]> = [
     ['you', p('p_you'), list([p(d.basics.sex), p('years_n', { n: d.basics.age }), `${d.basics.heightCm} ${p('cm')}`, kg])],
     ['aim', p('p_aim'), list([...d.aims.map((a) => p(`aim_${a}`)), ...(d.skill ? [moveName(d.skill, lang)] : [])])],
     ['when', p('p_days'), `${list(d.days.map((n) => dayName(new Date(2024, 0, n).getTime())))} · ${p('n_min', { n: d.minutes })} · ${list(d.places.map((x) => placeName(p, x)))}`],
     ['have', p('p_have'), list([...(d.gear.length ? d.gear.map((g) => gearName(p, g)) : [gearName(p, 'wall'), gearName(p, 'chair'), gearName(p, 'table')]), ...(d.quiet ? [p('quiet')] : [])])],
     ['level', p('p_level'), list([`${p('best_push')} ${d.best.push}`, `${p('best_pull')} ${d.best.pull}`, `${p('best_squat')} ${d.best.squat}`, `${p('best_plank')} ${p('secs', { n: d.best.plank })}`])],
+    ['food', p('p_food'), eats ? list([foodT(`diet_${eats.diet}`), ...(eats.avoid.length ? [`${foodT('avoid')}: ${eats.avoid.map((x) => foodT(`av_${x}` as 'av_fish')).join(', ')}`] : [])]) : '–'],
     ['health', p('p_health'), list([p(d.care ? 'health_gentle' : 'health_fine'), ...d.sore.map((s) => p(`part_${s}` as 'part_knee'))])],
   ]
-  const body = useBodyWords()
   const forget = (): void => {
     dropAll()
     people.set(null); log.set([]); checkIn.set(null); own.set(null); current.set(null); cardioPlan.set(null)
@@ -70,6 +76,7 @@ export function ProfileScreen() {
     setAsking(false)
     navigate('/today', { replace: true })
   }
+  const answers = rows.map(([step, name, value]) => <button key={step} type="button" className="row" onClick={() => { setChanging(false); navigate(`/profile/setup/${step}`) }}><span><small>{name}</small><b>{value}</b></span><Icon name="fwd" className="flip-rtl chev" /></button>)
   return (
     <main className="screen pprofile" aria-labelledby="profile-title">
       <TopBar titleId="profile-title" title={p('profile')} trailing={<RoundButton label={t('settings')} onClick={() => navigate('/settings')}><Icon name="gear" /></RoundButton>} onBack={() => back()} />
@@ -78,6 +85,7 @@ export function ProfileScreen() {
         <div className="plan-title"><h2 className={`disp-xl ${(d.name || p('strength_map')).length > 11 ? 'long' : ''}`}>{d.name || p('strength_map')}</h2><p>{p('strength_sub')}</p></div>
         <ul className="plevels">{levels.map((a) => <li key={a.id}><span>{p(`area_${a.id}`)}</span><i aria-label={p('lvl', { n: a.n })}>{Array.from({ length: 10 }, (_, i) => <u key={i} data-on={i < a.n ? Math.min(5, 1 + Math.floor(a.n / 2)) : undefined} />)}</i></li>)}</ul>
       </section>
+      <div className="pad pchange"><GhostButton className="with-icon" onClick={() => setChanging(true)}><Icon name="edit" />{p('profile_change')}</GhostButton></div>
       <dl className="pad pstats"><div><dt>{p('sessions')}</dt><dd className="num">{entries.length}</dd></div><div><dt>{p('hours')}</dt><dd className="num">{new Intl.NumberFormat(lang === 'ar' ? 'ar-TN-u-nu-latn' : lang, { maximumFractionDigits: hours < 10 ? 1 : 0 }).format(hours)}</dd></div><div><dt>{p('skills_passed')}</dt><dd className="num">{steps}</dd></div></dl>
 
       <section className="pad psec">
@@ -91,9 +99,10 @@ export function ProfileScreen() {
       </section>
 
       <section className="pad psec panswers">{([['/body', body('title'), body('row_sub')], ['/downloads', body('d_title'), body('d_sub')]] as const).map(([to, a, b]) => <button key={to} type="button" className="row" onClick={() => navigate(to)}><span><b>{a}</b><small>{b}</small></span><Icon name="fwd" className="flip-rtl" /></button>)}</section>
-      <section className="pad psec panswers">{rows.map(([step, name, value]) => <button key={step} type="button" className="row" onClick={() => navigate(`/profile/setup/${step}`)}><span><small>{name}</small><b>{value}</b></span><Icon name="fwd" className="flip-rtl chev" /></button>)}</section>
+      <section className="pad psec panswers">{answers}</section>
       <section className="pad psec"><p className="note"><Icon name="shield" />{p('on_phone')}</p><button type="button" className="link" onClick={() => setAsking(true)}>{p('forget')}</button></section>
 
+      <Sheet open={changing} onClose={() => setChanging(false)} title={p('profile_change')}><div className="panswers">{answers}</div></Sheet>
       <Sheet open={asking} onClose={() => setAsking(false)} title={p('forget')}>
         <p className="t2">{p('forget_text')}</p>
         <div className="train-two"><GhostButton onClick={forget}>{p('forget_yes')}</GhostButton><Pill small onClick={() => setAsking(false)}>{p('close')}</Pill></div>
