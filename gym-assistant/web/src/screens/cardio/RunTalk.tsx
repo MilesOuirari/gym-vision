@@ -3,9 +3,11 @@ import { useEffect, useRef, useState } from 'react'
 import { useSettings } from '../../app/settings'
 import type { Session } from '../../cardio/engine'
 import { useI18n } from '../../i18n'
-import { aside } from '../../know/aside'
+import { aside, asideFree } from '../../know/aside'
 import { useAskWords } from '../../know/askWords'
 import type { Reply } from '../../know/coach'
+import type { Turn } from '../../know/talk'
+import { talker, thinker } from '../../know/thinker'
 import { orderWords } from '../../person/orderWords'
 import { usePersonWords } from '../../person/words'
 import { byRules } from '../../train/rules'
@@ -42,12 +44,18 @@ export function RunTalk({ s, link, heard, listening, speak, onDid, onEnd }: { s:
   const [you, setYou] = useState('')
   const [said, setSaid] = useState<Said | null>(null)
 
+  const past = useRef<Turn[]>([])
+  const turn = useRef(0)
+  useEffect(() => { const leave = thinker.want(); return () => { turn.current++; leave() } }, [])
+
   const take = (text: string): void => {
     const x = text.trim().slice(0, 200)
     if (!x) return
-    setYou(x); setTyped('')
-    const answer = (r: Said): void => { setSaid(r); speak([r.text, ...r.after].join(' ')) }
-    const about = aside(x, lang, false, undefined, (kg) => `${loadText(kg, units, lang)} ${t(units)}`)
+    const n = ++turn.current
+    thinker.stop(); setYou(x); setTyped(''); setSaid(null)
+    const answer = (r: Said): void => { setSaid(r); past.current = [...past.current, { you: x, coach: r.text }].slice(-3); speak([r.text, ...r.after].join(' ')) }
+    const weight = (kg: number): string => `${loadText(kg, units, lang)} ${t(units)}`
+    const about = aside(x, lang, false, undefined, weight)
     if (about) { answer(about); return }
     switch (inSession(x, s)) {
       case 'unwell': s.pause(true); answer({ text: w('say_unwell'), after: [] }); return
@@ -60,11 +68,17 @@ export function RunTalk({ s, link, heard, listening, speak, onDid, onEnd }: { s:
       case 'end': onEnd(); return
       case 'left': answer({ text: `${Math.max(1, Math.round((s.total - s.along) / 60))} ${p('unit_min')}`, after: [] }); return
     }
-    answer(aside(x, lang, true) ?? { text: w('say_not_understood'), after: [] })
+    const mind = talker()
+    if (!mind) { answer(aside(x, lang, true) ?? { text: w('say_not_understood'), after: [] }); return }
+    void asideFree(x, lang, mind, undefined, weight, { past: past.current, here: 'in the middle of a cardio session', onText: (soFar) => { if (n === turn.current) setSaid({ text: soFar, after: [] }) } })
+      .then((r) => { if (n !== turn.current) r?.undo?.(); else answer(r ?? { text: w('say_not_understood'), after: [] }) })
   }
   const latest = useRef(take)
   latest.current = take
-  useEffect(() => { if (heard?.final) latest.current(heard.text); else if (heard) setYou(heard.text) }, [heard])
+  // Once something was typed, a microphone that is still open no longer counts.
+  const deaf = useRef(false)
+  const write = (text: string): void => { deaf.current = true; link?.stopListening(); take(text) }
+  useEffect(() => { if (deaf.current) return; if (heard?.final) latest.current(heard.text); else if (heard) setYou(heard.text) }, [heard])
 
   const chips = [['too_hard', () => { s.ease(); onDid() }], [s.paused ? 'resume' : 'pause', () => { s.pause(); onDid() }], ['skip', () => { s.skip(); onDid() }], ['end', onEnd]] as const
   return (
@@ -73,11 +87,11 @@ export function RunTalk({ s, link, heard, listening, speak, onDid, onEnd }: { s:
       <p className={`talk-text ${said || you ? 'said' : ''} ${(said?.text.length ?? 0) > 90 ? 'long' : ''}`} aria-live="polite">{said?.text ?? (you || (listening ? w('listening') : w('try_saying')))}</p>
       {said && (said.after.length > 0 || said.undo) && <div className="talk-reply">{said.after.map((x) => <p key={x}>{x}</p>)}{said.undo && <button type="button" className="link" onClick={() => { said.undo?.(); setSaid({ text: orderWords(lang)('undone'), after: [] }) }}>{l('undo')}</button>}</div>}
       {!said && <div className="talk-chips">{chips.map(([k, go]) => <button key={k} type="button" onClick={go}>{p(k)}</button>)}</div>}
-      <form className="talk-type" onSubmit={(e) => { e.preventDefault(); take(typed) }}>
+      <form className="talk-type" onSubmit={(e) => { e.preventDefault(); write(typed) }}>
         <input value={typed} onChange={(e) => setTyped(e.target.value)} placeholder={w('type_here')} aria-label={w('type_here')} maxLength={200} enterKeyHint="send" />
         {typed.trim()
-          ? <RoundButton label={w('send')} onClick={() => take(typed)}><Icon name="fwd" className="flip-rtl" /></RoundButton>
-          : <RoundButton label={w('talk')} disabled={link?.mic !== 'device'} onClick={() => { setSaid(null); setYou(''); link?.hush(); link?.listen(lang) }}><Icon name="mic" /></RoundButton>}
+          ? <RoundButton label={w('send')} onClick={() => write(typed)}><Icon name="fwd" className="flip-rtl" /></RoundButton>
+          : <RoundButton label={w('talk')} disabled={link?.mic !== 'device'} onClick={() => { deaf.current = false; setSaid(null); setYou(''); link?.hush(); link?.listen(lang) }}><Icon name="mic" /></RoundButton>}
       </form>
     </div>
   )

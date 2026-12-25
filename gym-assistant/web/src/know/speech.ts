@@ -13,7 +13,7 @@ const en = {
   bad: '{name} loads this joint: {part}. Better not while it hurts.', fine: '{name} is fine: it puts no notable load on this joint: {part}.', better: 'Better for now: {list}.', needs: '{name} needs: {list}.', needs_none: '{name} needs no equipment.', needs_machine: '{name} is a piece of gym equipment itself.',
   way: 'On the way to {name}: {n} steps are left. The next one is {next}.', most: '{name} is already among the easiest. Do fewer or shorter sets.', hardest: 'I know nothing harder than {name}. Do it more slowly, or do more.', less: 'On {name}: take less weight and keep the movement clean.', more: 'On {name}: take a little more weight, the smallest step there is, and keep the movement clean.', other_ones: 'For the same muscle: {list}.',
   neither: 'Neither is better in general: it depends on your aim. Doing both is fine.',
-  unknown: 'I don’t know “{name}”.', other: 'I can’t help with that. Ask me about exercises, your plan, food, vitamins or supplements.', done: 'Done: {list}',
+  unknown: 'I don’t know “{name}”.', other: 'Hmm, I lost the thread there. Say it once more, maybe in other words?', other_small: 'I’m not sure about that one. Load Gemma below and we can talk about anything; until then I know exercises, your plan, food and vitamins best.', done: 'Done: {list}',
 }
 type Key = keyof typeof en
 const de: Record<Key, string> = {
@@ -28,7 +28,7 @@ const de: Record<Key, string> = {
   bad: '{name} belastet dieses Gelenk: {part}. Lieber nicht, solange es wehtut.', fine: '{name} geht: Dieses Gelenk wird kaum belastet: {part}.', better: 'Besser für jetzt: {list}.', needs: 'Für {name} brauchst du: {list}.', needs_none: 'Für {name} brauchst du nichts.', needs_machine: '{name} ist selbst ein Gerät im Studio.',
   way: 'Auf dem Weg zu {name} bleiben {n} Stufen. Die nächste ist {next}.', most: '{name} gehört schon zum Leichtesten. Mach weniger oder kürzere Sätze.', hardest: 'Ich kenne nichts Schwereres als {name}. Mach es langsamer oder mach mehr.', less: 'Bei {name}: Nimm weniger Gewicht und bleib sauber in der Bewegung.', more: 'Bei {name}: Nimm etwas mehr Gewicht, den kleinsten Schritt, und bleib sauber in der Bewegung.', other_ones: 'Für denselben Muskel: {list}.',
   neither: 'Im Allgemeinen ist keins besser: Es kommt auf dein Ziel an. Beides zu machen ist auch gut.',
-  unknown: '„{name}“ kenne ich nicht.', other: 'Dabei kann ich nicht helfen. Frag mich nach Übungen, deinem Plan, Essen, Vitaminen oder Nahrungsergänzung.', done: 'Erledigt: {list}',
+  unknown: '„{name}“ kenne ich nicht.', other: 'Hm, da hab ich den Faden verloren. Sag es noch mal, vielleicht mit anderen Worten?', other_small: 'Da bin ich mir nicht sicher. Lade unten Gemma, dann können wir über alles reden; bis dahin kenne ich mich am besten mit Übungen, deinem Plan, Essen und Vitaminen aus.', done: 'Erledigt: {list}',
 }
 const fr: Record<Key, string> = {
   t_done: 'Vous vous êtes déjà entraîné aujourd’hui : {n} minutes. Reposez-vous bien.', t_rest: 'Aujourd’hui, c’est repos.', t_is: 'Aujourd’hui : {focus}, environ {n} minutes, {place}.', t_first: 'On commence par {x}, {how}.', t_then: 'Ensuite {list}.',
@@ -42,7 +42,7 @@ const fr: Record<Key, string> = {
   bad: '{name} sollicite cette articulation : {part}. Mieux vaut éviter tant que ça fait mal.', fine: '{name}, c’est possible : cette articulation est peu sollicitée : {part}.', better: 'Mieux pour l’instant : {list}.', needs: 'Pour {name}, il faut : {list}.', needs_none: '{name} se fait sans matériel.', needs_machine: '{name} est déjà un appareil de la salle.',
   way: 'Vers {name}, il reste {n} étapes. La prochaine est {next}.', most: '{name} est déjà parmi les plus faciles. Faites moins de séries, ou plus courtes.', hardest: 'Je ne connais rien de plus dur que {name}. Allez plus lentement, ou faites-en plus.', less: 'Pour {name} : prenez moins lourd et gardez un mouvement propre.', more: 'Pour {name} : prenez un peu plus lourd, le plus petit pas possible, et gardez un mouvement propre.', other_ones: 'Pour le même muscle : {list}.',
   neither: 'Aucun n’est meilleur en général : tout dépend de votre but. Faire les deux est très bien.',
-  unknown: 'Je ne connais pas « {name} ».', other: 'Je ne peux pas aider pour ça. Demandez-moi les exercices, votre programme, les repas, les vitamines ou les compléments.', done: 'C’est fait : {list}',
+  unknown: 'Je ne connais pas « {name} ».', other: 'Hmm, j’ai perdu le fil. Vous me le redites, peut-être autrement ?', other_small: 'Là, je ne suis pas sûr. Chargez Gemma ci-dessous et nous pourrons parler de tout ; d’ici là, je connais surtout les exercices, votre programme, les repas et les vitamines.', done: 'C’est fait : {list}',
 }
 const ar: Record<Key, string> = {
   t_done: 'لقد تدربت اليوم بالفعل: {n} دقيقة. استرح جيدًا.', t_rest: 'اليوم يوم راحة.', t_is: 'اليوم: {focus}، نحو {n} دقيقة، {place}.', t_first: 'نبدأ بـ{x}، {how}.', t_then: 'ثم {list}.',
@@ -56,7 +56,7 @@ const ar: Record<Key, string> = {
   bad: '{name}: يحمّل هذا المفصل: {part}. الأفضل تجنبه ما دام يؤلمك.', fine: '{name}: مناسب، فهو لا يحمّل هذا المفصل كثيرًا: {part}.', better: 'الأفضل الآن: {list}.', needs: '{name}: تحتاج إلى {list}.', needs_none: '{name}: لا يحتاج إلى أدوات.', needs_machine: '{name}: هو نفسه جهاز في النادي.',
   way: 'في الطريق إلى {name} بقي {n} من المراحل. التالية هي {next}.', most: '{name}: من أسهل التمارين أصلًا. قلّل المجموعات أو قصّرها.', hardest: 'لا أعرف ما هو أصعب من {name}. أدِّه أبطأ أو زد العدد.', less: '{name}: خفّف الوزن وحافظ على حركة سليمة.', more: '{name}: زد الوزن قليلًا بأصغر خطوة ممكنة وحافظ على حركة سليمة.', other_ones: 'للعضلة نفسها: {list}.',
   neither: 'لا أحد منهما أفضل عمومًا، فالأمر يتوقف على هدفك. ويمكنك أداء الاثنين.',
-  unknown: 'لا أعرف «{name}».', other: 'لا أستطيع المساعدة في ذلك. اسألني عن التمارين أو خطتك أو الطعام أو الفيتامينات أو المكملات.', done: 'تم: {list}',
+  unknown: 'لا أعرف «{name}».', other: 'يبدو أنني فقدت الخيط. هل تعيدها بكلمات أخرى؟', other_small: 'لست متأكدًا من هذا. نزّل Gemma من الأسفل ونتكلم عن أي شيء، وحتى ذلك الحين أعرف أكثر عن التمارين وخطتك والطعام والفيتامينات.', done: 'تم: {list}',
 }
 export const SPEECH: Record<Lang, Record<Key, string>> = { en, de, fr, ar }
 export type Speak = (key: Key, vars?: Record<string, string | number>) => string

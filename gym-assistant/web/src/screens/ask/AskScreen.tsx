@@ -13,13 +13,15 @@ import { hasMove } from '../../moves/list'
 import { useI18n } from '../../i18n'
 import { type AskKey, useAskWords } from '../../know/askWords'
 import { answered, nextAsks, type Reply, reply } from '../../know/coach'
+import type { Turn } from '../../know/talk'
+import { person } from '../../person/person'
 import licence from '../../know/gemma-licence.txt?raw'
 import type { Query } from '../../know/query'
 import { engine, thinker, useThinker } from '../../know/thinker'
 import { bridge, type CoachLink } from '../../native/bridge'
 import { loadText, machineName, wordsIn } from '../../train/words'
 import { equipmentOf } from '../../train/machines'
-import { RoundButton, TopBar } from '../../ui/controls'
+import { Pill, RoundButton, TopBar } from '../../ui/controls'
 import { toast } from '../../ui/feedback'
 import { Icon } from '../../ui/icons'
 import { DUR, EASE } from '../../ui/motion'
@@ -33,6 +35,8 @@ import '../../styles/ask.css'
 
 const aloud = persisted('gym.ask.aloud.v1', false, (v) => v === true)
 const TRY: readonly AskKey[] = ['q1', 'q2', 'q3', 'q4', 'q5', 'q6']
+/** The talk so far, the oldest first, without the turn that is on the screen. */
+let before: readonly Turn[] = []
 /** What was last said, for coming back from an exercise. */
 let kept: { you: string; answer: Reply; shown: string | null } | null = null
 
@@ -60,6 +64,8 @@ export function AskScreen({ about: opened = false }: { about?: boolean }) {
   const link = useRef(thinker)
   const [talkLive] = useState(() => bridge.livePossible())
   const box = useRef<HTMLDivElement>(null)
+  const current = useRef<HTMLDivElement>(null)
+  const [past, setPast] = useState(before)
 
   useEffect(() => thinker.want(), [])
 
@@ -71,7 +77,8 @@ export function AskScreen({ about: opened = false }: { about?: boolean }) {
     if (n !== turn.current) { r.undo?.(); return }
     const first = r.items.find(hasPage) ?? null
     kept = { you: text, answer: r, shown: first }
-    setAnswer(r); setShown(first)
+    // A picture somebody chose while it was still writing stays.
+    setAnswer(r); setShown((s) => (s && r.items.includes(s) ? s : first))
     if (r.kind === 'danger') bridge.haptic('warning')
     const v = 'do' in r.query ? r.query.do.find((x) => x === 'voice on' || x === 'voice off') : undefined
     if (v) aloud.set(v === 'voice on')
@@ -81,6 +88,7 @@ export function AskScreen({ about: opened = false }: { about?: boolean }) {
   }
   const weight = (kg: number): string => `${loadText(kg, units, lang)} ${t(units === 'kg' ? 'kg' : 'lb')}`
   const begin = (text: string): number => {
+    if (kept) { before = [...before, { you: kept.you, coach: kept.answer.text }].slice(-6); kept = null; setPast(before) }
     ears.current?.hush(); ears.current?.stopListening(); thinker.stop()
     setYou(text); setTyped(''); setAnswer(null); setShown(null); setState('thinking')
     return ++turn.current
@@ -90,7 +98,12 @@ export function AskScreen({ about: opened = false }: { about?: boolean }) {
     if (!text) { setState('listening'); return }
     const last = answer?.items[0]
     const n = begin(text)
-    void reply(text, lang, last, mind?.files.state === 'ready' && mind.state !== 'failed' ? engine : null, weight).then((r) => finish(n, text, r, heard || loud))
+    const here = mind?.files.state ?? 'none'
+    void reply(text, lang, last, here === 'ready' && mind?.state !== 'failed' ? engine : null, weight, {
+      past: before, noMore: here === 'ready' || here === 'impossible',
+      onFound: (r) => { if (n === turn.current) { setAnswer({ ...r, undo: undefined }); setShown(r.items.find(hasPage) ?? null) } },
+      onText: (text) => { if (n === turn.current) setAnswer((r) => (r ? { ...r, text } : r)) },
+    }).then((r) => finish(n, text, r, heard || loud))
   }
   const follow = (q: Query, label: string): void => {
     const n = begin(label)
@@ -120,7 +133,8 @@ export function AskScreen({ about: opened = false }: { about?: boolean }) {
     }, 60)
     return () => window.clearInterval(id)
   }, [state])
-  useEffect(() => { box.current?.scrollTo({ top: 0 }) }, [answer])
+  // What is being talked about stands at the top; what was said before is above it.
+  useEffect(() => { if (current.current) box.current?.scrollTo({ top: past.length ? current.current.offsetTop : 0 }) }, [you, past])
 
   const listen = (): void => {
     if (state === 'speaking') { ears.current?.hush(); setState('listening'); return }
@@ -143,13 +157,16 @@ export function AskScreen({ about: opened = false }: { about?: boolean }) {
   )
 
   const words = answer?.text ?? ''
-  const chips = answer ? nextAsks(answer) : []
+  const writing = state === 'thinking'
+  const chips = answer && !writing ? nextAsks(answer) : []
   const items = answer?.items.filter(hasPage) ?? []
   const has = files.state === 'ready'
   const waking = has && (mind.state === 'loading' || mind.state === 'learning' || mind.state === 'closed')
   const coming = files.state === 'loading' || files.state === 'checking'
   const status = !has ? '' : mind.state === 'failed' ? l('s_failed') : waking ? (mind.state === 'learning' && mind.part > 0 ? l('s_learning', { n: Math.round(mind.part * 100) }) : l('s_loading')) : ''
   const figure: LiveState = state
+  const name = person()?.name?.trim()
+  const hello = name ? ` ${name}` : ''
   return (
     <main className="screen live talking ask" aria-labelledby="ask-title">
       <TopBar coach={false} trailing={<>
@@ -170,8 +187,12 @@ export function AskScreen({ about: opened = false }: { about?: boolean }) {
 
       <section className="pad live-talk">
         <div className="live-words ask-words" aria-live="polite" ref={box}>
+          {(you || answer) && past.map((x, i) => <div key={i} className="ask-past"><p className="live-you" dir="auto">{x.you}</p><p dir="auto">{x.coach}</p></div>)}
+          <div ref={current} className={`ask-now ${past.length && you ? 'full' : ''}`}>
           {you && <p className="live-you" dir="auto">{you}</p>}
           {words && <p className={`live-coach ${words.length > 170 ? 'longer' : words.length > 75 ? 'long' : ''} ${answer?.kind === 'danger' ? 'alarm' : ''}`}>{words}</p>}
+          {writing && !words && <p className="ask-dots" role="status" aria-label={l('s_thinking')}><i /><i /><i /></p>}
+          {answer?.more && !has && !coming && files.state !== 'impossible' && <Pill small onClick={() => setAbout(true)}>{l('load_it')}</Pill>}
           {answer?.after.map((x) => <p key={x} className="ask-after">{x}</p>)}
           {items.length > 1 && (
             <ul className="ask-items">{items.map((id) => <li key={id}><button type="button" aria-pressed={id === shown} onClick={() => { setShown(id); if (kept) kept.shown = id }}><Picture id={id} size={76} /><span>{machineName(id, lang)}</span></button></li>)}</ul>
@@ -180,15 +201,16 @@ export function AskScreen({ about: opened = false }: { about?: boolean }) {
           {answer && chips.length > 0 && <ul className="ask-chips">{chips.map((c) => <li key={c.key}><button type="button" onClick={() => follow(c.query, l(`c_${c.key}`))}>{l(`c_${c.key}`)}</button></li>)}</ul>}
           {!you && !answer && state === 'listening' && (
             <>
-              <p className="live-coach">{l('s_ready')}</p>
+              <p className="live-coach">{l('s_ready', { name: hello })}</p>
               {talkLive && <button type="button" className="ask-live" onClick={() => navigate('/live')}><Icon name="mic" /><b>{liveWords(lang)('open')}</b><small>{liveWords(lang)('row')}</small></button>}
               <ul className="ask-try">{TRY.map((k) => <li key={k}><button type="button" onClick={() => ask(l(k))}>{l(k)}</button></li>)}</ul>
             </>
           )}
           {state === 'hearing' && !you && <p className="live-coach quiet">{l('s_listening')}</p>}
+          </div>
         </div>
         <div className="ask-foot">
-          {!has && files.state !== 'impossible' && <button type="button" className="ask-more" onClick={() => setAbout(true)}><span>{coming ? l('more_coming', { n: Math.floor((files.have / files.size) * 100) }) : l('more')}</span>{!coming && <b>{l('more_get')}</b>}{coming && <i style={{ transform: `scaleX(${files.have / files.size})` }} />}</button>}
+          {!has && files.state !== 'impossible' && !answer?.more && <button type="button" className="ask-more" onClick={() => setAbout(true)}><span>{coming ? l('more_coming', { n: Math.floor((files.have / files.size) * 100) }) : l('more')}</span>{!coming && <b>{l('more_get')}</b>}{coming && <i style={{ transform: `scaleX(${files.have / files.size})` }} />}</button>}
           {status && <p className="ask-status" role="status">{status}{mind.state === 'failed' && <button type="button" className="link" onClick={() => thinker.again()}>{l('again')}</button>}{waking && <i style={{ transform: `scaleX(${mind.state === 'learning' ? mind.part : 0})` }} />}</p>}
           <form className="ask-type" onSubmit={(e) => { e.preventDefault(); if (typed.trim()) ask(typed) }}>
             <input value={typed} onChange={(e) => setTyped(e.target.value)} placeholder={l('placeholder')} aria-label={l('placeholder')} maxLength={240} enterKeyHint="send" dir="auto" />

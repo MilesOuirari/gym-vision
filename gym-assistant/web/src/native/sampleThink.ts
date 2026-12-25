@@ -8,6 +8,16 @@ const LINES: ReadonlyArray<[RegExp, string]> = [
   [/lat pulldown|Latzug|tirage vertical|السحب العالي/, 'howto exercise=lat pulldown'], [/knee|Knie|genou|ركبتي/, 'find muscle=legs spare=knee'], [/creatin|Kreatin|créatine|كرياتين/, 'substance creatine'], [/protein|Eiweiß|protéines|البروتين/, 'topic protein'],
   [/eat|essen|mange|آكل/, 'mine food'], [/pull-up|Klimmzug|traction|العقلة/, 'easier exercise=pull up'], [/20/, 'do minutes 20'], [/today|heute|aujourd|اليوم/, 'mine today'],
 ]
+/** Talk that Gemma wrote for sentences like these. */
+const SAID: ReadonlyArray<[RegExp, string]> = [
+  [/lat pulldown/i, 'Focus on pulling with your elbows and squeezing your shoulder blades together. Don’t let your body swing; keep that core tight!'],
+  [/plan/i, 'Your plan looks solid for a whole body session. Starting with the barbell squat is a great way to hit the big lifts early. Just make sure you focus on good form on those first few sets.'],
+  [/schlafen|schläft/i, 'Das ist echt ärgerlich, wenn man nachts nicht schlafen kann. Versuche mal, eine entspannende Routine vor dem Schlafengehen einzuhalten, vielleicht ein Buch lesen oder etwas Beruhigendes.'],
+  [/[äöüß]|\b(ich|was|und|hab|wie)\b/i, 'Du könntest dir ein großes Hähnchenbrustfilet mit viel Reis und Gemüse machen. Das passt gut zu deinen Kalorien und Proteinen.'],
+  [/[\u0600-\u06ff]/, 'أنا أفهم إنك جعان، بس بما إنك محتاج بروتين، ممكن تاكل صدر دجاج أو سمك مع كمية كربوهيدرات معقولة. ركز على وجبة متوازنة عشان تستفيد من التمرين.'],
+  [/\b(je|vous|pourquoi|que|mal)\b/i, 'Vous avez mal aux jambes parce que c’est normal après un effort intense, surtout avec des exercices comme le squat. Essayez de vous étirer doucement et de boire beaucoup d’eau.'],
+  [/./, 'Ugh, I hear you. Dealing with a boss can be the worst. Try to focus on your training and ignore the noise when you can.'],
+]
 let files: ThinkFilesEvent = { type: 'think_files', state: 'none', have: 0, size: SIZE, missing: 0, trouble: '', metered: false }
 /** Lab only: `#/ask` can be looked at in any state through window.__think. */
 let hold = ''
@@ -47,7 +57,13 @@ export function sampleThink(listener: (e: ThinkEvent) => void): ThinkLink {
     },
     ask: (id, _slot, text, grammar) => {
       stop()
-      const said = grammar ? (LINES.find(([r]) => r.test(text))?.[1] ?? 'other') : ''
+      if (!grammar) {
+        const words = (SAID.find(([r]) => r.test(text.split('\n').at(-2) ?? ''))?.[1] ?? SAID[SAID.length - 1][1]).split(' ')
+        words.forEach((_, i) => later(700 + i * 60, () => listener({ type: 'think_text', id, text: words.slice(0, i + 1).join(' ') })))
+        later(800 + words.length * 60, () => listener({ type: 'think_done', id, text: words.join(' '), first: 700, ms: 800 + words.length * 60 }))
+        return
+      }
+      const said = LINES.find(([r]) => r.test(text))?.[1] ?? 'other'
       later(600, () => listener({ type: 'think_done', id, text: said, first: 550, ms: 600 }))
     },
     stop,

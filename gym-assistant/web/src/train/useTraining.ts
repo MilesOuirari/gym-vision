@@ -13,9 +13,11 @@ import { aroundOf, newlyPassed, type Session, validSession } from '../session/bu
 import { FIRST_WORKOUT } from './machines'
 import { memory, useMemory } from './memory'
 import { type Heard, needsAsking, promptFor, understand } from './understand'
-import { loadText, sentence } from './words'
-import { aside } from '../know/aside'
+import { loadText, machineName, sentence } from './words'
+import { aside, asideFree } from '../know/aside'
 import type { Reply } from '../know/coach'
+import type { Turn } from '../know/talk'
+import { talker, thinker } from '../know/thinker'
 import { alarm } from './rules'
 
 /** How long the model may think before the key words answer instead. */
@@ -71,16 +73,37 @@ export function useTraining(session: Session) {
   if (import.meta.env.DEV) (window as unknown as { __workout: Workout }).__workout = workout
   const act = useCallback((actions: readonly Action[]): void => { workout.act(actions); redraw() }, [workout])
 
+  /** What was said in this workout that was not about the set, and which answer is being waited for. */
+  const past = useRef<Turn[]>([])
+  const chatting = useRef(0)
   /** What has nothing to do with the set goes to the coach of the whole app. */
   const beside = useCallback((text: string, lost: boolean): boolean => {
     if (alarm(text)) return false
     const { lang: l, units: u, voice: v } = live.current
-    const r = aside(text, l, lost, equipmentOf((workout.next ?? workout.now).id), (kg) => `${loadText(kg, u, l)} ${translate(l, u)}`)
-    if (!r) return false
-    setTalk({ ears: 'off', text, unsure: null, reply: r })
-    if (v) link.current?.say([r.text, ...r.after].join(' '), l, true)
+    const at = (workout.next ?? workout.now).id
+    const weight = (kg: number): string => `${loadText(kg, u, l)} ${translate(l, u)}`
+    const n = ++chatting.current
+    const answer = (r: Reply): void => {
+      setTalk({ ears: 'off', text, unsure: null, reply: r })
+      past.current = [...past.current, { you: text, coach: r.text }].slice(-3)
+      if (v) link.current?.say([r.text, ...r.after].join(' '), l, true)
+    }
+    const mind = lost ? talker() : null
+    if (!mind) {
+      const r = aside(text, l, lost, equipmentOf(at), weight)
+      if (r) answer(r)
+      return !!r
+    }
+    setTalk({ ears: 'thinking', text, unsure: null })
+    void asideFree(text, l, mind, equipmentOf(at), weight, {
+      past: past.current, here: `in the middle of a workout, at ${machineName(at, l)}`,
+      onText: (soFar) => { if (n === chatting.current) setTalk({ ears: 'thinking', text, unsure: null, reply: { kind: 'answer', query: { ask: 'other' }, text: soFar, after: [], items: [], heat: {} } }) },
+    }).then((r) => {
+      if (n !== chatting.current || !link.current) { r?.undo?.(); return }
+      if (r) answer(r); else { setTalk({ ears: 'off', text, unsure: null }); act([{ do: 'none' }]) }
+    })
     return true
-  }, [workout])
+  }, [act, workout])
 
   const settle = useCallback((heard: Heard, text: string): void => {
     if (heard.actions.every((a) => a.do === 'none') && beside(text, true)) return
@@ -96,6 +119,7 @@ export function useTraining(session: Session) {
   /** Takes a sentence, spoken or typed. */
   const tell = useCallback((text: string): void => {
     const said = text.trim().slice(0, 200)
+    chatting.current++; thinker.stop()
     if (!said) { setTalk(SILENT); return }
     const { units: u, brain: b } = live.current
     const asked = workout.asked
@@ -109,6 +133,10 @@ export function useTraining(session: Session) {
     setTalk({ ears: 'thinking', text: said, unsure: null })
     l.ask(id, promptFor(workout.phase, asked, said))
   }, [settle, workout, beside])
+
+  /** Typed or tapped: the microphone may still be open, and what it hears no longer counts. */
+  const deaf = useRef(false)
+  const write = (text: string): void => { deaf.current = true; link.current?.stopListening(); tell(text) }
 
   const tellRef = useRef(tell)
   tellRef.current = tell
@@ -125,9 +153,11 @@ export function useTraining(session: Session) {
         heardFor.current = null
         settleRef.current(understand(waiting.text, workout.asked, live.current.units, e.text ? { text: e.text, sureness: e.sureness } : null), waiting.text)
       } else if (e.type === 'heard') {
+        if (deaf.current) return
         if (e.final) tellRef.current(e.text)
         else setTalk((t) => (t.ears === 'listening' ? { ...t, text: e.text } : t))
       } else if (e.type === 'mic') {
+        if (deaf.current) return
         if (e.state === 'elsewhere') { setMic('service'); setTalk(SILENT); if (memory.get().micService) l.listen(live.current.lang) }
         else if (e.state === 'listening') setTalk({ ears: 'listening', text: '', unsure: null })
         else setTalk((t) => (t.ears === 'listening' ? { ...t, ears: e.state === 'denied' ? 'denied' : e.state === 'failed' ? 'failed' : 'off' } : t))
@@ -186,7 +216,7 @@ export function useTraining(session: Session) {
     memory.set((m) => ({ ...m, workouts: [{ at: Date.now(), minutes: Math.max(1, Math.round(workout.elapsed / 60_000)), sets: workout.setsDone, moved: Math.round(workout.moved) }, ...m.workouts] }))
   }, [setsDone, workout.stage, workout])
 
-  const listen = (): void => { link.current?.hush(); setTalk({ ears: 'listening', text: '', unsure: null }); link.current?.listen(lang) }
+  const listen = (): void => { deaf.current = false; chatting.current++; link.current?.hush(); setTalk({ ears: 'listening', text: '', unsure: null }); link.current?.listen(lang) }
   const stopListening = (): void => { link.current?.stopListening(); setTalk((t) => (t.ears === 'listening' ? SILENT : t)) }
   const confirm = (yes: boolean): void => {
     const heard = talk.unsure
@@ -196,5 +226,5 @@ export function useTraining(session: Session) {
   }
   const setVoice = (on: boolean): void => { memory.set((m) => ({ ...m, voice: on })); if (!on) link.current?.hush() }
 
-  return { workout, act, caption, talk, tell, listen, stopListening, confirm, forget: () => setTalk(SILENT), brain, mic, voice, setVoice, redraw, opened }
+  return { workout, act, caption, talk, tell: write, listen, stopListening, confirm, forget: () => { chatting.current++; setTalk(SILENT) }, brain, mic, voice, setVoice, redraw, opened }
 }

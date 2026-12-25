@@ -269,7 +269,7 @@ const MORROW = /tom+or+ow|tmrw|tmr(?: |$)|(?:^| )morgen(?! ?(?:s|ubung|training|
 /** What people say in short for the usual kind of it. A longer name in the list still wins. */
 const EVERYDAY: ReadonlyArray<[RegExp, string]> = ([
   ['doner|kebab|kebap|شاورما|دونر', 'doner_kebab'], ['tajine|tagine|طاجين|طاجن', 'tajine_tunisian'], ['kuskus|couscous|كسكسي?', 'couscous_chicken'], ['chicken|hahnchen|huhn|poulet|دجاج|فراخ', 'chicken_breast'], ['tuna|thunfisch|thon|تونه', 'tuna_canned_water'], ['steak', 'beef_steak_sirloin'], ['burger|hamburger|برغر|برجر', 'hamburger'], ['pizza|بيتزا', 'pizza_cheese'],
-  ['eggs?|eier|ei|oeufs?|بيض|بيضه|بيضتين', 'egg_boiled'], ['muesli|musli|granola', 'muesli'], ['yog?h?urts?|jog?h?urt|yaourt|زبادي|لبن|ياغورت', 'yogurt_plain_whole'], ['quark|skyr', 'quark_lowfat'], ['cheese|kase|fromage|جبن|جبنه', 'gouda'], ['toast|bread|brot|pain|خبز|عيش', 'bread_white'], ['sandwich|sandwichs?|brotchen|ساندويش|سندويتش', 'broetchen'], ['oats|porridge|oatmeal|haferflocken|flocons d avoine|شوفان', 'oats'],
+  ['eggs?|eier|ei|oeufs?|بيض|بيضه|بيضات|بيضتين', 'egg_boiled'], ['muesli|musli|granola', 'muesli'], ['yog?h?urts?|jog?h?urt|yaourt|زبادي|لبن|ياغورت', 'yogurt_plain_whole'], ['quark|skyr', 'quark_lowfat'], ['cheese|kase|fromage|جبن|جبنه', 'gouda'], ['toast|bread|brot|pain|خبز|عيش', 'bread_white'], ['sandwich|sandwichs?|brotchen|ساندويش|سندويتش', 'broetchen'], ['oats|porridge|oatmeal|haferflocken|flocons d avoine|شوفان', 'oats'],
   ['rice|reis|riz|رز|ارز', 'rice_white'], ['pasta|nudeln|pates|spaghetti|مكرونه|معكرونه|باستا', 'pasta'], ['potatoes|kartoffeln|pommes de terre|بطاطا|بطاطس', 'potatoes_boiled'], ['fries|pommes|frites', 'french_fries'], ['salad|salat|salade|سلطه', 'slata_tounsia'], ['soup|suppe|soupe|شوربه|حساء', 'minestrone'], ['fish|fisch|poisson|سمك', 'cod'],
   ['smoothie|banana|banane|موز|موزه', 'banana'], ['apple|apfel|pomme|تفاح|تفاحه', 'apple'], ['shake|proteinshake|protein shake|شيك', 'protein_powder_whey'], ['milk|milch|lait|حليب', 'milk_semi'], ['nuts|nusse|noix|مكسرات', 'almonds'], ['chocolate|schokolade|chocolat|شوكولاته', 'milk_chocolate'], ['ice cream|eis|glace|بوظه|ايس كريم', 'ice_cream'], ['cake|kuchen|gateau|كيك', 'pound_cake'],
 ] as const).map(([w, id]) => [new RegExp(` (?:ال|ب|و|بال)?(?:${w}) `, 'u'), id])
@@ -278,7 +278,7 @@ const EVERYDAY: ReadonlyArray<[RegExp, string]> = ([
 export const ATE = /(?:^| )(?:ate|(?:just |i |ve )had|have eaten|just eaten|drank|gegessen|getrunken|gefruhstuckt|gefuttert|reingezogen|verputzt|ai mange|ai bu|viens d (?:avaler|engloutir)|viens de (?:boire|manger|finir|prendre|grignoter)|اكلت|شربت|تناولت|تغديت|تعشيت|فطرت|(?:^| )g (?:bu|mange)|jai (?:bu|mange)|كليت|لسه (?:م?اكل|واكل)|واكل)(?: |$)/u
 export function foodsIn(text: string): { id: string; grams: number }[] {
   const out: { id: string; grams: number }[] = []
-  for (const piece of plain(text).split(/(?:,|;|\+| and | und | et | with | mit | avec | plus | مع | و(?=ال|\d))/u)) {
+  for (const piece of plain(text).replace(/[?؟!]+/gu, ' ').split(/(?:,|،|;|\+| and | und | et | with | mit | avec | plus | مع | و(?=ال|\d))/u)) {
     const said = piece.split(/[^\p{L}\p{N}]+/u).filter(Boolean).map(stem)
     let best: Food | null = FOODS.find((f) => f.id === EVERYDAY.find(([r]) => r.test(` ${piece.trim()} `))?.[1]) ?? null, top = 0
     for (const { food, words: ws } of FOOD_WORDS) {

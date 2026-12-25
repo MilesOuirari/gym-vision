@@ -26,6 +26,7 @@ import { SecondsLine, TempoLine } from './TempoLine'
 import { thing } from './things'
 import { usePersonWords } from '../person/words'
 import { useAskWords } from '../know/askWords'
+import { talker, thinker } from '../know/thinker'
 import { FIRST_SESSION, type Talk, useTraining } from './useTraining'
 import { moveText } from '../moves/words'
 import { howTo, loadText, machineName, meaning, type W, wordsIn } from './words'
@@ -365,6 +366,8 @@ function TalkPanel({ training, w, onClose }: { training: Training; w: W; onClose
   const { units } = useSettings()
   const [typed, setTyped] = useState('')
   const [more, setMore] = useState<'pain' | 'time' | null>(null)
+  // The bigger model is only woken while somebody talks.
+  useEffect(() => thinker.want(), [])
   const tap = (actions: Parameters<typeof act>[0]): void => { act(actions); onClose() }
   const body = hasMove((training.workout.next ?? training.workout.now).id)
   const quick: ReadonlyArray<[WordKey, () => void]> = [
@@ -402,7 +405,7 @@ function TalkPanel({ training, w, onClose }: { training: Training; w: W; onClose
           ? <RoundButton label={w('send')} onClick={() => { tell(typed); setTyped('') }}><Icon name="fwd" className="flip-rtl" /></RoundButton>
           : <RoundButton label={w('talk')} disabled={!mic || askFirst} onClick={listen}><Icon name="mic" /></RoundButton>}
       </form>
-      <small className="talk-where">{mic ? w(brain === 'rules' ? 'understands_rules' : 'understands_local') : w('mic_none')}</small>
+      <small className="talk-where">{mic ? w(brain === 'rules' && !talker() ? 'understands_rules' : 'understands_local') : w('mic_none')}</small>
     </div>
   )
 }

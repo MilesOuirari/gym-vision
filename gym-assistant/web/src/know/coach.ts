@@ -1,8 +1,9 @@
 /**
- * One question to the coach, from the words to the answer. The language model does what it is good
- * at: it sees what is meant, in four languages. The answer is looked up and said in sentences the app
- * has ready. Tried and left out: letting the model word the answers. Advice took longer and was no
- * better, and its instructions for machines in German and French were partly wrong.
+ * One question to the coach, from the words to the answer. The language model first sees what is
+ * meant. Orders are carried out and confirmed in the app's own sentences. Everything else it answers
+ * in its own words, with what the app knows in front of it (lookup.ts, talk.ts); numbers that belong
+ * to the person or to a food are held against the app's before they are shown, and the steps of an
+ * exercise stay the app's own text, because the model's were partly wrong in German and French.
  */
 import type { MuscleId } from '../contracts/body'
 import type { Lang } from '../contracts/catalogue'
@@ -23,17 +24,22 @@ import { guess } from './guess'
 import { musclesOf } from './graph'
 import { asked } from './prompt'
 import { grammarFor, type Query, readQuery, wishesOf } from './query'
+import { lookUp, ownFor, whoIs } from './lookup'
 import { listed, speech } from './speech'
+import { didSay, feels, heavy, real, small } from './smalltalk'
+import { MOST_SAID, numbersHold, tidy, TO_TALK, toSay, type Turn } from './talk'
 
 /** What learnt which instructions (prompt.ts). */
 export const TO_UNDERSTAND = 0
 
 export interface Engine {
   /** Nothing outside of `grammar` can come back, and at most so many tokens. */
-  ask(slot: number, text: string, grammar: string, most: number): Promise<string>
+  ask(slot: number, text: string, grammar: string, most: number, onText?: (soFar: string) => void): Promise<string>
 }
 
 export interface Reply {
+  /** The bigger model would have known: its button belongs under the answer. */
+  more?: boolean
   kind: 'danger' | 'done' | 'answer'
   query: Query
   text: string
@@ -88,7 +94,7 @@ export function carriedOut(ws: Wish[], query: Query, lang: Lang, weight: (kg: nu
   const care = ws.some((w) => w.k === 'sore') ? [answer({ ask: 'find', spare: ['knee'] }, lang).care ?? ''] : []
   // What it means for today, where it changes today.
   const today = kept.some((w) => TODAY.includes(w.k)) ? answer({ ask: 'mine', what: 'today' }, lang) : null
-  return { kind: 'done', query, text: speech(lang)('done', { list: `${listed(said, lang)}.` }), after: [...notes, ...(today?.say ? [today.say] : []), ...care], items: today?.items ?? [], heat: today?.heat ?? {}, undo: () => { if (last === did.undo) last = null; did.undo() }, ...(starts ? { go: ready() ?? undefined, now: true as const } : {}) }
+  return { kind: 'done', query, text: didSay(lang, kept.some((w) => w.k === 'sore') ? 'sore' : kept.some((w) => w.k === 'away') ? 'away' : '', `${listed(said, lang)}.`), after: [...notes, ...(today?.say ? [today.say] : []), ...care], items: today?.items ?? [], heat: today?.heat ?? {}, undo: () => { if (last === did.undo) last = null; did.undo() }, ...(starts ? { go: ready() ?? undefined, now: true as const } : {}) }
 }
 
 /** The answer to something that is understood already: a chip was tapped, or the model has read it. */
@@ -106,17 +112,83 @@ export function answered(q: Query, lang: Lang, weight: (kg: number) => string = 
   }
 }
 
+export interface Chat {
+  /** What was said before, the oldest first. */
+  past?: readonly Turn[]
+  /** The answer while it is being written. */
+  onText?: (soFar: string) => void
+  /** Where the person is right now, for the coach's eyes: "in the middle of a workout, at …". */
+  here?: string
+  /** There is no bigger model to offer: it is here already, or this phone cannot run it. */
+  noMore?: boolean
+  /** What will be shown with it, before the first word. */
+  onFound?: (r: Reply) => void
+}
+
+const LOADING = /loading phase|Ladephase|phase de charge|التحميل/iu
+/** Only sentences that are finished and whose numbers are the app's. */
+const holding = (s: string, from: string): string => {
+  const done = s.match(/[^.!?؟]*(?:\.(?=\d)[^.!?؟]*)*[.!?؟]+/gu) ?? []
+  const out: string[] = []
+  for (const x of done) { if (!numbersHold(x, from)) break; out.push(x) }
+  return out.join('').trim()
+}
+
+/** An order that is also a remark or a question: "I think I am too old for this, I'm 58". */
+const talksToo = (text: string): boolean => feels(text) || /[?؟]/.test(text) || text.trim().split(/\s+/).length > 8
+
+/** Talks about whatever was said that is no order. Without a model the app's own words have to do. */
+export async function converse(text: string, q: Query, lang: Lang, engine: Engine | null, weight?: (kg: number) => string, chat: Chat = {}): Promise<Reply> {
+  const fixed = heavy(text, lang) ?? real(text, lang)
+  if (fixed) return plainly({ ask: 'other' }, fixed)
+  const r = answered(q, lang, weight)
+  if (r.kind !== 'answer' || r.now) return r
+  const asks = 'ask' in q ? q.ask : 'other'
+  const found = lookUp(text, q, { say: r.text, own: asks === 'substance' ? undefined : r.after[0], items: r.items }, lang)
+  const own = todayNow().person
+  const steps = asks === 'how' ? [r.text] : []
+  const after = [...steps, ...(found.record ? [found.record] : []), ...(!found.values && ['substance', 'find', 'instead', 'joints'].includes(asks) ? r.after.slice(-1) : [])]
+  const more = engine || chat.noMore ? '' : speech(lang)('other_small')
+  const words = found.plain || (small(text, lang, own.name) ?? (asks === 'unknown' ? r.text : more || speech(lang)('other')))
+  const plainAnswer = (): Reply => ({ ...r, text: words, ...(words === more ? { more: true } : {}), after: asks === 'other' || found.values || found.record ? [] : r.after })
+  if (!engine) return plainAnswer()
+  chat.onFound?.({ ...r, text: '', after: [] })
+  const who = [...whoIs(lang, ownFor(q, text)), ...(chat.here ? [`Right now: ${chat.here}`] : [])]
+  // A small model likes to recommend the loading phase: it only hears of it when somebody asks.
+  const daily = (x: string): string => (asks === 'substance' ? x.split(/(?<=[.!?؟])\s/u).filter((y) => !LOADING.test(y)).join(' ') : x)
+  const notes = LOADING.test(text) ? found.notes : found.notes.map(daily)
+  const before = toSay(text, lang, who, notes, chat.past ?? [], asks === 'how')
+  // The numbers of the person's own things, of foods and of doses have to be the app's. Not the clock
+  // (at twenty past, "20 g a day" would pass), and not what a loading phase of creatine takes.
+  const facts = [...(asks === 'substance' ? [] : [text]), ...who.slice(2), ...notes.map(daily)].join('\n')
+  const raw = await engine.ask(TO_TALK, before, '', MOST_SAID, (s) => { const t = found.exact ? holding(tidy(s, false), facts) : tidy(s, false); if (t) chat.onText?.(t) })
+  const said = tidy(raw)
+  if (!said || (found.exact && !numbersHold(said, facts))) return plainAnswer()
+  return { ...r, text: said, after }
+}
+
 /**
  * `last`: the movement that was talked about, for "and what is easier?". Without `engine` the rules in
  * guess.ts read the sentence.
  */
-export async function reply(text: string, lang: Lang, last: string | undefined, engine: Engine | null, weight?: (kg: number) => string): Promise<Reply> {
+export async function reply(text: string, lang: Lang, last: string | undefined, engine: Engine | null, weight?: (kg: number) => string, chat: Chat = {}): Promise<Reply> {
   // A sign of danger never waits for a model.
-  if (alarm(text) === 'unwell') return danger(lang)
+  const fixed = heavy(text, lang) ?? (alarm(text) === 'unwell' ? null : real(text, lang))
+  if (!fixed && alarm(text) === 'unwell') return danger(lang)
+  if (fixed) return plainly({ ask: 'other' }, fixed)
   let q: Query | null = null
   if (engine) q = readQuery(await engine.ask(TO_UNDERSTAND, asked(text, last), grammarFor(text, last), 60))
   q ??= guess(text, last)
-  return answered(check(q, text), lang, weight)
+  q = check(q, text)
+  if ('do' in q && wishesOf(q.do).length) {
+    const did = answered(q, lang, weight)
+    if (!engine || did.kind !== 'done' || !talksToo(text)) return did
+    // It is done and said word for word; what the person feels about it gets an answer too.
+    chat.onFound?.({ ...did, text: '', after: [did.text, ...did.after] })
+    const more = tidy(await engine.ask(TO_TALK, toSay(text, lang, whoIs(lang), [`Just done for them: ${did.text} Do not repeat it. React to what else they said or asked, in one or two sentences.`], chat.past ?? []), '', 90, (s) => { const t = tidy(s, false); if (t) chat.onText?.(t) }))
+    return more ? { ...did, text: more, after: [did.text, ...did.after] } : did
+  }
+  return converse(text, 'do' in q ? { ask: 'other' } : q, lang, engine, weight, chat)
 }
 
 /** What one could ask next, about the first thing in the answer. */

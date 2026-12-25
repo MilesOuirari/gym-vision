@@ -10,7 +10,7 @@
 
 namespace {
 /** Both sets of instructions, and room for a question with its facts and the answer. */
-constexpr int CONTEXT = 6144;
+constexpr int CONTEXT = 8192;
 constexpr int BATCH = 256;
 /** The longest a question with its facts may be. */
 constexpr int MOST_INPUT = 1800;

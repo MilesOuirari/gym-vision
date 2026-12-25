@@ -90,7 +90,7 @@ describe('what the coach then does', () => {
     const f = await say('let’s do 16:8 fasting')
     expect(f.go).toBe('/fuel'); expect(f.text).toMatch(/health questions/)
   })
-  it('answers in the language it is told to', async () => { const r = await say('speak German'); expect(settings.get().lang).toBe('de'); expect(r.text).toBe('Erledigt: Ich spreche jetzt Deutsch.'); r.undo!() })
+  it('answers in the language it is told to', async () => { const r = await say('speak German'); expect(settings.get().lang).toBe('de'); expect(r.text).toMatch(/ Ich spreche jetzt Deutsch\.$/); r.undo!() })
   it('is quiet when told, starts and opens at once', async () => {
     await say('mute'); expect(memory.get().voice).toBe(false)
     expect(await say('open my week')).toMatchObject({ go: '/week', now: true })

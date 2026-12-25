@@ -144,8 +144,9 @@ one thing only: fetching the live voice or the coach's bigger language model, if
 
 - A line on the coach's page loads Gemma 4 E2B (2.84 GB, once) with progress, pause and delete. After
   that the coach answers typed or spoken questions in English, German, French and Arabic, without
-  the internet: exercises, joints, equipment, skills, today's plan, food of the day, vitamins and
-  supplements. The movement it talks about plays in 3D above the answer.
+  the internet, about anything, in free words: it first looks up what the app knows (exercises, plan,
+  training log, food, vitamins, supplements) and remembers the last turns. Without the download it
+  answers small talk, common questions and everything in the app by key words. The movement it talks about plays in 3D above the answer.
 - It changes the plan when you say so ("only 20 minutes today", "my knee hurts") and can take that back.
 - "What is easier?" refers to what was last talked about. Warning signs are answered at once, without the model.
 - Offered only on phones that report about 7 GB of memory or more.
@@ -352,10 +353,15 @@ camera frame ─► crop around the body ─► MoveNet (CPU / GPU / NPU) ─►
   and `LiveDownload` fetch the two files from a pinned revision and check their SHA-256.
 
 - **Asking anything** — the model turns the sentence into one line of a small query language
-  (`tools/know/SPEC.md`), under a grammar made for that sentence. That is all it does. The answer
-  comes from a graph of the app's own data (`web/src/know`) and is said in the app's own sentences,
-  so the model cannot invent an exercise, a dose or a number. What it can do is misunderstand the
-  question. `ThinkerModel` in `talk/src/main/cpp` keeps the learnt instructions in a file, so only
+  (`tools/know/SPEC.md`), under a grammar made for that sentence. Orders are carried out from that line
+  and confirmed in the app's own sentences. For everything else the app looks up what it knows
+  (`web/src/know/lookup.ts`: the graph of its own data, plan, training log, foods, supplements, common
+  questions), and the model answers in free words with those notes and the last three turns in front of
+  it (`talk.ts`). Fixed by the app, never left to the model: warning signs, somebody who is not well in
+  their mind (`smalltalk.ts`), whether it is a person (it says it is an AI), and the steps of an
+  exercise. Numbers about foods, supplements and the person are held against the notes; an answer with
+  another number is replaced by the app's own sentence. Everything else the model says, for example
+  general knowledge, can be wrong. `ThinkerModel` in `talk/src/main/cpp` keeps the learnt instructions in a file, so only
   the first start is slow, and lets go of the model file once it is read: 1.8 GB stay in memory
   instead of 4.4 GB (measured on a computer). `talk8` is the same library built for processors with i8mm;
   `NativeCoach` picks it by what the processor reports.

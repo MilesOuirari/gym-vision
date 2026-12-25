@@ -7,6 +7,7 @@ import type { ThinkEvent, ThinkFilesEvent, ThinkState } from '../contracts/bridg
 import { bridge, type ThinkLink } from '../native/bridge'
 import type { Engine } from './coach'
 import { LEARN_QUERY } from './prompt'
+import { LEARN_TALK } from './talk'
 
 export interface Thinking { files: ThinkFilesEvent; state: ThinkState; part: number }
 
@@ -16,7 +17,7 @@ let now: Thinking | null = null
 let wanted = 0
 let leaving = 0
 let last = 0
-let open: { id: number; send: () => void; done: (text: string) => void } | null = null
+let open: { id: number; send: () => void; text?: (soFar: string) => void; done: (text: string) => void } | null = null
 const listeners = new Set<() => void>()
 
 const become = (part: Partial<Thinking>): void => { now = { ...now!, ...part }; listeners.forEach((f) => f()) }
@@ -34,6 +35,7 @@ function onEvent(e: ThinkEvent): void {
       // The app was out of sight and is back.
       if (e.state === 'closed') start()
       break
+    case 'think_text': if (open?.id === e.id) open.text?.(e.text); break
     case 'think_done': if (open?.id === e.id) { const o = open; open = null; o.done(e.text) } break
   }
 }
@@ -49,7 +51,7 @@ function init(): void {
 function start(): void {
   if (!link || !now || !wanted || now.state !== 'closed' || now.files.state !== 'ready' || !visible()) return
   become({ state: 'loading', part: 0 })
-  link.open([LEARN_QUERY])
+  link.open([LEARN_QUERY, LEARN_TALK])
 }
 
 export const thinker = {
@@ -80,14 +82,17 @@ export const thinker = {
 }
 
 export const engine: Engine = {
-  ask: (slot, text, grammar, most) => new Promise((done) => {
+  ask: (slot, text, grammar, most, onText) => new Promise((done) => {
     giveUp()
     if (!link || !now || now.state === 'failed') { done(''); return }
     const id = ++last
-    open = { id, done, send: () => link?.ask(id, slot, text, grammar, most) }
+    open = { id, done, text: onText, send: () => link?.ask(id, slot, text, grammar, most) }
     if (now.state === 'ready') open.send()
   }),
 }
+
+/** To talk with, if it is on the phone. */
+export const talker = (): Engine | null => (now?.files.state === 'ready' && now.state !== 'failed' && now.state !== 'closed' ? engine : null)
 
 export function useThinker(): Thinking | null {
   return useSyncExternalStore((f) => { listeners.add(f); return () => listeners.delete(f) }, () => now)

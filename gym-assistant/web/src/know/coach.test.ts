@@ -26,10 +26,10 @@ const holes = (s: string): string[] => s.match(/\{\w+\}|undefined|NaN|\[object/g
 const setUp = (p: Partial<Person>): void => change({ asked: true, ...p })
 const PROFILE = { sex: 'male', age: 32, heightCm: 180, weightKg: 92, activity: 'moderate', trainingDays: 4, goal: 'lose_fat', pace: 'normal', diet: 'none', avoid: [], mealsPerDay: 4 } as const
 
-/** Answers with this line, and remembers what it was asked. */
-function model(line: string): Engine & { asked: Array<{ slot: number; text: string }> } {
+/** Understands every question as this line, says `spoken`, and remembers what it was asked. */
+function model(line: string, spoken = ''): Engine & { asked: Array<{ slot: number; text: string }> } {
   const asked: Array<{ slot: number; text: string }> = []
-  return { asked, ask: async (slot, text) => { asked.push({ slot, text }); return line } }
+  return { asked, ask: async (slot, text) => { asked.push({ slot, text }); return slot === 0 ? line : spoken } }
 }
 /** Numbers as values, whichever way the language writes them. */
 const numbersIn = (text: string): number[] => (text.replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x660)).replace(/٫/g, '.').replace(/٬/g, ',')
@@ -49,13 +49,13 @@ describe('from the question to the answer', () => {
     expect((await reply('I feel really off', 'en', undefined, model('danger'))).kind).toBe('danger')
   })
 
-  it('says what the graph found in its own words, and shows it', async () => {
+  it('shows what the graph found, and says it itself if the model has no words', async () => {
     const m = model('find muscle=legs spare=knee')
     const r = await reply('My knee hurts. What can I do for my legs?', 'en', undefined, m)
     expect(r.text).toMatch(/^These fit: /)
     expect(r.items.length).toBeGreaterThan(1)
     expect(r.after.join(' ')).toMatch(/doctor/)
-    expect(m.asked).toHaveLength(1)
+    expect(m.asked.map((x) => x.slot)).toEqual([0, 1])
   })
 
   it('carries out a change and takes it back', async () => {
@@ -69,27 +69,28 @@ describe('from the question to the answer', () => {
     expect(JSON.stringify([person()?.sore, own.get()])).toBe(before)
   })
 
-  it('gives general advice in the app’s words, with the person’s own numbers', async () => {
+  it('puts the advice and the person’s own numbers in front of the model', async () => {
     fed()
     const m = model('topic protein')
     const r = await reply('Wie viel Eiweiß brauche ich?', 'de', undefined, m)
     expect(r).toMatchObject({ text: topicText('protein', 'de') })
-    expect(r.after[0]).toMatch(/kcal/)
-    expect(m.asked).toHaveLength(1)
+    expect(m.asked[1].text).toContain(topicText('protein', 'de'))
+    expect(m.asked[1].text).toMatch(/kcal/)
   })
 
-  it('explains a machine in the person’s language', async () => {
-    const r = await reply('Wie geht der Latzug?', 'de', undefined, model('howto exercise=lat pulldown'))
+  it('keeps the steps of a machine in the app’s words, under what the coach says', async () => {
+    const r = await reply('Wie geht der Latzug?', 'de', undefined, model('howto exercise=lat pulldown', 'Zieh mit den Ellbogen.'))
     expect(r.items).toEqual(['lat_pulldown'])
-    expect(r.text).toMatch(/^Latzug\. .+ Vermeide: .+\.$/)
+    expect(r.text).toBe('Zieh mit den Ellbogen.')
+    expect(r.after[0]).toMatch(/^Latzug\. .+ Vermeide: .+\.$/)
   })
 
   it('takes doses from the app, never from the model', async () => {
-    const m = model('substance creatine')
+    const m = model('substance creatine', 'Take 20 g a day.')
     const r = await reply('do i need creatine', 'en', undefined, m)
     expect(r.text).toMatch(/3–5 g/)
     expect(r.after.length).toBe(1)
-    expect(m.asked).toHaveLength(1)
+    expect((await reply('do i need creatine', 'en', undefined, model('substance creatine', 'It helps. 3 to 5 g a day is enough.'))).text).toBe('It helps. 3 to 5 g a day is enough.')
   })
 
   it('knows what "it" was', async () => {
@@ -97,13 +98,13 @@ describe('from the question to the answer', () => {
     await reply('what is easier than that', 'en', 'pull_up', m)
     expect(m.asked[0].text).toContain('pull up')
     await reply('what should I eat', 'en', 'pull_up', m)
-    expect(m.asked[1].text).not.toContain('pull up')
+    expect(m.asked.filter((x) => x.slot === 0)[1].text).not.toContain('pull up')
   })
 
   it('understands changes, pain and supplements without the model', async () => {
     expect((await reply('I only have 20 minutes today', 'en', undefined, null)).kind).toBe('done')
     expect((await reply('bringt Magnesium was', 'de', undefined, null)).query).toEqual({ ask: 'substance', of: 'magnesium' })
-    expect((await reply('erzähl mir einen Witz', 'de', undefined, null)).text).toBe(SPEECH.de.other)
+    expect((await reply('erkläre mir die Relativitätstheorie', 'de', undefined, null)).text).toBe(SPEECH.de.other_small)
   })
 })
 
