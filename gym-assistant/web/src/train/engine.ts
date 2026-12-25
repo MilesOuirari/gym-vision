@@ -9,8 +9,8 @@
  * depends on a language.
  */
 import type { Action, Asked, Phase } from './actions'
-import { type BodyPart, firstLoad, machine, roundTo } from './machines'
-import { ANYWHERE, type Around, instead, neighbour, thing } from './things'
+import { type BodyPart, equipmentOf, firstLoad, isLift, leastOf, machine, roundTo } from './machines'
+import { ANYWHERE, type Around, choices, instead, neighbour, thing } from './things'
 
 export type Stage = 'plan' | 'ready' | 'count' | 'set' | 'rest' | 'done' | 'unwell'
 export type Feel = 'easy' | 'good' | 'hard'
@@ -106,7 +106,7 @@ export class Workout {
   private warned = false
   private readonly bodyKg: number
   private readonly circuit: boolean
-  private readonly around: Around
+  private around: Around
   private readonly memory: Readonly<Record<string, Memory>>
   private readonly out: (line: Line) => void
 
@@ -496,7 +496,7 @@ export class Workout {
     if (!thing(it.id).step) { this.relax(); return }
     const m = machine(it.id)
     const lighter = Math.min(it.load - m.step, roundTo(it.load * (it.fresh ? 0.8 : 0.9), m.step))
-    if (lighter < m.step) { it.reps = Math.max(5, it.reps - 2); this.say('say_fewer_instead', { n: it.reps }); return }
+    if (lighter < leastOf(m)) { it.reps = Math.max(5, it.reps - 2); this.say('say_fewer_instead', { n: it.reps }); return }
     this.load(lighter, 'hard')
     this.sayLoad('say_lighter')
   }
@@ -601,7 +601,7 @@ export class Workout {
     const t = thing(it.id)
     this.asked = it.fresh && t.step ? 'weight' : 'none'
     this.say(greeting, { machine: `@${it.id}` })
-    if (t.step) this.say('say_plan', { sets: it.sets, reps: it.reps, load: it.load })
+    if (t.step) this.say(machine(it.id).pair ? 'say_plan_pair' : 'say_plan', { sets: it.sets, reps: it.reps, load: it.load })
     else if (it.fresh) this.say(`setup_${it.id}`)
     this.say(it.fresh && t.step ? 'say_first_time' : 'say_when_ready')
     this.changed()
@@ -624,11 +624,11 @@ export class Workout {
     this.moveOn('skipped')
   }
 
-  private swap(): void {
+  private swap(wanted?: string): void {
     // Between machines it is the coming one that is not wanted.
     if (this.changing) { const to = this.upcoming(); if (to < 0) return; this.at = to }
     const it = this.now
-    const other = instead(it.id, this.items.map((x) => x.id), this.sore, this.around)
+    const other = wanted ?? instead(it.id, this.items.map((x) => x.id), this.sore, this.around)
     if (!other) { this.say('say_no_other'); this.moveOn('skipped'); return }
     const left = Math.max(1, it.sets - it.done.length)
     const fresh = this.item(other, left, setFor(it, other), it.rest, it.role)
@@ -637,10 +637,10 @@ export class Workout {
   }
 
   /** The machine is taken: do the others first. False when that does not help. */
-  private comeBackLater(): boolean {
-    if (this.changing) { const to = this.upcoming(); if (to < 0) return false; this.at = to }
+  private comeBackLater(asked = false): boolean {
+    if (!asked && this.changing) { const to = this.upcoming(); if (to < 0) return false; this.at = to }
     const it = this.now
-    if (it.waited || it.done.length || this.following() < 0) return false
+    if ((!asked && (it.waited || it.done.length)) || this.following() < 0) return false
     it.waited = true
     this.items.splice(this.at, 1)
     this.items.push(it)
@@ -648,6 +648,47 @@ export class Workout {
     this.arrive(this.at < this.items.length && this.now.state === 'todo' ? this.at : this.following())
     return true
   }
+
+  // ---------------------------------------------------------------- choosing by hand
+
+  /** The one that can be changed now: what is done next. */
+  get target(): number { return this.changing ? this.upcoming() : this.at }
+  private get open(): boolean { return this.stage === 'plan' || this.stage === 'ready' || this.stage === 'rest' }
+  /** What could be done instead of an exercise of the plan, the best first. */
+  choices(index: number): string[] {
+    const it = this.items[index]
+    return it ? choices(it.id, this.items.map((x) => x.id), this.sore, this.around) : []
+  }
+  /** Takes `id` instead: before the start anywhere in the plan, later for what comes next. */
+  choose(index: number, id: string): void {
+    const it = this.items[index]
+    if (!this.open || !it || it.state !== 'todo' || this.items.some((x) => x.id === id)) return
+    if (this.stage !== 'plan') { if (index === this.target) this.swap(id); return }
+    this.items[index] = this.item(id, it.sets, setFor(it, id), it.rest, it.role)
+    this.changed()
+  }
+  /** Whether something else could come first. */
+  canWait(index: number): boolean {
+    const it = this.items[index]
+    return !!it && this.open && it.state === 'todo' && this.items.some((x, i) => x.state === 'todo' && x.role === it.role && (this.stage === 'plan' ? i > index : i !== index))
+  }
+  /** Does the others first. */
+  later(index: number): void {
+    if (!this.canWait(index)) return
+    if (this.stage !== 'plan') { this.at = index; this.now.waited = true; this.comeBackLater(true); return }
+    const [it] = this.items.splice(index, 1)
+    this.items.push(it)
+    this.changed()
+  }
+  canGo(index: number): boolean { return this.open && this.items.filter((x) => x.state === 'todo' && x.role === 'main').length > (this.items[index]?.role === 'main' ? 1 : 0) }
+  drop(index: number): void {
+    if (!this.canGo(index)) return
+    if (this.stage === 'plan') { this.items.splice(index, 1); this.changed(); return }
+    this.at = index
+    this.leaveOut()
+  }
+  /** This is not there, or not wanted: it is not offered again. */
+  avoid(id: string): void { this.around = { ...this.around, never: [...(this.around.never ?? []), equipmentOf(id)] }; this.changed() }
 
   /** `decided`: what to do instead was said in the same breath, so it is not asked. */
   private pain(part: BodyPart, decided = false): void {
@@ -788,7 +829,7 @@ export class Workout {
       const target = it.reps
       if (!thing(it.id).step) { if (it.role === 'main') out[it.id] = { load: 0, reps: nextSet(it) }; continue }
       const m = machine(it.id)
-      if (d.feel === 'hard' || d.reps < target - 2) out[it.id] = { load: it.load < d.load ? it.load : Math.max(m.step, Math.min(d.load - m.step, roundTo(d.load * 0.9, m.step))), reps: target }
+      if (d.feel === 'hard' || d.reps < target - 2) out[it.id] = { load: it.load < d.load ? it.load : Math.max(leastOf(m), Math.min(d.load - m.step, roundTo(d.load * 0.9, m.step))), reps: target }
       else if (d.feel === 'easy') out[it.id] = { load: Math.max(d.load + m.step, roundTo(d.load * 1.1, m.step)), reps: target }
       else if (d.reps >= 12) out[it.id] = { load: d.load + m.step, reps: Math.min(target, 10) }
       else out[it.id] = { load: d.load, reps: Math.min(12, target + 1) }
@@ -811,7 +852,8 @@ export class Workout {
   private say(key: string, vars?: Line['vars'], cue = false): void {
     const about = typeof vars?.machine === 'string' ? vars.machine.slice(1) : this.items.length ? this.now.id : ''
     const line: Line = vars ? { key, vars, cue } : { key, cue }
-    if (about && thing(about).kind === 'move') line.move = true
+    // "Set up the machine" does not fit a barbell either; easing off is about the weight, as with a machine.
+    if (about && (thing(about).kind === 'move' || (isLift(about) && key !== 'say_tired' && key !== 'say_pain'))) line.move = true
     if (!cue) this.last = line
     this.out(line)
   }

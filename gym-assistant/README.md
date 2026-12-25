@@ -61,6 +61,17 @@ one thing only: fetching the live voice or the coach's bigger language model, if
 - A way from walking to running in 14 steps, a timer that speaks, "too hard" at any time, and a
   pulse taken by tapping along with it. The phone measures neither pulse nor distance by itself.
 
+**Machines, cables and free weights**
+
+- Gym plans mix all three: 28 cable, dumbbell, barbell and Smith machine lifts beside the machines,
+  each with its movement in 3D and instructions in four languages. What to train with is chosen in the
+  planner. Beginners get no barbell lifts planned; whoever should ask a doctor first gets no free weights.
+- Something is taken or not there: "Swap" on every exercise before the start, and on the ready and rest
+  screens during the workout. It lists what trains the same muscles, or puts the exercise later or
+  leaves it out. "My gym doesn't have this" keeps it out of every plan until it is put back.
+- Energy after every set, for the visit so far and in total: holding oneself (3 MET) plus the work done
+  on the weight, checked against the 2024 Adult Compendium. An estimate; people differ by about a third.
+
 **Train with me**
 
 - A guided first workout on five machines, without the camera. The 3D figure does every repetition

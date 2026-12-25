@@ -2,7 +2,7 @@
 import { persisted, useStore } from '../app/store'
 import type { Memory } from './engine'
 import { MOVES } from '../moves/list'
-import { MACHINES } from './machines'
+import { WEIGHTED } from './machines'
 
 export interface Trained { at: number; minutes: number; sets: number; moved: number }
 export interface TrainMemory {
@@ -21,7 +21,7 @@ const good = (n: unknown, least: number, most: number): n is number => typeof n 
 export function validMemory(v: unknown): TrainMemory {
   const o = (v && typeof v === 'object' ? v : {}) as Partial<TrainMemory>
   const machines: Record<string, Memory> = {}
-  for (const { id } of MACHINES) {
+  for (const { id } of WEIGHTED) {
     const m = (o.machines as Record<string, Partial<Memory>> | undefined)?.[id]
     if (m && good(m.load, 0, 500) && good(m.reps, 1, 30)) machines[id] = { load: m.load, reps: Math.round(m.reps) }
   }

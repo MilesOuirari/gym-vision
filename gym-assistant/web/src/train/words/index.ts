@@ -8,11 +8,13 @@ import type { Action } from '../actions'
 import type { Line } from '../engine'
 import { hasMove } from '../../moves/list'
 import { moveName, moveText } from '../../moves/words'
+import { isLift } from '../machines'
 import { thing } from '../things'
 import { ar } from './ar'
 import { de } from './de'
 import { en, type WordKey, type Words } from './en'
 import { fr } from './fr'
+import { liftText } from './lifts'
 
 const inArabic = (lang: Lang, text: string): string => (lang === 'ar' ? arabicCount(text) : text)
 const TABLES: Record<Lang, Words> = { en, de, fr, ar }
@@ -38,7 +40,9 @@ const spokenLoad = (kg: number, lang: Lang, units: Units): string =>
   wordsIn(lang)(units === 'lb' ? 'pounds' : 'kilos', { n: loadText(kg, units, lang) })
 
 /** The name of a machine or a movement. */
-export const machineName = (id: string, lang: Lang): string => (hasMove(id) ? moveName(id, lang) : loc(equipmentById(id)?.name, lang))
+export const machineName = (id: string, lang: Lang): string => (hasMove(id) ? moveName(id, lang) : isLift(id) ? liftText(id, lang).name : loc(equipmentById(id)?.name, lang))
+/** How to get ready for something with a weight, and how to move. */
+export const howTo = (id: string, what: 'setup' | 'form', lang: Lang): string => (isLift(id) ? liftText(id, lang)[what] : wordsIn(lang)(`${what}_${id}` as WordKey))
 /** Without what stands in brackets, which nobody says. */
 const spokenName = (id: string, lang: Lang): string => machineName(id, lang).replace(/\s*\([^)]*\)/g, '').trim()
 
@@ -50,6 +54,7 @@ export function sentence(line: Line, lang: Lang, units: Units): string {
   const w = wordsIn(lang)
   const how = /^(setup|form)_(.+)$/.exec(line.key)
   if (how && hasMove(how[2])) return moveText(how[2], lang)[how[1] as 'setup' | 'form']
+  if (how && isLift(how[2])) return howTo(how[2], how[1] as 'setup' | 'form', lang)
   const own = `${line.key}_move`
   const key = (line.move && own in en ? own : line.key) as WordKey
   const vars: Record<string, string | number> = {}

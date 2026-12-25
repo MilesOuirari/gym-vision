@@ -14,7 +14,7 @@ import { STYLES, type StyleId } from '../nutrition/styles'
 import { hasMove } from '../moves/list'
 import { dateKey, slotForHour } from '../screens/fuel/logic'
 import { load as loadFuel, save as saveFuel } from '../screens/fuel/store'
-import { MACHINES } from '../train/machines'
+import { isWeighted, LIFTS } from '../train/machines'
 import { memory } from '../train/memory'
 import { addDays, dayStart, kcalOf, note, weekday } from './log'
 import { type Best, change, person, personOr, type Place, type Since } from './person'
@@ -511,5 +511,5 @@ export function carry(o: Order, now = Date.now()): Note | null {
   }
 }
 /** Whether something is a thing the coach can put into a session. */
-export const inSessions = (id: string): boolean => hasMove(id) || MACHINES.some((m) => m.id === id)
+export const inSessions = (id: string): boolean => hasMove(id) || isWeighted(id) || LIFTS.some((m) => m.demo!.on === id)
 export { weigh }

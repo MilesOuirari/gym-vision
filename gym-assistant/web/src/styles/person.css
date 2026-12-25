@@ -370,8 +370,19 @@
 .cams h3 { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: var(--fw-medium); margin-bottom: 12px; }
 .cams h3 svg { width: 20px; height: 20px; }
 .cams ul { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 10px; }
-.cams button { width: 100%; height: 100%; min-height: 92px; padding: 14px 8px 12px; border-radius: 18px; background: var(--c-stage-2); display: grid; justify-items: center; align-content: start; gap: 9px; text-align: center; font-size: 14px; line-height: 1.25; font-weight: var(--fw-medium); transition: background var(--t-tap); }
-.cams button:active { background: var(--c-stage-3); }
-.cams button svg { width: 28px; height: 28px; }
-.cams.on-today { margin-top: 10px; } .cams.on-today button { min-height: 84px; padding: 11px 6px 9px; gap: 6px; } .cams.on-today svg { width: 25px; height: 25px; }
+.cams ul button { width: 100%; height: 100%; min-height: 92px; padding: 14px 8px 12px; border-radius: 18px; background: var(--c-stage-2); display: grid; justify-items: center; align-content: start; gap: 9px; text-align: center; font-size: 14px; line-height: 1.25; font-weight: var(--fw-medium); transition: background var(--t-tap); }
+.cams ul button:active { background: var(--c-stage-3); }
+.cams ul button svg { width: 28px; height: 28px; }
+.cams.on-today { margin-top: 10px; } .cams.on-today ul button { min-height: 84px; padding: 11px 6px 9px; gap: 6px; } .cams.on-today ul svg { width: 25px; height: 25px; }
 .pchange { margin: 16px 0 26px; } .pchange .ghostbtn { width: 100%; }
+
+.pnever { margin-top: 22px; }
+.pnever h3 { font-size: var(--fs-small); font-weight: var(--fw-medium); color: var(--c-text-3); }
+.pnever ul { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.pnever button { min-height: 46px; padding: 6px 12px 6px 16px; display: flex; align-items: center; gap: 8px; border-radius: 23px; border: 1.5px solid var(--c-line-strong); font-size: 14px; }
+.pnever .i { width: 18px; height: 18px; color: var(--c-text-2); }
+
+/* four side by side: talking live, machine, meal, form */
+.cams.on-today ul { gap: 8px; }
+.cams.on-today ul:has(li:nth-child(4)) button { padding-inline: 3px; font-size: 13px; line-height: 1.2; }
+.cams.on-today ul button span { hyphens: auto; overflow-wrap: anywhere; }

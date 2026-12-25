@@ -150,6 +150,7 @@ export const en = {
 
   // ---- the profile
   cameras: 'Camera', cam_machine: 'Find a machine', cam_form: 'Check my form', profile_change: 'Change my profile', p_food: 'Food',
+  train_with: 'Train with', kit_machine: 'Machines', kit_cable: 'Cables', kit_free: 'Free weights', not_planned: 'Left out of your plans', plan_again: 'Plan it again',
   profile: 'Profile',
   strength_map: 'Your strength',
   strength_sub: 'From what you can do. Dark: a start. Bright: strong.',
@@ -164,7 +165,7 @@ export const en = {
 
   // ---- a session put together
   build_gym: 'Gym session', build_home: 'Home session', build_park: 'Calisthenics session',
-  build_gym_sub: 'On machines, with weights the coach finds with you.', build_home_sub: 'Your room, your time.', build_park_sub: 'A bar, and your own weight.',
+  build_gym_sub: 'Machines, cables and free weights, mixed for you.', build_home_sub: 'Your room, your time.', build_park_sub: 'A bar, and your own weight.',
   time: 'Time', body_part: 'Focus', use: 'Use', mix: 'Something else',
   style_sets: 'Set by set', style_circuit: 'Circuit',
   style_sets_sub: 'All sets of one movement, then the next. Best for strength.', style_circuit_sub: 'One movement after another, round by round. Short breaks, higher pulse.',

@@ -2,7 +2,7 @@
 import type { MuscleId } from '../contracts/body'
 import { persisted, useStore } from '../app/store'
 import { hasMove, move } from '../moves/list'
-import { MACHINES } from '../train/machines'
+import { isWeighted, machine } from '../train/machines'
 import { thing } from '../train/things'
 import type { Feel } from '../train/engine'
 
@@ -25,7 +25,7 @@ export interface Entry {
 const FEELS = ['easy', 'good', 'hard']
 const KINDS = ['gym', 'calisthenics', 'home', 'cardio']
 const fine = (n: unknown, hi: number): n is number => typeof n === 'number' && Number.isFinite(n) && n >= 0 && n <= hi
-export const known = (id: unknown): id is string => typeof id === 'string' && (hasMove(id) || MACHINES.some((m) => m.id === id))
+export const known = (id: unknown): id is string => typeof id === 'string' && (hasMove(id) || isWeighted(id))
 
 export function validLog(v: unknown): Entry[] {
   if (!Array.isArray(v)) return []
@@ -106,14 +106,36 @@ export function lastOf(l: readonly Entry[], id: string): { at: number; did: Did 
 
 /** Energy, kcal, with what the body burns at rest included, as watches count it. */
 export const kcalOf = (met: number, seconds: number, kg: number): number => (met * kg * seconds) / 3600
+/** About how far the weight travels in one repetition, metres. */
+const TRAVEL: Readonly<Record<string, number>> = { legs: 0.4, hams: 0.4, push: 0.4, pull: 0.5, core: 0.25 }
+const REP_S = 3.7
+/** Standing, bracing and breathing hard during a set, before anything is lifted. */
+const BRACED = 3
+/** Of the energy a muscle uses, about a fifth ends up in the weight; letting it down costs a little more. */
+const YIELD = 0.18
+
+/**
+ * What one set costs, kcal. With a weight: holding oneself plus the work done on it (weight × way),
+ * without one the activity's own value. An estimate: people differ by a third either way. Checked
+ * against the 2024 Adult Compendium (weight training 3.5 MET, squats 5, breaks included).
+ */
+export function kcalOfSet(id: string, set: { n: number; kg: number }, bodyKg: number): number {
+  const t = thing(id)
+  const sides = t.sides ? 2 : 1
+  const seconds = (t.unit === 'secs' ? set.n : set.n * REP_S) * sides
+  if (!isWeighted(id)) return kcalOf(hasMove(id) ? move(id).met : 5, seconds, bodyKg)
+  const x = machine(id)
+  const moved = set.kg * (x.pair ? 2 : 1) + bodyKg * (x.body ?? 0)
+  return kcalOf(BRACED, seconds, bodyKg) + (moved * 9.81 * (TRAVEL[x.job] ?? 0.4) * set.n * sides) / 4184 / YIELD
+}
 export function kcalOfItems(items: readonly Did[], minutes: number, kg: number): number {
   let work = 0, sum = 0
   for (const d of items) {
     const t = thing(d.id)
-    const s = d.sets.reduce((a, x) => a + (t.unit === 'secs' ? x.n : x.n * 3.7) * (t.sides ? 2 : 1), 0)
-    work += s
-    sum += kcalOf(hasMove(d.id) ? move(d.id).met : 5, s, kg)
+    work += d.sets.reduce((a, x) => a + (t.unit === 'secs' ? x.n : x.n * REP_S) * (t.sides ? 2 : 1), 0)
+    sum += d.sets.reduce((a, x) => a + kcalOfSet(d.id, x, kg), 0)
   }
-  // between the sets one stands and walks about
-  return Math.round(sum + kcalOf(2, Math.max(0, minutes * 60 - work), kg))
+  // between the sets one stands and walks about; after heavy ones the body is still catching up
+  const between = items.some((d) => isWeighted(d.id)) ? 2.5 : 2
+  return Math.round(sum + kcalOf(between, Math.max(0, minutes * 60 - work), kg))
 }

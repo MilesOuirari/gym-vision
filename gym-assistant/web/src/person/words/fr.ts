@@ -152,6 +152,7 @@ export const fr: PWords = {
 
   // ---- the profile
   cameras: 'Caméra', cam_machine: 'Scanner une machine', cam_form: 'Vérifier ma technique', profile_change: 'Modifier mon profil', p_food: 'Alimentation',
+  train_with: 'S’entraîner avec', kit_machine: 'Machines', kit_cable: 'Poulies', kit_free: 'Poids libres', not_planned: 'Plus prévus dans vos séances', plan_again: 'Le prévoir de nouveau',
   profile: 'Profil',
   strength_map: 'Votre force',
   strength_sub: 'D’après ce que vous savez faire. Sombre : un début. Clair : solide.',
@@ -166,7 +167,7 @@ export const fr: PWords = {
 
   // ---- a session put together
   build_gym: 'Séance en salle', build_home: 'Séance à la maison', build_park: 'Séance de callisthénie',
-  build_gym_sub: 'Sur machines, avec des charges que le coach trouve avec vous.', build_home_sub: 'Chez vous, à votre heure.', build_park_sub: 'Une barre et le poids du corps.',
+  build_gym_sub: 'Machines, poulies et poids libres, mélangés pour vous.', build_home_sub: 'Chez vous, à votre heure.', build_park_sub: 'Une barre et le poids du corps.',
   time: 'Temps', body_part: 'Cible', use: 'Avec', mix: 'Autre chose',
   style_sets: 'Série par série', style_circuit: 'Circuit',
   style_sets_sub: 'Toutes les séries d’un mouvement, puis le suivant. Le mieux pour la force.', style_circuit_sub: 'Un mouvement après l’autre, tour après tour. Pauses courtes, pouls plus haut.',

@@ -151,6 +151,7 @@ export const de: PWords = {
 
   // ---- the profile
   cameras: 'Kamera', cam_machine: 'Gerät erkennen', cam_form: 'Technik prüfen', profile_change: 'Profil ändern', p_food: 'Essen',
+  train_with: 'Womit', kit_machine: 'Geräte', kit_cable: 'Kabelzug', kit_free: 'Freie Gewichte', not_planned: 'Nicht mehr eingeplant', plan_again: 'Wieder einplanen',
   profile: 'Profil',
   strength_map: 'Deine Kraft',
   strength_sub: 'Aus dem, was du schaffst. Dunkel: am Anfang. Hell: stark.',
@@ -165,7 +166,7 @@ export const de: PWords = {
 
   // ---- a session put together
   build_gym: 'Studiotraining', build_home: 'Training zu Hause', build_park: 'Calisthenics-Training',
-  build_gym_sub: 'An Geräten, mit Gewichten, die der Trainer mit dir findet.', build_home_sub: 'Dein Zimmer, deine Zeit.', build_park_sub: 'Eine Stange und dein eigenes Gewicht.',
+  build_gym_sub: 'Geräte, Kabelzug und freie Gewichte, gemischt für dich.', build_home_sub: 'Dein Zimmer, deine Zeit.', build_park_sub: 'Eine Stange und dein eigenes Gewicht.',
   time: 'Zeit', body_part: 'Fokus', use: 'Nutzen', mix: 'Etwas anderes',
   style_sets: 'Satz für Satz', style_circuit: 'Zirkel',
   style_sets_sub: 'Erst alle Sätze einer Übung, dann die nächste. Am besten für Kraft.', style_circuit_sub: 'Eine Übung nach der anderen, Runde für Runde. Kurze Pausen, höherer Puls.',

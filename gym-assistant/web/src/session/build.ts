@@ -8,7 +8,7 @@ import { hasMove, move, MOVES } from '../moves/list'
 import type { Job, Move, Need } from '../moves/types'
 import { gearAt, levelIn, type Person, type Place } from '../person/person'
 import { SWITCH_MS, type Item, type Role } from '../train/engine'
-import { MACHINES } from '../train/machines'
+import { isWeighted, kitOf, type Kit, machine, refused } from '../train/machines'
 import { type Around, possible, thing } from '../train/things'
 
 export type Focus = 'full' | 'upper' | 'lower' | 'push' | 'pull' | 'skill' | 'core' | 'light'
@@ -35,6 +35,8 @@ export interface Wish {
   skip?: readonly string[]
   /** Changes the choice among equals from one session to the next. */
   turn?: number
+  /** Asked for another mix: how often. In a gym the exercises otherwise stay for a while, so that the weights can grow. */
+  mix?: number
   /** The skill to work on; the person's own goal if left out. */
   skill?: string | null
 }
@@ -53,21 +55,27 @@ const SLOTS: Readonly<Record<Exclude<Focus, 'light'>, readonly Slot[]>> = {
 /** When nothing can be done for a job here, this comes closest. */
 const ELSE: Partial<Record<Slot, Slot>> = { pull: 'row', row: 'pull', dip: 'push', overhead: 'push', hinge: 'legs' }
 
-const AT_MACHINES: Partial<Record<Slot, readonly string[]>> = {
-  legs: ['leg_press_horizontal', 'leg_press_45', 'leg_extension', 'hip_abductor'],
-  hinge: ['seated_leg_curl', 'lying_leg_curl', 'back_extension_machine'],
-  push: ['seated_chest_press_machine', 'pec_deck_machine'],
-  overhead: ['incline_chest_press_machine'],
-  dip: ['triceps_extension_machine'],
-  pull: ['lat_pulldown', 'biceps_curl_machine'],
-  row: ['seated_row_machine', 'seated_cable_row', 'reverse_fly_machine'],
-  core: ['ab_crunch_machine', 'rotary_torso'],
+/** What a gym has for each job: the big lifts first, what trains a single muscle after them. */
+const AT_GYM: Partial<Record<Slot, readonly (readonly string[])[]>> = {
+  legs: [['back_squat', 'leg_press_horizontal', 'leg_press_45', 'smith_squat'], ['leg_extension', 'hip_abductor']],
+  hinge: [['romanian_deadlift', 'barbell_hip_thrust', 'deadlift', 'trap_bar_deadlift', 'seated_leg_curl', 'lying_leg_curl'], ['back_extension_machine', 'kettlebell_swing']],
+  push: [['bench_press', 'dumbbell_bench_press', 'seated_chest_press_machine', 'cable_chest_press', 'incline_dumbbell_press', 'incline_bench_press'], ['cable_fly', 'pec_deck_machine']],
+  overhead: [['seated_dumbbell_press', 'barbell_shoulder_press', 'incline_chest_press_machine'], ['side_raise']],
+  dip: [['triceps_pushdown', 'triceps_extension_machine']],
+  pull: [['lat_pulldown'], ['cable_curl', 'dumbbell_curl', 'ez_bar_curl', 'biceps_curl_machine', 'straight_arm_pulldown']],
+  row: [['seated_cable_row', 'one_arm_dumbbell_row', 'barbell_row', 'seated_row_machine', 'chest_supported_row', 'standing_cable_row', 'one_arm_cable_row'], ['face_pull', 'reverse_fly_machine']],
+  core: [['ab_crunch_machine', 'wood_chop', 'rotary_torso']],
 }
 
 export const aroundOf = (p: Person, w: Pick<Wish, 'place' | 'gear' | 'quiet'>): Around => ({
   gear: w.gear ?? gearAt(p, w.place),
   quiet: (w.quiet ?? (w.place === 'home' && p.quiet)) || p.care,
   passed: new Set(p.passed),
+  gym: w.place === 'gym',
+  kits: p.kits,
+  skilled: p.since !== 'new' && !p.care,
+  never: p.never,
+  level: (job) => (p.care ? Math.min(2, levelIn(p, job)) : levelIn(p, job)),
 })
 
 const isSkill = (id: string): boolean => (SKILLS as readonly string[]).includes(id)
@@ -99,7 +107,7 @@ function pick(p: Person, slot: Slot, used: readonly string[], a: Around, w: Wish
     - (w.tired?.[m.main[0]] ?? 0) * 1.5
     // weights are the easiest thing to make harder: worth using when they are there
     + (m.needs.includes('dumbbells') || m.needs.includes('backpack') || m.needs.includes('band') ? 0.4 : 0)
-    + (((hash(m.id) + (w.turn ?? 0)) % 3) * 0.5)
+    + (((hash(m.id) + (w.turn ?? 0) + (w.mix ?? 0)) % 3) * 0.5)
   return [...(within.length ? within : free)].sort((x, y) => score(y) - score(x) || (x.id < y.id ? -1 : 1))[0] ?? null
 }
 const wanted = (p: Person, w: Pick<Wish, 'skip'>, id: string): boolean => !p.never.includes(id) && !w.skip?.includes(id)
@@ -186,7 +194,7 @@ export function buildSession(p: Person, w: Wish): Session {
   for (const slot of SLOTS[w.focus]) {
     if (style === 'circuit' && steps.length >= 6) break
     if (steps.length >= 8) break
-    const id = gym ? machineFor(slot, [...used, ...(w.skip ?? [])], p) : (pick(p, slot, used, a, w) ?? (ELSE[slot] ? pick(p, ELSE[slot], used, a, w) : null))?.id
+    const id = (gym ? gymFor(slot, used, p, w) : null) ?? (pick(p, slot, used, a, w) ?? (ELSE[slot] ? pick(p, ELSE[slot], used, a, w) : null))?.id
     if (id && !put(id, least, style === 'circuit' ? 20 : thing(id).job === 'core' ? Math.min(60, rest) : rest)) break
   }
   if (style === 'circuit' && (p.aims.includes('fat') || p.aims.includes('endurance') || p.aims.includes('health')) && w.focus === 'full') {
@@ -208,8 +216,38 @@ export function buildSession(p: Person, w: Wish): Session {
   return { v: 1, kind, focus: w.focus, place: w.place, style, steps: [...warm, ...steps] }
 }
 
-function machineFor(slot: Slot, used: readonly string[], p: Person): string | undefined {
-  return [...(AT_MACHINES[slot] ?? []), ...(ELSE[slot] ? AT_MACHINES[ELSE[slot]] ?? [] : [])].find((id) => !used.includes(id) && !p.never.includes(id) && !thing(id).loads.some((x) => p.sore.includes(x)))
+/**
+ * The machine, cable or free weight for a job. Spread over all three as far as the person likes them;
+ * barbells only for those who have trained for a while, machines and cables alone where a doctor should be asked first.
+ */
+function gymFor(slot: Slot, used: readonly string[], p: Person, w: Wish): string | null {
+  const count = (k: Kit): number => used.filter((id) => isWeighted(id) && kitOf(machine(id)) === k).length
+  const taken = new Set(used.filter(isWeighted).map((id) => machine(id).main[0]))
+  const stay = Math.floor((w.turn ?? 0) / 8) + (w.mix ?? 0)
+  const fits = (id: string, kits: readonly Kit[]): boolean => {
+    const x = machine(id)
+    return !used.includes(id) && !refused(id, p.never) && !refused(id, w.skip) && !x.loads.some((j) => p.sore.includes(j))
+      // on a day for the middle the back is held or extended, not loaded with a deadlift
+      && !(w.focus === 'core' && slot === 'hinge' && x.main[0] !== 'lower_back')
+      && kits.includes(kitOf(x)) && !(x.skilled && p.since === 'new') && !(p.care && kitOf(x) === 'free')
+  }
+  const score = (id: string, tier: number): number => {
+    const x = machine(id)
+    // a big lift always comes before one for a single muscle
+    return -tier * 6 - count(kitOf(x)) * 0.9
+      - (taken.has(x.main[0]) ? 1 : 0)
+      - (w.tired?.[x.main[0]] ?? 0) * 1.2
+      // strength is built with a bar in the hands
+      + (x.by === 'barbell' && (p.aims[0] === 'strength' || p.since === 'years') ? 0.8 : 0)
+      + ((hash(id) + stay) % 5) * 0.3
+  }
+  for (const s of [slot, ELSE[slot]]) for (const kits of [p.kits, ['machine', 'cable', 'free'] as const]) {
+    const list = ((s && AT_GYM[s]) ?? []).flatMap((ids, tier) => ids.filter((id) => fits(id, kits)).map((id) => [id, score(id, tier)] as const))
+    if (list.length) return list.sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1))[0][0]
+    // nothing of the kind wanted: the body itself comes before a machine that was not wanted
+    if (s === slot && kits === p.kits && p.kits.length < 3) { const m = pick(p, slot, used, aroundOf(p, w), w); if (m) return m.id }
+  }
+  return null
 }
 
 /** Loosening up on a light day: everything moves once, nothing is hard. */
@@ -237,7 +275,7 @@ export function heatOf(steps: ReadonlyArray<Pick<Step, 'id' | 'sets'> & { role?:
 export function validSession(v: unknown): Session | null {
   const o = v as Partial<Session> | null
   if (!o || o.v !== 1 || !FOCUSES.includes(o.focus as Focus) || !Array.isArray(o.steps)) return null
-  const steps = o.steps.filter((x) => x && (hasMove(x.id) || MACHINES.some((m) => m.id === x.id)) && x.sets >= 1 && x.sets <= 10 && x.reps >= 1 && x.reps <= 3600 && x.rest >= 0 && x.rest <= 600)
+  const steps = o.steps.filter((x) => x && (hasMove(x.id) || isWeighted(x.id)) && x.sets >= 1 && x.sets <= 10 && x.reps >= 1 && x.reps <= 3600 && x.rest >= 0 && x.rest <= 600)
   return steps.length ? ({ ...o, steps } as Session) : null
 }
 

@@ -152,6 +152,7 @@ export const ar: PWords = {
 
   // ---- the profile
   cameras: 'الكاميرا', cam_machine: 'تعرّف على الجهاز', cam_form: 'افحص أدائي', profile_change: 'عدّل ملفي', p_food: 'الطعام',
+  train_with: 'التمرين باستخدام', kit_machine: 'الأجهزة', kit_cable: 'الكابلات', kit_free: 'الأوزان الحرة', not_planned: 'خارج خطتك', plan_again: 'إعادته إلى الخطة',
   profile: 'الملف الشخصي',
   strength_map: 'قوتك',
   strength_sub: 'حسب ما تستطيع فعله. الغامق: بداية. الفاتح: قوي.',
@@ -166,7 +167,7 @@ export const ar: PWords = {
 
   // ---- a session put together
   build_gym: 'حصة في النادي', build_home: 'حصة في البيت', build_park: 'حصة كاليستنكس',
-  build_gym_sub: 'على الأجهزة، بأوزان يحددها المدرّب معك.', build_home_sub: 'في غرفتك وفي وقتك.', build_park_sub: 'عارضة ووزن جسمك.',
+  build_gym_sub: 'أجهزة وكابلات وأوزان حرة، ممزوجة لك.', build_home_sub: 'في غرفتك وفي وقتك.', build_park_sub: 'عارضة ووزن جسمك.',
   time: 'الوقت', body_part: 'التركيز', use: 'استخدم', mix: 'شيء آخر',
   style_sets: 'مجموعة بعد مجموعة', style_circuit: 'دائري',
   style_sets_sub: 'كل مجموعات الحركة ثم التي بعدها. الأفضل للقوة.', style_circuit_sub: 'حركة بعد أخرى، جولة بعد جولة. راحات قصيرة ونبض أعلى.',

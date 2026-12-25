@@ -16,12 +16,11 @@ import { type Today, todayNow } from '../person/use'
 import type { DayFocus } from '../person/week'
 import { personWords } from '../person/words'
 import { meaningOf, muscleTitle } from '../screens/person/names'
-import { MACHINES } from '../train/machines'
 import { thing } from '../train/things'
 import { machineName } from '../train/words'
 
 const p = personWords('en')
-const nameOf = (id: string): string => (MACHINES.some((m) => m.id === id) ? machineName(id, 'en') : moveName(id, 'en'))
+const nameOf = (id: string): string => machineName(id, 'en')
 const list = (xs: readonly string[]): string => new Intl.ListFormat('en', { type: 'conjunction' }).format(xs)
 /** The person's own words, safe to put into a sentence for the model. */
 const clean = (s: string): string => s.replace(/[^\p{L}\p{N} .'-]/gu, '').trim().slice(0, 30)

@@ -18,6 +18,7 @@ import type { Query } from '../../know/query'
 import { engine, thinker, useThinker } from '../../know/thinker'
 import { bridge, type CoachLink } from '../../native/bridge'
 import { loadText, machineName, wordsIn } from '../../train/words'
+import { equipmentOf } from '../../train/machines'
 import { RoundButton, TopBar } from '../../ui/controls'
 import { toast } from '../../ui/feedback'
 import { Icon } from '../../ui/icons'
@@ -35,8 +36,8 @@ const TRY: readonly AskKey[] = ['q1', 'q2', 'q3', 'q4', 'q5', 'q6']
 /** What was last said, for coming back from an exercise. */
 let kept: { you: string; answer: Reply; shown: string | null } | null = null
 
-const pageOf = (id: string): string => (hasMove(id) ? `/move/${id}` : `/equipment/${id}`)
-const hasPage = (id: string): boolean => hasMove(id) || !!equipmentById(id)
+const pageOf = (id: string): string => (hasMove(id) ? `/move/${id}` : `/equipment/${equipmentOf(id)}`)
+const hasPage = (id: string): boolean => hasMove(id) || !!equipmentById(equipmentOf(id))
 
 export function AskScreen({ about: opened = false }: { about?: boolean }) {
   const l = useAskWords()

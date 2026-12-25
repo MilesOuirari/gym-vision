@@ -16,8 +16,10 @@ const opt = (name, fallback) => { const i = args.indexOf(name); return i < 0 ? f
 const base = opt('--url', 'http://localhost:5180')
 const jobs = Number(opt('--jobs', '4'))
 const moves = args.includes('--moves') && !!args.splice(args.indexOf('--moves'), 1)
+// --lifts name=equipment:demo …: the cable and free weight exercises (src/train/machines.ts) into public/lifts
+const lifts = args.includes('--lifts') && !!args.splice(args.indexOf('--lifts'), 1)
 const root = new URL('..', import.meta.url).pathname
-const out = opt('--out', join(root, moves ? 'public/moves' : 'public/machines'))
+const out = opt('--out', join(root, moves ? 'public/moves' : lifts ? 'public/lifts' : 'public/machines'))
 mkdirSync(out, { recursive: true })
 const ids = args.length ? args : [...readdirSync(join(root, moves ? 'src/moves/demos' : 'src/machines/demos')).filter((f) => f.endsWith('.tsx')).map((f) => f.slice(0, -4)), ...(moves ? ['dip', 'dumbbell_lateral_raise', 'dumbbell_overhead_press', 'glute_bridge', 'jump_rope', 'pull_up', 'ring_dip', 'shadow_boxing', 'step_up'] : [])]
 const queue = [...ids]
@@ -29,7 +31,8 @@ await Promise.all(Array.from({ length: Math.min(jobs, queue.length) }, async () 
   for (let id; (id = queue.shift()); ) {
     try {
       await page.goto('about:blank')
-      await page.goto(`${base}/#/dev/machine/${moves ? 'm.' : ''}${id}?picture=1&t=0`)
+      const [name, on = name, n = 0] = id.split(/[=:]/)
+      await page.goto(`${base}/#/dev/machine/${moves ? 'm.' : ''}${on}?picture=1&t=0&demo=${n}`)
       await page.waitForFunction(() => window.__lab?.ready, null, { timeout: 25000 })
       await page.evaluate(() => { const l = window.__lab; l.show(l.cycle ? 0.12 : l.peakT * 0.55, l.view, 8) })
       await page.waitForTimeout(350)
@@ -54,7 +57,7 @@ await Promise.all(Array.from({ length: Math.min(jobs, queue.length) }, async () 
         h.drawImage(c, S / 2 - ((x0 + x1) / 2) * k, S / 2 - ((y0 + y1) / 2) * k, c.width * k, c.height * k)
         return o.toDataURL('image/webp', 0.82).split(',')[1]
       }, png)
-      writeFileSync(join(out, `${id}.webp`), Buffer.from(webp, 'base64'))
+      writeFileSync(join(out, `${name}.webp`), Buffer.from(webp, 'base64'))
     } catch (e) { failed.push(`${id}: ${String(e.message).split('\n')[0]}`) }
   }
 }))

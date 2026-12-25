@@ -12,7 +12,7 @@ import { SKILLS, type SkillId, stateOf } from '../moves/ladders'
 import { hasMove, move } from '../moves/list'
 import type { Job, Need } from '../moves/types'
 import { load as loadFuel, save as saveFuel } from '../screens/fuel/store'
-import type { BodyPart } from '../train/machines'
+import { type BodyPart, type Kit, KITS } from '../train/machines'
 
 export type Place = 'gym' | 'home' | 'park'
 export const PLACES: readonly Place[] = ['gym', 'home', 'park']
@@ -37,6 +37,8 @@ export interface Person {
   places: Place[]
   /** What there is at home. */
   gear: Need[]
+  /** What to train with in the gym. */
+  kits: Kit[]
   /** No jumping at home. */
   quiet: boolean
   sore: BodyPart[]
@@ -69,7 +71,7 @@ export const gearAt = (p: Person, place: Place): Need[] =>
 
 export const FRESH: Person = {
   v: 1, name: '', basics: { sex: 'male', age: 30, heightCm: 175, weightKg: 75 }, aims: ['health'], skill: null, since: 'new',
-  days: [1, 3, 5], minutes: 30, places: ['home'], gear: [], quiet: false, sore: [], care: false, pulse: null,
+  days: [1, 3, 5], minutes: 30, places: ['home'], gear: [], kits: [...KITS], quiet: false, sore: [], care: false, pulse: null,
   best: { push: 5, pull: 0, squat: 15, plank: 20 }, passed: [], runStep: 0, since_at: 0, never: [], off: [], trainAt: null, asked: false,
 }
 
@@ -98,6 +100,7 @@ export function validPerson(v: unknown): Person | null {
     minutes: Math.round(num(o.minutes, 10, 90, 30)),
     places: places.length ? places : ['home'],
     gear: some(o.gear, GEAR),
+    kits: some(o.kits, KITS).length ? some(o.kits, KITS) : [...KITS],
     quiet: o.quiet === true,
     sore: some(o.sore, PARTS),
     care: o.care === true,

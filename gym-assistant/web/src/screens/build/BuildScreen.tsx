@@ -14,6 +14,7 @@ import { change, GEAR, HOME_ALWAYS, type Place, usePersonOr } from '../../person
 import { usePersonWords } from '../../person/words'
 import { buildSession, type Focus, heatOf, minutesOf } from '../../session/build'
 import { startSession } from '../../session/current'
+import { equipmentOf, type Kit, KITS } from '../../train/machines'
 import { useMemory } from '../../train/memory'
 import { useAmount } from '../../train/TrainScreen'
 import { machineName } from '../../train/words'
@@ -38,9 +39,9 @@ export function BuildScreen({ place, focus: first }: { place: Place; focus?: Foc
   const [minutes, setMinutes] = useState<number>(() => TIMES.reduce((a, b) => (Math.abs(b - person.minutes) < Math.abs(a - person.minutes) ? b : a)))
   const [focus, setFocus] = useState<Focus>(first && FOCI[place].includes(first) ? first : 'full')
   const [style, setStyle] = useState<'sets' | 'circuit' | null>(null)
-  const [turn, setTurn] = useState(entries.length)
+  const [mix, setMix] = useState(0)
   const home = place === 'home'
-  const s = useMemo(() => buildSession(person, { focus, place, minutes, style: style ?? undefined, turn, known: machines, tired: tired(entries, Date.now()) }), [person, focus, place, minutes, style, turn, machines, entries])
+  const s = useMemo(() => buildSession(person, { focus, place, minutes, style: style ?? undefined, turn: entries.length, mix, known: machines, tired: tired(entries, Date.now()) }), [person, focus, place, minutes, style, mix, machines, entries])
   const heat = useMemo(() => heatOf(s.steps), [s])
   const main = s.steps.filter((x) => x.role === 'main')
   return (
@@ -54,21 +55,25 @@ export function BuildScreen({ place, focus: first }: { place: Place; focus?: Foc
         <div className="pad">
           <Pick className="times" label={p('time')} value={minutes} options={TIMES.map((n) => ({ value: n, label: <span className="num">{n}</span> }))} onChange={setMinutes} />
           <Pick label={p('body_part')} value={focus} options={FOCI[place].map((f) => ({ value: f, label: focusName(p, f) }))} onChange={setFocus} />
+          {place === 'gym' && <Many<Kit> label={p('train_with')} value={person.kits} options={KITS.map((k) => ({ value: k, label: p(`kit_${k}`) }))} onChange={(kits) => { if (kits.length) change({ kits }) }} />}
           {home && <Many<Need> label={p('use')} value={person.gear} options={GEAR.filter((g) => !HOME_ALWAYS.includes(g)).map((g) => ({ value: g, label: gearName(p, g) }))} onChange={(gear) => change({ gear })} />}
           {place !== 'gym' && focus !== 'light' && focus !== 'skill' && <div className="pstyle"><Segmented label={p('style_sets')} value={s.style} options={[{ value: 'sets', label: p('style_sets') }, { value: 'circuit', label: p('style_circuit') }]} onChange={setStyle} /><p>{p(`style_${s.style}_sub`)}</p></div>}
           {home && <Switch label={p('quiet')} sub={p('quiet_sub')} on={person.quiet} onChange={(quiet) => change({ quiet })} />}
-          <div className="plist-head"><h3>{p('warm_up')}</h3><button type="button" className="link" onClick={() => setTurn((n) => n + 1)}><Icon name="swap" />{p('mix')}</button></div>
+          <div className="plist-head"><h3>{p('warm_up')}</h3><button type="button" className="link" onClick={() => setMix((n) => n + 1)}><Icon name="swap" />{p('mix')}</button></div>
           <ol className="plist">
             <AnimatePresence mode="popLayout" initial={false}>
               {main.map((x) => (
                 <motion.li key={x.id} layout={!reduced} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: DUR.std, ease: EASE.out }}>
-                  <button type="button" onClick={() => navigate(hasMove(x.id) ? `/move/${x.id}` : `/equipment/${x.id}`)}>
+                  <button type="button" onClick={() => navigate(hasMove(x.id) ? `/move/${x.id}` : `/equipment/${equipmentOf(x.id)}`)}>
                     <Picture id={x.id} size={64} /><span><b>{machineName(x.id, lang)}</b><small className="num">{amount({ ...x, load: 0 })}</small></span><Icon name="fwd" className="flip-rtl chev" />
                   </button>
                 </motion.li>
               ))}
             </AnimatePresence>
           </ol>
+          {place === 'gym' && person.never.length > 0 && (
+            <div className="pnever"><h3>{p('not_planned')}</h3><ul>{person.never.map((id) => <li key={id}><button type="button" aria-label={`${p('plan_again')}: ${machineName(id, lang)}`} onClick={() => change({ never: person.never.filter((x) => x !== id) })}>{machineName(id, lang)}<Icon name="x" /></button></li>)}</ul></div>
+          )}
         </div>
       </div>
       <footer className="pfoot"><Pill onClick={() => startSession(s)}>{p('start')}</Pill></footer>

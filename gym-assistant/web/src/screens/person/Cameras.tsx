@@ -1,6 +1,7 @@
-/** What the camera can do, as buttons one cannot miss: name a machine, estimate a meal, check a movement. */
+/** What the camera can do, as buttons one cannot miss: name a machine, estimate a meal, check a movement. On Today also talking live. */
 import { navigate } from '../../app/router'
 import { useI18n } from '../../i18n'
+import { useLiveWords } from '../../live/words'
 import { bridge } from '../../native/bridge'
 import { usePersonWords } from '../../person/words'
 import { Icon, type IconName } from '../../ui/icons'
@@ -10,7 +11,9 @@ import { makeT } from '../fuel/strings'
 export function Cameras({ meal = false }: { meal?: boolean }) {
   const p = usePersonWords()
   const { lang } = useI18n()
+  const live = useLiveWords()
   const all: ReadonlyArray<readonly [string, IconName, string]> = [
+    ...(meal && bridge.livePossible() ? [['/live', 'mic', live('open')] as const] : []),
     ['/find', 'scan', p('cam_machine')],
     ...(meal && bridge.lensReady() ? [['/fuel/photo', 'fuel', makeT(lang)('photo')] as const] : []),
     ['/camera-plan', 'body', p('cam_form')],

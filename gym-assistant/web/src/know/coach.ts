@@ -14,6 +14,7 @@ import { ready } from '../person/begin'
 import type { Wish } from '../person/tell'
 import { personWords } from '../person/words'
 import { meaningOf } from '../screens/person/names'
+import { equipmentOf } from '../train/machines'
 import { alarm } from '../train/rules'
 import { wordsIn } from '../train/words'
 import { type Answer, answer } from './answer'
@@ -73,7 +74,7 @@ export function carriedOut(ws: Wish[], query: Query, lang: Lang, weight: (kg: nu
   // "Talk German to me" is answered in German
   for (const w of ws) if (w.k === 'lang') lang = w.lang
   const p = personWords(lang)
-  const today0 = new Set(todayNow().session?.steps.map((x) => x.id))
+  const today0 = new Set(todayNow().session?.steps.flatMap((x) => [x.id, equipmentOf(x.id)]))
   const absent = ws.filter((w) => w.k === 'swap' && !today0.has(w.id))
   ws = ws.filter((w) => !absent.includes(w))
   const did: Done = doIt(ws)

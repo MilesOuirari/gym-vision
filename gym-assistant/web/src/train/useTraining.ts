@@ -1,4 +1,5 @@
 /** Runs a workout on the screen: the clock, the voice, the ears and the language model. */
+import { equipmentOf } from './machines'
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react'
 import { useSettings } from '../app/settings'
 import type { CoachEvent } from '../contracts/bridge'
@@ -74,7 +75,7 @@ export function useTraining(session: Session) {
   const beside = useCallback((text: string, lost: boolean): boolean => {
     if (alarm(text)) return false
     const { lang: l, units: u, voice: v } = live.current
-    const r = aside(text, l, lost, (workout.next ?? workout.now).id, (kg) => `${loadText(kg, u, l)} ${translate(l, u)}`)
+    const r = aside(text, l, lost, equipmentOf((workout.next ?? workout.now).id), (kg) => `${loadText(kg, u, l)} ${translate(l, u)}`)
     if (!r) return false
     setTalk({ ears: 'off', text, unsure: null, reply: r })
     if (v) link.current?.say([r.text, ...r.after].join(' '), l, true)
