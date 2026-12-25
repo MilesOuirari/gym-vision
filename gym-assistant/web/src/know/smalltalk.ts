@@ -37,7 +37,7 @@ const REAL_SAY: Record<Lang, string> = {
 export const real = (text: string, lang: Lang): string | null => (REAL.test(plain(text)) ? REAL_SAY[lang] : null)
 
 /** More than an order: something that deserves an answer of its own. */
-export const feels = (text: string): boolean => /guilt|useless|\bbad at\b|unsportlich|schlecht i[nm]|\bnulle?s? en\b|فاشل|\bsad\b|stress|ashamed|worried|afraid|scared|frustrat|angry|proud|happy|excited|\bugh\b|schlechtes gewissen|schuldig|traurig|gestresst|angst|frust|wutend|stolz|freu|coupable|triste|honte|\bpeur\b|inquiet|enerve|\bfier|content|ذنب|حزين|زعلان|خايف|قلقان|متوتر|معصب|فخور|مبسوط|فرحان/u.test(plain(text))
+export const feels = (text: string): boolean => /guilt|useless|\bbad at\b|unsportlich|schlecht i[nm]|\bnul(?:le)?s? en\b|فاشل|\bsad\b|stress|ashamed|worried|afraid|scared|frustrat|angry|proud|happy|excited|\bugh\b|schlechtes gewissen|schuldig|traurig|gestresst|angst|frust|wutend|stolz|freu|coupable|triste|honte|\bpeur\b|inquiet|enerve|\bfier|content|ذنب|حزين|زعلان|خايف|قلقان|متوتر|معصب|فخور|مبسوط|فرحان/u.test(plain(text))
 
 let turn = 0
 const DID: Record<Lang, readonly string[]> = {
