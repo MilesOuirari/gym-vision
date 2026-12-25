@@ -90,6 +90,7 @@ describe('what must not depend on a model', () => {
     r.undo!()
     expect(Object.values(load().logs).flatMap((d) => d.entries)).toEqual([])
     expect(feels('only 20 minutes today')).toBe(false)
+    expect(feels('je suis nul en sport')).toBe(true)
   })
   it('in the middle of a workout nothing is changed by talking', async () => {
     const before = JSON.stringify(person())
