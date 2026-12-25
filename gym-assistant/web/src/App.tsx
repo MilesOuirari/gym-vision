@@ -37,6 +37,9 @@ import { TodayScreen } from './screens/today/TodayScreen'
 import { usePersonOr } from './person/person'
 import { useCurrent } from './session/current'
 import { TrainScreen } from './train/TrainScreen'
+import { BodyPhoto } from './screens/body/BodyPhoto'
+import { BodyScreen } from './screens/body/BodyScreen'
+import { DownloadsScreen } from './screens/settings/DownloadsScreen'
 import { ErrorBoundary, Toasts } from './ui/feedback'
 import { DUR, EASE } from './ui/motion'
 import { TabBar } from './ui/TabBar'
@@ -77,7 +80,10 @@ function screenFor(r: Route): ReactNode {
     case 'cardioGo': return <CardioGoScreen />
     case 'cameraPlan': return <TodayScreen />
     case 'live': return <LiveScreen />
-    case 'ask': return <AskScreen />
+    case 'ask': return <AskScreen about={r.about} />
+    case 'body': return <BodyScreen />
+    case 'bodyPhoto': return <BodyPhoto pick={r.pick} />
+    case 'downloads': return <DownloadsScreen />
     default: return <NotFound />
   }
 }

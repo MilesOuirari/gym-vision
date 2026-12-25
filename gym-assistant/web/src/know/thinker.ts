@@ -68,6 +68,8 @@ export const thinker = {
       leaving = window.setTimeout(() => { if (!wanted && now?.state !== 'closed') { become({ state: 'closed' }); link?.close() } }, KEEP_MS)
     }
   },
+  /** Only what is on the phone, without waking the model. */
+  look(): void { init(); become({ files: link!.files() }) },
   get(title: string): void { link?.get(title) },
   pause(): void { link?.pause() },
   remove(): void { giveUp(); become({ state: 'closed', files: { ...now!.files, state: 'none', have: 0 } }); link?.remove() },

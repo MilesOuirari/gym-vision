@@ -160,7 +160,7 @@ export const ar: PWords = {
   p_aim: 'الهدف', p_days: 'الأيام', p_places: 'الأماكن', p_have: 'في البيت', p_level: 'أفضل المجموعات', p_health: 'الصحة', p_you: 'أنت',
   resting: 'نبض الراحة', resting_none: 'لم يُقَس', max_pulse: 'أعلى نبض، تقديريًا', bpm: '{n} نبضة/د',
   health_fine: 'لا علامات تحذير', health_gentle: 'تمرين لطيف فقط',
-  forget: 'حذف ملفي', forget_text: 'ستُحذف من هذا الهاتف إجاباتك وسجل تمارينك وما تعلّمه المدرّب. ويبقى سجل طعامك.', forget_yes: 'حذف',
+  forget: 'حذف ملفي', forget_text: 'ستُحذف من هذا الهاتف إجاباتك وسجل تمارينك وصور جسمك وما تعلّمه المدرّب. ويبقى سجل طعامك.', forget_yes: 'حذف',
   on_phone: 'كل هذا يبقى في هاتفك.',
 
   // ---- a session put together

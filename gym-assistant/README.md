@@ -5,7 +5,8 @@ whether each one was done correctly. The pose model can be run on any of the pro
 Qualcomm Snapdragon chip (the CPU cores, the Adreno GPU, the Hexagon NPU), switched live, and a
 built-in test runs it on every one of them in turn and checks the answer.
 
-Everything runs on the phone. No picture is stored or sent anywhere. The app uses the internet for
+Everything runs on the phone and no picture leaves it. The only ones that are kept are the photos you
+take of your own body, in the app's private storage, until you delete them. The app uses the internet for
 one thing only: fetching the live voice or the coach's bigger language model, if you press their download buttons.
 
 ## What it does
@@ -114,6 +115,19 @@ one thing only: fetching the live voice or the coach's bigger language model, if
   and for what was eaten. Values that are not known are shown as not known. Of forty plans on
   target the app takes the one that covers most. **Supplements**: 32, graded by evidence, with
   dose, time, cautions and sources, and a warning when food and pills together pass the safe limit.
+
+**Your body** (under Progress)
+
+- Weight for everybody, with or without a programme: weigh in, a smoothed line, the change since the start.
+- Photos of yourself, taken alone: the phone leans on something, a voice says where to stand, counts
+  down, and has you turn once around. A photo or video you already have works too.
+- Before and after on top of each other with a line to pull across, from the front, side and back.
+  Bodies are laid head on head and feet on feet. Pictures are shown as they are, never altered.
+- From the outline it estimates how much weight and waist have changed, always as a range, and says so
+  when nothing can be seen yet or the outline was too unclear. Measured on virtual people only, see
+  `tools/body/README.md`. Not offered under 18 or with an eating disorder.
+
+**Downloads** (under Settings and in the profile): both bigger models in one place.
 
 **Ask your coach**
 

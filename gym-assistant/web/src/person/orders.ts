@@ -21,10 +21,10 @@ import { type Best, change, person, personOr, type Place, type Since } from './p
 import { plain } from './plain'
 import { own, setOwn } from './week'
 
-export const PAGES = ['today', 'week', 'food', 'progress', 'profile', 'settings', 'library', 'camera', 'meal_photo', 'skills', 'cardio', 'vitamins'] as const
+export const PAGES = ['today', 'week', 'food', 'progress', 'profile', 'settings', 'library', 'camera', 'meal_photo', 'skills', 'cardio', 'vitamins', 'body', 'downloads'] as const
 export type Page = (typeof PAGES)[number]
 export const PAGE_AT: Record<Page, string> = {
-  today: '/today', week: '/week', food: '/fuel', progress: '/progress', profile: '/profile', settings: '/settings', library: '/library', camera: '/find', meal_photo: '/fuel/photo', skills: '/calisthenics', cardio: '/cardio', vitamins: '/fuel',
+  today: '/today', week: '/week', food: '/fuel', progress: '/progress', profile: '/profile', settings: '/settings', library: '/library', camera: '/find', meal_photo: '/fuel/photo', skills: '/calisthenics', cardio: '/cardio', vitamins: '/fuel', body: '/body', downloads: '/downloads',
 }
 export const DIETS = ['none', 'vegetarian', 'vegan', 'halal', 'pescatarian'] as const satisfies readonly Profile['diet'][]
 export const AVOID = ['pork', 'fish', 'shellfish', 'dairy', 'egg', 'gluten', 'nuts', 'peanut', 'sesame', 'soy'] as const
@@ -183,6 +183,23 @@ const PAGE_WORDS: ReadonlyArray<[Page, RegExp]> = [
   ['camera', re('camera|kamera|scan|كاميرا')], ['week', re('(?:my|the) (?:week|plan)|(?:meine?|die) woche|wochenplan|(?:ma|la) semaine|اسبوعي')], ['vitamins', re('vitamin|فيتامين')], ['food', re('food|meal plan|diary|essen(?:splan)?|ernahrung|repas|nutrition|طعام|الاكل|وجبات')],
   ['progress', re('progress|statistic|fortschritt|statisti|progres|تقدم')], ['profile', re('profil|ملف')], ['library', re('library|exercise list|all (?:the )?(?:exercises|machines)|bibliothek|alle (?:ubungen|gerate|maschinen)|bibliotheque|tous les exercices|مكتبه|كل التمارين')], ['skills', re('calisthenics|calisthenie|skill|كاليسثنكس')], ['cardio', re('cardio|كارديو')],
 ]
+const MEAL = '(?:my |the |a |this |mein\\S* |das |die |den |vom |mon |ma |mes |le |la |l |de |du |d |d une |une )*(?:meal|food|nutrition|calorie|plate|lunch|dinner|breakfast|dish|essen|mahlzeit|teller|gericht|ernahrung|kalorien|mittagessen|abendessen|fruhstuck|repas|assiette|plat|nourriture|calories?|dejeuner|diner|(?:ال)?(?:طعام|اكل|وجبات|غداء|فطور|عشاء|تغذيه|سعرات)(?:ي)?|(?:ال)?وجب(?:ه|تي)|طعامي|اكلي|طبقي)'
+const CAM = '(?:photo\\S*|picture|camera|scan\\S*|snap|foto\\S*|bild|kamera|abfotografier\\S*|scann\\S*|appareil photo|صوره|صور|اصور|تصوير|كاميرا)'
+/**
+ * Places that are asked for by what they do rather than by "open": the meal camera, one's own body,
+ * the downloads. Read from the words alone, so that it works with and without the bigger model.
+ */
+const PLACES_SAID: ReadonlyArray<[Page, RegExp]> = [
+  ['meal_photo', re(`${CAM} (?:(?:of|from|for|von|vom|fur|de|du|des|pour|ل) )?${MEAL}(?: |$)|(?:^| )${MEAL}s? ?(?:${CAM})`)],
+  ['body', re('(?:weight|body) ?(?:tracker|tracking|curve|chart|graph|photos?|pictures?|page)|(?:photos?|pictures?|video) of (?:me|myself|my body)(?: |$)|progress (?:photos?|pictures?)|before (?:and )?after(?: photo| picture|$)|(?:track|log) my weight|gewichts?(?:kurve|verlauf|tracker|tabelle)|(?:korper|fortschritts)(?:fotos?|bild\\S*)|(?:fotos?|bilder|video) von (?:mir|meinem korper)|vorher ?(?:und )?nachher|(?:suivi|courbe) d[eu] (?:mon )?poids|photos? (?:de moi|de mon corps|avant apres|de progres)|avant (?:et )?apres$|(?:متابعه|تتبع|منحني|سجل) (?:ال)?وزن|صور(?:ه)? (?:ل)?(?:جسمي|لي)(?: |$)|قبل وبعد$')],
+  ['downloads', re('(?:^| )downloads?(?: |$)|(?:download|install|load|get) (?:the )?(?:gemma|model|live voice|voice)|(?:gemma|modell?e?|stimme) (?:herunter|runter)?laden|(?:lade?|installier\\S*) (?:das |die )?(?:gemma|modell|stimme|live stimme)|(?:telecharge\\S*|installe\\S*)(?: |$)|telechargement|تنزيلات|تحميلات|(?:تنزيل|تحميل|حمل|نزل) (?:ال)?(?:نموذج|جيما|gemma|صوت)')],
+]
+/** The place meant, unless something was eaten, is to be explained or counted. */
+export function placeSaid(text: string): Page | null {
+  const s = plain(text).replace(/[?؟!.,،]/g, ' ').replace(/ +/g, ' ').trim()
+  if (s.split(' ').length > 9 || /(?:^| )(?:ate|gegessen|mange|اكلت|stop|don t|nicht|kein\S*|لا|not|pas)(?: |$)/u.test(s)) return null
+  return PLACES_SAID.find(([, r]) => r.test(s))?.[0] ?? null
+}
 const OPEN = /^(?:please |bitte |can you |kannst du |coach |hey coach )*(?:open|show(?: me)?|go to|take me to|bring me to|offne|zeig(?:e)?(?: mir)?|geh(?: mal)? (?:zu|in)|mach (?:.*) auf|ouvre[zs]?|montre[zs]?(?: moi)?|affiche[zr]?|va (?:a|dans)|allez a|افتح|اعرض|ارني|وريني|فرجيني|اذهب)/u
 
 const ILL = /sick|ill(?: |$)|flu(?: |$)|cold|fever|bug(?: |$)|poison|krank|erkaltet|grippe|fieber|im bett|(?:hat|hats) (?:\S+ )?erwischt|malade|cloue|gastro|angine|مريض|عيان|برد|انفلونزا|حراره|مرضت|الفراش/u

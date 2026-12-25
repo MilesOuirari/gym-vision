@@ -47,9 +47,11 @@ import com.gymassistant.live.LiveSession
 import com.gymassistant.live.Pack
 import com.gymassistant.live.ThinkSession
 import com.gymassistant.soc.SocInfo
+import com.gymassistant.vision.BodyCamera
 import com.gymassistant.vision.Lens
 import com.gymassistant.vision.PictureModel
 import com.gymassistant.vision.PlateRuler
+import java.io.File
 import java.util.Locale
 
 /**
@@ -79,6 +81,16 @@ class WebActivity : AppCompatActivity(), NativeBridge.Host {
     private var lensPreview: PreviewView? = null
     private var pendingLens: (() -> Unit)? = null
     private var ruler: PlateRuler? = null
+
+    // Photos of the person's own body stay in the app's private storage; only this page can show them.
+    private var body: BodyCamera? = null
+    private var pickingBody: Pair<String, Float>? = null
+    private val bodyFolder by lazy { File(filesDir, "body").apply { mkdirs() } }
+    private val bodyPicker = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+        val (name, height) = pickingBody ?: return@registerForActivityResult
+        pickingBody = null
+        if (uri != null) bodyCamera()?.choose(uri, name, height) else sendLens("{\"type\":\"state\",\"state\":\"cancelled\",\"on\":\"\"}")
+    }
     private val cameraPermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         val open = pendingLens
         pendingLens = null
@@ -158,6 +170,7 @@ class WebActivity : AppCompatActivity(), NativeBridge.Host {
         webView = null
         pageReady = false
         closeLens()
+        closeBody()
         closeRuler()
         closeEars()
         hush()
@@ -205,6 +218,8 @@ class WebActivity : AppCompatActivity(), NativeBridge.Host {
         if (LiveDownload.listener === liveNews) LiveDownload.listener = null
         lens?.shut()
         lens = null
+        body?.shut()
+        body = null
         ruler?.close()
         ruler = null
         webView?.let {
@@ -223,6 +238,7 @@ class WebActivity : AppCompatActivity(), NativeBridge.Host {
 
         val assets = WebViewAssetLoader.Builder()
             .addPathHandler("/assets/", WebViewAssetLoader.AssetsPathHandler(this))
+            .addPathHandler("/body/", WebViewAssetLoader.InternalStoragePathHandler(this, bodyFolder))
             .build()
 
         return WebView(this).apply {
@@ -555,19 +571,59 @@ class WebActivity : AppCompatActivity(), NativeBridge.Host {
     }
 
     private fun showLens(mode: Lens.Mode, guide: Lens.Guide) {
-        val root = root ?: return
-        val view = lensPreview ?: PreviewView(this).also {
+        val view = cameraView() ?: return
+        view.scaleType = PreviewView.ScaleType.FILL_CENTER
+        view.visibility = View.VISIBLE
+        webView?.setBackgroundColor(Color.TRANSPARENT)
+        val lens = lens ?: Lens(applicationContext, this, view, ::sendLens).also { lens = it }
+        // The view has its size only after the next layout.
+        view.post { if (view.visibility == View.VISIBLE) lens.open(mode, guide) }
+    }
+
+    private fun cameraView(): PreviewView? {
+        val root = root ?: return null
+        return lensPreview ?: PreviewView(this).also {
             // A texture, not a surface of its own, so that it can lie under the see-through page.
             it.implementationMode = PreviewView.ImplementationMode.COMPATIBLE
             it.scaleType = PreviewView.ScaleType.FILL_CENTER
             root.addView(it, 0, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
             lensPreview = it
         }
+    }
+
+    private fun bodyCamera(): BodyCamera? {
+        val view = cameraView() ?: return null
+        return body ?: BodyCamera(applicationContext, this, view, bodyFolder, ::sendLens).also { body = it }
+    }
+
+    override fun hasBodyCamera(): Boolean = packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY)
+
+    override fun openBody(name: String, heightCm: Float, front: Boolean) = withCamera {
+        val body = bodyCamera() ?: return@withCamera
+        val view = lensPreview ?: return@withCamera
+        // All the camera sees, at the top: one has to see one's own feet in it.
+        view.scaleType = PreviewView.ScaleType.FIT_START
         view.visibility = View.VISIBLE
         webView?.setBackgroundColor(Color.TRANSPARENT)
-        val lens = lens ?: Lens(applicationContext, this, view, ::sendLens).also { lens = it }
-        // The view has its size only after the next layout.
-        view.post { if (view.visibility == View.VISIBLE) lens.open(mode, guide) }
+        view.post { if (view.visibility == View.VISIBLE) body.open(name, heightCm, front) }
+    }
+
+    override fun pickBody(name: String, heightCm: Float) {
+        if (isFinishing || isDestroyed) return
+        pickingBody = name to heightCm
+        bodyPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageAndVideo))
+    }
+
+    override fun closeBody() {
+        pendingLens = null
+        body?.close()
+        lensPreview?.visibility = View.GONE
+        webView?.setBackgroundColor(ContextCompat.getColor(this, R.color.bg))
+    }
+
+    override fun deleteBody(file: String) {
+        val gone = if (file.isEmpty()) bodyFolder.listFiles().orEmpty().toList() else listOf(File(bodyFolder, file))
+        gone.forEach { if (!it.delete()) Log.w(TAG, "Could not delete ${it.name}") }
     }
 
     override fun shootLens(plateCm: Float, x: Float, y: Float, size: Float) {

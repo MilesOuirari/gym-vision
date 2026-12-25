@@ -15,8 +15,8 @@ android {
         applicationId = "com.gymassistant"
         minSdk = 26
         targetSdk = 36
-        versionCode = 13
-        versionName = "2.9"
+        versionCode = 14
+        versionName = "2.10"
 
         ndk {
             // arm64-v8a is the Snapdragon target. x86_64 only exists so the app can be

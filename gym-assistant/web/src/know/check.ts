@@ -3,7 +3,7 @@
  * equipment, "easy" or "machine" can be found by its words in all four languages, so the model may
  * neither invent one nor drop one. What it is good for, seeing what is wanted, stays its own.
  */
-import { actOf, ATE, foodsIn, orders, proven } from '../person/orders'
+import { actOf, ATE, foodsIn, orders, proven, placeSaid } from '../person/orders'
 import { hurts, listen, partsIn, plain, type Wish } from '../person/tell'
 import type { BodyPart } from '../train/machines'
 import { JOINT_NAMES, type Query } from './query'
@@ -69,6 +69,9 @@ const about = (a: string): string => {
 
 export function check(q: Query, text: string): Query {
   const s = plain(text)
+  // "Where is the food camera?" is best answered by going there.
+  const place = placeSaid(text)
+  if (place) return { do: [actOf({ k: 'open', page: place })] }
   const parts = partsIn(text).filter((x): x is (typeof JOINT_NAMES)[number] => (JOINT_NAMES as readonly BodyPart[]).includes(x))
   const told = [...aboutMoves(text), ...listen(text)]
   // "Quiet cardio, please" wants an exercise.

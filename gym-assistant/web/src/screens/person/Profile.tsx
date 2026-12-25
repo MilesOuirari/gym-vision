@@ -1,4 +1,6 @@
 /** Who the coach thinks you are, drawn on the body: as bright as you are strong. Everything can be changed here. */
+import { dropAll } from '../../body/scan'
+import { useBodyWords } from '../../body/words'
 import { useMemo, useState } from 'react'
 import { back, navigate } from '../../app/router'
 import { useReducedMotion, useSettings } from '../../app/settings'
@@ -60,7 +62,9 @@ export function ProfileScreen() {
     ['level', p('p_level'), list([`${p('best_push')} ${d.best.push}`, `${p('best_pull')} ${d.best.pull}`, `${p('best_squat')} ${d.best.squat}`, `${p('best_plank')} ${p('secs', { n: d.best.plank })}`])],
     ['health', p('p_health'), list([p(d.care ? 'health_gentle' : 'health_fine'), ...d.sore.map((s) => p(`part_${s}` as 'part_knee'))])],
   ]
+  const body = useBodyWords()
   const forget = (): void => {
+    dropAll()
     people.set(null); log.set([]); checkIn.set(null); own.set(null); current.set(null); cardioPlan.set(null)
     memory.set((m) => ({ ...m, machines: {}, workouts: [] }))
     setAsking(false)
@@ -86,6 +90,7 @@ export function ProfileScreen() {
         {d.pulse === null && <p className="t3 psmall">{p('zones_est')}</p>}
       </section>
 
+      <section className="pad psec panswers">{([['/body', body('title'), body('row_sub')], ['/downloads', body('d_title'), body('d_sub')]] as const).map(([to, a, b]) => <button key={to} type="button" className="row" onClick={() => navigate(to)}><span><b>{a}</b><small>{b}</small></span><Icon name="fwd" className="flip-rtl" /></button>)}</section>
       <section className="pad psec panswers">{rows.map(([step, name, value]) => <button key={step} type="button" className="row" onClick={() => navigate(`/profile/setup/${step}`)}><span><small>{name}</small><b>{value}</b></span><Icon name="fwd" className="flip-rtl chev" /></button>)}</section>
       <section className="pad psec"><p className="note"><Icon name="shield" />{p('on_phone')}</p><button type="button" className="link" onClick={() => setAsking(true)}>{p('forget')}</button></section>
 

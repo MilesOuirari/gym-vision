@@ -16,6 +16,8 @@
  *   #/ask                                                     asking the coach anything
  *   #/live                                                    talking with the coach
  *   #/camera-plan                                             the programme the camera checks
+ *   #/body  #/body/photo[?pick=1]                           weight and photos of oneself; taking them
+ *   #/downloads                                               the bigger models
  *   #/settings  #/plan  #/dev/figure…                         the rest
  *
  * Pushed screens add a history entry; `back()` pops it, or, when the screen was opened
@@ -52,7 +54,10 @@ export type Route =
   | { name: 'cardioGo' }
   | { name: 'cameraPlan' }
   | { name: 'live' }
-  | { name: 'ask' }
+  | { name: 'ask'; about?: boolean }
+  | { name: 'body' }
+  | { name: 'bodyPhoto'; pick: boolean }
+  | { name: 'downloads' }
   | { name: 'dev' }
   | { name: 'notFound' }
 
@@ -88,7 +93,9 @@ export function parse(hash: string): Route {
     case 'park-training': return { name: 'build', place: 'park' }
     case 'cardio': return p[1] === 'go' ? { name: 'cardioGo' } : { name: 'cardio' }
     case 'live': return { name: 'live' }
-    case 'ask': return { name: 'ask' }
+    case 'ask': return { name: 'ask', about: q.get('about') === '1' || undefined }
+    case 'body': return p[1] === 'photo' ? { name: 'bodyPhoto', pick: q.get('pick') === '1' } : { name: 'body' }
+    case 'downloads': return { name: 'downloads' }
     case 'camera-plan': return { name: 'cameraPlan' }
     case 'dev': return { name: 'dev' }
     default: return { name: 'notFound' }
@@ -108,6 +115,9 @@ function parentOf(r: Route): string | null {
     case 'personSetup': return r.step ? '/profile' : '/today'
     case 'move': return '/calisthenics'
     case 'cardioGo': return '/cardio'
+    case 'body': return '/progress'
+    case 'bodyPhoto': return '/body'
+    case 'downloads': return '/settings'
     case 'plan': return '/camera-plan'
     case 'build': return r.place === 'park' ? '/calisthenics' : '/today'
     default: return '/today'

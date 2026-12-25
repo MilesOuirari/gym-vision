@@ -160,7 +160,7 @@ export const fr: PWords = {
   p_aim: 'Objectif', p_days: 'Jours', p_places: 'Lieux', p_have: 'À la maison', p_level: 'Meilleures séries', p_health: 'Santé', p_you: 'Vous',
   resting: 'Pouls au repos', resting_none: 'Pas mesuré', max_pulse: 'Pouls maximal, estimé', bpm: '{n} bpm',
   health_fine: 'Aucun signe d’alerte', health_gentle: 'Douceur seulement',
-  forget: 'Supprimer mon profil', forget_text: 'Vos réponses, votre journal d’entraînement et ce que le coach a appris seront effacés de ce téléphone. Votre journal alimentaire reste.', forget_yes: 'Supprimer',
+  forget: 'Supprimer mon profil', forget_text: 'Vos réponses, votre journal d’entraînement, les photos de votre corps et ce que le coach a appris seront effacés de ce téléphone. Votre journal alimentaire reste.', forget_yes: 'Supprimer',
   on_phone: 'Tout cela reste sur votre téléphone.',
 
   // ---- a session put together

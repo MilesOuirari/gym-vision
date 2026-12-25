@@ -158,7 +158,7 @@ export const en = {
   p_aim: 'Aim', p_days: 'Days', p_places: 'Places', p_have: 'At home', p_level: 'Best sets', p_health: 'Health', p_you: 'You',
   resting: 'Resting pulse', resting_none: 'Not measured', max_pulse: 'Highest pulse, estimated', bpm: '{n} bpm',
   health_fine: 'No warning signs', health_gentle: 'Gentle only',
-  forget: 'Delete my profile', forget_text: 'Your answers, your training log and what the coach learned are deleted from this phone. Your food diary stays.', forget_yes: 'Delete',
+  forget: 'Delete my profile', forget_text: 'Your answers, your training log, the photos of your body and what the coach learned are deleted from this phone. Your food diary stays.', forget_yes: 'Delete',
   on_phone: 'All of this stays on your phone.',
 
   // ---- a session put together

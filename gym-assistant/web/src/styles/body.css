@@ -1,0 +1,110 @@
+/* Weight and photos of oneself. The pictures are large and stand still; the words stay below them. */
+.bodypage { padding-bottom: calc(var(--safe-bottom) + 40px); }
+.bweight { margin-top: 10px; }
+.bw-now { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.bw-now p { font-size: 64px; line-height: .9; }
+.bw-now small { font-size: 22px; margin-inline-start: 6px; color: var(--c-text-2); }
+.bw-now .ghostbtn { padding-inline: 18px; gap: 8px; display: inline-flex; align-items: center; width: auto; }
+.bweight > .t2 { margin-top: 14px; font-size: 15px; line-height: 1.45; }
+.bweight > .t2 b { color: var(--c-text-1); font-weight: var(--fw-medium); }
+.bweight .dt-chart { display: block; width: 100%; height: auto; margin: 16px 0 0; overflow: visible; }
+.bphotos { margin-top: 34px; }
+.bphotos > h2 { font-family: var(--font-num); font-weight: var(--fw-semibold); font-size: 26px; line-height: 1.1; margin-bottom: 14px; }
+:root[dir="rtl"] .bphotos > h2 { font-family: var(--font-text); font-size: 22px; line-height: 1.4; }
+
+/* A picture is placed inside its frame so that every body stands in the same spot. */
+.bframe { position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden; background: var(--c-stage-3); border-radius: 14px; }
+.bframe img, .bc-frame img { position: absolute; max-width: none; display: block; user-select: none; -webkit-user-drag: none; pointer-events: none; }
+
+.bcompare { display: grid; gap: 14px; }
+.bcompare .seg { margin-inline: var(--pad); }
+.bc-frame { position: relative; width: 100%; aspect-ratio: 3 / 4; max-height: 74vh; margin-inline: auto; overflow: hidden; background: var(--c-stage-3); touch-action: pan-y; cursor: ew-resize; }
+.bc-over { position: absolute; inset: 0; background: var(--c-stage-3); transition: clip-path var(--t-camera) var(--ease-out); }
+.bc-line { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--c-text-1); transition: left var(--t-camera) var(--ease-out); pointer-events: none; }
+.bc-frame[data-pulled] .bc-over, .bc-frame[data-pulled] .bc-line { transition: none; }
+.bc-line u { position: absolute; left: 50%; bottom: 20%; width: 48px; height: 48px; margin-left: -24px; border-radius: 50%; background: var(--c-text-1); }
+.bc-line u::before, .bc-line u::after { content: ""; position: absolute; top: 18px; width: 9px; height: 9px; border: solid var(--c-on-action); border-width: 2.5px 0 0 2.5px; }
+.bc-line u::before { left: 13px; transform: rotate(-45deg); }
+.bc-line u::after { right: 13px; transform: rotate(135deg); }
+.bc-date { position: absolute; top: 14px; padding: 5px 12px; border-radius: 14px; font-size: 14px; font-weight: var(--fw-medium); background: var(--scrim); color: var(--c-text-1); transition: opacity var(--t-std); pointer-events: none; }
+.bc-date.is-a { left: 14px; } .bc-date.is-b { right: 14px; }
+.bc-range { position: absolute; inset: auto 0 0; width: 100%; height: 1px; opacity: 0; pointer-events: none; }
+.bc-range:focus-visible ~ *, .bc-frame:focus-within:has(:focus-visible) { outline: 3px solid var(--c-ideal); outline-offset: -3px; }
+
+.bverdict { margin-top: 22px; display: grid; gap: 6px; font-size: 16px; line-height: 1.45; }
+.bverdict h3 { font-family: var(--font-num); font-weight: var(--fw-semibold); font-size: 30px; line-height: 1.08; text-wrap: balance; }
+:root[dir="rtl"] .bverdict h3 { font-family: var(--font-text); font-size: 23px; line-height: 1.4; }
+.bverdict b { color: var(--c-text-1); font-weight: var(--fw-medium); }
+
+.bdays { display: flex; gap: 10px; overflow-x: auto; padding: 24px var(--pad) 4px; scrollbar-width: none; }
+.bdays::-webkit-scrollbar { display: none; }
+.bdays button { width: 84px; display: grid; gap: 2px; text-align: center; }
+.bdays .bframe { margin-bottom: 5px; opacity: .6; transition: opacity var(--t-std); }
+.bdays [aria-pressed="true"] .bframe { opacity: 1; outline: 2.5px solid var(--c-text-1); outline-offset: 2px; }
+.bdays li:first-child .bframe, .bdays li .bframe { margin: 4px 4px 6px; }
+.bdays b { font-size: 14px; font-weight: var(--fw-medium); } .bdays small { font-size: var(--fs-small); color: var(--c-text-3); }
+
+.bnone { display: grid; justify-items: center; text-align: center; gap: 6px; }
+.bnone h3 { font-family: var(--font-num); font-weight: var(--fw-semibold); font-size: 26px; line-height: 1.15; }
+:root[dir="rtl"] .bnone h3 { font-family: var(--font-text); font-size: 21px; line-height: 1.4; }
+.boutline { height: 210px; fill: none; stroke: var(--c-text-1); stroke-width: 1.8; stroke-dasharray: 5 5; stroke-linejoin: round; margin-bottom: 12px; }
+.bthumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.bthumbs[data-n="1"] { grid-template-columns: minmax(0, 62%); justify-content: center; } .bthumbs[data-n="2"] { grid-template-columns: 1fr 1fr; }
+.bthumbs small { display: block; text-align: center; margin-top: 6px; font-size: var(--fs-small); color: var(--c-text-3); }
+.bone-more > p { margin-top: 14px; }
+.bdo { margin-top: 24px; display: grid; gap: 6px; justify-items: center; }
+.bdo .pill { width: 100%; }
+.bprivate { margin-top: 18px; display: grid; gap: 12px; font-size: 14px; line-height: 1.45; color: var(--c-text-2); }
+.bprivate p, .bprivate > span { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; }
+.bprivate svg { width: 20px; height: 20px; }
+.bprivate div { display: flex; flex-wrap: wrap; gap: 0 20px; }
+.bsave { margin-top: 20px; }
+
+/* ---------- taking them ---------- */
+.bhow { display: grid; gap: 26px; margin-top: 18px; }
+.bhow li { display: grid; grid-template-columns: 44px minmax(0, 1fr); }
+.bhow li > b { font-size: 40px; line-height: .95; }
+.bhow h3 { font-size: 18px; font-weight: var(--fw-medium); line-height: 1.3; }
+.bhow p { margin-top: 3px; line-height: 1.45; }
+.bset { margin-top: 30px; display: grid; gap: 10px; }
+.bset p { font-size: 15px; }
+.breading { min-height: 60vh; display: grid; justify-items: center; align-content: center; gap: 18px; text-align: center; font-size: 18px; }
+.breading > i { width: 180px; height: 4px; border-radius: 2px; background: var(--c-ideal); transform-origin: 0 50%; transition: transform var(--t-std) linear; }
+:root[dir="rtl"] .breading > i { transform-origin: 100% 50%; }
+.breading > svg.i { width: 36px; height: 36px; }
+.bdone h2 { margin-top: 26px; font-family: var(--font-num); font-weight: var(--fw-semibold); font-size: 40px; line-height: 1.05; }
+:root[dir="rtl"] .bdone h2 { font-family: var(--font-text); font-size: 28px; line-height: 1.4; }
+.bdone > p { margin-top: 6px; line-height: 1.45; }
+
+.blive .lens-top { padding-bottom: 14px; }
+/* The camera's whole picture stands at the top (3:4), the words below it. */
+.blive { --frame: min(133.33vw, 76vh); }
+.blive-guide { position: absolute; inset: 0 0 auto; height: var(--frame); padding: calc(var(--frame) * .14) 0; display: grid; place-items: center; pointer-events: none; }
+.blive-guide .boutline { height: 100%; margin: 0; stroke-width: 1.2; opacity: .85; filter: drop-shadow(0 0 6px rgba(12, 15, 16, .7)); transition: stroke var(--t-std), opacity var(--t-std); }
+.blive-guide[data-ok] .boutline { stroke: var(--c-ideal); stroke-dasharray: none; opacity: .5; }
+.blive-turn { position: absolute; bottom: calc(var(--frame) * .06); width: min(74vw, 340px); overflow: visible; fill: none; stroke: rgba(243, 239, 231, .35); stroke-width: 5; }
+.blive-turn .on { stroke: var(--c-ideal); stroke-dasharray: 1; stroke-linecap: round; transition: stroke-dashoffset var(--t-sheet) var(--ease-out); }
+/* Read from three metres away. */
+.blive-count { position: absolute; top: calc(var(--frame) * .3); left: 0; right: 0; text-align: center; font-size: 200px; line-height: 1; text-shadow: 0 4px 60px rgba(12, 15, 16, .8); }
+.blive-flash { position: absolute; inset: 0; background: #fff; pointer-events: none; }
+.blive-say { position: absolute; inset: var(--frame) 0 0; padding: 22px 22px calc(var(--safe-bottom) + 22px); display: grid; place-items: center; text-align: center; background: var(--c-stage-1); }
+.blive-say p { font-family: var(--font-num); font-weight: var(--fw-semibold); font-size: 42px; line-height: 1.05; text-wrap: balance; }
+:root[dir="rtl"] .blive-say p { font-family: var(--font-text); font-size: 32px; line-height: 1.35; }
+
+/* ---------- the bigger models ---------- */
+.dl-text { line-height: 1.45; }
+.dl { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 0 14px; padding: 26px 0 22px; border-bottom: 1px solid var(--c-line); }
+.dl > svg { width: 28px; height: 28px; margin-top: 2px; }
+.dl h2 { font-size: 20px; font-weight: var(--fw-medium); line-height: 1.25; }
+.dl h2 + p { margin-top: 4px; font-size: 15px; line-height: 1.45; }
+.dl-bar, .dl-do, .dl-note, .dl .live-trouble { grid-column: 1 / -1; }
+.dl-bar { margin-top: 18px; position: relative; padding-top: 14px; }
+.dl-bar::before { content: ""; position: absolute; inset: 0 0 auto; height: 6px; border-radius: 3px; background: var(--c-stage-3); }
+.dl-bar i { position: absolute; inset: 0 0 auto; height: 6px; border-radius: 3px; background: var(--c-text-1); transform-origin: 0 50%; }
+:root[dir="rtl"] .dl-bar i { transform-origin: 100% 50%; }
+.dl-bar p { display: flex; justify-content: space-between; }
+.dl .live-trouble { margin: 14px 0 0; display: block; } .dl-note { margin-top: 12px; font-size: 14px; }
+.dl-do { margin-top: 16px; display: grid; gap: 4px; }
+.dl-do > div { display: flex; gap: 22px; justify-content: center; }
+.dl-on { display: flex; align-items: center; gap: 8px; min-height: 44px; }
+:root[data-lens="body"] .app { background-size: 100vw auto; background-position: 50% 0; background-repeat: no-repeat; }

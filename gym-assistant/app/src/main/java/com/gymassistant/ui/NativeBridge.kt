@@ -4,6 +4,7 @@ import android.util.Log
 import android.webkit.JavascriptInterface
 import com.gymassistant.exercise.ExerciseType
 import com.gymassistant.talk.Thinker
+import com.gymassistant.vision.BodyCamera
 import com.gymassistant.vision.Lens
 import org.json.JSONArray
 import org.json.JSONException
@@ -68,6 +69,13 @@ class NativeBridge(private val host: Host) {
         fun pickLensPicture()
         fun measureLens(plateCm: Float, left: Float, top: Float, size: Float)
         fun closeLens()
+        fun hasBodyCamera(): Boolean
+        fun openBody(name: String, heightCm: Float, front: Boolean)
+        /** Lets the person choose a photo or a video of themselves. */
+        fun pickBody(name: String, heightCm: Float)
+        fun closeBody()
+        /** Deletes one picture; "" for all of them. */
+        fun deleteBody(file: String)
         fun hasRuler(): Boolean
         fun openRuler(x: Float, y: Float, size: Float, rimCm: Float)
         fun closeRuler()
@@ -297,6 +305,33 @@ class NativeBridge(private val host: Host) {
     @JavascriptInterface
     fun lensClose() = host.onMain { host.closeLens() }
 
+    /** Whether there is a camera for photos of the body: "1" or "". */
+    @JavascriptInterface
+    fun bodyReady(): String = if (host.hasBodyCamera()) "1" else ""
+
+    /** Leads through a photo and one turn, on the camera behind the page. [name]: digits, for the files. */
+    @JavascriptInterface
+    fun bodyOpen(name: String?, heightCm: Float, front: String?) {
+        if (name == null || !name.matches(BodyCamera.NAME) || heightCm !in HEIGHTS_CM) return
+        host.onMain { host.openBody(name, heightCm, front == "1") }
+    }
+
+    @JavascriptInterface
+    fun bodyPick(name: String?, heightCm: Float) {
+        if (name == null || !name.matches(BodyCamera.NAME) || heightCm !in HEIGHTS_CM) return
+        host.onMain { host.pickBody(name, heightCm) }
+    }
+
+    @JavascriptInterface
+    fun bodyClose() = host.onMain { host.closeBody() }
+
+    /** Deletes a picture by its name, or "" all of them. */
+    @JavascriptInterface
+    fun bodyDelete(file: String?) {
+        if (file == null || (file.isNotEmpty() && !file.matches(BodyCamera.FILE))) return
+        host.onMain { host.deleteBody(file) }
+    }
+
     /** Whether this phone can measure with ARCore: "1" or "". */
     @JavascriptInterface
     fun rulerReady(): String = askMain("rulerReady") { if (host.hasRuler()) "1" else "" }
@@ -321,6 +356,7 @@ class NativeBridge(private val host: Host) {
 
     companion object {
         private val PLATES_CM = 8f..45f
+        private val HEIGHTS_CM = 120f..230f
 
         /** The name the bridge is registered under, `window.GymNative`. */
         const val NAME = "GymNative"

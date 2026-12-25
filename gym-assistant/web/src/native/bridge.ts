@@ -5,9 +5,10 @@
  * Sets arriving from the camera coach (window.onNativeSet) are kept in a small history on the
  * phone (app/history.ts).
  */
-import type { CoachEvent, DeviceInfo, GymNative, LensEvent, LiveEvent, LiveFilesEvent, RulerEvent, SetRecord, ThinkEvent, ThinkFilesEvent } from '../contracts/bridge'
+import type { BodyEvent, CoachEvent, DeviceInfo, GymNative, LensEvent, LiveEvent, LiveFilesEvent, RulerEvent, SetRecord, ThinkEvent, ThinkFilesEvent } from '../contracts/bridge'
 import type { Lang } from '../contracts/catalogue'
 import { sampleLens, sampleRuler } from './sampleLens'
+import { sampleBody, sampleBodyPhoto } from './sampleBody'
 import { sampleCoach } from './sampleCoach'
 import { sampleLive } from './sampleLive'
 import { sampleState, sampleThink } from './sampleThink'
@@ -160,6 +161,25 @@ export const bridge = {
       close: () => { stop(); n.lensClose() },
     }
   },
+
+  /** Whether this phone can take photos of the body. The browser preview plays a sample. */
+  bodyReady(): boolean {
+    const n = native()
+    return n ? typeof n.bodyReady === 'function' && n.bodyReady() === '1' : true
+  },
+  /** Opens the camera for a front photo and a turn (`front`: the screen's side), or the phone's own pictures. */
+  openBody(name: string, heightCm: number, from: 'front' | 'back' | 'pick', listener: (e: BodyEvent) => void): () => void {
+    const n = native()
+    if (!n) return sampleBody(name, from, listener)
+    const stop = hear<BodyEvent>(listener)
+    if (from === 'pick') n.bodyPick(name, heightCm)
+    else n.bodyOpen(name, heightCm, from === 'front' ? '1' : '')
+    return () => { stop(); n.bodyClose() }
+  },
+  /** Where the page finds a picture. */
+  bodyPhoto(file: string): string { return native() ? `/body/${file}` : sampleBodyPhoto(file) },
+  /** Deletes one picture, or all. */
+  deleteBody(file: string | null): void { native()?.bodyDelete(file ?? '') },
 
   /** Whether a plate can be measured with ARCore. The browser preview plays a sample. */
   rulerReady(): boolean {

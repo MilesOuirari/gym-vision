@@ -29,9 +29,12 @@ export function ForecastChart({ f, goal }: { f: Forecast; goal: number }) {
   )
 }
 
-export function WeightChart({ ws, start, goal }: { ws: readonly Weight[]; start: number; goal: number }) {
+/** `per`: how many kg one step of the shown unit is. */
+export function WeightChart({ ws: kilos, start, goal: goalKg, per = 1 }: { ws: readonly Weight[]; start: number; goal: number | null; per?: number }) {
   const { lang } = useFuel()
   const d = useD()
+  const ws = useMemo(() => (per === 1 ? kilos : kilos.map((w) => ({ at: w.at, kg: w.kg / per }))), [kilos, per])
+  const goal = goalKg === null ? null : goalKg / per
   const line = useMemo(() => trend(ws), [ws])
   const seen = ws.filter((w) => w.at >= start - 14 * 86_400_000)
   if (seen.length < 2) return null
@@ -39,8 +42,8 @@ export function WeightChart({ ws, start, goal }: { ws: readonly Weight[]; start:
   const kgs = seen.map((w) => w.kg)
   const last = kgs[kgs.length - 1]
   // the goal is on the chart once it is near enough not to flatten everything else
-  const near = last - goal < 1.2 * (Math.max(...kgs) - Math.min(...kgs) + 1)
-  const hi = Math.max(...kgs) + 0.3, lo = Math.min(...kgs, near ? goal : Infinity) - 0.3
+  const near = goal !== null && last - goal < 1.2 * (Math.max(...kgs) - Math.min(...kgs) + 1)
+  const hi = Math.max(...kgs) + 0.3, lo = Math.min(...kgs, near ? goal! : Infinity) - 0.3
   const x = (at: number): number => L + ((at - from) / (to - from)) * (W - L - 8), y = (kg: number): number => T + ((hi - kg) / (hi - lo)) * (H - T - B)
   const date = new Intl.DateTimeFormat(lang === 'ar' ? 'ar-TN-u-nu-latn' : lang, { day: 'numeric', month: 'short' })
   const path = line.filter((w) => w.at >= from).map((w, i) => `${i ? 'L' : 'M'}${x(w.at).toFixed(1)} ${y(w.kg).toFixed(1)}`).join('')
@@ -49,7 +52,7 @@ export function WeightChart({ ws, start, goal }: { ws: readonly Weight[]; start:
   return (
     <svg className="dt-chart" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={d('chart', { a: one(kgs[0]), b: one(last) })} direction="ltr">
       {marks.map((kg) => <g key={kg}><path d={`M${L} ${y(kg)}H${W - 4}`} className="c-grid" /><text x={L - 6} y={y(kg) + 4} textAnchor="end">{kg}</text></g>)}
-      {near && <path d={`M${L} ${y(goal)}H${W - 4}`} className="c-goal" />}
+      {near && <path d={`M${L} ${y(goal!)}H${W - 4}`} className="c-goal" />}
       {seen.map((w) => <circle key={w.at} cx={x(w.at)} cy={y(w.kg)} r={2} className="c-day" />)}
       <path d={path} className="c-line" />
       <text x={L} y={H - 6}>{date.format(from)}</text><text x={W - 4} y={H - 6} textAnchor="end">{date.format(to)}</text>

@@ -1,4 +1,5 @@
 /** Settings: language, motion, units, the processor test, mirror mode (coming) and about. */
+import { useBodyWords } from '../../body/words'
 import { type ReactNode, useMemo, useState } from 'react'
 import { type MotionPref, setSetting, type Units, useSettings } from '../../app/settings'
 import { LANGUAGES, useI18n } from '../../i18n'
@@ -42,6 +43,7 @@ export function SettingsScreen() {
   const [licences, setLicences] = useState(false)
   const device = useMemo(() => bridge.deviceInfo(), [])
   const native = isNative()
+  const body = useBodyWords()
 
   return (
     <main className="screen settings" aria-labelledby="st-title">
@@ -74,6 +76,8 @@ export function SettingsScreen() {
         <Group title={t('tools')}>
           <Line icon="chip" title={t('processor_test')} sub={t('processor_desc')}
             onClick={() => { if (!bridge.openProcessorTest()) toast(t('processor_browser')) }} />
+          <Line icon="cam" title={body('title')} sub={body('row_sub')} onClick={() => navigate('/body')} />
+          <Line icon="phone" title={body('d_title')} sub={body('d_sub')} onClick={() => navigate('/downloads')} />
           {bridge.livePossible() && <Line icon="mic" title={live('open')} sub={live('row')} onClick={() => navigate('/live')} />}
           <Line icon="tv" title={t('mirror')} sub={t('mirror_desc')} disabled trailing={<span className="chip">{t('coming')}</span>} />
         </Group>

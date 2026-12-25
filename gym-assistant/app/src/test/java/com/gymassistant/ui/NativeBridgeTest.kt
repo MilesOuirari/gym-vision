@@ -66,6 +66,11 @@ class NativeBridgeTest {
         override fun pickLensPicture() { lens += "pick" }
         override fun measureLens(plateCm: Float, left: Float, top: Float, size: Float) { lens += "measure $plateCm" }
         override fun closeLens() { lens += "close" }
+        override fun hasBodyCamera() = true
+        override fun openBody(name: String, heightCm: Float, front: Boolean) { lens += "body $name $heightCm $front" }
+        override fun pickBody(name: String, heightCm: Float) { lens += "body pick $name $heightCm" }
+        override fun closeBody() { lens += "body close" }
+        override fun deleteBody(file: String) { lens += "body delete $file" }
         override fun hasRuler() = false
         override fun openRuler(x: Float, y: Float, size: Float, rimCm: Float) { lens += "ruler $size $rimCm" }
         override fun closeRuler() { lens += "ruler close" }
@@ -182,6 +187,23 @@ class NativeBridgeTest {
         bridge.lensMeasure(18f, 0.1f, 0.2f, Float.NaN)
         bridge.lensClose()
         assertEquals(listOf("open MACHINE 300.0", "open MEAL 300.0", "shoot 26.0", "pick", "measure 18.0", "close"), host.lens)
+    }
+
+    @Test
+    fun `pictures of the body take only sensible calls and names`() {
+        val host = FakeHost()
+        val bridge = NativeBridge(host)
+        assertEquals("1", bridge.bodyReady())
+        bridge.bodyOpen("1767000000000", 180f, "1")
+        bridge.bodyOpen("../secret", 180f, "1")
+        bridge.bodyOpen("1767000000000", 20f, "")
+        bridge.bodyPick("1767000000000", 165f)
+        bridge.bodyDelete("1767000000000-side.jpg")
+        bridge.bodyDelete("../../databases/x")
+        bridge.bodyDelete(null)
+        bridge.bodyDelete("")
+        bridge.bodyClose()
+        assertEquals(listOf("body 1767000000000 180.0 true", "body pick 1767000000000 165.0", "body delete 1767000000000-side.jpg", "body delete ", "body close"), host.lens)
     }
 
     @Test

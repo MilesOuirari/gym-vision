@@ -15,7 +15,10 @@ import { exerciseByNative } from '../../app/exercises'
 import { type StoredSet, useHistory } from '../../app/history'
 import { repGrades } from '../../app/report'
 import { navigate } from '../../app/router'
-import { useReducedMotion } from '../../app/settings'
+import { useReducedMotion, useSettings } from '../../app/settings'
+import { useBodyWords } from '../../body/words'
+import { trend } from '../../diet/programme'
+import { useWeights } from '../../diet/store'
 import { useI18n } from '../../i18n'
 import { Pill, RoundButton } from '../../ui/controls'
 import { GradeMark, worst } from '../../ui/grade'
@@ -60,6 +63,24 @@ function Trained({ entries, fmt }: { entries: readonly Entry[]; fmt: Intl.DateTi
   )
 }
 
+/** The way to the weight and the photos, with the last value. */
+function BodyRow() {
+  const b = useBodyWords()
+  const { t, lang } = useI18n()
+  const { units } = useSettings()
+  const ws = trend(useWeights())
+  const kg = ws.length ? ws[ws.length - 1].kg : null
+  const value = kg === null ? '' : new Intl.NumberFormat(lang === 'ar' ? 'ar-TN-u-nu-latn' : lang, { maximumFractionDigits: 1, minimumFractionDigits: 1 }).format(units === 'kg' ? kg : kg / 0.45359237)
+  return (
+    <div className="pad pg-body">
+      <button type="button" className="row" onClick={() => navigate('/body')}>
+        <Icon name="body" /><span><b>{b('title')}</b><small>{b('row_sub')}</small></span>
+        {kg === null ? <Icon name="fwd" className="flip-rtl chev" /> : <span className="val num ltr">{value} {t(units)}</span>}
+      </button>
+    </div>
+  )
+}
+
 export function ProgressScreen() {
   const { t, loc, lang } = useI18n()
   const reduced = useReducedMotion()
@@ -82,6 +103,7 @@ export function ProgressScreen() {
 
       {entries.length > 0 && <Trained entries={entries} fmt={fmt} />}
 
+      <BodyRow />
       {list.length === 0 ? (entries.length > 0 ? null : (
         <motion.div className="empty" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: DUR.sheet, ease: EASE.out }}>
           <svg className="empty-art" viewBox="0 0 220 74" width="220" height="74" aria-hidden="true">

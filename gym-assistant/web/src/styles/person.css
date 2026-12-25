@@ -360,3 +360,6 @@
   .coach .hero .hero-stage { inset-inline-end: -48px; }
   .coach .step-food { gap: 3px; font-size: 14px; margin-top: 8px; }
 }
+.ghostbtn.with-icon { display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
+.coach-go .with-icon { margin-top: 10px; }
+.pg-body { margin: 6px 0 18px; } .pg-body .row { border-bottom: 1px solid var(--c-line); min-height: 72px; } .pg-body .num { font-size: 22px; color: var(--c-text-1); }

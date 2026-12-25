@@ -38,7 +38,7 @@ let kept: { you: string; answer: Reply; shown: string | null } | null = null
 const pageOf = (id: string): string => (hasMove(id) ? `/move/${id}` : `/equipment/${id}`)
 const hasPage = (id: string): boolean => hasMove(id) || !!equipmentById(id)
 
-export function AskScreen() {
+export function AskScreen({ about: opened = false }: { about?: boolean }) {
   const l = useAskWords()
   const { lang, rtl, t } = useI18n()
   const { units } = useSettings()
@@ -54,7 +54,7 @@ export function AskScreen() {
   const [answer, setAnswer] = useState<Reply | null>(kept?.answer ?? null)
   const [shown, setShown] = useState<string | null>(kept?.shown ?? null)
   const [typed, setTyped] = useState('')
-  const [about, setAbout] = useState(false)
+  const [about, setAbout] = useState(opened)
   const turn = useRef(0)
   const link = useRef(thinker)
   const [talkLive] = useState(() => bridge.livePossible())

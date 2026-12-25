@@ -82,6 +82,18 @@ export interface GymNative {
   /** Estimates the last picture again. The plate's square, in shares of the picture's width. */
   lensMeasure(plateCm: number, left: number, top: number, size: number): void
   lensClose(): void
+  /** "1" when photos of the body can be taken, else "". */
+  bodyReady(): string
+  /**
+   * Leads through a front photo and one turn, on the camera behind the page (BodyEvents and
+   * LensEvents 'state'). `name`: digits, for the files; `front` "1": the camera on the screen's side.
+   */
+  bodyOpen(name: string, heightCm: number, front: string): void
+  /** Lets the person choose a photo or video of themselves, and looks at it. */
+  bodyPick(name: string, heightCm: number): void
+  bodyClose(): void
+  /** Deletes one picture by its file name, or all with "". They are served at /body/<file>. */
+  bodyDelete(file: string): void
   /** "1" when the phone can measure with ARCore, installed or not yet, else "". */
   rulerReady(): string
   /**
@@ -93,6 +105,21 @@ export interface GymNative {
   /** Opens one of the pages Google's ARCore notice links to: 'arcore' or 'privacy'. */
   openLink(name: string): void
 }
+
+export type BodyView = 'front' | 'side' | 'back' | 'angle'
+export type BodyStep = 'find' | 'front' | 'arms' | 'turn' | 'done' | 'reading'
+export type BodyHint = 'nobody' | 'closer' | 'back' | 'centre' | 'face' | 'still' | 'arms' | 'turn' | 'ok'
+/** What the camera for photos of the body tells the page, through window.onNativeLens. */
+export type BodyEvent =
+  | { type: 'state'; state: 'loading' | 'ready' | 'failed' | 'denied' | 'unreadable' | 'nobody' | 'cancelled'; on: string }
+  | { type: 'body_step'; step: BodyStep; hint: BodyHint; part: number }
+  /** A picture was kept; a later one of the same name replaces it. `box`: head, feet (shares of the height) and middle (of the width). */
+  | { type: 'body_photo'; name: string; view: BodyView; ratio: number; box: number[] }
+  /**
+   * Widths in cm at 100 heights from the feet up, empty if they could not be read. After a turn
+   * the mean over all directions, and `restless` says how badly the frames agree (−1: no turn).
+   */
+  | { type: 'body_done'; kind: 'turn' | BodyView; restless: number; body: number[]; middle: number[] }
 
 /** What the coach's ears and language model tell the page, through window.onNativeCoach. */
 export type CoachEvent =
