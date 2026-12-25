@@ -281,6 +281,12 @@ coach's language model; `-PskipCoach` leaves it out and key words take over. The
 is fetched and checked the same way and built with CMake 3.31.5 (SDK Manager). The release build is signed with the debug key
 so that it installs directly; use your own key before publishing anywhere.
 
+**Releases** are built by GitHub (`.github/workflows/release.yml`): raise `versionCode` and `versionName`,
+push, then Actions > Release > Run workflow (or create the tag `v<version>`). It runs all tests, builds one
+APK for all phones, checks its key and publishes it. The newest one is always at
+`https://github.com/MilesOuirari/gym-vision/releases/latest/download/gym-assistant.apk`. The signing key is the
+repository secret `ANDROID_KEYSTORE_BASE64`; it is not in the repository.
+
 ## How it works
 
 ```

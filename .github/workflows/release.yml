@@ -1,0 +1,152 @@
+# Tests the Gym Assistant, builds the APK and puts it into a GitHub release.
+#
+# Start it by hand (Actions > Release > Run workflow) or by creating a tag such as v2.11.
+# The version comes from gym-assistant/app/build.gradle.kts and has to be raised for every release.
+#
+# Needs one repository secret, ANDROID_KEYSTORE_BASE64: the signing key. Without the same key
+# phones refuse the new version as an update of the old one.
+name: Release
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  ready:
+    name: Version and key
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Is the signing key there?
+        env:
+          KEY: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "$KEY" ]; then
+            echo "::error::The secret ANDROID_KEYSTORE_BASE64 is missing. Add it under Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+      - name: Which version?
+        id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          version=$(sed -n 's/^ *versionName = "\([0-9.]*\)"$/\1/p' gym-assistant/app/build.gradle.kts)
+          if [ -z "$version" ]; then echo "::error::No versionName in gym-assistant/app/build.gradle.kts"; exit 1; fi
+          if [ "$GITHUB_REF_TYPE" = tag ] && [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "::error::The tag is $GITHUB_REF_NAME but the app is version $version."
+            exit 1
+          fi
+          if gh release view "v$version" --json assets --jq '.assets[].name' 2>/dev/null | grep -qx gym-assistant.apk; then
+            echo "::error::Version $version is already released. Raise versionCode and versionName first."
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+  web:
+    name: Tests of the interface
+    needs: ready
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      matrix:
+        part: [1, 2, 3]
+    defaults:
+      run:
+        working-directory: gym-assistant/web
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: gym-assistant/web/package-lock.json
+      - run: npm ci
+      - run: npx vitest run --shard=${{ matrix.part }}/3
+
+  release:
+    name: Build and release
+    needs: [ready, web]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    permissions:
+      contents: write
+    defaults:
+      run:
+        working-directory: gym-assistant
+    env:
+      VERSION: ${{ needs.ready.outputs.version }}
+      ANDROID_USER_HOME: ${{ github.workspace }}/.android-home
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: gym-assistant/web/package-lock.json
+      - name: Android tools
+        run: |
+          sdk="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$sdk" --licenses > /dev/null || true
+          "$sdk" "platforms;android-36" "build-tools;35.0.0" "ndk;27.0.12077973" "cmake;3.31.5" > /dev/null
+      - name: Signing key
+        env:
+          KEY: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          mkdir -p "$ANDROID_USER_HOME"
+          printf %s "$KEY" | tr -d '[:space:]' | base64 -d > "$ANDROID_USER_HOME/debug.keystore"
+      # Fetches the models and checks them, tests, and builds one APK for all phones with the camera search in it.
+      - name: Test and build
+        run: ./gradlew --no-daemon :app:testReleaseUnitTest :talk:testReleaseUnitTest :app:assembleRelease
+      - name: Is it the right app, signed with the right key?
+        run: |
+          apk=app/build/outputs/apk/release/app-release.apk
+          tools="$ANDROID_HOME/build-tools/35.0.0"
+          "$tools/aapt2" dump badging "$apk" | grep -m1 "^package: name='com.gymassistant' .*versionName='$VERSION'"
+          "$tools/apksigner" verify --print-certs "$apk" | grep "SHA-256 digest: 269c2dcf953e5c0b1ee327dd02c2c74409b79222688fad7ff898d2414e54631f"
+          mkdir -p out
+          cp "$apk" out/gym-assistant.apk
+          (cd out && sha256sum gym-assistant.apk > gym-assistant.apk.sha256)
+          ls -l out
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          cat > notes.md <<EOF
+          Android app, for Android 8 and newer. Made for Snapdragon phones; tried on a Galaxy S25.
+
+          Download **gym-assistant.apk** on the phone, open it and allow the install. Installed over an
+          older version, your data stays.
+          EOF
+          if gh release view "v$VERSION" > /dev/null 2>&1; then
+            gh release upload "v$VERSION" out/gym-assistant.apk out/gym-assistant.apk.sha256 --clobber
+          else
+            gh release create "v$VERSION" out/gym-assistant.apk out/gym-assistant.apk.sha256 \
+              --target "$GITHUB_SHA" --title "Gym Assistant $VERSION" --notes-file notes.md --latest
+          fi
+      - name: Remove the key
+        if: always()
+        run: rm -f "$ANDROID_USER_HOME/debug.keystore"
