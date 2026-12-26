@@ -6,6 +6,8 @@ import { defineConfig } from 'vitest/config'
 export default defineConfig({
   base: './',
   plugins: [react()],
+  // The coach's words are kept with the Android code.
+  server: { fs: { allow: ['..'] } },
   build: {
     outDir: '../app/src/main/assets/web',
     emptyOutDir: true,

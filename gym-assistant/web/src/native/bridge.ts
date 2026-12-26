@@ -31,7 +31,7 @@ export function isSetRecord(v: unknown): v is SetRecord {
 }
 
 let previewLang: () => Lang = () => 'en'
-/** Where the browser preview finds the language for its sample sentences (the real coach speaks the phone's language). */
+/** Where the bridge finds the interface's language: for the camera coach, and for the browser preview's sample sentences. */
 export const setPreviewLanguage = (get: () => Lang): void => { previewLang = get }
 
 export interface Lens {
@@ -127,7 +127,7 @@ export const bridge = {
    */
   startCoaching(exercise: string): void {
     const n = native()
-    if (n) { n.startCoaching(exercise); return }
+    if (n) { n.startCoaching(exercise, previewLang()); return }
     window.setTimeout(() => window.onNativeSet?.(JSON.stringify(sampleSet(previewLang(), Date.now()))), 700)
   },
 

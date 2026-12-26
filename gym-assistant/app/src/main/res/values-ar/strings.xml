@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The camera coach. NEEDS NATIVE REVIEW. -->
+<resources>
+    <string name="coach_close">إغلاق</string>
+    <string name="coach_pick">اختر تمرينًا</string>
+    <string name="coach_more">الإعدادات</string>
+    <string name="coach_flip">تبديل الكاميرا</string>
+    <string name="coach_voice_on">الصوت مفعّل</string>
+    <string name="coach_voice_off">الصوت متوقف</string>
+    <string name="coach_finish">إنهاء المجموعة</string>
+    <string name="coach_back">رجوع</string>
+    <string name="coach_clean_reps">تكرارات سليمة</string>
+    <string name="coach_seconds">ثوانٍ</string>
+    <string name="coach_score">تقييم المجموعة %1$d</string>
+    <string name="coach_best_hold">الأفضل %1$d ث</string>
+    <string name="coach_getting_ready">لحظة واحدة</string>
+    <string name="coach_getting_ready_sub">المدرب يستعد</string>
+    <string name="coach_good_rep">سليم</string>
+    <string name="coach_rep_score">التقييم %1$d</string>
+    <string name="coach_place">ضع الهاتف على بعد خطوتين أو ثلاث.</string>
+    <string name="coach_no_camera">لم تعمل الكاميرا</string>
+    <string name="coach_no_camera_sub">أغلق تطبيقات الكاميرا الأخرى ثم افتح الصفحة من جديد.</string>
+    <string name="coach_allow_title">دعني أرى أداءك</string>
+    <string name="coach_allow_body">تعدّ الكاميرا تكراراتك وتخبرك بما يجب تصحيحه. تبقى الصورة على هذا الهاتف، ولا يُسجَّل أو يُرسَل أي شيء.</string>
+    <string name="allow_camera">السماح بالكاميرا</string>
+    <string name="coach_restart">ابدأ المجموعة من جديد</string>
+    <string name="coach_engine">على ماذا يعمل المدرب</string>
+    <string name="cpu_threads">خيوط المعالج</string>
+    <string name="model">النموذج</string>
+    <string name="model_lightning">سريع</string>
+    <string name="model_thunder">دقيق</string>
+    <string name="threads_all">الكل</string>
+    <string name="core_activity">أنوية المعالج الآن</string>
+    <string name="open_processor_test">اختبر كل المعالجات</string>
+    <string name="engine_loading">جارٍ التحميل على %1$s…</string>
+    <string name="engine_on">%1$s على %2$s</string>
+    <string name="rep_strip_empty">لا تكرارات بعد</string>
+    <string name="rep_strip_rep">التكرار %1$d: %2$d من 100</string>
+</resources>

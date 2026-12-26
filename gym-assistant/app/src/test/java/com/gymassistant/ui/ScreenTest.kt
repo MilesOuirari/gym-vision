@@ -1,153 +1,361 @@
 package com.gymassistant.ui
 
+import android.app.Application
 import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.graphics.Canvas
+import android.graphics.Rect
 import android.view.View
 import android.view.ViewGroup
+import android.widget.FrameLayout
+import android.widget.GridLayout
+import android.widget.ImageView
 import android.widget.TextView
+import androidx.core.view.descendants
+import androidx.test.core.app.ApplicationProvider
 import com.gymassistant.Figures
 import com.gymassistant.R
 import com.gymassistant.Simulation
-import com.gymassistant.exercise.BoxingAnalyzer
 import com.gymassistant.exercise.ExerciseType
-import com.gymassistant.exercise.Feedback
+import com.gymassistant.exercise.Grade
+import com.gymassistant.exercise.PlankAnalyzer
+import com.gymassistant.exercise.PushUpAnalyzer
 import com.gymassistant.exercise.SquatAnalyzer
+import com.gymassistant.inference.PosePipeline
+import com.gymassistant.pose.Joint
+import com.gymassistant.pose.Keypoint
 import com.gymassistant.pose.Pose
 import java.io.File
 import java.io.FileOutputStream
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
+import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import org.robolectric.shadows.ShadowLooper
 
 /**
- * Builds the screens that show scores and draws them to pictures (in build/renders), so that
- * their content can be asserted and their look checked without a phone.
+ * Runs the camera coach on the build machine: real analyzers judge drawn bodies, the real screen
+ * shows what they say, and the pictures of it land in build/renders to be looked at. The gym in
+ * the background is a drawing of our own.
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35], qualifiers = "w412dp-h915dp-xxhdpi")
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class ScreenTest {
 
-    private fun squatSet(): Simulation {
-        val sim = Simulation(SquatAnalyzer()).hold(600) { Figures.squatSide(3f, it) }
-        sim.cycles(1, from = 3f, to = 92f, periodMs = 3600) { angle, t -> Figures.squatSide(angle, t) }
-        sim.cycles(1, from = 3f, to = 92f, periodMs = 2200) { angle, t -> Figures.squatSide(angle, t, torsoTilt = angle * 0.55f) }
-        sim.cycles(1, from = 3f, to = 62f, periodMs = 2400) { angle, t -> Figures.squatSide(angle, t) }
-        sim.cycles(1, from = 3f, to = 94f, periodMs = 3000) { angle, t -> Figures.squatSide(angle, t, torsoTilt = angle * 0.8f) }
-        return sim
+    private val app: Application get() = ApplicationProvider.getApplicationContext()
+
+    @Before
+    fun english() {
+        CoachLanguage.set(app, "en")
+        WorkoutLog.clear(ExerciseType.SQUAT)
     }
 
-    private fun texts(view: View, into: MutableList<String> = ArrayList()): List<String> {
-        if (view is TextView) into += view.text.toString()
-        if (view is ViewGroup) for (i in 0 until view.childCount) texts(view.getChildAt(i), into)
-        return into
+    // --- The body in the drawn gym ------------------------------------------------------------
+
+    /** The joints of the drawn lifter, standing and at the bottom of a squat, on 480 x 640. */
+    private val standing = body(
+        178, 172, 300, 182, 152, 235, 307, 242, 124, 152, 343, 168, 212, 330, 278, 332, 193, 462, 294, 468, 181, 585, 300, 580, nose = 260 to 102,
+    )
+    private val squatting = body(
+        200, 340, 320, 345, 152, 400, 337, 400, 137, 320, 372, 325, 225, 450, 270, 450, 192, 462, 335, 468, 180, 585, 300, 580, nose = 287 to 295,
+    )
+
+    private fun body(vararg v: Int, nose: Pair<Int, Int>): Map<Joint, Pair<Int, Int>> {
+        val order = listOf(
+            Joint.RIGHT_SHOULDER, Joint.LEFT_SHOULDER, Joint.RIGHT_ELBOW, Joint.LEFT_ELBOW, Joint.RIGHT_WRIST, Joint.LEFT_WRIST,
+            Joint.RIGHT_HIP, Joint.LEFT_HIP, Joint.RIGHT_KNEE, Joint.LEFT_KNEE, Joint.RIGHT_ANKLE, Joint.LEFT_ANKLE,
+        )
+        return order.withIndex().associate { (i, joint) -> joint to (v[2 * i] to v[2 * i + 1]) } + (Joint.NOSE to nose)
+    }
+
+    /** @param kneesIn pixels each knee falls inward at the bottom */
+    private fun lifter(depth: Float, timeMs: Long, kneesIn: Float = 0f): Pose = Pose(
+        Joint.entries.map { joint ->
+            val a = standing[joint]
+            val b = squatting[joint]
+            if (a == null || b == null) return@map Keypoint(0f, 0f, 0f)
+            val inward = when (joint) {
+                Joint.RIGHT_KNEE -> kneesIn * depth
+                Joint.LEFT_KNEE -> -kneesIn * depth
+                else -> 0f
+            }
+            Keypoint(a.first + (b.first - a.first) * depth + inward, a.second + (b.second - a.second) * depth, 0.9f)
+        },
+        480, 640, timeMs,
+    )
+
+    // --- The screen ---------------------------------------------------------------------------
+
+    private inner class Coach(exercise: ExerciseType = ExerciseType.SQUAT, landscape: Boolean = false) {
+        private val controller = Robolectric.buildActivity(
+            MainActivity::class.java,
+            android.content.Intent(app, MainActivity::class.java).putExtra(MainActivity.EXTRA_EXERCISE, exercise.name),
+        ).setup()
+        val activity: MainActivity = controller.get()
+        private val root: CoachLayout = activity.findViewById(R.id.root)
+        private val wide = if (landscape) 2745 else 1236
+        private val tall = if (landscape) 1236 else 2745
+
+        init {
+            root.insets = if (landscape) Rect(96, 0, 0, 72) else Rect(0, 96, 0, 72)
+            activity.findViewById<OverlayView>(R.id.overlay).clearTop = (if (landscape) 62 else 94) * 3f
+        }
+
+        fun <T : View> view(id: Int): T = activity.findViewById(id)
+        fun text(id: Int) = view<TextView>(id).text.toString()
+        val cue get() = view<FitTextView>(R.id.cueHead).text
+        val mark get() = view<GradeMarkView>(R.id.cueMark).grade
+        val count get() = view<CountView>(R.id.repCount).value
+        fun shows(id: Int) = view<View>(id).isShown
+
+        /** Plays the frames of a set into the screen, as the pipeline would. */
+        fun play(sim: Simulation, frames: Int, pose: (Int, Long) -> Pose) = repeat(frames) { i ->
+            lateinit var seen: Pose
+            val feedback = sim.frame { t -> pose(i, t).also { seen = it } }
+            feedback.completedRep?.let { activity.showVerdict(feedback.exercise, it, RepMotion.EMPTY) }
+            activity.showFrame(PosePipeline.Frame(seen, feedback, 8f, 30f, null))
+            ShadowLooper.idleMainLooper(33, java.util.concurrent.TimeUnit.MILLISECONDS)
+        }
+
+        /** @param after frames standing after the rep */
+        fun squat(sim: Simulation, depth: Float = 1f, frames: Int = 84, kneesIn: Float = 0f, after: Int = 6) {
+            play(sim, frames) { i, t -> lifter(depth * (0.5f - 0.5f * kotlin.math.cos(2 * Math.PI * i / (frames - 1)).toFloat()), t, kneesIn) }
+            play(sim, after) { _, t -> lifter(0f, t) }
+        }
+
+        fun draw(name: String, scene: String? = null) {
+            val picture = view<FrameLayout>(R.id.picture)
+            val behind = scene?.let {
+                ImageView(activity).apply {
+                    setImageBitmap(BitmapFactory.decodeStream(javaClass.classLoader!!.getResourceAsStream("coach_$it.webp")))
+                    scaleType = ImageView.ScaleType.FIT_CENTER
+                }
+            }
+            behind?.let { picture.addView(it, 1, FrameLayout.LayoutParams(-1, -1)) }
+            save(root, name, wide, tall)
+            behind?.let(picture::removeView)
+        }
     }
 
     private fun save(view: View, name: String, widthPx: Int = 1236, heightPx: Int? = null) {
-        val widthSpec = View.MeasureSpec.makeMeasureSpec(widthPx, View.MeasureSpec.EXACTLY)
-        val heightSpec = if (heightPx == null) {
+        val height = if (heightPx == null) {
             View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED)
         } else {
             View.MeasureSpec.makeMeasureSpec(heightPx, View.MeasureSpec.EXACTLY)
         }
-        view.measure(widthSpec, heightSpec)
+        view.measure(View.MeasureSpec.makeMeasureSpec(widthPx, View.MeasureSpec.EXACTLY), height)
         view.layout(0, 0, view.measuredWidth, view.measuredHeight)
         val bitmap = Bitmap.createBitmap(view.measuredWidth, view.measuredHeight.coerceAtLeast(1), Bitmap.Config.ARGB_8888)
         val canvas = Canvas(bitmap)
-        canvas.drawColor(0xFF0B0F14.toInt())
+        canvas.drawColor(0xFF15191B.toInt())
         view.draw(canvas)
         val dir = File("build/renders").apply { mkdirs() }
         FileOutputStream(File(dir, "$name.png")).use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
 
-    @Test
-    fun `the set report lists every check, what works and what to do next`() {
-        val sim = squatSet()
-        assertEquals(4, sim.reps.size)
-        WorkoutLog.clear(ExerciseType.SQUAT)
-        sim.reps.forEach { WorkoutLog.add(ExerciseType.SQUAT, it) }
+    private val nobody = Pose(List(Joint.COUNT) { Keypoint(0f, 0f, 0f) }, 480, 640, 0)
 
-        val activity = Robolectric.buildActivity(ReportActivity::class.java).setup().get()
-        val shown = texts(activity.findViewById(R.id.root))
-        assertTrue(shown.toString(), "Squat · set report" in shown)
-        for (label in listOf("Depth", "Torso lean", "Standing up", "Lowering time")) assertTrue(label, label in shown)
-        assertTrue(shown.toString(), shown.any { it.startsWith("Sit deeper") && it.endsWith("Now 59°; aim for 72° or more.") })
-        assertTrue(shown.any { it.startsWith("4 reps · 2 without a fault") })
-        assertEquals(sim.reps.map { it.score }.average(), activity.findViewById<TextView>(R.id.score).text.toString().toDouble(), 0.5)
-        save(activity.findViewById<ViewGroup>(R.id.root).getChildAt(0), "report")
+    @Test
+    @Config(qualifiers = "w360dp-h640dp-xxhdpi")
+    fun `a short phone still has room for the number and the cue`() {
+        val coach = Coach()
+        val root = coach.view<CoachLayout>(R.id.root)
+        val sim = Simulation(SquatAnalyzer())
+        coach.play(sim, 20) { _, t -> lifter(0f, t) }
+        repeat(11) { coach.squat(sim) }
+        coach.squat(sim, depth = 0.72f)
+        save(root, "coach_short", 1080, 1920)
+        assertEquals(11, coach.count)
+        assertTrue(coach.view<View>(R.id.repCount).height > 240)
+        assertTrue(coach.view<View>(R.id.cueHead).height > 0)
+    }
+
+    // --- What it does -------------------------------------------------------------------------
+
+    @Test
+    fun `it says how to stand until somebody is in place, then counts`() {
+        val coach = Coach()
+        val sim = Simulation(SquatAnalyzer())
+        coach.play(sim, 60) { _, _ -> nobody }
+        assertTrue(coach.shows(R.id.setup))
+        assertFalse(coach.shows(R.id.live))
+        assertEquals("Step into the frame", coach.text(R.id.setupTitle))
+        assertEquals("Back", coach.text(R.id.finishButton))
+        coach.draw("coach_1_nobody", "stand")
+
+        coach.play(sim, 20) { _, t -> lifter(0f, t) }
+        assertTrue(coach.shows(R.id.live))
+        assertFalse(coach.shows(R.id.setup))
+        assertEquals("Ready", coach.cue)
+        assertEquals("Squat down", coach.text(R.id.cueTail))
+        assertEquals(0, coach.count)
+        coach.draw("coach_2_ready", "stand")
     }
 
     @Test
-    fun `the set report speaks of punches for boxing`() {
-        val sim = Simulation(BoxingAnalyzer()).hold(500) { Figures.punchSide(45f, it) }
-        sim.cycles(2, from = 45f, to = 170f, periodMs = 400) { angle, t -> Figures.punchSide(angle, t) }
-        sim.cycles(1, from = 45f, to = 138f, periodMs = 500) { angle, t -> Figures.punchSide(angle, t) }
-        sim.cycles(1, from = 45f, to = 170f, periodMs = 600) { angle, t ->
-            val out = (angle - 45f) / 125f
-            Figures.punchSide(angle, t, guardElbowAngle = 45f + 75f * out, guardSwing = 20f - 15f * out)
-        }
-        assertEquals(4, sim.reps.size)
-        WorkoutLog.clear(ExerciseType.BOXING)
-        sim.reps.forEach { WorkoutLog.add(ExerciseType.BOXING, it) }
+    fun `a set is counted, scored and drawn rep by rep`() {
+        val coach = Coach()
+        val sim = Simulation(SquatAnalyzer())
+        coach.play(sim, 20) { _, t -> lifter(0f, t) }
+        coach.squat(sim, after = 1)
+        assertEquals("Clean", coach.cue)
+        assertEquals(Grade.ON_TARGET, coach.mark)
+        coach.draw("coach_4_clean", "stand")
+        repeat(3) { coach.squat(sim) }
+        coach.squat(sim, depth = 0.72f)
+        assertEquals("Too shallow", coach.cue)
+        assertEquals("Thighs down to parallel", coach.text(R.id.cueTail))
+        assertEquals(Grade.FIX, coach.mark)
+        assertEquals(4, coach.count)
+        assertEquals(5, WorkoutLog.reps.size)
+        assertEquals("Finish set", coach.text(R.id.finishButton))
+        coach.draw("coach_5_shallow", "stand")
 
-        val activity = Robolectric.buildActivity(ReportActivity::class.java).setup().get()
-        val shown = texts(activity.findViewById(R.id.root))
-        assertTrue("Boxing · set report" in shown)
-        for (label in listOf("Arm at full reach", "Guard hand drop", "Back to guard", "Strike time")) assertTrue(label, label in shown)
-        assertTrue(shown.toString(), shown.any { it.contains(" s strike · ") && it.endsWith(" s back") })
-        save(activity.findViewById<ViewGroup>(R.id.root).getChildAt(0), "report_boxing")
-    }
+        coach.squat(sim)
+        coach.play(sim, 42) { i, t -> lifter(0.5f - 0.5f * kotlin.math.cos(Math.PI * i / 41).toFloat(), t) }
+        ShadowLooper.idleMainLooper(2, java.util.concurrent.TimeUnit.SECONDS)
+        coach.play(sim, 1) { _, t -> lifter(1f, t) }
+        assertEquals("Good depth", coach.cue)
+        assertEquals(null, coach.mark)
+        coach.draw("coach_3_bottom", "squat")
 
-    @Test
-    fun `the set report says so when there are no reps`() {
-        WorkoutLog.clear(ExerciseType.PUSH_UP)
-        val activity = Robolectric.buildActivity(ReportActivity::class.java).setup().get()
-        val shown = texts(activity.findViewById(R.id.root))
-        assertTrue("Push-up · set report" in shown)
-        assertTrue("No repetitions yet." in shown)
-        save(activity.findViewById<ViewGroup>(R.id.root).getChildAt(0), "report_empty")
-    }
-
-    @Test
-    fun `the workout screen shows the score of the set and a tile per rep`() {
-        val sim = squatSet()
-        val controller = Robolectric.buildActivity(MainActivity::class.java).create()
-        sim.reps.forEach { WorkoutLog.add(ExerciseType.SQUAT, it) }
-        val activity = controller.start().resume().visible().get()
-        assertEquals("84", activity.findViewById<TextView>(R.id.setScore).text.toString())
-        assertEquals("set score · 4 reps · last rep 75", activity.findViewById<TextView>(R.id.setSummary).text.toString())
-        save(activity.findViewById(R.id.root), "workout", heightPx = 2745)
-
-        // Reset starts a new set.
-        activity.findViewById<View>(R.id.resetButton).performClick()
-        assertEquals("–", activity.findViewById<TextView>(R.id.setScore).text.toString())
+        val score = WorkoutLog.reps.map { it.score }.average()
+        assertEquals("Set score ${Math.round(score)}", coach.text(R.id.setScore))
+        coach.activity.restartSet()
+        assertEquals("", coach.text(R.id.setScore))
+        assertEquals(0, coach.count)
         assertTrue(WorkoutLog.reps.isEmpty())
+        assertEquals("Back", coach.text(R.id.finishButton))
     }
 
     @Test
-    fun `the camera overlay draws the live measurements`() {
-        val analyzer = SquatAnalyzer()
-        val sim = Simulation(analyzer).hold(600) { Figures.squatSide(3f, it) }
-        var pose: Pose? = null
-        var feedback: Feedback? = null
-        for (angle in 3..80) {
-            feedback = sim.frame { t -> Figures.squatSide(angle.toFloat(), t, torsoTilt = angle * 0.7f).also { pose = it } }
+    fun `a fault is shown on the body while it happens`() {
+        val coach = Coach()
+        val sim = Simulation(SquatAnalyzer())
+        coach.play(sim, 20) { _, t -> lifter(0f, t) }
+        coach.play(sim, 40) { i, t -> lifter(0.5f - 0.5f * kotlin.math.cos(Math.PI * i / 39).toFloat(), t, kneesIn = 44f) }
+        assertEquals("Knees caving in", coach.cue)
+        assertEquals("Push them out", coach.text(R.id.cueTail))
+        assertEquals(Grade.FIX, coach.mark)
+        coach.draw("coach_6_knees", "squat")
+    }
+
+    @Test
+    fun `a hold is timed`() {
+        val coach = Coach(ExerciseType.PLANK)
+        val sim = Simulation(PlankAnalyzer())
+        coach.play(sim, 30 * 22) { _, t -> Figures.pushUpSide(170f, t) }
+        assertTrue(coach.count in 20..24)
+        assertEquals(Grade.ON_TARGET, coach.mark)
+        assertEquals("seconds held", coach.text(R.id.repUnit))
+        assertEquals("a hold leaves no set to hand over", "Back", coach.text(R.id.finishButton))
+        coach.draw("coach_7_plank")
+    }
+
+    @Test
+    fun `an exercise without a line in the picture gets the rail`() {
+        val coach = Coach(ExerciseType.PUSH_UP)
+        val sim = Simulation(PushUpAnalyzer())
+        coach.play(sim, 20) { _, t -> Figures.pushUpSide(172f, t) }
+        coach.play(sim, 30) { i, t -> Figures.pushUpSide(172f - 1.8f * i, t) }
+        coach.draw("coach_8_pushup")
+        assertEquals("Down", coach.cue)
+    }
+
+    @Test
+    fun `it speaks the language of the app`() {
+        val expected = mapOf(
+            "de" to listOf("Geh ins Bild", "Bereit", "Sauber", "saubere Wdh.", "Satz beenden"),
+            "fr" to listOf("Entrez dans l’image", "Prêt", "Propre", "répétitions propres", "Terminer la série"),
+            "ar" to listOf("ادخل في الصورة", "جاهز", "سليم", "تكرارات سليمة", "إنهاء المجموعة"),
+        )
+        for ((language, words) in expected) {
+            CoachLanguage.set(app, language)
+            WorkoutLog.clear(ExerciseType.SQUAT)
+            val coach = Coach()
+            val sim = Simulation(SquatAnalyzer())
+            coach.play(sim, 60) { _, _ -> nobody }
+            assertEquals(words[0], coach.text(R.id.setupTitle))
+            coach.draw("coach_${language}_1", "stand")
+            coach.play(sim, 20) { _, t -> lifter(0f, t) }
+            assertEquals(words[1], coach.cue)
+            coach.squat(sim)
+            assertEquals(words[2], coach.cue)
+            assertEquals(words[3], coach.text(R.id.repUnit))
+            assertEquals(words[4], coach.text(R.id.finishButton))
+            coach.squat(sim, depth = 0.72f)
+            coach.draw("coach_${language}_2", "stand")
+            assertEquals(if (language == "ar") View.LAYOUT_DIRECTION_RTL else View.LAYOUT_DIRECTION_LTR, coach.view<View>(R.id.board).layoutDirection)
         }
-        assertTrue(feedback!!.readings.size >= 2)
+    }
 
-        val activity = Robolectric.buildActivity(ReportActivity::class.java).setup().get()
-        val overlay = OverlayView(activity)
-        overlay.phaseNames = analyzer.phaseNames
-        overlay.update(pose, feedback, mirrored = false)
-        save(overlay, "overlay", widthPx = 1236, heightPx = 1648)
+    @Test
+    @Config(qualifiers = "w915dp-h412dp-land-xxhdpi")
+    fun `on its side the board stands beside the picture`() {
+        val coach = Coach(landscape = true)
+        val sim = Simulation(SquatAnalyzer())
+        coach.play(sim, 60) { _, _ -> nobody }
+        coach.draw("coach_land_1", "stand")
+        coach.play(sim, 20) { _, t -> lifter(0f, t) }
+        repeat(2) { coach.squat(sim) }
+        coach.draw("coach_land_2", "stand")
+        val board = coach.view<View>(R.id.board)
+        assertEquals(coach.view<View>(R.id.picture).width, board.left)
+        assertTrue(coach.view<View>(R.id.finishButton).height > 0)
+    }
 
-        val tiles = RepTilesView(activity)
-        tiles.setReps(squatSet().reps)
-        save(tiles, "tiles")
+    @Test
+    fun `an exercise is chosen from pictures, and the set starts anew`() {
+        val coach = Coach()
+        coach.squat(Simulation(SquatAnalyzer()).also { sim -> coach.play(sim, 20) { _, t -> lifter(0f, t) } })
+        assertEquals(1, WorkoutLog.reps.size)
+        val dialog = showExerciseSheet(coach.activity, ExerciseType.SQUAT) {}
+        val grid = dialog.findViewById<GridLayout>(R.id.exerciseGrid)!!
+        assertEquals(ExerciseType.entries.size, grid.childCount)
+        assertTrue(grid.getChildAt(0).isSelected)
+        save(dialog.findViewById(R.id.exerciseSheet)!!, "coach_sheet_exercises")
+        dialog.dismiss()
+
+        coach.view<View>(R.id.exerciseLabel).performClick()
+        ShadowLooper.idleMainLooper()
+        val open = org.robolectric.shadows.ShadowDialog.getLatestDialog()
+        open.findViewById<GridLayout>(R.id.exerciseGrid).getChildAt(ExerciseType.LUNGE.ordinal).performClick()
+        assertEquals("Lunge", coach.text(R.id.exerciseLabel))
+        assertEquals(ExerciseType.LUNGE, WorkoutLog.exercise)
+        assertTrue(WorkoutLog.reps.isEmpty())
+        assertTrue(coach.shows(R.id.setup))
+    }
+
+    @Test
+    fun `the processors are out of the way, in a sheet that can also start the set again`() {
+        val coach = Coach()
+        val shown = (coach.view<ViewGroup>(R.id.root)).descendants.filterIsInstance<TextView>().map { it.text.toString() }.toList()
+        assertTrue(shown.none { "CPU" in it || "NPU" in it || "fps" in it })
+        coach.squat(Simulation(SquatAnalyzer()).also { sim -> coach.play(sim, 20) { _, t -> lifter(0f, t) } })
+        coach.activity.openEngineSheet()
+        val dialog = org.robolectric.shadows.ShadowDialog.getLatestDialog()
+        assertNotNull(dialog.findViewById(R.id.computeNpu))
+        save(dialog.findViewById(R.id.engineSheet), "coach_sheet_engine")
+        dialog.findViewById<View>(R.id.resetButton).performClick()
+        assertTrue(WorkoutLog.reps.isEmpty())
+        assertFalse(dialog.isShowing)
+    }
+
+    @Test
+    fun `it asks for the camera in plain words`() {
+        val coach = Coach()
+        coach.view<View>(R.id.permissionPanel).visibility = View.VISIBLE
+        coach.draw("coach_permission")
+        assertEquals("Allow camera", coach.text(R.id.allowCamera))
+        coach.view<View>(R.id.leaveButton).performClick()
+        assertTrue(coach.activity.isFinishing)
     }
 }

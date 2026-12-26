@@ -28,7 +28,8 @@ class NativeBridge(private val host: Host) {
         fun deviceModel(): String
         fun chipset(): String
         fun appVersion(): String
-        fun openCoach(exercise: ExerciseType)
+        /** [language] is the interface's: "en", "de", "fr" or "ar". */
+        fun openCoach(exercise: ExerciseType, language: String)
         fun openProcessorTest()
         /** [now] cuts off what is being said. */
         fun speak(text: String, language: String, now: Boolean)
@@ -102,13 +103,13 @@ class NativeBridge(private val host: Host) {
     }
 
     @JavascriptInterface
-    fun startCoaching(exercise: String?) {
+    fun startCoaching(exercise: String?, language: String?) {
         val type = exerciseNamed(exercise)
         if (type == null) {
             Log.w(TAG, "startCoaching: unknown exercise \"$exercise\" ignored")
             return
         }
-        host.onMain { host.openCoach(type) }
+        host.onMain { host.openCoach(type, language?.takeIf { it in LANGUAGES } ?: "en") }
     }
 
     @JavascriptInterface

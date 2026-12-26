@@ -1,0 +1,340 @@
+# What the camera coach says and shows: English | German | French | Arabic. NEEDS NATIVE REVIEW.
+# The English sentences are those of the analyzers (app/src/main/java/com/gymassistant/exercise);
+# CoachWords.kt reads this file on the phone, web/src/app/coachWords.ts in the interface.
+# " — " parts a cue in two: the word to read from across the room, and the rest.
+
+# --- The exercises, and how to stand
+Squat|Kniebeuge|Squat|سكوات
+Push-up|Liegestütz|Pompe|تمرين الضغط
+Bicep curl|Bizepscurl|Curl biceps|ثني البايسبس
+Shoulder press|Schulterdrücken|Développé épaules|ضغط الأكتاف
+Boxing|Boxen|Boxe|ملاكمة
+Plank|Unterarmstütz|Planche|بلانك
+Lunge|Ausfallschritt|Fente|اندفاع
+Deadlift|Kreuzheben|Soulevé de terre|الرفعة الميتة
+Lateral raise|Seitheben|Élévation latérale|رفع جانبي
+Bent-over row|Vorgebeugtes Rudern|Rowing buste penché|تجديف منحنٍ
+Glute bridge|Beckenheben|Pont fessier|جسر الأرداف
+Sit-up|Sit-up|Relevé de buste|تمرين البطن
+Jumping jack|Hampelmann|Jumping jack|قفز مع فتح الذراعين
+
+Whole body in frame, side-on or facing the camera|Ganzer Körper im Bild, seitlich oder frontal zur Kamera|Tout le corps dans l’image, de profil ou face à la caméra|الجسم كله في الصورة، من الجانب أو مواجهًا للكاميرا
+Whole body in frame, side-on to the camera|Ganzer Körper im Bild, seitlich zur Kamera|Tout le corps dans l’image, de profil|الجسم كله في الصورة، من الجانب
+Upper body in frame, side-on or facing the camera|Oberkörper im Bild, seitlich oder frontal zur Kamera|Le haut du corps dans l’image, de profil ou de face|الجزء العلوي في الصورة، من الجانب أو مواجهًا للكاميرا
+Upper body and raised arms in frame, facing the camera|Oberkörper und gestreckte Arme im Bild, frontal zur Kamera|Le buste et les bras levés dans l’image, face à la caméra|الجزء العلوي والذراعان المرفوعتان في الصورة، مواجهًا للكاميرا
+Straight punches. Upper body in frame, side-on, punching across the picture|Gerade Schläge. Oberkörper im Bild, seitlich, quer durchs Bild schlagen|Coups directs. Le buste dans l’image, de profil, en frappant en travers de l’image|لكمات مستقيمة. الجزء العلوي في الصورة من الجانب، واللكم عبر الصورة
+Lunge or split squat. Whole body in frame, side-on to the camera|Ausfallschritt oder Split Squat. Ganzer Körper im Bild, seitlich zur Kamera|Fente ou split squat. Tout le corps dans l’image, de profil|اندفاع أو سكوات مفتوح. الجسم كله في الصورة، من الجانب
+Deadlift or hip hinge. Whole body in frame, side-on to the camera|Kreuzheben oder Hüftbeuge. Ganzer Körper im Bild, seitlich zur Kamera|Soulevé de terre ou flexion de hanche. Tout le corps dans l’image, de profil|رفعة ميتة أو انحناء من الورك. الجسم كله في الصورة، من الجانب
+Upper body and both arms in frame, facing the camera|Oberkörper und beide Arme im Bild, frontal zur Kamera|Le buste et les deux bras dans l’image, face à la caméra|الجزء العلوي والذراعان في الصورة، مواجهًا للكاميرا
+Bridge or hip thrust. Lying side-on to the camera, whole body in frame|Beckenheben oder Hip Thrust. Seitlich zur Kamera liegen, ganzer Körper im Bild|Pont ou hip thrust. Allongé de profil, tout le corps dans l’image|جسر أو دفع الورك. مستلقيًا من الجانب، والجسم كله في الصورة
+Sit-up or crunch. Lying side-on to the camera, whole body in frame|Sit-up oder Crunch. Seitlich zur Kamera liegen, ganzer Körper im Bild|Relevé de buste ou crunch. Allongé de profil, tout le corps dans l’image|رفع الجذع أو كرنش. مستلقيًا من الجانب، والجسم كله في الصورة
+Whole body in frame with room for your arms overhead, facing the camera|Ganzer Körper im Bild, mit Platz für die Arme über dem Kopf, frontal zur Kamera|Tout le corps dans l’image, avec de la place au-dessus de la tête, face à la caméra|الجسم كله في الصورة مع مساحة للذراعين فوق الرأس، مواجهًا للكاميرا
+
+Step into the frame|Geh ins Bild|Entrez dans l’image|ادخل في الصورة
+Turn side-on to the camera|Dreh dich seitlich zur Kamera|Mettez-vous de profil|قف بجانبك إلى الكاميرا
+Turn to face the camera|Dreh dich zur Kamera|Tournez-vous face à la caméra|واجه الكاميرا
+Upper body and arm in frame, side-on to the camera|Oberkörper und Arm im Bild, seitlich zur Kamera|Le buste et le bras dans l’image, de profil|الجزء العلوي والذراع في الصورة، من الجانب
+Hinge forward — chest toward the floor|Beug dich vor — Brust Richtung Boden|Penchez-vous — poitrine vers le sol|انحنِ للأمام — الصدر نحو الأرض
+Shoulders, elbows and wrists in view|Schultern, Ellbogen und Hände ins Bild|Épaules, coudes et poignets dans l’image|الكتفان والمرفقان والمعصمان في الصورة
+Hands up in your guard|Hände hoch in die Deckung|Mains en garde|ارفع يديك للحماية
+Stand up to start|Stell dich zum Start hin|Debout pour commencer|قف للبدء
+Lie on your back, knees bent, side-on to the camera|Leg dich auf den Rücken, Knie gebeugt, seitlich zur Kamera|Allongez-vous sur le dos, genoux pliés, de profil|استلقِ على ظهرك، ركبتاك مثنيتان، من الجانب
+Bend your knees — feet flat on the floor|Beug die Knie — Füße flach am Boden|Pliez les genoux — pieds à plat au sol|اثنِ ركبتيك — القدمان على الأرض
+Whole body in view, facing the camera|Ganzer Körper im Bild, frontal zur Kamera|Tout le corps dans l’image, face à la caméra|الجسم كله في الصورة، مواجهًا للكاميرا
+Step back — arms in view|Geh zurück — Arme ins Bild|Reculez — les bras dans l’image|تراجع — الذراعان في الصورة
+Step back — feet in view|Geh zurück — Füße ins Bild|Reculez — les pieds dans l’image|تراجع — القدمان في الصورة
+Step back — elbows in view|Geh zurück — Ellbogen ins Bild|Reculez — les coudes dans l’image|تراجع — المرفقان في الصورة
+Step back — legs out of view|Geh zurück — Beine nicht im Bild|Reculez — jambes hors de l’image|تراجع — الساقان خارج الصورة
+Step back — hips, knees and ankles in view|Geh zurück — Hüfte, Knie und Füße ins Bild|Reculez — hanches, genoux et chevilles dans l’image|تراجع — الوركان والركبتان والكاحلان في الصورة
+Shoulders and hips in view, facing the camera|Schultern und Hüfte im Bild, frontal zur Kamera|Épaules et hanches dans l’image, face à la caméra|الكتفان والوركان في الصورة، مواجهًا للكاميرا
+Stand up tall to start|Stell dich aufrecht hin|Tenez-vous bien droit pour commencer|قف منتصبًا للبدء
+Stand up straight to start|Stell dich gerade hin|Tenez-vous droit pour commencer|قف مستقيمًا للبدء
+Get down into plank position, side-on|Geh in den Unterarmstütz, seitlich|Mettez-vous en planche, de profil|خذ وضعية البلانك، من الجانب
+Get down into push-up position, side-on|Geh in den Liegestütz, seitlich|Mettez-vous en position de pompe, de profil|خذ وضعية الضغط، من الجانب
+Bring your hands up to shoulder height|Hände auf Schulterhöhe|Mains à hauteur d’épaules|ارفع يديك إلى مستوى الكتفين
+
+Ready — pull your elbows up|Bereit — zieh die Ellbogen hoch|Prêt — tirez les coudes vers le haut|جاهز — اسحب مرفقيك للأعلى
+Up — elbows to your back|Hoch — Ellbogen zum Rücken|Tirez — coudes au niveau du dos|اسحب — المرفقان إلى مستوى الظهر
+Good pull — lower slowly|Guter Zug — langsam ablassen|Bon tirage — redescendez lentement|سحب جيد — أنزل ببطء
+Ready — curl up|Bereit — beug den Arm|Prêt — pliez le bras|جاهز — اثنِ ذراعك
+Up — squeeze to your shoulders|Hoch — bis zur Schulter|Montez — jusqu’aux épaules|ارفع — حتى الكتفين
+Good squeeze — lower slowly|Gut angespannt — langsam ablassen|Bonne contraction — redescendez lentement|انقباض جيد — أنزل ببطء
+Guard up — punch|Deckung hoch — schlag|Garde haute — frappez|ارفع يديك — الكم
+Punch — reach all the way|Schlag — ganz durchstrecken|Frappez — tendez tout le bras|الكم — مدّ ذراعك بالكامل
+Good — snap it back to your guard|Gut — schnell zurück in die Deckung|Bien — revenez vite en garde|جيد — عد بسرعة إلى الحماية
+Ready — hinge at the hips|Bereit — beug dich aus der Hüfte|Prêt — penchez-vous depuis les hanches|جاهز — انحنِ من الورك
+Down — hips back, back flat|Runter — Hüfte zurück, Rücken gerade|Descendez — hanches en arrière, dos plat|انزل — الوركان للخلف والظهر مستقيم
+Good hinge — stand tall|Gut gebeugt — aufrichten|Bonne flexion — redressez-vous|انحناء جيد — قف منتصبًا
+Ready — lift your hips|Bereit — heb die Hüfte|Prêt — levez les hanches|جاهز — ارفع وركيك
+Up — hips to the ceiling|Hoch — Hüfte zur Decke|Montez — hanches vers le plafond|ارفع — الوركان نحو السقف
+Full bridge — squeeze, then lower slowly|Ganz oben — anspannen, dann langsam ablassen|En haut — contractez, puis redescendez lentement|جسر كامل — اضغط ثم أنزل ببطء
+Ready — jump|Bereit — spring|Prêt — sautez|جاهز — اقفز
+Out — arms up, feet wide|Auf — Arme hoch, Füße weit|Ouvrez — bras en haut, pieds écartés|افتح — الذراعان للأعلى والقدمان متباعدتان
+Good — back together|Gut — wieder zusammen|Bien — refermez|جيد — اجمع
+Ready — raise your arms out to the sides|Bereit — Arme seitlich heben|Prêt — levez les bras sur les côtés|جاهز — ارفع ذراعيك جانبًا
+Up — elbows to shoulder height|Hoch — Ellbogen auf Schulterhöhe|Montez — coudes à hauteur d’épaules|ارفع — المرفقان إلى مستوى الكتفين
+Shoulder height — lower slowly|Schulterhöhe — langsam ablassen|À hauteur d’épaules — redescendez lentement|مستوى الكتف — أنزل ببطء
+Ready — lunge down|Bereit — geh in den Ausfallschritt|Prêt — descendez en fente|جاهز — انزل في الاندفاع
+Down — front thigh to parallel|Runter — vorderer Oberschenkel waagerecht|Descendez — cuisse avant à l’horizontale|انزل — الفخذ الأمامي موازٍ للأرض
+Good depth — drive up|Gute Tiefe — drück dich hoch|Bonne profondeur — remontez|عمق جيد — ادفع للأعلى
+Ready — lower your chest|Bereit — Brust absenken|Prêt — descendez la poitrine|جاهز — أنزل صدرك
+Down — elbows to 90°|Runter — Ellbogen auf 90°|Descendez — coudes à 90°|انزل — المرفقان إلى 90°
+Good depth — push up|Gute Tiefe — drück dich hoch|Bonne profondeur — poussez|عمق جيد — ادفع للأعلى
+Ready — press overhead|Bereit — drück über den Kopf|Prêt — poussez au-dessus de la tête|جاهز — ادفع فوق رأسك
+Up — press to lockout|Hoch — Arme ganz strecken|Poussez — bras tendus|ادفع — حتى استقامة الذراعين
+Locked out — lower with control|Gestreckt — kontrolliert ablassen|Bras tendus — redescendez en contrôle|ذراعان مستقيمتان — أنزل بتحكم
+Up — shoulders off the floor|Hoch — Schultern vom Boden|Montez — épaules décollées du sol|ارفع — الكتفان عن الأرض
+Up — lower slowly|Oben — langsam ablassen|En haut — redescendez lentement|في الأعلى — أنزل ببطء
+Ready — squat down|Bereit — geh in die Hocke|Prêt — descendez|جاهز — انزل
+Down — hips back, thighs to parallel|Runter — Hüfte zurück, Oberschenkel waagerecht|Descendez — hanches en arrière, cuisses à l’horizontale|انزل — الوركان للخلف والفخذان موازيان للأرض
+Holding — strong straight line|Halten — eine gerade Linie|Tenez — bien aligné|اثبت — خط مستقيم قوي
+
+Back is rounding — chest up, brace|Rücken rund — Brust hoch, Bauch fest|Dos arrondi — poitrine haute, gainez|ظهرك منحنٍ — ارفع صدرك وشدّ بطنك
+Pull higher — elbows up to your back|Zieh höher — Ellbogen bis zum Rücken|Tirez plus haut — coudes au niveau du dos|اسحب أعلى — المرفقان إلى مستوى الظهر
+Lower all the way — let your arms hang straight|Ganz ablassen — Arme lang hängen lassen|Redescendez tout en bas — bras tendus|أنزل بالكامل — دع ذراعيك مستقيمتين
+Too upright — chest toward the floor|Zu aufrecht — Brust Richtung Boden|Trop droit — poitrine vers le sol|منتصب جدًا — الصدر نحو الأرض
+Don't heave — keep your back still|Nicht reißen — Rücken ruhig halten|Sans à-coup — gardez le dos immobile|لا تتأرجح — ثبّت ظهرك
+Curl all the way up to your shoulders|Ganz hoch bis zur Schulter|Montez jusqu’aux épaules|ارفع بالكامل حتى الكتفين
+Lower fully — straighten your arms|Ganz ablassen — Arme strecken|Redescendez tout en bas — tendez les bras|أنزل بالكامل — مدّ ذراعيك
+Elbows drifting — pin them to your sides|Ellbogen wandern — fest an den Körper|Les coudes bougent — collez-les au corps|المرفقان يتحركان — ثبّتهما على جانبيك
+Don't swing — keep your body still|Nicht schwingen — Körper ruhig halten|Sans élan — gardez le corps immobile|لا تتأرجح — ثبّت جسمك
+Hips are sagging — brace your core|Hüfte hängt durch — Bauch fest|Les hanches tombent — gainez|الوركان يهبطان — شدّ بطنك
+Hips too high — make one straight line|Hüfte zu hoch — eine gerade Linie|Hanches trop hautes — alignez le corps|الوركان مرتفعان — اجعل جسمك خطًا واحدًا
+Punch through — straighten your arm|Schlag durch — Arm strecken|Allez au bout — tendez le bras|أكمل اللكمة — مدّ ذراعك
+Bring your hand back to your chin|Hand zurück ans Kinn|Ramenez la main au menton|أعد يدك إلى ذقنك
+Other hand up — protect your chin|Andere Hand hoch — schütz dein Kinn|L’autre main haute — protégez le menton|ارفع اليد الأخرى — احمِ ذقنك
+Don't lean into it — stay balanced|Nicht reinlehnen — bleib im Gleichgewicht|Ne vous penchez pas — restez en équilibre|لا تمل مع اللكمة — حافظ على توازنك
+Hinge further — hips back, chest down|Weiter vorbeugen — Hüfte zurück, Brust runter|Penchez-vous plus — hanches en arrière, poitrine basse|انحنِ أكثر — الوركان للخلف والصدر للأسفل
+Stand tall — hips through at the top|Ganz aufrichten — Hüfte durchstrecken|Redressez-vous — hanches en avant en haut|قف منتصبًا — ادفع الوركين للأمام
+Hips too low — push them back, not down|Hüfte zu tief — nach hinten, nicht runter|Hanches trop basses — en arrière, pas en bas|الوركان منخفضان — للخلف لا للأسفل
+Head in line with your back|Kopf in Verlängerung des Rückens|Tête alignée avec le dos|الرأس على امتداد الظهر
+Hips higher — shoulders, hips and knees in one line|Hüfte höher — Schulter, Hüfte, Knie in einer Linie|Hanches plus hautes — épaules, hanches et genoux alignés|ارفع الوركين — الكتفان والوركان والركبتان على خط واحد
+Lower your hips all the way down|Hüfte ganz ablassen|Redescendez les hanches tout en bas|أنزل الوركين بالكامل
+Feet under your knees — shins upright|Füße unter die Knie — Schienbeine senkrecht|Pieds sous les genoux — tibias verticaux|القدمان تحت الركبتين — الساقان عموديتان
+Arms all the way up — hands above your head|Arme ganz hoch — Hände über den Kopf|Bras tout en haut — mains au-dessus de la tête|الذراعان للأعلى بالكامل — اليدان فوق الرأس
+Arms down to your sides between jumps|Arme zwischen den Sprüngen ganz runter|Bras le long du corps entre les sauts|أنزل ذراعيك بين القفزات
+Feet wider — jump them apart|Füße weiter — auseinander springen|Pieds plus écartés — sautez plus large|وسّع القدمين — اقفز أوسع
+Raise your arms to shoulder height|Arme bis auf Schulterhöhe|Levez les bras à hauteur d’épaules|ارفع ذراعيك إلى مستوى الكتفين
+Lower your arms all the way to your sides|Arme ganz ablassen|Redescendez les bras le long du corps|أنزل ذراعيك بالكامل
+Uneven — raise both arms together|Ungleich — beide Arme gleichzeitig heben|Asymétrique — levez les deux bras ensemble|غير متساوٍ — ارفع الذراعين معًا
+Shoulders down — don't shrug|Schultern runter — nicht hochziehen|Épaules basses — ne les haussez pas|أنزل كتفيك — لا ترفعهما
+Too shallow — front thigh down to parallel|Zu flach — vorderer Oberschenkel waagerecht|Pas assez bas — cuisse avant à l’horizontale|غير عميق — الفخذ الأمامي موازٍ للأرض
+Stand all the way up between reps|Steh zwischen den Wdh. ganz auf|Redressez-vous entre les répétitions|قف بالكامل بين التكرارات
+Front knee too far forward — sit straight down|Knie zu weit vorn — gerade nach unten|Genou trop en avant — descendez à la verticale|الركبة متقدمة جدًا — انزل عموديًا
+Leaning too far forward — chest up|Zu weit vorgebeugt — Brust hoch|Trop penché — poitrine haute|مائل كثيرًا للأمام — ارفع صدرك
+Too shallow — chest down to the floor|Zu flach — Brust bis zum Boden|Pas assez bas — poitrine vers le sol|غير عميق — الصدر نحو الأرض
+Push all the way up between reps|Drück dich ganz hoch|Remontez complètement|ادفع للأعلى بالكامل
+Press all the way up — lock out overhead|Ganz hochdrücken — Arme strecken|Poussez jusqu’en haut — bras tendus|ادفع للأعلى بالكامل — ذراعان مستقيمتان
+Lower the weights to shoulder height|Gewichte bis Schulterhöhe ablassen|Redescendez à hauteur d’épaules|أنزل الأوزان إلى مستوى الكتفين
+Uneven — press both arms together|Ungleich — beide Arme gleichzeitig drücken|Asymétrique — poussez les deux bras ensemble|غير متساوٍ — ادفع بالذراعين معًا
+Don't lean — ribs down, core tight|Nicht zurücklehnen — Rippen runter, Bauch fest|Ne vous penchez pas — côtes basses, gainez|لا تمل — أنزل أضلاعك وشدّ بطنك
+Come up higher — shoulder blades off the floor|Komm höher — Schulterblätter vom Boden|Montez plus haut — omoplates décollées du sol|ارتفع أكثر — لوحا الكتف عن الأرض
+Lower your shoulders back to the floor|Schultern zurück auf den Boden|Reposez les épaules au sol|أعد كتفيك إلى الأرض
+Don't pull on your neck — chin off your chest|Nicht am Nacken ziehen — Kinn weg von der Brust|Ne tirez pas sur la nuque — menton décollé|لا تشدّ رقبتك — أبعد ذقنك عن صدرك
+Keep your feet down|Füße am Boden lassen|Gardez les pieds au sol|أبقِ قدميك على الأرض
+Too shallow — thighs down to parallel|Zu flach — Oberschenkel bis waagerecht|Pas assez bas — cuisses à l’horizontale|غير عميق — الفخذان موازيان للأرض
+Knees caving in — push them out|Knie fallen ein — drück sie nach außen|Genoux rentrés — poussez-les vers l’extérieur|الركبتان للداخل — ادفعهما للخارج
+
+Flatten your back|Rücken gerade|Dos plat|افرد ظهرك
+Pull higher|Zieh höher|Tirez plus haut|اسحب أعلى
+Lower all the way down|Ganz ablassen|Redescendez tout en bas|أنزل بالكامل
+Bend further forward|Beug dich weiter vor|Penchez-vous plus|انحنِ أكثر للأمام
+Keep your back still|Rücken ruhig halten|Gardez le dos immobile|ثبّت ظهرك
+Curl all the way up|Ganz hoch|Montez jusqu’en haut|ارفع بالكامل
+Straighten your arms at the bottom|Arme unten strecken|Tendez les bras en bas|مدّ ذراعيك في الأسفل
+Keep your elbows at your sides|Ellbogen am Körper lassen|Coudes le long du corps|أبقِ مرفقيك على جانبيك
+Don't swing your body|Nicht mit dem Körper schwingen|Sans élan du corps|لا تؤرجح جسمك
+Lift your hips|Hüfte höher|Levez les hanches|ارفع وركيك
+Lower your hips|Hüfte runter|Baissez les hanches|أنزل وركيك
+Reach all the way|Ganz durchstrecken|Tendez tout le bras|مدّ ذراعك بالكامل
+Back to your guard|Zurück in die Deckung|Revenez en garde|عد إلى الحماية
+Keep your guard up|Deckung oben lassen|Gardez la garde haute|أبقِ يديك مرفوعتين
+Don't overreach|Nicht reinlehnen|Ne vous penchez pas|لا تمل كثيرًا
+Hinge further|Weiter vorbeugen|Penchez-vous plus|انحنِ أكثر
+Stand all the way up|Ganz aufstehen|Redressez-vous complètement|قف بالكامل
+Hips back, not down|Hüfte zurück, nicht runter|Hanches en arrière, pas en bas|الوركان للخلف لا للأسفل
+Keep your neck in line|Nacken gerade halten|Gardez la nuque alignée|أبقِ رقبتك مستقيمة
+Lift your hips higher|Hüfte höher|Levez plus les hanches|ارفع وركيك أكثر
+Feet under your knees|Füße unter die Knie|Pieds sous les genoux|القدمان تحت الركبتين
+Arms all the way up|Arme ganz hoch|Bras tout en haut|الذراعان للأعلى بالكامل
+Arms all the way down|Arme ganz runter|Bras tout en bas|الذراعان للأسفل بالكامل
+Jump your feet wider|Spring weiter auseinander|Écartez plus les pieds|اقفز بقدمين أوسع
+Raise to shoulder height|Bis auf Schulterhöhe|Jusqu’à hauteur d’épaules|ارفع إلى مستوى الكتفين
+Raise both arms evenly|Beide Arme gleich hoch|Les deux bras à la même hauteur|ارفع الذراعين بالتساوي
+Relax your shoulders down|Schultern locker nach unten|Relâchez les épaules vers le bas|أرخِ كتفيك للأسفل
+Go deeper|Tiefer|Plus bas|انزل أكثر
+Knee back over your foot|Knie zurück über den Fuß|Genou au-dessus du pied|الركبة فوق القدم
+Keep your chest up|Brust hoch|Gardez la poitrine haute|أبقِ صدرك مرفوعًا
+Go lower|Tiefer|Plus bas|انزل أكثر
+Push all the way up|Ganz hochdrücken|Poussez jusqu’en haut|ادفع للأعلى بالكامل
+Press all the way up|Ganz hochdrücken|Poussez jusqu’en haut|ادفع للأعلى بالكامل
+Lower to your shoulders|Bis zur Schulter ablassen|Redescendez aux épaules|أنزل إلى الكتفين
+Press both arms evenly|Beide Arme gleichmäßig drücken|Poussez les deux bras ensemble|ادفع بالذراعين بالتساوي
+Don't lean back|Nicht zurücklehnen|Ne vous penchez pas en arrière|لا تمل للخلف
+Come up higher|Komm höher|Montez plus haut|ارتفع أكثر
+Don't pull on your neck|Nicht am Nacken ziehen|Ne tirez pas sur la nuque|لا تشدّ رقبتك
+Push your knees out|Knie nach außen|Poussez les genoux vers l’extérieur|ادفع ركبتيك للخارج
+
+# --- The set report: what is judged
+
+Back rounding|Runder Rücken|Dos arrondi|انحناء الظهر
+Full stretch|Volle Streckung|Étirement complet|الامتداد الكامل
+Elbow below the back|Ellbogen unter dem Rücken|Coude sous le dos|المرفق تحت الظهر
+Torso angle|Oberkörperwinkel|Angle du buste|زاوية الجذع
+Torso movement|Bewegung des Oberkörpers|Mouvement du buste|حركة الجذع
+Full extension|Ganz gestreckt|Extension complète|المدّ الكامل
+Elbow at the top|Ellbogen oben|Coude en haut|المرفق في الأعلى
+Upper arm swing|Schwung des Oberarms|Balancement du bras|تأرجح العضد
+Body swing|Schwung des Körpers|Élan du corps|تأرجح الجسم
+Back to guard|Zurück in die Deckung|Retour en garde|العودة إلى الحماية
+Strike time|Schlagzeit|Temps de frappe|زمن اللكمة
+Arm at full reach|Arm bei voller Reichweite|Bras à pleine portée|الذراع عند أقصى مدى
+Guard hand drop|Deckungshand fällt|Main de garde qui tombe|هبوط يد الحماية
+Body lean|Neigung des Körpers|Inclinaison du corps|ميل الجسم
+Lockout|Volle Streckung oben|Verrouillage|الاستقامة في الأعلى
+Torso at the bottom|Oberkörper unten|Buste en bas|الجذع في الأسفل
+Knee bend|Kniebeugung|Flexion des genoux|ثني الركبة
+Head off the back line|Kopf aus der Rückenlinie|Tête hors de l’axe du dos|الرأس خارج خط الظهر
+Back down|Wieder unten|Retour en bas|العودة إلى الأسفل
+Hips at the top|Hüfte oben|Hanches en haut|الوركان في الأعلى
+Shin angle at the top|Schienbeinwinkel oben|Angle du tibia en haut|زاوية الساق في الأعلى
+Hold at the top|Halten oben|Pause en haut|الثبات في الأعلى
+Back together|Wieder geschlossen|Retour au centre|العودة إلى الوسط
+Jump time|Sprungzeit|Temps de saut|زمن القفزة
+Arms overhead|Arme über dem Kopf|Bras au-dessus de la tête|الذراعان فوق الرأس
+Feet apart|Füße auseinander|Pieds écartés|تباعد القدمين
+Back to the sides|Arme wieder unten|Retour le long du corps|العودة إلى الجانبين
+Arm height|Armhöhe|Hauteur des bras|ارتفاع الذراعين
+Arm difference|Unterschied der Arme|Écart entre les bras|الفرق بين الذراعين
+Shoulder shrug|Hochgezogene Schultern|Épaules haussées|رفع الكتفين
+Standing up|Aufrichten|Retour debout|الوقوف
+Front thigh|Vorderer Oberschenkel|Cuisse avant|الفخذ الأمامي
+Front shin lean|Neigung des vorderen Schienbeins|Inclinaison du tibia avant|ميل الساق الأمامية
+Torso lean|Vorneigung|Inclinaison du buste|ميل الجذع
+Elbow at the bottom|Ellbogen unten|Coude en bas|المرفق في الأسفل
+Body line|Körperlinie|Alignement du corps|استقامة الجسم
+Lowering time|Zeit beim Ablassen|Temps de descente|زمن النزول
+Back to the shoulders|Zurück zur Schulter|Retour aux épaules|العودة إلى الكتفين
+Arm reach overhead|Streckung über dem Kopf|Extension au-dessus de la tête|مدّ الذراعين فوق الرأس
+Lean back|Rücklage|Inclinaison en arrière|الميل للخلف
+Back to the floor|Zurück zum Boden|Retour au sol|العودة إلى الأرض
+Torso lift|Anheben des Oberkörpers|Montée du buste|رفع الجذع
+Neck bend|Nackenbeugung|Flexion de la nuque|انحناء الرقبة
+Foot lift|Anheben der Füße|Pieds décollés|ارتفاع القدمين
+Depth|Tiefe|Profondeur|العمق
+Knee width|Knieabstand|Écart des genoux|تباعد الركبتين
+
+# --- what went well
+
+back stays flat under the load|der Rücken bleibt unter Last gerade|le dos reste plat sous la charge|يبقى الظهر مستقيمًا تحت الحمل
+arms hang straight at the bottom|die Arme hängen unten gestreckt|les bras sont tendus en bas|الذراعان مستقيمتان في الأسفل
+elbows come up to the line of the back|die Ellbogen kommen bis zur Rückenlinie|les coudes montent au niveau du dos|يصل المرفقان إلى مستوى الظهر
+torso stays hinged forward|der Oberkörper bleibt vorgebeugt|le buste reste penché|يبقى الجذع منحنيًا للأمام
+back stays still while the arms pull|der Rücken bleibt ruhig, während die Arme ziehen|le dos reste immobile pendant le tirage|يبقى الظهر ثابتًا أثناء السحب
+arm straightens at the bottom|der Arm streckt sich unten|le bras se tend en bas|تستقيم الذراع في الأسفل
+curls all the way up|ganz nach oben gebeugt|montée complète|الرفع مكتمل حتى الأعلى
+elbows stay at your sides|die Ellbogen bleiben am Körper|les coudes restent le long du corps|يبقى المرفقان على الجانبين
+body stays still|der Körper bleibt ruhig|le corps reste immobile|يبقى الجسم ثابتًا
+hand comes back to the guard after every punch|die Hand kommt nach jedem Schlag in die Deckung zurück|la main revient en garde après chaque coup|تعود اليد إلى الحماية بعد كل لكمة
+the hand leaves the guard fast|die Hand verlässt die Deckung schnell|la main part vite de la garde|تنطلق اليد بسرعة من الحماية
+arm straightens at the end of the punch|der Arm streckt sich am Ende des Schlags|le bras se tend en fin de coup|تستقيم الذراع في نهاية اللكمة
+the other hand stays up by the chin|die andere Hand bleibt am Kinn|l’autre main reste au menton|تبقى اليد الأخرى عند الذقن
+body stays balanced behind the punch|der Körper bleibt hinter dem Schlag im Gleichgewicht|le corps reste en équilibre derrière le coup|يبقى الجسم متوازنًا خلف اللكمة
+stands tall at the top of every rep|richtet sich bei jeder Wdh. ganz auf|redressement complet à chaque répétition|وقوف كامل في أعلى كل تكرار
+hinges well forward at the hips|gute Beugung aus der Hüfte|bonne flexion des hanches|انحناء جيد من الورك
+hips go back rather than down|die Hüfte geht nach hinten statt nach unten|les hanches vont en arrière plutôt qu’en bas|يتجه الوركان للخلف لا للأسفل
+head stays in line with the back|der Kopf bleibt in der Rückenlinie|la tête reste alignée avec le dos|يبقى الرأس على امتداد الظهر
+hips come all the way down between reps|die Hüfte kommt zwischen den Wdh. ganz herunter|les hanches redescendent complètement|ينزل الوركان بالكامل بين التكرارات
+hips open fully at the top|die Hüfte streckt sich oben ganz|les hanches s’ouvrent complètement en haut|ينفتح الوركان بالكامل في الأعلى
+feet sit under the knees|die Füße stehen unter den Knien|les pieds sont sous les genoux|القدمان تحت الركبتين
+pauses at the top|kurze Pause oben|pause en haut|توقف في الأعلى
+arms come back to the sides after every jump|die Arme kommen nach jedem Sprung zurück|les bras reviennent après chaque saut|تعود الذراعان إلى الجانبين بعد كل قفزة
+keeps a brisk, bouncing rhythm|flotter, federnder Rhythmus|rythme vif et régulier|إيقاع سريع ومنتظم
+hands reach overhead|die Hände kommen über den Kopf|les mains passent au-dessus de la tête|تصل اليدان فوق الرأس
+feet land wider than the shoulders|die Füße landen weiter als schulterbreit|les pieds se posent plus large que les épaules|تهبط القدمان أوسع من الكتفين
+arms come all the way back down|die Arme kommen ganz herunter|les bras redescendent complètement|تنزل الذراعان بالكامل
+arms reach shoulder height|die Arme erreichen Schulterhöhe|les bras atteignent la hauteur des épaules|تصل الذراعان إلى مستوى الكتفين
+both arms rise together|beide Arme heben sich gleichzeitig|les deux bras montent ensemble|ترتفع الذراعان معًا
+shoulders stay down, away from the ears|die Schultern bleiben unten|les épaules restent basses|يبقى الكتفان منخفضين
+stands fully up between reps|richtet sich zwischen den Wdh. ganz auf|redressement complet entre les répétitions|وقوف كامل بين التكرارات
+front thigh reaches parallel|der vordere Oberschenkel wird waagerecht|la cuisse avant arrive à l’horizontale|يصل الفخذ الأمامي إلى التوازي
+front knee stays over the foot|das vordere Knie bleibt über dem Fuß|le genou avant reste au-dessus du pied|تبقى الركبة الأمامية فوق القدم
+chest stays up|die Brust bleibt oben|la poitrine reste haute|يبقى الصدر مرفوعًا
+arms straighten at the top|die Arme strecken sich oben|les bras se tendent en haut|تستقيم الذراعان في الأعلى
+chest comes all the way down|die Brust kommt ganz herunter|la poitrine descend complètement|ينزل الصدر بالكامل
+shoulders, hips and feet stay in one line|Schultern, Hüfte und Füße bleiben in einer Linie|épaules, hanches et pieds restent alignés|يبقى الكتفان والوركان والقدمان على خط واحد
+controlled on the way down|kontrolliert beim Ablassen|descente contrôlée|نزول متحكم به
+hands come back down to the shoulders|die Hände kommen zur Schulter zurück|les mains reviennent aux épaules|تعود اليدان إلى الكتفين
+arms lock out overhead|die Arme strecken sich über dem Kopf|les bras se tendent au-dessus de la tête|تستقيم الذراعان فوق الرأس
+both arms move together|beide Arme bewegen sich gleichzeitig|les deux bras bougent ensemble|تتحرك الذراعان معًا
+torso stays upright|der Oberkörper bleibt aufrecht|le buste reste droit|يبقى الجذع منتصبًا
+shoulders come back down between reps|die Schultern kommen zwischen den Wdh. zum Boden|les épaules redescendent entre les répétitions|يعود الكتفان إلى الأرض بين التكرارات
+shoulders come well off the floor|die Schultern heben sich deutlich vom Boden|les épaules décollent bien du sol|يرتفع الكتفان جيدًا عن الأرض
+head stays in line with the torso|der Kopf bleibt in Verlängerung des Oberkörpers|la tête reste dans l’axe du buste|يبقى الرأس على امتداد الجذع
+feet stay where they are|die Füße bleiben, wo sie sind|les pieds restent en place|تبقى القدمان في مكانهما
+thighs reach parallel|die Oberschenkel werden waagerecht|les cuisses arrivent à l’horizontale|يصل الفخذان إلى التوازي
+knees stay over the feet|die Knie bleiben über den Füßen|les genoux restent au-dessus des pieds|تبقى الركبتان فوق القدمين
+
+# --- what to work on
+
+Keep your back flat: lift your chest and brace your stomach before you pull|Halt den Rücken gerade: Brust hoch und Bauch fest, bevor du ziehst|Gardez le dos plat : poitrine haute et gainage avant de tirer|حافظ على ظهرك مستقيمًا: ارفع صدرك وشدّ بطنك قبل السحب
+Keep your back flat: lift your chest and brace your stomach before you lift|Halt den Rücken gerade: Brust hoch und Bauch fest, bevor du hebst|Gardez le dos plat : poitrine haute et gainage avant de soulever|حافظ على ظهرك مستقيمًا: ارفع صدرك وشدّ بطنك قبل الرفع
+Keep your back flat: lift your chest and brace your stomach before you squat|Halt den Rücken gerade: Brust hoch und Bauch fest, bevor du runtergehst|Gardez le dos plat : poitrine haute et gainage avant de descendre|حافظ على ظهرك مستقيمًا: ارفع صدرك وشدّ بطنك قبل النزول
+Let your arms hang straight before the next pull|Lass die Arme vor dem nächsten Zug ganz hängen|Laissez les bras se tendre avant le tirage suivant|دع ذراعيك تستقيمان قبل السحبة التالية
+Pull your elbows up and back until they are level with your back|Zieh die Ellbogen hoch und zurück bis auf Rückenhöhe|Tirez les coudes en arrière jusqu’au niveau du dos|اسحب مرفقيك للأعلى والخلف حتى مستوى ظهرك
+Hinge further forward at the hips, with your chest toward the floor|Beug dich weiter aus der Hüfte vor, Brust Richtung Boden|Penchez-vous plus depuis les hanches, poitrine vers le sol|انحنِ أكثر من الورك مع توجيه صدرك نحو الأرض
+Hold your torso still and pull with your arms; use less weight if you have to heave|Halt den Oberkörper ruhig und zieh mit den Armen; nimm weniger Gewicht, wenn du reißen musst|Gardez le buste immobile et tirez avec les bras ; allégez si vous devez donner un à-coup|ثبّت جذعك واسحب بذراعيك؛ وخفف الوزن إن اضطررت إلى التأرجح
+Lower all the way until your arm is straight|Lass ganz ab, bis der Arm gestreckt ist|Redescendez jusqu’à ce que le bras soit tendu|أنزل بالكامل حتى تستقيم ذراعك
+Curl higher, until your forearm comes right up|Beug weiter, bis der Unterarm ganz oben ist|Montez plus haut, jusqu’au bout de l’avant-bras|ارفع أكثر حتى يصل ساعدك إلى الأعلى
+Pin your elbows to your sides and move only the forearm|Halt die Ellbogen fest am Körper und beweg nur den Unterarm|Collez les coudes au corps et ne bougez que l’avant-bras|ثبّت مرفقيك على جانبيك وحرّك الساعد فقط
+Stand still and lift with the arm, not with a swing of the body|Steh ruhig und heb mit dem Arm, nicht mit Schwung|Restez immobile et montez avec le bras, sans élan|قف ثابتًا وارفع بذراعك لا بتأرجح جسمك
+Snap the hand straight back to your chin before the next punch|Zieh die Hand vor dem nächsten Schlag sofort ans Kinn zurück|Ramenez vite la main au menton avant le coup suivant|أعد يدك بسرعة إلى ذقنك قبل اللكمة التالية
+Punch faster: let the hand snap out from the guard without winding up|Schlag schneller: die Hand schnellt ohne Ausholen aus der Deckung|Frappez plus vite : la main part de la garde sans élan|الكم أسرع: أطلق يدك من الحماية دون تحضير
+Punch through the target until the arm is almost straight|Schlag durch das Ziel, bis der Arm fast gestreckt ist|Traversez la cible jusqu’à avoir le bras presque tendu|الكم عبر الهدف حتى تستقيم ذراعك تقريبًا
+Keep the other hand glued to your chin while you punch|Halt die andere Hand beim Schlagen fest am Kinn|Gardez l’autre main collée au menton pendant le coup|أبقِ يدك الأخرى ملتصقة بذقنك أثناء اللكم
+Step closer rather than leaning: keep your weight between your feet|Geh näher ran, statt dich reinzulehnen: Gewicht zwischen den Füßen|Avancez plutôt que de vous pencher : poids entre les pieds|اقترب بدلًا من الميل: أبقِ وزنك بين قدميك
+Finish every rep standing tall, with your hips pushed through|Beende jede Wdh. ganz aufrecht, Hüfte durchgestreckt|Finissez chaque répétition bien droit, hanches en avant|أنهِ كل تكرار واقفًا منتصبًا مع دفع الوركين
+Push your hips further back and let your chest come down|Schieb die Hüfte weiter zurück und lass die Brust sinken|Reculez plus les hanches et laissez la poitrine descendre|ادفع وركيك أكثر للخلف ودع صدرك ينزل
+Bend your knees less: send your hips back, not down|Beug die Knie weniger: Hüfte nach hinten, nicht nach unten|Pliez moins les genoux : hanches en arrière, pas en bas|اثنِ ركبتيك أقل: الوركان للخلف لا للأسفل
+Keep your neck in line with your back: look at the floor ahead, not up|Halt den Nacken in der Rückenlinie: Blick vor dich auf den Boden|Gardez la nuque dans l’axe du dos : regardez le sol devant vous|أبقِ رقبتك على امتداد ظهرك: انظر إلى الأرض أمامك
+Lower your hips to the floor before the next rep|Lass die Hüfte vor der nächsten Wdh. bis zum Boden ab|Reposez les hanches au sol avant la répétition suivante|أنزل وركيك إلى الأرض قبل التكرار التالي
+Drive your hips up until shoulders, hips and knees are in one line|Drück die Hüfte hoch, bis Schultern, Hüfte und Knie eine Linie bilden|Montez les hanches jusqu’à aligner épaules, hanches et genoux|ارفع وركيك حتى يصبح الكتفان والوركان والركبتان على خط واحد
+Place your feet so that your shins are upright when your hips are up|Stell die Füße so, dass die Schienbeine oben senkrecht stehen|Placez les pieds pour que les tibias soient verticaux en haut|ضع قدميك بحيث تكون الساقان عموديتين في الأعلى
+Squeeze for a moment at the top before you lower|Spann oben kurz an, bevor du ablässt|Contractez un instant en haut avant de redescendre|اضغط لحظة في الأعلى قبل النزول
+Bring your arms all the way down to your sides between jumps|Nimm die Arme zwischen den Sprüngen ganz herunter|Ramenez les bras le long du corps entre les sauts|أنزل ذراعيك إلى جانبيك بين القفزات
+Keep a steady bounce: jump out and back without pausing|Bleib federnd: ohne Pause auseinander und zusammen|Gardez un rebond régulier, sans pause|حافظ على إيقاع ثابت: اقفز للخارج وعد دون توقف
+Swing your arms all the way up until your hands are above your head|Schwing die Arme ganz hoch, bis die Hände über dem Kopf sind|Montez les bras jusqu’à avoir les mains au-dessus de la tête|ارفع ذراعيك بالكامل حتى تصبح يداك فوق رأسك
+Jump your feet out wider than your shoulders|Spring weiter als schulterbreit auseinander|Écartez les pieds plus large que les épaules|اقفز بقدميك أوسع من كتفيك
+Lower your arms to your sides before the next rep|Lass die Arme vor der nächsten Wdh. ganz ab|Redescendez les bras avant la répétition suivante|أنزل ذراعيك إلى جانبيك قبل التكرار التالي
+Lift until your elbows are level with your shoulders|Heb, bis die Ellbogen auf Schulterhöhe sind|Montez jusqu’à avoir les coudes à hauteur d’épaules|ارفع حتى يصبح مرفقاك بمستوى كتفيك
+Lift both arms at the same speed and to the same height|Heb beide Arme gleich schnell und gleich hoch|Montez les deux bras à la même vitesse et à la même hauteur|ارفع الذراعين بنفس السرعة وإلى نفس الارتفاع
+Keep your shoulders down as you lift; use a lighter weight if they creep up|Lass die Schultern beim Heben unten; nimm weniger Gewicht, wenn sie hochwandern|Gardez les épaules basses en montant ; allégez si elles remontent|أبقِ كتفيك منخفضين أثناء الرفع؛ وخفف الوزن إن ارتفعا
+Stand still and lift with the shoulders, not with a swing of the body|Steh ruhig und heb aus den Schultern, nicht mit Schwung|Restez immobile et montez avec les épaules, sans élan|قف ثابتًا وارفع بكتفيك لا بتأرجح جسمك
+Straighten your legs at the top before the next rep|Streck die Beine oben, bevor die nächste Wdh. beginnt|Tendez les jambes en haut avant la répétition suivante|مدّ ساقيك في الأعلى قبل التكرار التالي
+Sink lower, until your front thigh is parallel to the floor|Geh tiefer, bis der vordere Oberschenkel waagerecht ist|Descendez plus, jusqu’à ce que la cuisse avant soit à l’horizontale|انزل أكثر حتى يوازي الفخذ الأمامي الأرض
+Take a longer step and drop straight down, so the front knee stays over the foot|Mach einen größeren Schritt und geh gerade nach unten, damit das Knie über dem Fuß bleibt|Faites un plus grand pas et descendez à la verticale, genou au-dessus du pied|خذ خطوة أطول وانزل عموديًا لتبقى الركبة فوق القدم
+Keep your chest up and your shoulders over your hips|Halt die Brust oben und die Schultern über der Hüfte|Gardez la poitrine haute et les épaules au-dessus des hanches|أبقِ صدرك مرفوعًا وكتفيك فوق وركيك
+Push all the way up before the next rep|Drück dich vor der nächsten Wdh. ganz hoch|Remontez complètement avant la répétition suivante|ادفع للأعلى بالكامل قبل التكرار التالي
+Go lower, until your elbows bend to a right angle|Geh tiefer, bis die Ellbogen im rechten Winkel sind|Descendez plus, jusqu’à l’angle droit aux coudes|انزل أكثر حتى يصبح مرفقاك بزاوية قائمة
+Brace your core so that shoulders, hips and feet stay in one straight line|Spann den Bauch an, damit Schultern, Hüfte und Füße eine Linie bilden|Gainez pour garder épaules, hanches et pieds alignés|شدّ بطنك ليبقى الكتفان والوركان والقدمان على خط واحد
+Lower more slowly: take a full second or more on the way down|Lass langsamer ab: mindestens eine volle Sekunde|Descendez plus lentement : une seconde entière ou plus|أنزل ببطء أكثر: ثانية كاملة أو أكثر
+Lower your hands to shoulder height before the next rep|Lass die Hände vor der nächsten Wdh. bis Schulterhöhe ab|Redescendez les mains à hauteur d’épaules avant la répétition suivante|أنزل يديك إلى مستوى الكتفين قبل التكرار التالي
+Press all the way up until your arms are straight|Drück ganz hoch, bis die Arme gestreckt sind|Poussez jusqu’à avoir les bras tendus|ادفع للأعلى حتى تستقيم ذراعاك
+Press both arms at the same speed and to the same height|Drück beide Arme gleich schnell und gleich hoch|Poussez les deux bras à la même vitesse et à la même hauteur|ادفع بالذراعين بنفس السرعة وإلى نفس الارتفاع
+Brace your core and keep from leaning back as you press|Spann den Bauch an und lehn dich beim Drücken nicht zurück|Gainez et ne vous penchez pas en arrière en poussant|شدّ بطنك ولا تمل للخلف أثناء الدفع
+Lower your shoulders to the floor before the next rep|Lass die Schultern vor der nächsten Wdh. zum Boden|Reposez les épaules au sol avant la répétition suivante|أنزل كتفيك إلى الأرض قبل التكرار التالي
+Lower more slowly: roll back down instead of dropping|Lass langsamer ab: abrollen statt fallen lassen|Descendez plus lentement : déroulez au lieu de tomber|أنزل ببطء أكثر: تدحرج للأسفل بدلًا من السقوط
+Curl up higher, until your shoulder blades are clear of the floor|Roll dich höher, bis die Schulterblätter vom Boden sind|Montez plus haut, jusqu’à décoller les omoplates du sol|ارتفع أكثر حتى يبتعد لوحا الكتف عن الأرض
+Keep a fist of space under your chin and lift with your stomach, not your neck|Lass eine Faust Platz unter dem Kinn und heb mit dem Bauch, nicht mit dem Nacken|Gardez un poing d’espace sous le menton et montez avec les abdos, pas la nuque|اترك مسافة قبضة تحت ذقنك وارفع ببطنك لا برقبتك
+Keep your feet down: come up more slowly, or hook them under something|Lass die Füße unten: komm langsamer hoch oder haak sie irgendwo ein|Gardez les pieds au sol : montez plus lentement ou calez-les|أبقِ قدميك على الأرض: اصعد ببطء أكثر أو ثبّتهما تحت شيء
+Stand all the way up before the next rep|Steh vor der nächsten Wdh. ganz auf|Redressez-vous complètement avant la répétition suivante|قف بالكامل قبل التكرار التالي
+Sit deeper, until your thighs are parallel to the floor|Geh tiefer, bis die Oberschenkel waagerecht sind|Descendez plus, jusqu’à ce que les cuisses soient à l’horizontale|انزل أكثر حتى يوازي فخذاك الأرض
+Push your knees out, in line with your toes|Drück die Knie nach außen, in Richtung der Zehen|Poussez les genoux vers l’extérieur, dans l’axe des orteils|ادفع ركبتيك للخارج باتجاه أصابع قدميك
+Keep your chest up and your back from tipping forward|Halt die Brust oben und kipp nicht nach vorn|Gardez la poitrine haute et ne basculez pas vers l’avant|أبقِ صدرك مرفوعًا ولا تدع ظهرك يميل للأمام
+
+# --- the verdict on the set
+
+Clean set: every check on target in every rep.|Sauberer Satz: jede Wdh. in jedem Punkt im Ziel.|Série propre : chaque critère atteint à chaque répétition.|مجموعة سليمة: كل المعايير محققة في كل تكرار.
+Solid, repeatable technique with small things to tidy up.|Solide, verlässliche Technik mit kleinen Punkten zum Feilen.|Technique solide et régulière, avec de petits détails à peaufiner.|أداء ثابت ومتقن مع تفاصيل صغيرة لتحسينها.
+A good set with a few things to tighten up.|Ein guter Satz mit ein paar Dingen zum Verbessern.|Une bonne série avec quelques points à resserrer.|مجموعة جيدة مع بعض الأمور لتحسينها.
+Several things to fix before adding weight or reps.|Einiges zu verbessern, bevor Gewicht oder Wdh. dazukommen.|Plusieurs points à corriger avant d’ajouter du poids ou des répétitions.|عدة أمور لتصحيحها قبل زيادة الوزن أو التكرارات.

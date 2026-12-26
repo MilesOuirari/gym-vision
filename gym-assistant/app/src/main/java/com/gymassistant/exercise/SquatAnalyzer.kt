@@ -139,7 +139,10 @@ class SquatAnalyzer : RepExerciseAnalyzer(ExerciseType.SQUAT) {
         val kneeAngle = if (frontal) null else {
             Geometry.angle(pose[angleSide.hip], pose[angleSide.knee], pose[angleSide.ankle])
         }
-        return Measurement.Ready(progress, faults, kneeAngle, if (kneeAngle != null) angleSide.knee else null, readings)
+        // The same rule as the depth check, turned round: how high the hip is when the thigh is parallel.
+        val shankDrop = pose[angleSide.ankle].y - pose[angleSide.knee].y
+        val goal = Goal(angleSide.hip, pose[angleSide.knee].y - shankDrop * standingRatio * Geometry.cosDegrees(PARALLEL_THIGH_ANGLE))
+        return Measurement.Ready(progress, faults, kneeAngle, if (kneeAngle != null) angleSide.knee else null, readings, goal)
     }
 
     /**

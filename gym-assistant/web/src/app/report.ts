@@ -3,14 +3,15 @@ import type { Grade, SetRecord } from '../contracts/bridge'
 import type { Lang } from '../contracts/catalogue'
 import { bridge } from '../native/bridge'
 import { gradeRank, worst } from '../ui/grade'
+import { inLanguage } from './coachWords'
 import { history, type StoredSet } from './history'
 
-/** A set by id; "last" is the newest one kept, or the coach's last set (a sample in a browser). */
-export function resolveSet(id: string, list: readonly StoredSet[] = history.get()): StoredSet | null {
-  if (id !== 'last') return list.find((s) => s.id === id) ?? null
-  if (list[0]) return list[0]
-  const r = bridge.lastSet()
-  return r ? { id: 'last', record: r } : null
+/** A set by id, in the interface's language; "last" is the newest one kept, or the coach's last set (a sample in a browser). */
+export function resolveSet(id: string, list: readonly StoredSet[] = history.get(), lang: Lang = 'en'): StoredSet | null {
+  const found = id !== 'last' ? list.find((s) => s.id === id) : list[0]
+  if (found) return { ...found, record: inLanguage(found.record, lang) }
+  const r = id === 'last' ? bridge.lastSet() : null
+  return r ? { id: 'last', record: inLanguage(r, lang) } : null
 }
 
 /** The grade of each rep: the worst any check gave it. */
@@ -43,7 +44,7 @@ export function nextSteps(r: SetRecord): Step[] {
   const off = r.checks.filter((c) => c.grade !== 'on_target').sort((a, b) => gradeRank(b.grade) - gradeRank(a.grade))
   return r.nextSteps.map((text, i) => {
     const check = off.find((c) => c.values.some((v) => v.length > 1 && text.includes(v))) ?? off[i]
-    const cut = text.search(/\.\s/)
+    const cut = text.search(/\. /)
     const title = cut > 0 ? text.slice(0, cut) : text.replace(/\.$/, '')
     const detail = cut > 0 ? text.slice(cut + 1).trim().replace(/\.$/, '') : ''
     let rep: number | undefined

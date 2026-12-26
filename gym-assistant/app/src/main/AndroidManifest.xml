@@ -48,18 +48,14 @@
         <!-- The camera coach, opened from the web interface. -->
         <activity
             android:name=".ui.MainActivity"
-            android:exported="false" />
+            android:exported="false"
+            android:theme="@style/Theme.GymAssistant.Coach" />
 
         <activity
             android:name=".ui.BenchmarkActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
             android:exported="false"
             android:label="@string/processor_test" />
-
-        <activity
-            android:name=".ui.ReportActivity"
-            android:exported="false"
-            android:label="@string/set_report" />
 
         <service
             android:name=".live.LiveDownload"

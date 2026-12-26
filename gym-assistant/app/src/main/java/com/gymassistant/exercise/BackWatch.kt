@@ -17,7 +17,7 @@ internal class BackWatch(prefix: String, private val liftWord: String) {
         target = 15f, limit = MAX_ROUNDING, worst = 60f, weight = 30,
         faultIds = setOf("${prefix}_back_round"),
         praise = "back stays flat under the load",
-        advice = "Keep your back flat: lift your chest and brace your stomach before you $liftWord",
+        advice = advice(liftWord),
     )
 
     private var standing: Float? = null
@@ -59,6 +59,8 @@ internal class BackWatch(prefix: String, private val liftWord: String) {
     }
 
     companion object {
+        fun advice(liftWord: String) = "Keep your back flat: lift your chest and brace your stomach before you $liftWord"
+
         /** Degrees of bend beyond standing posture at which a back counts as rounded. */
         const val MAX_ROUNDING = 28f
 

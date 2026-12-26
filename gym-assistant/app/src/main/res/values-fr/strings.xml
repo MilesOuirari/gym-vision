@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The camera coach. NEEDS NATIVE REVIEW. -->
+<resources>
+    <string name="coach_close">Fermer</string>
+    <string name="coach_pick">Choisir un exercice</string>
+    <string name="coach_more">Réglages</string>
+    <string name="coach_flip">Changer de caméra</string>
+    <string name="coach_voice_on">La voix est activée</string>
+    <string name="coach_voice_off">La voix est coupée</string>
+    <string name="coach_finish">Terminer la série</string>
+    <string name="coach_back">Retour</string>
+    <string name="coach_clean_reps">répétitions propres</string>
+    <string name="coach_seconds">secondes tenues</string>
+    <string name="coach_score">Note de la série %1$d</string>
+    <string name="coach_best_hold">Record %1$d s</string>
+    <string name="coach_getting_ready">Un instant</string>
+    <string name="coach_getting_ready_sub">Le coach se prépare</string>
+    <string name="coach_good_rep">Propre</string>
+    <string name="coach_rep_score">Note %1$d</string>
+    <string name="coach_place">Posez le téléphone à deux ou trois pas.</string>
+    <string name="coach_no_camera">La caméra ne démarre pas</string>
+    <string name="coach_no_camera_sub">Fermez les autres applis caméra et rouvrez cette page.</string>
+    <string name="coach_allow_title">Laissez-moi voir votre technique</string>
+    <string name="coach_allow_body">La caméra compte vos répétitions et vous dit quoi corriger. L’image reste sur ce téléphone. Rien n’est enregistré ni envoyé.</string>
+    <string name="allow_camera">Autoriser la caméra</string>
+    <string name="coach_restart">Recommencer la série</string>
+    <string name="coach_engine">Sur quoi tourne le coach</string>
+    <string name="cpu_threads">Threads CPU</string>
+    <string name="model">Modèle</string>
+    <string name="model_lightning">Rapide</string>
+    <string name="model_thunder">Précis</string>
+    <string name="threads_all">Tous</string>
+    <string name="core_activity">Cœurs CPU en ce moment</string>
+    <string name="open_processor_test">Tester tous les processeurs</string>
+    <string name="engine_loading">Chargement sur %1$s…</string>
+    <string name="engine_on">%1$s sur %2$s</string>
+    <string name="rep_strip_empty">Pas encore de répétition</string>
+    <string name="rep_strip_rep">Rép. %1$d : %2$d sur 100</string>
+</resources>

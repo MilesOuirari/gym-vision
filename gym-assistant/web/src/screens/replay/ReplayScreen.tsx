@@ -24,7 +24,7 @@ import { type ReplayClock, ReplayStage } from './ReplayStage'
 export function ReplayScreen({ setId, rep, check }: { setId: string; rep: number; check?: string }) {
   const { t, lang } = useI18n()
   const list = useHistory()
-  const stored = useMemo(() => resolveSet(setId, list), [setId, list, lang])
+  const stored = useMemo(() => resolveSet(setId, list, lang), [setId, list, lang])
   if (!stored || !stored.record.reps.length) {
     return <main className="screen"><TopBar /><div className="empty"><h3>{t('no_set_title')}</h3><p>{t('no_set_body')}</p></div></main>
   }

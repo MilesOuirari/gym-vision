@@ -1,19 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="bg">#0B0F14</color>
-    <color name="surface">#151B23</color>
-    <color name="surface_high">#1F2833</color>
-    <color name="outline">#2E3947</color>
-    <color name="text_primary">#F2F5F8</color>
-    <color name="text_secondary">#9AA7B5</color>
-    <color name="good">#5BE38A</color>
-    <color name="on_good">#04210F</color>
-    <color name="fault">#FF6B5E</color>
-    <color name="on_fault">#2B0500</color>
-    <color name="info">#5CC8FF</color>
-    <color name="on_info">#001E2E</color>
-    <color name="warn">#FFC857</color>
-    <color name="on_warn">#2A1C00</color>
-    <color name="neutral_pill">#CC151B23</color>
-    <color name="skeleton">#E8EEF5</color>
+    <!-- The design tokens of design/tokens.css, by the names the native screens use. -->
+    <color name="stage_0">#0C0F10</color>
+    <color name="glass">#B30C0F10</color>
+    <color name="outline_strong">#4A5359</color>
+    <color name="text_quiet">#8F8D87</color>
+    <color name="bg">#15191B</color>
+    <color name="surface">#1D2225</color>
+    <color name="surface_high">#2A3034</color>
+    <color name="outline">#353C41</color>
+    <color name="text_primary">#F3EFE7</color>
+    <color name="text_secondary">#B9B5AC</color>
+    <color name="good">#45D6A8</color>
+    <color name="on_good">#15191B</color>
+    <color name="fault">#FF6F8B</color>
+    <color name="on_fault">#15191B</color>
+    <color name="info">#A9C4DD</color>
+    <color name="on_info">#15191B</color>
+    <color name="warn">#FFC94A</color>
+    <color name="on_warn">#15191B</color>
 </resources>

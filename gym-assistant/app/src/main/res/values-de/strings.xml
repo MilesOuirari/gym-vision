@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The camera coach. NEEDS NATIVE REVIEW. -->
+<resources>
+    <string name="coach_close">Schließen</string>
+    <string name="coach_pick">Übung wählen</string>
+    <string name="coach_more">Einstellungen</string>
+    <string name="coach_flip">Kamera wechseln</string>
+    <string name="coach_voice_on">Stimme ist an</string>
+    <string name="coach_voice_off">Stimme ist aus</string>
+    <string name="coach_finish">Satz beenden</string>
+    <string name="coach_back">Zurück</string>
+    <string name="coach_clean_reps">saubere Wdh.</string>
+    <string name="coach_seconds">Sekunden gehalten</string>
+    <string name="coach_score">Satzwert %1$d</string>
+    <string name="coach_best_hold">Bestwert %1$d s</string>
+    <string name="coach_getting_ready">Einen Moment</string>
+    <string name="coach_getting_ready_sub">Der Coach wacht auf</string>
+    <string name="coach_good_rep">Sauber</string>
+    <string name="coach_rep_score">Wert %1$d</string>
+    <string name="coach_place">Stell das Handy zwei, drei Schritte entfernt auf.</string>
+    <string name="coach_no_camera">Die Kamera startet nicht</string>
+    <string name="coach_no_camera_sub">Schließ andere Kamera-Apps und öffne die Seite neu.</string>
+    <string name="coach_allow_title">Lass mich deine Technik sehen</string>
+    <string name="coach_allow_body">Die Kamera zählt deine Wiederholungen und sagt dir, was du verbessern kannst. Das Bild bleibt auf diesem Handy. Nichts wird aufgenommen oder gesendet.</string>
+    <string name="allow_camera">Kamera erlauben</string>
+    <string name="coach_restart">Satz neu beginnen</string>
+    <string name="coach_engine">Worauf der Coach läuft</string>
+    <string name="cpu_threads">CPU-Threads</string>
+    <string name="model">Modell</string>
+    <string name="model_lightning">Schnell</string>
+    <string name="model_thunder">Genau</string>
+    <string name="threads_all">Alle</string>
+    <string name="core_activity">CPU-Kerne gerade jetzt</string>
+    <string name="open_processor_test">Alle Prozessoren testen</string>
+    <string name="engine_loading">Lädt auf %1$s …</string>
+    <string name="engine_on">%1$s auf %2$s</string>
+    <string name="rep_strip_empty">Noch keine Wdh.</string>
+    <string name="rep_strip_rep">Wdh. %1$d: %2$d von 100</string>
+</resources>

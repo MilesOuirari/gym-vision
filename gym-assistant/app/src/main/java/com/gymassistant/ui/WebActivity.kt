@@ -404,8 +404,9 @@ class WebActivity : AppCompatActivity(), NativeBridge.Host {
         ""
     }
 
-    override fun openCoach(exercise: ExerciseType) {
+    override fun openCoach(exercise: ExerciseType, language: String) {
         if (isFinishing || isDestroyed) return
+        CoachLanguage.set(this, language)
         startActivity(Intent(this, MainActivity::class.java).putExtra(MainActivity.EXTRA_EXERCISE, exercise.name))
     }
 

@@ -14,9 +14,11 @@ enum class ExerciseType(
     val liftingWord: String = "up",
     /** True when a repetition is over in a fraction of a second, so its halves are timed in hundredths. */
     val isQuick: Boolean = false,
+    /** True when the body travels down to full range; otherwise it travels up, or out. */
+    val goesDown: Boolean = false,
 ) {
-    SQUAT("Squat", "Whole body in frame, side-on or facing the camera"),
-    PUSH_UP("Push-up", "Whole body in frame, side-on to the camera"),
+    SQUAT("Squat", "Whole body in frame, side-on or facing the camera", goesDown = true),
+    PUSH_UP("Push-up", "Whole body in frame, side-on to the camera", goesDown = true),
     BICEP_CURL("Bicep curl", "Upper body in frame, side-on or facing the camera"),
     SHOULDER_PRESS("Shoulder press", "Upper body and raised arms in frame, facing the camera"),
     BOXING(
@@ -28,8 +30,8 @@ enum class ExerciseType(
         isQuick = true,
     ),
     PLANK("Plank", "Whole body in frame, side-on to the camera", isHold = true),
-    LUNGE("Lunge", "Lunge or split squat. Whole body in frame, side-on to the camera"),
-    DEADLIFT("Deadlift", "Deadlift or hip hinge. Whole body in frame, side-on to the camera"),
+    LUNGE("Lunge", "Lunge or split squat. Whole body in frame, side-on to the camera", goesDown = true),
+    DEADLIFT("Deadlift", "Deadlift or hip hinge. Whole body in frame, side-on to the camera", goesDown = true),
     LATERAL_RAISE("Lateral raise", "Upper body and both arms in frame, facing the camera"),
     BENT_OVER_ROW("Bent-over row", "Whole body in frame, side-on to the camera"),
     GLUTE_BRIDGE("Glute bridge", "Bridge or hip thrust. Lying side-on to the camera, whole body in frame"),
@@ -57,6 +59,13 @@ data class Fault(
     /** Read aloud; kept short. */
     val spoken: String,
     val joints: Set<Joint>,
+)
+
+/** The height a joint has to reach for the repetition to count in full, where the picture can show it. */
+data class Goal(
+    val joint: Joint,
+    /** In pixels of the camera image, like the joints. */
+    val y: Float,
 )
 
 /** Where in a repetition the movement is. */
@@ -121,6 +130,8 @@ data class Feedback(
     val readings: List<Reading> = emptyList(),
     /** Null when the exercise has no phases, or nobody is in position. */
     val phase: Phase? = null,
+    /** The line to reach, for the exercises where it is a height in the picture. */
+    val goal: Goal? = null,
 ) {
     val totalReps: Int get() = goodReps + badReps
 

@@ -8,8 +8,8 @@ import type { JointName } from './body'
 export interface GymNative {
   /** JSON of DeviceInfo. */
   deviceInfo(): string
-  /** Opens the camera coach for one exercise (a NativeExercise name such as "SQUAT"). */
-  startCoaching(exercise: string): void
+  /** Opens the camera coach for one exercise (a NativeExercise name such as "SQUAT"), in the interface's language. */
+  startCoaching(exercise: string, language: string): void
   /** Opens the processor test screen. */
   openProcessorTest(): void
   /** JSON of SetRecord for the most recent set, or "" if there is none yet. */

@@ -1,18 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <style name="Theme.GymAssistant" parent="Theme.Material3.Dark.NoActionBar">
-        <item name="colorPrimary">@color/info</item>
-        <item name="colorOnPrimary">@color/on_info</item>
+        <item name="colorPrimary">@color/text_primary</item>
+        <item name="colorOnPrimary">@color/bg</item>
         <item name="colorPrimaryContainer">@color/surface_high</item>
         <item name="colorOnPrimaryContainer">@color/text_primary</item>
         <item name="colorSecondary">@color/good</item>
         <item name="colorOnSecondary">@color/on_good</item>
-        <item name="colorSecondaryContainer">#1D3A4A</item>
+        <item name="colorSecondaryContainer">@color/surface_high</item>
         <item name="colorOnSecondaryContainer">@color/text_primary</item>
         <item name="colorSurface">@color/surface</item>
         <item name="colorOnSurface">@color/text_primary</item>
         <item name="colorOnSurfaceVariant">@color/text_secondary</item>
         <item name="colorOutline">@color/outline</item>
+        <item name="colorSurfaceContainerLow">@color/bg</item>
         <item name="colorError">@color/fault</item>
         <item name="android:colorBackground">@color/bg</item>
         <item name="android:windowBackground">@color/bg</item>
@@ -20,19 +21,58 @@
         <item name="android:navigationBarColor">@android:color/transparent</item>
     </style>
 
+    <!-- The camera coach: the darkest stage, and sheets in the shape of the web interface's. -->
+    <style name="Theme.GymAssistant.Coach">
+        <item name="android:windowBackground">@color/stage_0</item>
+        <item name="android:fontFamily">@font/readex</item>
+        <item name="bottomSheetDialogTheme">@style/CoachSheet</item>
+    </style>
+
+    <style name="CoachSheet" parent="ThemeOverlay.Material3.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/CoachSheetShape</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+
+    <style name="CoachSheetShape" parent="Widget.Material3.BottomSheet.Modal">
+        <item name="backgroundTint">@color/bg</item>
+        <item name="shapeAppearanceOverlay">@style/CoachSheetCorners</item>
+    </style>
+
+    <style name="CoachSheetCorners">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSizeTopLeft">28dp</item>
+        <item name="cornerSizeTopRight">28dp</item>
+    </style>
+
+    <style name="RoundButton">
+        <item name="android:layout_width">64dp</item>
+        <item name="android:layout_height">64dp</item>
+        <item name="android:background">@drawable/round_surface</item>
+        <item name="android:scaleType">center</item>
+    </style>
+
+    <style name="SheetTitle">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFamily">@font/barlow</item>
+        <item name="android:textFontWeight" tools:targetApi="28">600</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textSize">26sp</item>
+        <item name="android:accessibilityHeading" tools:targetApi="28">true</item>
+    </style>
+
     <!-- Dark from the first frame, so the web interface never flashes white while it loads. -->
     <style name="Theme.GymAssistant.Web">
         <item name="android:windowBackground">@color/bg</item>
     </style>
 
-    <style name="SectionLabel">
+    <style name="SheetLabel">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">20dp</item>
         <item name="android:textColor">@color/text_secondary</item>
-        <item name="android:textSize">12sp</item>
-        <item name="android:textAllCaps">true</item>
-        <item name="android:letterSpacing">0.08</item>
-        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textSize">14sp</item>
     </style>
 
     <style name="ToggleButton" parent="Widget.Material3.Button.OutlinedButton">

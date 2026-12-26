@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What the coach runs on: of interest to a few, so it is out of the way of the picture. -->
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/engineSheet"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="20dp"
+        android:paddingTop="28dp"
+        android:paddingBottom="28dp">
+
+        <TextView
+            android:id="@+id/resetButton"
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:background="@drawable/pill_quiet"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:text="@string/coach_restart"
+            android:textColor="@color/text_primary"
+            android:textFontWeight="500"
+            android:textSize="17sp"
+            tools:targetApi="28" />
+
+        <TextView
+            style="@style/SheetTitle"
+            android:layout_marginTop="28dp"
+            android:text="@string/coach_engine" />
+
+        <TextView
+            android:id="@+id/engineStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:textAlignment="viewStart"
+            android:textColor="@color/text_secondary"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/statsText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFeatureSettings="tnum"
+            android:textAlignment="viewStart"
+            android:textColor="@color/text_quiet"
+            android:textSize="14sp" />
+
+        <com.google.android.material.button.MaterialButtonToggleGroup
+            android:id="@+id/computeGroup"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            app:selectionRequired="true"
+            app:singleSelection="true">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/computeCpu"
+                style="@style/ToggleButton"
+                android:text="@string/cpu" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/computeGpu"
+                style="@style/ToggleButton"
+                android:text="@string/gpu" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/computeNpu"
+                style="@style/ToggleButton"
+                android:text="@string/npu" />
+        </com.google.android.material.button.MaterialButtonToggleGroup>
+
+        <TextView
+            style="@style/SheetLabel"
+            android:text="@string/model" />
+
+        <com.google.android.material.button.MaterialButtonToggleGroup
+            android:id="@+id/modelGroup"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            app:selectionRequired="true"
+            app:singleSelection="true">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/modelLightning"
+                style="@style/ToggleButton"
+                android:text="@string/model_lightning" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/modelThunder"
+                style="@style/ToggleButton"
+                android:text="@string/model_thunder" />
+        </com.google.android.material.button.MaterialButtonToggleGroup>
+
+        <TextView
+            style="@style/SheetLabel"
+            android:text="@string/cpu_threads" />
+
+        <com.google.android.material.button.MaterialButtonToggleGroup
+            android:id="@+id/threadGroup"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            app:selectionRequired="true"
+            app:singleSelection="true">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/threads1"
+                style="@style/ToggleButton"
+                android:text="@string/threads_1" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/threads2"
+                style="@style/ToggleButton"
+                android:text="@string/threads_2" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/threads4"
+                style="@style/ToggleButton"
+                android:text="@string/threads_4" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/threadsAll"
+                style="@style/ToggleButton"
+                android:text="@string/threads_all" />
+        </com.google.android.material.button.MaterialButtonToggleGroup>
+
+        <TextView
+            style="@style/SheetLabel"
+            android:text="@string/core_activity" />
+
+        <com.gymassistant.ui.CoreStripView
+            android:id="@+id/coreStrip"
+            android:layout_width="match_parent"
+            android:layout_height="84dp"
+            android:layout_marginTop="10dp" />
+
+        <TextView
+            android:id="@+id/testButton"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="20dp"
+            android:background="@drawable/pill_quiet"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:text="@string/open_processor_test"
+            android:textColor="@color/text_primary"
+            android:textSize="15sp" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

@@ -37,7 +37,7 @@ function useRest(): number {
 export function ReportScreen({ setId }: { setId: string }) {
   const { t, lang } = useI18n()
   const list = useHistory()
-  const stored = useMemo(() => resolveSet(setId, list), [setId, list, lang])
+  const stored = useMemo(() => resolveSet(setId, list, lang), [setId, list, lang])
   if (!stored) {
     return (
       <main className="screen">

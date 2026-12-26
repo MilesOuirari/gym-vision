@@ -109,7 +109,8 @@ class LungeAnalyzer : RepExerciseAnalyzer(ExerciseType.LUNGE) {
                 if (tilt > MAX_TORSO_TILT) add(chestDown)
             }
         }
-        return Measurement.Ready(progress, faults, Geometry.angle(hip, knee, ankle), front.knee, readings)
+        val goal = Goal(front.hip, knee.y - Geometry.distance(hip, knee) * Geometry.cosDegrees(DEEP_THIGH_ANGLE))
+        return Measurement.Ready(progress, faults, Geometry.angle(hip, knee, ankle), front.knee, readings, goal)
     }
 
     companion object {

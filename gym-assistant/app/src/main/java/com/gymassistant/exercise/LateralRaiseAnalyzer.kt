@@ -139,7 +139,9 @@ class LateralRaiseAnalyzer : RepExerciseAnalyzer(ExerciseType.LATERAL_RAISE) {
                 if (abs(tilt - tiltAtRest) > MAX_LEAN) add(leaning)
             }
         }
-        return Measurement.Ready(progress, faults, armAngle, angleSide.shoulder, readings)
+        val shoulder = pose[angleSide.shoulder]
+        val goal = Goal(angleSide.elbow, shoulder.y + Geometry.distance(shoulder, pose[angleSide.elbow]) * Geometry.cosDegrees(RAISED_ARM_ANGLE))
+        return Measurement.Ready(progress, faults, armAngle, angleSide.shoulder, readings, goal)
     }
 
     /**

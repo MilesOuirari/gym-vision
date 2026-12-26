@@ -153,30 +153,32 @@ one thing only: fetching the live voice or the coach's bigger language model, if
 
 **Coaching screen**
 
-- Live camera picture with the detected skeleton drawn over it. Joints involved in a fault turn red.
+- Redrawn in 2.14 after the app's own design (`design/design-concept.md`): the camera picture on top, and
+  below it one number and one word large enough to read from three metres. Before a set it shows how
+  to stand, with a figure doing the exercise.
+- A fine skeleton lies over the picture. Limbs involved in a fault glow rose.
+- **Two lines that have to meet** in the squat, the lunge and the lateral raise: a dotted one where the
+  hips or arms should get to, and one that moves with you. The other exercises have a small rail at the side.
 - Thirteen exercises: squat, push-up, bicep curl, shoulder press, boxing (straight punches), plank,
   lunge, deadlift / hip hinge, lateral raise, bent-over row, glute bridge / hip thrust,
   sit-up / crunch, jumping jack.
-- A rep counter that separates good reps from reps with a fault, a range-of-motion gauge, and a
-  one-line instruction ("Too shallow — thighs down to parallel"). The verdict on each rep can also
-  be spoken.
+- A count of the clean reps, a cue in two parts ("Too shallow", "Thighs down to parallel") and a mark
+  that differs in shape as well as colour: ring, triangle, diamond. The verdict on each rep can also be spoken.
 - **A score out of 100 for every rep**, from graded checks (depth, knee width, torso lean, body
-  line, elbow drift, lockout, evenness, lowering time…). A tile per rep and the score of the set
-  are shown under the camera picture.
-- **Live measurements on the picture**: a numbered marker on each joint being measured, the list
-  of those numbers as they change, and the phase of the rep (for a squat: stand · down · bottom · up).
-- A processor switch: **CPU** (1, 2, 4 or all threads), **GPU**, **NPU**. The status line shows
-  what the model is really running on, the time per frame and the frame rate. If the chosen
-  processor is not available the app says why and carries on with the CPU.
-- A strip with the current frequency of every CPU core, grouped by cluster.
+  line, elbow drift, lockout, evenness, lowering time…). A bar per rep and the score of the set
+  are shown under the number.
+- English, German, French and Arabic, on the screen and in the voice. All its sentences are in one
+  file, `app/src/main/resources/coach_words.txt`, which the set report reads too.
+- The button at the top right opens the technical side: start the set again, **CPU** (1, 2, 4 or all
+  threads), **GPU** or **NPU**, the model, the time per frame, the frame rate, the frequency of every
+  CPU core and the processor test. If the chosen processor is not available the app says why and
+  carries on with the CPU.
 
-**Set report screen** ("Set report")
+**Set report**
 
-After a set: its score and a one-line verdict, the score of every rep, and for each check the
-value it measured in every rep with the verdict (on target / borderline / fix). Below that, what
-already works, up to three things to work on next ("Sit deeper… Now 59°; aim for 72° or more"),
-and notes such as the way up getting slower toward the end of the set. A set is not saved; it is
-gone when a new one starts or the app is closed.
+"Finish set" goes back to the interface, which shows the score and a one-line verdict, the score of
+every rep, what went well, up to three things to work on next ("Sit deeper… Now 59°; aim for 72° or
+more") with a 3D replay, and notes such as the way up getting slower toward the end of the set.
 
 **Processor test screen** ("Test every core, the GPU and the NPU")
 
@@ -376,7 +378,7 @@ Source layout, under `app/src/main/java/com/gymassistant/`:
 | `vision` | the camera behind the web pages: naming machines and food, the calorie estimate, the ARCore plate ruler (`PlateRuler`, `PlateGeometry`) |
 | `soc` | chip name, CPU cores and clusters, core pinning, GPU name |
 | `live` | the models that are fetched on request (`Pack`, `LiveDownload`), the bigger language model (`ThinkSession`), the live voice: microphone, finding the end of a sentence, playing the answer |
-| `ui` | the three screens, the camera overlay and the rep score tiles |
+| `ui` | the web interface's frame, the camera coach and its overlay, the processor test |
 
 ## What has been verified, and what has not
 
@@ -416,7 +418,8 @@ Changed since then, and **not yet re-run on the phone**:
   `tools/know/README.md`. Neither its speed and memory on a phone nor the download there have been
   tried, and the `talk8` build has never been run: it is compiled only. The instructions for machines
   and exercises in German, French and Arabic were translated by a language model. It is no medical advice.
-- The camera coach still speaks and writes English only.
+- The camera coach's new screen (2.14) was looked at in drawn pictures only, in all four languages, not on
+  a phone. Its German, French and Arabic sentences have not been read by a native speaker.
 - The coach's plans follow common training guidelines. No trainer or doctor has checked them, and
   nobody has trained with them for weeks. Pulse zones come from a formula that can be off by 10
   beats and more. German, French and Arabic texts have not been read by a native speaker.
@@ -475,8 +478,8 @@ Where this was written:
 - The squat checker was replayed on real footage: the poses each of the four models produced on a
   video of two barbell squats (see credits) give exactly two good reps, no false faults, scores
   of 97–100 and no check marked "fix".
-- The workout screen's score card, the set report and the camera overlay are built and drawn to
-  pictures by tests (`ScreenTest`, pictures in `app/build/renders`), and were looked at.
+- The camera coach's screen, its overlay and its two sheets are built and drawn to pictures by tests
+  (`ScreenTest`, pictures in `app/build/renders`), and were looked at.
 - All four models find the processor test's drawn figure (mean joint error 2–3 % of the image).
 - The release APK of version 1.1 installed and started on an Android 13 emulator and stayed up.
   Version 1.2 builds; its start-up was checked only by the screen tests, not on the emulator.
@@ -496,6 +499,7 @@ Not verified:
 
 ## Credits and licences
 
+- Fonts: Barlow and Readex Pro, SIL Open Font License 1.1 (`app/src/main/assets/licences`).
 - Vitamins and minerals per food: [ANSES-CIQUAL food composition table 2020](https://ciqual.anses.fr/),
   Licence Ouverte (Etalab). Built with `web/src/nutrition/tools/build_micros.py`; 236 of 243 foods, 43 of them
   from a near relative. Needs and safe limits: EFSA; the source of each number is in the app.

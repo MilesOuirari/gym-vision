@@ -4,6 +4,7 @@ import com.gymassistant.pose.Keypoint
 import kotlin.math.abs
 import kotlin.math.acos
 import kotlin.math.atan2
+import kotlin.math.cos
 import kotlin.math.hypot
 
 /** 2-D geometry on keypoints. All angles are in degrees. */
@@ -33,6 +34,8 @@ object Geometry {
 
     /** How far the line through [a] and [b] tilts away from horizontal, in [0, 90]. */
     fun tiltFromHorizontal(a: Keypoint, b: Keypoint): Float = 90f - tiltFromVertical(a, b)
+
+    fun cosDegrees(degrees: Float): Float = cos(degrees / RAD_TO_DEG)
 
     fun acosDegrees(cosine: Float): Float = acos(cosine.coerceIn(-1f, 1f)) * RAD_TO_DEG
 }

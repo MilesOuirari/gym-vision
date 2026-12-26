@@ -17,6 +17,8 @@ sealed interface Measurement {
         val angleJoint: Joint? = null,
         /** The numbers the repetition will be scored on. */
         val readings: List<Reading> = emptyList(),
+        /** The height to reach, if this exercise has one in the picture. */
+        val goal: Goal? = null,
     ) : Measurement
 }
 
@@ -147,6 +149,7 @@ abstract class RepExerciseAnalyzer(final override val type: ExerciseType) : Exer
             badReps = badReps,
             completedRep = completed,
             readings = measurement.readings,
+            goal = measurement.goal,
             phase = when {
                 !tracker.inRep -> Phase.START
                 !tracker.nearPeak(measurement.progress) -> Phase.RETURN
