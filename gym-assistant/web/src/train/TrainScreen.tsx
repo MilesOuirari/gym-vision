@@ -18,7 +18,9 @@ import { GhostButton, Pill, RoundButton, Stepper } from '../ui/controls'
 import { Icon } from '../ui/icons'
 import { DUR, EASE, rowIn, SPRING } from '../ui/motion'
 import { Sheet } from '../ui/Sheet'
-import type { Item, Workout } from './engine'
+import { type Item, setsOf, type Workout } from './engine'
+import { FindChart } from './FindChart'
+import { MORE, PIN_KG } from './finding'
 import { type BodyPart, leastOf, machine } from './machines'
 import { memory, useMemory } from './memory'
 import { SwapSheet } from './SwapSheet'
@@ -68,7 +70,7 @@ export function TrainScreen({ session = FIRST_SESSION }: { session?: Session }) 
   const closeSwap = useCallback(() => { workout.paused = false; setSwapping(null) }, [workout])
 
   return (
-    <main className="screen fixed train" data-stage={workout.stage}>
+    <main className="screen fixed train" data-stage={workout.stage} data-find={workout.finding ? (workout.asked === 'more' ? 'ask' : 'on') : showsFound(workout) ? 'found' : undefined}>
       {workout.stage === 'plan' && <Plan workout={workout} session={session} w={w} onSwap={openSwap} onStart={() => { workout.begin(); training.redraw() }} />}
       {running && <Floor training={training} w={w} onLeave={() => setLeaving(true)} onTalk={openTalk} onSwap={() => openSwap(workout.target)} />}
       {workout.stage === 'done' && <Done workout={workout} opened={training.opened} w={w} onCarryOn={() => { workout.carryOn(); training.redraw() }} />}
@@ -95,14 +97,17 @@ function MachinePicture({ id }: { id: string }) {
   return <img src={pictureOf(id)} alt="" width={84} height={84} decoding="async" />
 }
 
-function useLoad(): (kg: number) => string {
+/** The weight has just been found, and no working set done with it yet. */
+const showsFound = (w: Workout): boolean => w.stage === 'rest' && !!w.now.find?.over && w.now.find.found !== null && !w.now.done.length
+
+function useLoad(): (kg: number, pins?: boolean) => string {
   const { units } = useSettings()
   const { t, lang } = useI18n()
-  return (kg) => `${loadText(kg, units, lang)} ${t(units === 'kg' ? 'kg' : 'lb')}`
+  return (kg, pins) => (pins ? wordsIn(lang)('pins_short', { n: loadText(kg, 'pins', lang) }) : `${loadText(kg, units, lang)} ${t(units === 'kg' ? 'kg' : 'lb')}`)
 }
 
 /** "3 × 10", "3 × 30 s", with "per side" and the weight where there is one. */
-export function useAmount(): (it: Pick<Item, 'id' | 'sets' | 'reps' | 'load'>) => ReactNode {
+export function useAmount(): (it: Pick<Item, 'id' | 'sets' | 'reps' | 'load' | 'pins' | 'find'>) => ReactNode {
   const load = useLoad()
   const { lang } = useI18n()
   const w = wordsIn(lang)
@@ -112,7 +117,7 @@ export function useAmount(): (it: Pick<Item, 'id' | 'sets' | 'reps' | 'load'>) =
       <>
         <span className="ltr">{t.unit === 'secs' ? `${it.sets} × ${it.reps} ${w('sec_short')}` : w('sets_reps', { sets: it.sets, reps: it.reps })}</span>
         {t.sides && <> {w('per_side')}</>}
-        {t.step > 0 && it.load > 0 && <> · <span className="ltr">{load(it.load)}</span>{machine(it.id).pair && <> {w('per_hand')}</>}</>}
+        {t.step > 0 && it.load > 0 && !(it.find && !it.find.over) && <> · <span className="ltr">{load(it.load, it.pins)}</span>{machine(it.id).pair && <> {w('per_hand')}</>}</>}
       </>
     )
   }
@@ -130,7 +135,7 @@ function Plan({ workout, session, w, onStart, onSwap }: { workout: Workout; sess
   const row = (it: Item, i: number): ReactNode => (
     <motion.li key={it.id} {...rowIn(i, reduced)}>
       <MachinePicture id={it.id} />
-      <div><b>{machineName(it.id, lang)}</b><small className="num">{amount(it)}</small>{it.fresh && !first && it.role === 'main' && <small className="fresh">{w('first_time_here')}</small>}</div>
+      <div><b>{machineName(it.id, lang)}</b><small className="num">{amount(it)}</small>{it.find && !it.find.over ? <small className="fresh">{w('find_plan')}</small> : it.fresh && !first && it.role === 'main' && <small className="fresh">{w('first_time_here')}</small>}</div>
       {it.role === 'main' && <button type="button" className="train-swap" aria-label={`${w('swap')}: ${machineName(it.id, lang)}`} onClick={() => onSwap(workout.items.indexOf(it))}><Icon name="swap" /><span>{w('swap')}</span></button>}
     </motion.li>
   )
@@ -179,7 +184,7 @@ function Floor({ training, w, onLeave, onTalk, onSwap }: { training: Training; w
   const word = stage === 'set' && !timed && !workout.rep
   const t0 = thing(workout.now.id)
   const { round } = workout
-  const where = round ? w('round_of', { n: round.n, total: round.of }) : w('set_of', { n: workout.setNo, total: workout.now.sets })
+  const where = workout.finding ? w('test_n', { n: workout.testNo }) : round ? w('round_of', { n: round.n, total: round.of }) : w('set_of', { n: workout.setNo, total: workout.now.sets })
   const burned = burnedSoFar(workout)
   const cue = stage === 'count' ? w(workout.otherSide ? 'switch_side' : 'get_ready')
     : !demo ? ''
@@ -193,7 +198,7 @@ function Floor({ training, w, onLeave, onTalk, onSwap }: { training: Training; w
         <RoundButton label={w('leave_yes')} onClick={onLeave}><Icon name="x" /></RoundButton>
         <h2>
           {stage === 'rest' ? w('rest') : machineName(shown.id, lang)}
-          <small>{ahead ? `${w('up_next')}: ${machineName(shown.id, lang)}` : <>{where}{t0.sides && working ? <> · {w(workout.otherSide ? 'right_side' : 'left_side')}</> : t0.step > 0 && <> · <span className="ltr num">{load(workout.now.load)}</span></>}</>}</small>
+          <small>{ahead ? `${w('up_next')}: ${machineName(shown.id, lang)}` : <>{where}{t0.sides && working ? <> · {w(workout.otherSide ? 'right_side' : 'left_side')}</> : t0.step > 0 && <> · <span className="ltr num">{load(workout.asked === 'more' ? workout.finding!.tries.at(-1)!.load : workout.now.load, workout.now.pins)}</span></>}</>}</small>
         </h2>
         <RoundButton label={w(voice ? 'voice_on' : 'voice_off')} aria-pressed={voice} onClick={() => setVoice(!voice)}><Icon name={voice ? 'sound' : 'mute'} /></RoundButton>
       </div>
@@ -225,18 +230,18 @@ function Floor({ training, w, onLeave, onTalk, onSwap }: { training: Training; w
 
       <div className="train-dock">
         <p className="train-caption" aria-live="polite">{workout.paused ? w('say_paused') : caption}</p>
-        {stage === 'ready' && <Ready item={workout.now} asked={workout.asked} w={w} act={act} />}
+        {stage === 'ready' && <Ready training={training} w={w} />}
         {working && demo && (
           <>
             <div className="train-cue">
               <b>{cue}</b>
-              <span className="num">{timed ? w('of_secs', { n: workout.now.reps }) : w('of_n', { n: workout.now.reps })}</span>
+              <span className="num">{timed ? w('of_secs', { n: workout.now.reps }) : w('of_n', { n: workout.goal })}</span>
             </div>
-            {timed ? <SecondsLine workout={workout} label={w('how_to_move')} /> : <TempoLine demo={demo} workout={workout} reps={workout.now.reps} label={w('how_to_move')} />}
+            {timed ? <SecondsLine workout={workout} label={w('how_to_move')} /> : <TempoLine demo={demo} workout={workout} reps={workout.goal} label={w('how_to_move')} />}
           </>
         )}
-        {stage === 'rest' && <Rest workout={workout} w={w} act={act} />}
-        {stage === 'rest' && <Burnt workout={workout} total={burned} w={w} />}
+        {stage === 'rest' && <Rest training={training} w={w} />}
+        {stage === 'rest' && !workout.finding && !showsFound(workout) && <Burnt workout={workout} total={burned} w={w} />}
 
         <div className="train-ctl">
           {stage === 'ready' && <CtlButton label={w('swap')} icon="swap" onClick={onSwap} />}
@@ -261,21 +266,24 @@ function CtlButton({ label, icon, onClick, big, strong }: { label: string; icon:
   )
 }
 
-function LoadStepper({ item, w, act }: { item: Item; w: W; act: Training['act'] }) {
+function LoadStepper({ item, w, act, bare }: { item: Item; w: W; act: Training['act']; bare?: boolean }) {
   const { units } = useSettings()
   const load = useLoad()
   const m = machine(item.id)
-  const step = units === 'lb' ? 5 * 0.45359237 : m.step
+  const step = item.pins ? PIN_KG : units === 'lb' ? 5 * 0.45359237 : m.step
   return (
     <div className="train-load">
-      <span>{w(m.pair ? 'each_hand' : m.by === 'barbell' ? 'with_bar' : 'weight')}</span>
-      <Stepper value={item.load} step={step} min={m.by === 'barbell' ? leastOf(m) : 0} max={500} format={load} labelLess={w('less')} labelMore={w('more')} onChange={(n) => act([{ do: 'weight', n }])} />
+      {!bare && <span>{w(m.pair ? 'each_hand' : m.by === 'barbell' ? 'with_bar' : 'weight')}</span>}
+      <Stepper value={item.load} step={step} min={item.pins ? PIN_KG : m.by === 'barbell' ? leastOf(m) : 0} max={500} format={(kg) => load(kg, item.pins)} labelLess={w('less')} labelMore={w('more')} onChange={(n) => act([{ do: 'weight', n }])} />
     </div>
   )
 }
 
-function Ready({ item, asked, w, act }: { item: Item; asked: Workout['asked']; w: W; act: Training['act'] }) {
+function Ready({ training, w }: { training: Training; w: W }) {
+  const { workout, act } = training
+  const { asked, finding, now: item } = workout
   const { lang } = useI18n()
+  const tool = hasMove(item.id) ? null : machine(item.id).by
   if (asked === 'swap') {
     return (
       <div className="train-two">
@@ -295,6 +303,12 @@ function Ready({ item, asked, w, act }: { item: Item; asked: Workout['asked']; w
   return (
     <>
       <LoadStepper item={item} w={w} act={act} />
+      {finding && !finding.tries.length && (
+        <div className="find-ways">
+          <button type="button" onClick={() => { workout.known(); training.redraw() }}>{w('i_know')}</button>
+          {(tool === 'machine' || tool === 'cable') && <button type="button" onClick={() => { workout.usePins(!item.pins); training.redraw() }}>{w(item.pins ? 'pins_off' : 'pins_on')}</button>}
+        </div>
+      )}
       <dl className="train-how">
         <dt>{w(machine(item.id).demo ? 'how_to_start' : 'how_to_sit')}</dt><dd>{howTo(item.id, 'setup', lang)}</dd>
         <dt>{w('how_to_move')}</dt><dd>{howTo(item.id, 'form', lang)}</dd>
@@ -303,17 +317,39 @@ function Ready({ item, asked, w, act }: { item: Item; asked: Workout['asked']; w
   )
 }
 
-function Rest({ workout, w, act }: { workout: Workout; w: W; act: Training['act'] }) {
+function Rest({ training, w }: { training: Training; w: W }) {
+  const { workout, act } = training
   const { lang } = useI18n()
   const amount = useAmount()
   const next = workout.next
   const done = workout.now.done[workout.now.done.length - 1]
   const body = hasMove(workout.now.id)
+  const { units } = useSettings()
+  const loadShort = (kg: number): string => loadText(kg, workout.now.pins ? 'pins' : units, lang)
   if (workout.doubt !== null) {
     return (
       <div className="train-two">
         <GhostButton onClick={() => act([{ do: 'no' }])}>{w('no')}</GhostButton>
         <Pill small onClick={() => act([{ do: 'yes' }])}>{w('yes')}</Pill>
+      </div>
+    )
+  }
+  if (workout.asked === 'more') {
+    return (
+      <div className="find-ask">
+        <div className="train-feel find-more" role="group" aria-label={w('more_q')}>
+          {MORE.map((n, i) => <button key={n} type="button" className={i && i < 5 ? 'num ltr' : ''} onClick={() => { workout.more(n); training.redraw() }}>{w(`more_${i}` as WordKey)}</button>)}
+        </div>
+      </div>
+    )
+  }
+  if (workout.finding) return <><FindChart find={workout.finding} next={workout.now.load} format={loadShort} left={w} /><LoadStepper item={workout.now} w={w} act={act} /></>
+  if (showsFound(workout)) {
+    const it = workout.now
+    return (
+      <div className="find-done">
+        <div><small>{w('your_weight')}</small><LoadStepper item={it} w={w} act={act} bare /><span>{machine(it.id).pair && <>{w('per_hand')}, </>}{w('found_for', { reps: it.reps })}</span></div>
+        <FindChart find={it.find!} next={it.find!.found!} format={loadShort} left={w} found />
       </div>
     )
   }
@@ -340,7 +376,7 @@ function Rest({ workout, w, act }: { workout: Workout; w: W; act: Training['act'
     : <div className="train-next"><MachinePicture id={next.id} /><div><small>{w('up_next')}</small><b>{machineName(next.id, lang)}</b><span className="num">{amount({ ...next, sets: next.sets - next.done.length })}</span></div></div>
 }
 
-const didOf = (items: readonly Item[]) => items.filter((x) => x.done.length).map((x) => ({ id: x.id, sets: x.done.map((d) => ({ n: d.reps, kg: d.load })) }))
+const didOf = (items: readonly Item[]) => items.filter((x) => setsOf(x).length).map((x) => ({ id: x.id, sets: setsOf(x).map((d) => ({ n: d.reps, kg: d.load })) }))
 const burnedSoFar = (workout: Workout): number => kcalOfItems(didOf(workout.items), workout.elapsed / 60_000, personOr().basics.weightKg)
 
 /** What the set just done has cost, and the whole visit up to now. */
@@ -377,7 +413,7 @@ function TalkPanel({ training, w, onClose }: { training: Training; w: W; onClose
   ]
   const head = (t: Talk): ReactNode => {
     if (t.unsure?.actions.some((a) => a.do === 'unwell')) return w('say_ask_unwell')
-    if (t.unsure) return w('did_you_mean', { what: t.unsure.actions.map((a) => meaning(a, lang, units)).join(lang === 'ar' ? '، ' : ', ') })
+    if (t.unsure) return w('did_you_mean', { what: t.unsure.actions.map((a) => meaning(a, lang, training.workout.now.pins ? 'pins' : units)).join(lang === 'ar' ? '، ' : ', ') })
     if (t.ears === 'denied') return w('mic_denied')
     if (t.ears === 'failed') return w('mic_failed')
     if (t.reply) return t.reply.text
@@ -418,13 +454,13 @@ function Done({ workout, opened, w, onCarryOn }: { workout: Workout; opened: rea
   const reduced = useReducedMotion()
   const load = useLoad()
   const next = useMemo(() => workout.learned(), [workout, workout.version])
-  const trained = workout.items.filter((x) => x.done.length)
-  const left = workout.items.filter((x) => !x.done.length || x.state === 'todo')
+  const trained = workout.items.filter((x) => setsOf(x).length)
+  const left = workout.items.filter((x) => !setsOf(x).length || x.state === 'todo')
   const moved = units === 'lb' ? Math.round(workout.moved / 0.45359237) : Math.round(workout.moved)
   const { reps, secs } = workout.amount
   const kcal = burnedSoFar(workout)
   // Each exercise with its share of the breaks, so that they add up to the total.
-  const alone = trained.map((x) => x.done.reduce((a, d) => a + kcalOfSet(x.id, { n: d.reps, kg: d.load }, personOr().basics.weightKg), 0))
+  const alone = trained.map((x) => setsOf(x).reduce((a, d) => a + kcalOfSet(x.id, { n: d.reps, kg: d.load }, personOr().basics.weightKg), 0))
   const working = alone.reduce((a, b) => a + b, 0)
   // The one big number: what was lifted, or without weights how often the body was.
   const [big, unit, label] = moved > 0 ? [moved, t(units === 'kg' ? 'kg' : 'lb'), w('stat_moved')] : reps > 0 ? [reps, '', w('stat_reps')] : [secs, w('sec_short'), w('stat_secs')]
@@ -453,10 +489,10 @@ function Done({ workout, opened, w, onCarryOn }: { workout: Workout; opened: rea
               <MachinePicture id={it.id} />
               <div>
                 <b>{machineName(it.id, lang)}</b>
-                <small className="num ltr">{it.done.map((d) => d.reps).join(' · ')}{thing(it.id).unit === 'secs' ? ` ${w('sec_short')}` : ''}{thing(it.id).step ? <> × {load(it.done[it.done.length - 1].load)}</> : null}</small>
+                <small className="num ltr">{setsOf(it).slice(it.done.length ? it.find?.tries.length ?? 0 : 0).map((d) => d.reps).join(' · ')}{thing(it.id).unit === 'secs' ? ` ${w('sec_short')}` : ''}{thing(it.id).step ? <> × {load(setsOf(it).at(-1)!.load, it.pins)}</> : null}</small>
                 {working > 0 && kcal > 0 && <small className="num burnt">{Math.max(1, Math.round((kcal * alone[i]) / working))} kcal</small>}
               </div>
-              {next[it.id] && <em><small>{w('next_time')}</small><span className="num ltr">{next[it.id].reps}{thing(it.id).unit === 'secs' ? ` ${w('sec_short')}` : ''}{thing(it.id).step ? <> × {load(next[it.id].load)}</> : null}</span></em>}
+              {next[it.id] && <em><small>{w('next_time')}</small><span className="num ltr">{next[it.id].reps}{thing(it.id).unit === 'secs' ? ` ${w('sec_short')}` : ''}{thing(it.id).step ? <> × {load(next[it.id].load, it.pins)}</> : null}</span></em>}
             </motion.li>
           ))}
         </ol>

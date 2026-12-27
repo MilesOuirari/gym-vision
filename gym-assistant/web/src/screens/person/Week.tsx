@@ -9,7 +9,8 @@ import { type Fact, facts } from '../../person/week'
 import { useToday } from '../../person/use'
 import { type P, usePersonWords } from '../../person/words'
 import { thing } from '../../train/things'
-import { loadText, machineName } from '../../train/words'
+import { isPins } from '../../train/memory'
+import { loadText, machineName, wordsIn } from '../../train/words'
 import { BodyStage } from '../../ui/BodyStage'
 import { TopBar } from '../../ui/controls'
 import { Icon } from '../../ui/icons'
@@ -28,7 +29,7 @@ export function useFactText(): (f: Fact) => string {
   return (f) => {
     switch (f.k) {
       case 'better': case 'heavier': {
-        const n = (x: number): string => (f.k === 'heavier' ? `${loadText(x, units, lang)} ${t(units === 'kg' ? 'kg' : 'lb')}` : thing(f.id).unit === 'secs' ? p('secs', { n: x }) : p('reps', { n: x }))
+        const n = (x: number): string => (f.k === 'heavier' ? isPins(f.id) ? wordsIn(lang)('pins_n', { n: loadText(x, 'pins', lang) }) : `${loadText(x, units, lang)} ${t(units === 'kg' ? 'kg' : 'lb')}` : thing(f.id).unit === 'secs' ? p('secs', { n: x }) : p('reps', { n: x }))
         return p(`fact_${f.k}`, { name: machineName(f.id, lang), from: n(f.from), to: n(f.to), weeks: f.weeks })
       }
       case 'low': return p('fact_low', { muscle: muscleTitle(f.muscle, lang), n: f.sets })

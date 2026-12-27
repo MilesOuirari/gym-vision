@@ -98,6 +98,26 @@ const UNIT_MIN = any('min', 'دقيقه', 'دقايق', 'دقائق')
 const UNIT_SEC = any(' sec', 'second', 'sekund', 'ثاني', 'ثواني')
 const RESTING = any('rest', 'break', 'pause', 'repos', 'recup', 'راحه', 'استراحه', 'ارتاح')
 
+const COUNTED: ReadonlyArray<readonly [number, RegExp]> = [
+  [15, any('lots', 'loads', 'many', 'endless', 'forever', 'tons', 'viele', 'ewig', 'locker', 'beaucoup', 'plein', 'encore longtemps', 'كثير', 'اكثر بكثير')],
+  [0, any(' none ', ' zero ', ' nothing ', ' not one ', ' no more ', ' keine', ' null ', ' nichts', ' aucune? ', ' rien ', ' plus une ', ' zero ', 'ولا واحد', ' صفر ', 'ولا تكرار', 'لا شي')],
+  [1, any(' (one|eine?r?s?|une?) ', 'واحد')], [2, any(' (two|zwei|deux|a couple|ein paar) ', 'اثنان', 'اثنين', 'تكرارين')], [3, any(' (three|drei|trois) ', 'ثلاث')], [4, any(' (four|vier|quatre) ', 'اربع')],
+  [5, any(' (five|fuenf|funf|cinq) ', 'خمس')], [6, any(' (six|sechs) ', ' ست')], [7, any(' (seven|sieben|sept) ', 'سبع')], [8, any(' (eight|acht|huit) ', 'ثمان')], [9, any(' (nine|neun|neuf) ', 'تسع')], [10, any(' (ten|zehn|dix) ', 'عشر')],
+]
+/** The answer to "How many more could you have done?"; null when the sentence is about something else. */
+export function howManyMore(text: string): number | null {
+  const s = plain(text)
+  // Longer sentences are about more than a number, and a weight is not a count.
+  if (s.trim().split(' ').length > 7 || KG.test(s) || UNIT_MIN.test(s) || UNIT_SEC.test(s) || UNIT_SETS.test(s)) return null
+  const digits = [...s.matchAll(/\d+/g)].map((m) => Number(m[0])).filter((n) => n <= 30)
+  if (digits.length) return digits.reduce((a, b) => a + b, 0) / digits.length
+  // "Two or three": the lower one is nearer the truth for the weight.
+  // "One" is a count on its own ("maybe one more"), and hardly ever in "this one is taken".
+  const words = s.trim().split(' ').length
+  const said = COUNTED.filter(([n, re]) => (n !== 1 || words <= 3) && re.test(s)).map(([n]) => n)
+  return said.length ? (said.includes(15) ? 15 : Math.min(...said)) : null
+}
+
 /** The best a list of key words can do. One action, sometimes two. */
 export function byRules(text: string, asked: Asked = 'none'): Action[] {
   const warning = alarm(text)
@@ -113,7 +133,7 @@ export function byRules(text: string, asked: Asked = 'none'): Action[] {
     if (UNIT_SETS.test(s)) return [...found, { do: 'sets', n: Math.round(n) }]
     if (UNIT_REPS.test(s)) return [...found, { do: 'reps', n: Math.round(n) }]
     if (asked === 'weight') return [...found, { do: 'weight', n }]
-    if (asked === 'reps' || asked === 'effort') return [...found, { do: 'reps', n: Math.round(n) }]
+    if (asked === 'reps' || asked === 'more' || asked === 'effort') return [...found, { do: 'reps', n: Math.round(n) }]
   }
   for (const [action, re] of SIMPLE) if (re.test(s)) { found.push(action); break }
   return found.length ? found : [{ do: 'none' }]

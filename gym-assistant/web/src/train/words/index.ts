@@ -8,6 +8,7 @@ import type { Action } from '../actions'
 import type { Line } from '../engine'
 import { hasMove } from '../../moves/list'
 import { moveName, moveText } from '../../moves/words'
+import { PIN_KG } from '../finding'
 import { isLift } from '../machines'
 import { thing } from '../things'
 import { ar } from './ar'
@@ -25,19 +26,22 @@ export type W = (key: WordKey, vars?: Record<string, string | number>) => string
 export const wordsIn = (lang: Lang): W => (key, vars = {}) =>
   inArabic(lang, TABLES[lang][key].replace(/\{(\w+)\}/g, (m, name: string) => (name in vars ? String(vars[name]) : m)))
 
+/** How a weight is counted: some stacks only have numbers. */
+export type LoadUnit = Units | 'pins'
+
 /** A weight in the person's unit as the number on the machine: kilograms with halves, pounds in fives. */
-export const loadNumber = (kg: number, units: Units): string =>
-  units === 'lb' ? String(Math.round(kg / KG_PER_LB / 5) * 5) : String(Math.round(kg * 10) / 10)
+export const loadNumber = (kg: number, units: LoadUnit): string =>
+  units === 'pins' ? String(Math.round(kg / PIN_KG)) : units === 'lb' ? String(Math.round(kg / KG_PER_LB / 5) * 5) : String(Math.round(kg * 10) / 10)
 
 /** The same as it is written in the language: 17,5 in German and French. */
-export const loadText = (kg: number, units: Units, lang: Lang): string => {
+export const loadText = (kg: number, units: LoadUnit, lang: Lang): string => {
   const n = loadNumber(kg, units)
   return lang === 'de' || lang === 'fr' ? n.replace('.', ',') : n
 }
 
 /** "35 kilos": a voice reads the word better than the sign. */
-const spokenLoad = (kg: number, lang: Lang, units: Units): string =>
-  wordsIn(lang)(units === 'lb' ? 'pounds' : 'kilos', { n: loadText(kg, units, lang) })
+const spokenLoad = (kg: number, lang: Lang, units: LoadUnit): string =>
+  wordsIn(lang)(units === 'pins' ? 'pins_n' : units === 'lb' ? 'pounds' : 'kilos', { n: loadText(kg, units, lang) })
 
 /** The name of a machine or a movement. */
 export const machineName = (id: string, lang: Lang): string => (hasMove(id) ? moveName(id, lang) : isLift(id) ? liftText(id, lang).name : loc(equipmentById(id)?.name, lang))
@@ -59,7 +63,7 @@ export function sentence(line: Line, lang: Lang, units: Units): string {
   const key = (line.move && own in en ? own : line.key) as WordKey
   const vars: Record<string, string | number> = {}
   for (const [name, value] of Object.entries(line.vars ?? {})) {
-    if (name === 'load' && typeof value === 'number') vars[name] = spokenLoad(value, lang, units)
+    if (name === 'load' && typeof value === 'number') vars[name] = spokenLoad(value, lang, line.pins ? 'pins' : units)
     else if (typeof value === 'string' && value[0] === '@') vars[name] = spokenName(value.slice(1), lang)
     else if (typeof value === 'string' && value[0] === '*') vars[name] = muscleList([...thing(value.slice(1)).main], lang)
     else if (typeof value === 'string' && value[0] === '#') vars[name] = w(`part_${value.slice(1)}` as WordKey)
@@ -69,7 +73,7 @@ export function sentence(line: Line, lang: Lang, units: Units): string {
 }
 
 /** An action in words, for "Did you mean: …?". */
-export function meaning(a: Action, lang: Lang, units: Units): string {
+export function meaning(a: Action, lang: Lang, units: LoadUnit): string {
   const w = wordsIn(lang)
   switch (a.do) {
     case 'weight': return w('means_weight', { n: spokenLoad(a.n, lang, units) })

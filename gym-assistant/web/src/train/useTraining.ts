@@ -6,8 +6,9 @@ import type { CoachEvent } from '../contracts/bridge'
 import { translate } from '../i18n'
 import { bridge, type CoachLink } from '../native/bridge'
 import type { Action } from './actions'
-import { type Line, Workout } from './engine'
-import { change, personOr } from '../person/person'
+import { type Line, setsOf, Workout } from './engine'
+import type { Lifter } from './finding'
+import { change, type Person, personOr } from '../person/person'
 import { type Kind, kcalOfItems, note } from '../person/log'
 import { aroundOf, newlyPassed, type Session, validSession } from '../session/build'
 import { FIRST_WORKOUT } from './machines'
@@ -29,6 +30,12 @@ const SILENT: Talk = { ears: 'off', text: '', unsure: null }
 
 /** The first workout on machines, for someone who has not planned anything. */
 export const FIRST_SESSION: Session = validSession({ v: 1, kind: 'gym', focus: 'full', place: 'gym', style: 'sets', steps: FIRST_WORKOUT.map((x) => ({ ...x, role: 'main' })) })!
+
+const lifterOf = (p: Person): Lifter => ({
+  bodyKg: p.basics.weightKg, sex: p.basics.sex, age: p.basics.age, since: p.since, care: p.care,
+  // Until the questions are answered these are only assumptions.
+  push: p.asked ? p.best.push : null, pull: p.asked ? p.best.pull : null,
+})
 
 export function useTraining(session: Session) {
   const { lang, units } = useSettings()
@@ -66,7 +73,7 @@ export function useTraining(session: Session) {
 
   const workout = useMemo(() => {
     const p = personOr()
-    return new Workout({ plan: session.steps, style: session.style, around: aroundOf(p, { place: session.place }), memory: memory.get().machines, bodyKg: p.basics.weightKg, say })
+    return new Workout({ plan: session.steps, style: session.style, around: aroundOf(p, { place: session.place }), memory: memory.get().machines, bodyKg: p.basics.weightKg, lifter: lifterOf(p), say })
   }, [session, say])
   /** What this workout has opened on the way to a skill. */
   const [opened, setOpened] = useState<string[]>([])
@@ -121,7 +128,8 @@ export function useTraining(session: Session) {
     const said = text.trim().slice(0, 200)
     chatting.current++; thinker.stop()
     if (!said) { setTalk(SILENT); return }
-    const { units: u, brain: b } = live.current
+    const { units, brain: b } = live.current
+    const u = workout.now.pins ? 'pins' as const : units
     const asked = workout.asked
     const l = link.current
     if (beside(said, false)) return
@@ -151,7 +159,7 @@ export function useTraining(session: Session) {
         if (!waiting || waiting.id !== e.id) return
         window.clearTimeout(waiting.timer)
         heardFor.current = null
-        settleRef.current(understand(waiting.text, workout.asked, live.current.units, e.text ? { text: e.text, sureness: e.sureness } : null), waiting.text)
+        settleRef.current(understand(waiting.text, workout.asked, workout.now.pins ? 'pins' : live.current.units, e.text ? { text: e.text, sureness: e.sureness } : null), waiting.text)
       } else if (e.type === 'heard') {
         if (deaf.current) return
         if (e.final) tellRef.current(e.text)
@@ -195,14 +203,14 @@ export function useTraining(session: Session) {
   }, [workout])
 
   // What was learned is kept after every set, so nothing is lost if the app is closed.
-  const { setsDone } = workout
-  useEffect(() => { if (setsDone) memory.set((m) => ({ ...m, machines: { ...m.machines, ...workout.learned() } })) }, [setsDone, workout.stage, workout])
+  const { setsDone, progress } = workout
+  useEffect(() => { if (progress) memory.set((m) => ({ ...m, machines: { ...m.machines, ...workout.learned() } })) }, [progress, workout.stage, workout])
   // The long list the coach looks back on; carrying on after the end corrects the same entry.
   const entry = useRef(0)
   useEffect(() => {
     if (workout.stage !== 'done' || !setsDone) return
     entry.current ||= Date.now()
-    const items = workout.items.filter((x) => x.done.length).map((x) => ({ id: x.id, sets: x.done.map((d) => ({ n: d.reps, kg: d.load })), feel: x.done.at(-1)?.feel }))
+    const items = workout.items.filter((x) => setsOf(x).length).map((x) => ({ id: x.id, sets: setsOf(x).map((d) => ({ n: d.reps, kg: d.load })), feel: x.done.at(-1)?.feel }))
     const minutes = Math.max(1, Math.round(workout.elapsed / 60_000))
     const p = personOr()
     note({ at: entry.current, kind: session.kind as Kind, focus: session.focus, minutes, kcal: kcalOfItems(items, minutes, p.basics.weightKg), items })

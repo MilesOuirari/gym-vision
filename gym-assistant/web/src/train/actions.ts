@@ -2,7 +2,7 @@
 import type { BodyPart } from './machines'
 
 export type Ask = 'muscles' | 'setup' | 'form' | 'left' | 'why' | 'weight'
-export type Asked = 'none' | 'effort' | 'weight' | 'reps' | 'swap'
+export type Asked = 'none' | 'effort' | 'weight' | 'reps' | 'swap' | 'more'
 export type Phase = 'ready' | 'set' | 'rest'
 
 export type Action =

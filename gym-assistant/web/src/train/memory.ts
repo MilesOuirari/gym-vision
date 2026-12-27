@@ -23,7 +23,7 @@ export function validMemory(v: unknown): TrainMemory {
   const machines: Record<string, Memory> = {}
   for (const { id } of WEIGHTED) {
     const m = (o.machines as Record<string, Partial<Memory>> | undefined)?.[id]
-    if (m && good(m.load, 0, 500) && good(m.reps, 1, 30)) machines[id] = { load: m.load, reps: Math.round(m.reps) }
+    if (m && good(m.load, 0, 500) && good(m.reps, 1, 30)) machines[id] = { load: m.load, reps: Math.round(m.reps), ...(m.pins === true ? { pins: true } : {}) }
   }
   // Movements of the body have no weight, and holds are counted in seconds.
   for (const { id } of MOVES) {
@@ -36,3 +36,5 @@ export function validMemory(v: unknown): TrainMemory {
 
 export const memory = persisted<TrainMemory>('gym.train.v1', EMPTY, validMemory)
 export const useMemory = (): TrainMemory => useStore(memory)
+/** Its stack has numbers instead of kilograms. */
+export const isPins = (id: string): boolean => memory.get().machines[id]?.pins === true

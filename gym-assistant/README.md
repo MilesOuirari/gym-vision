@@ -84,6 +84,13 @@ one thing only: fetching the live voice or the coach's bigger language model, if
 - Weights, repetitions, rests and stand-in machines are decided by plain rules
   (`web/src/train/engine.ts`), never by the language model. A sore joint rules out the machines
   that load it. What you managed sets the weight of the next workout.
+- **Finding your weight** (2.15). On anything you have not used before, a few light test sets of six
+  come first. After each one the trainer asks how many more you could have done, and works out the
+  weight from that (`web/src/train/finding.ts`). Nobody has to lift as much as they can. The first
+  test weight comes from body weight, sex, age, experience and push-ups, and from every machine whose
+  weight is already found, so similar machines go faster. People over 65 and those who answered yes
+  to a health question start lighter, go up in smaller steps and keep more in hand. For a stack that
+  only shows numbers the trainer counts in those numbers (one is taken as 5 kg for the calories).
 - Everything can also be done by tapping, so a microphone is not needed.
 
 **Find your machine** ("Find a machine" on Today and under Library)
@@ -420,6 +427,10 @@ Changed since then, and **not yet re-run on the phone**:
   and exercises in German, French and Arabic were translated by a language model. It is no medical advice.
 - The camera coach's new screen (2.14) was looked at in drawn pictures only, in all four languages, not on
   a phone. Its German, French and Arabic sentences have not been read by a native speaker.
+- Finding the weight (2.15) was measured on 4,000 made-up people, not on real ones: the found weight was
+  off by about 10 % on average (the simple guess used before: 50 %), in about 3 test sets for something
+  new and 2 where a similar machine was known. The made-up people misjudge what they had left by about
+  one repetition, as in published studies. How far real people are from the assumed strengths is not known.
 - The coach's plans follow common training guidelines. No trainer or doctor has checked them, and
   nobody has trained with them for weeks. Pulse zones come from a formula that can be off by 10
   beats and more. German, French and Arabic texts have not been read by a native speaker.
