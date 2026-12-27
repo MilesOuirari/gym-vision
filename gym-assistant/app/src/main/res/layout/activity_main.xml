@@ -179,6 +179,76 @@
             android:layout_marginTop="6dp"
             android:visibility="gone" />
 
+        <!-- Before a heavy lift: what is on the bar. The spotter needs it to say what comes next. -->
+        <LinearLayout
+            android:id="@+id/loadRow"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:layout_marginTop="12dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/liftName"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginEnd="12dp"
+                android:layout_weight="1"
+                android:background="?attr/selectableItemBackground"
+                android:clickable="true"
+                android:drawablePadding="4dp"
+                android:ellipsize="end"
+                android:focusable="true"
+                android:gravity="center_vertical|start"
+                android:maxLines="2"
+                android:textAlignment="viewStart"
+                android:textColor="@color/text_secondary"
+                android:textSize="15sp" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="60dp"
+                android:background="@drawable/stepper"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageButton
+                    android:id="@+id/loadLess"
+                    style="@style/RoundButton"
+                    android:layout_width="60dp"
+                    android:layout_height="60dp"
+                    android:contentDescription="@string/spot_less"
+                    android:src="@drawable/ic_minus" />
+
+                <TextView
+                    android:id="@+id/loadValue"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:accessibilityLiveRegion="polite"
+                    android:fontFamily="@font/barlow"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:minWidth="104dp"
+                    android:paddingHorizontal="6dp"
+                    android:textColor="@color/text_primary"
+                    android:textFontWeight="600"
+                    android:textSize="27dp"
+                    android:textStyle="bold"
+                    tools:ignore="SpUsage"
+                    tools:targetApi="28" />
+
+                <ImageButton
+                    android:id="@+id/loadMore"
+                    style="@style/RoundButton"
+                    android:layout_width="60dp"
+                    android:layout_height="60dp"
+                    android:contentDescription="@string/spot_more"
+                    android:src="@drawable/ic_plus" />
+            </LinearLayout>
+        </LinearLayout>
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="64dp"

@@ -3,6 +3,7 @@ package com.gymassistant.ui
 import android.animation.ValueAnimator
 import android.content.Context
 import android.graphics.Canvas
+import android.graphics.DashPathEffect
 import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.RectF
@@ -250,10 +251,30 @@ class RepStripView @JvmOverloads constructor(context: Context, attrs: AttributeS
     private var reps: List<RepResult> = emptyList()
     private var held: Long? = null
     private var bestHeld = 0L
+    /** With the spotter the bars are speeds, and this is the one at which nothing is left. */
+    private var limit: Float? = null
+    private val bed = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.STROKE
+        color = CoachStyle.color(context, R.color.stage_0)
+    }
+    private val dotted = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.STROKE
+        strokeCap = Paint.Cap.ROUND
+        strokeWidth = 3f * density
+        color = CoachStyle.color(context, R.color.info)
+        pathEffect = DashPathEffect(floatArrayOf(0.1f, 8f * density), 0f)
+    }
     private var rise = 1f
     private var animator: ValueAnimator? = null
 
+    /** @param limit the speed, in m/s, of a last possible rep */
+    fun setSpeeds(reps: List<RepResult>, limit: Float) {
+        setReps(reps)
+        this.limit = limit
+    }
+
     fun setReps(reps: List<RepResult>) {
+        limit = null
         val added = reps.size == this.reps.size + 1
         this.reps = reps.toList()
         held = null
@@ -296,7 +317,9 @@ class RepStripView @JvmOverloads constructor(context: Context, attrs: AttributeS
         val wide = (width - gap * (slots - 1)) / slots
         val capSize = min(11f * density, wide)
         val room = height - capSize - 5f * density
-        val best = shown.maxByOrNull { it.score }?.takeIf { it.correct && shown.size > 1 }
+        val limit = limit
+        val fastest = shown.mapNotNull { it.speed }.maxOrNull()
+        val best = shown.maxByOrNull { it.score }?.takeIf { it.correct && shown.size > 1 && limit == null }
         for (slot in 0 until slots) {
             val left = slot * (wide + gap)
             val rep = shown.getOrNull(slot)
@@ -309,7 +332,8 @@ class RepStripView @JvmOverloads constructor(context: Context, attrs: AttributeS
             val grade = CoachStyle.gradeOf(rep)
             val growth = if (rep === shown.last()) rise else 1f
             // Scores live between 58 and 96: the scale is stretched there, as in the set report.
-            val tall = room * ((rep.score - 58) / 38f).coerceIn(0.14f, 1f) * growth
+            val share = if (limit == null) (rep.score - 58) / 38f else (rep.speed ?: 0f) / (fastest ?: 1f)
+            val tall = room * share.coerceIn(0.14f, 1f) * growth
             fill.color = if (grade == Grade.ON_TARGET) CoachStyle.color(context, R.color.text_primary) else CoachStyle.gradeColor(context, grade)
             bar(left, height - tall, left + wide, height.toFloat())
             canvas.drawPath(path, fill)
@@ -317,6 +341,16 @@ class RepStripView @JvmOverloads constructor(context: Context, attrs: AttributeS
                 mark.draw(canvas, grade, left + wide / 2f, height - tall - 5f * density - capSize / 2f, capSize, CoachStyle.gradeColor(context, grade), tick = false)
             }
         }
+        if (limit != null && fastest != null) drawLimit(canvas, limit, fastest, room)
+    }
+
+    /** The person's limit: when the bars come down to it, the set is over. */
+    private fun drawLimit(canvas: Canvas, limit: Float, fastest: Float, room: Float) {
+        val y = height - room * (limit / fastest).coerceIn(0.05f, 1f)
+        // A dark bed keeps the dots readable where they cross the light bars.
+        bed.strokeWidth = 5f * density
+        canvas.drawLine(3f * density, y, width - 3f * density, y, bed)
+        canvas.drawLine(6f * density, y, width - 6f * density, y, dotted)
     }
 
     private fun bar(left: Float, top: Float, right: Float, bottom: Float) {

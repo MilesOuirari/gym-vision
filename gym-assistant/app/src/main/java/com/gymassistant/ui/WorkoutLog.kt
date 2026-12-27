@@ -2,6 +2,8 @@ package com.gymassistant.ui
 
 import com.gymassistant.exercise.ExerciseType
 import com.gymassistant.exercise.RepResult
+import com.gymassistant.spot.Spot
+import com.gymassistant.spot.SpotSetup
 
 /**
  * The repetitions of the set in progress, shared by the workout screen, the set report and the
@@ -19,6 +21,17 @@ object WorkoutLog {
 
     /** The movement of each repetition, in the order of [reps]; [RepMotion.EMPTY] where none was recorded. */
     val motions: List<RepMotion> get() = motionList
+
+    /** What the spotter saw of the set, and the weight it was done with; null in the exercises it does not watch. */
+    var spot: Spot? = null
+        private set
+    var spotSetup: SpotSetup? = null
+        private set
+
+    fun spotted(spot: Spot?, setup: SpotSetup?) {
+        this.spot = spot
+        spotSetup = setup
+    }
 
     /** Changes whenever a new set starts, so that a set can be told apart from the one before. */
     var setId: Long = 0
@@ -50,6 +63,8 @@ object WorkoutLog {
     private fun startSet() {
         list.clear()
         motionList.clear()
+        spot = null
+        spotSetup = null
         finishedAtMs = 0
         setId++
     }

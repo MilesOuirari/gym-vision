@@ -352,7 +352,7 @@ class WebActivity : AppCompatActivity(), NativeBridge.Host {
     private fun deliverSet() {
         val web = webView ?: return
         if (!pageReady || WorkoutLog.reps.isEmpty()) return
-        val key = "${WorkoutLog.setId}/${WorkoutLog.reps.size}"
+        val key = "${WorkoutLog.setId}/${WorkoutLog.reps.size}/${WorkoutLog.spot?.failed == true}"
         if (key == deliveredSet) return
         val json = SetRecordJson.ofWorkoutLog()
         val script = "(function(){if(typeof window.onNativeSet!=='function')return false;" +
@@ -404,10 +404,10 @@ class WebActivity : AppCompatActivity(), NativeBridge.Host {
         ""
     }
 
-    override fun openCoach(exercise: ExerciseType, language: String) {
+    override fun openCoach(exercise: ExerciseType, language: String, spot: String) {
         if (isFinishing || isDestroyed) return
         CoachLanguage.set(this, language)
-        startActivity(Intent(this, MainActivity::class.java).putExtra(MainActivity.EXTRA_EXERCISE, exercise.name))
+        startActivity(Intent(this, MainActivity::class.java).putExtra(MainActivity.EXTRA_EXERCISE, exercise.name).putExtra(MainActivity.EXTRA_SPOT, spot))
     }
 
     override fun openProcessorTest() {

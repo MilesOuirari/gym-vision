@@ -43,7 +43,7 @@ const FAR = 8, ENDLESS = 13
 export const UP = { far: 1.2, endless: 1.45 }
 
 /** Weight for `reps` repetitions out of the best single lift, and back (Epley). */
-const share = (reps: number): number => 1 / (1 + reps / 30)
+export const share = (reps: number): number => 1 / (1 + reps / 30)
 export const bestOf = (load: number, reps: number): number => load / share(reps)
 
 const UPPER: readonly Job[] = ['push', 'pull']
@@ -90,7 +90,7 @@ export function guess(m: GuidedMachine, p: Lifter, known: Readonly<Record<string
   return { best: start * Math.exp(sum / weight), sure: near >= 1 }
 }
 
-const below = (kg: number, g: Grain): number => Math.max(g.least, Math.floor(kg / g.step + 0.02) * g.step)
+export const below = (kg: number, g: Grain): number => Math.max(g.least, Math.floor(kg / g.step + 0.02) * g.step)
 
 /** The first test set: clearly too light for almost everybody. */
 export const firstTry = (g: Guess, p: Lifter, grain: Grain): number => below(g.best * (gentle(p) ? 0.35 : g.sure ? 0.6 : 0.55), grain)

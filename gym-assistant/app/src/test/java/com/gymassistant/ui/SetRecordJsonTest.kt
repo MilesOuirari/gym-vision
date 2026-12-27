@@ -7,6 +7,11 @@ import com.gymassistant.exercise.Grade
 import com.gymassistant.exercise.Pick
 import com.gymassistant.exercise.RepResult
 import com.gymassistant.pose.Joint
+import com.gymassistant.spot.Call
+import com.gymassistant.spot.Left
+import com.gymassistant.spot.Lift
+import com.gymassistant.spot.Spot
+import com.gymassistant.spot.SpotSetup
 import org.json.JSONArray
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
@@ -62,6 +67,25 @@ class SetRecordJsonTest {
     @Test
     fun `an empty set is the empty string`() {
         assertEquals("", SetRecordJson.of(ExerciseType.SQUAT, emptyList(), emptyList(), 0))
+    }
+
+    @Test
+    fun `what the spotter saw goes along with the set`() {
+        assertFalse(record().has("spot"))
+        val spot = Spot(listOf(0.7f, null, 0.42f), scaled = true, limit = 0.28f, left = Left(1, 2, 4), call = Call.RACK)
+        val setup = SpotSetup(listOf(Lift("back_squat", "Barbell", 82.5f, 2.5f, 20f, reps = 8)), heightCm = 180f, reserve = 3, limit = 0.28f)
+        val seen = JSONObject(SetRecordJson.of(ExerciseType.SQUAT, reps(), listOf(motion(5), motion(5)), 1, spot, setup)).getJSONObject("spot")
+        assertEquals(setOf("lift", "load", "goal", "reserve", "scaled", "limit", "own", "failed", "speeds", "left"), seen.keys().asSequence().toSet())
+        assertEquals("back_squat", seen.getString("lift"))
+        assertEquals(82.5, seen.getDouble("load"), 0.001)
+        assertEquals(8 to 3, seen.getInt("goal") to seen.getInt("reserve"))
+        assertTrue(seen.getBoolean("scaled") && seen.getBoolean("own") && !seen.getBoolean("failed"))
+        assertEquals(0.42, seen.getJSONArray("speeds").getDouble(2), 0.001)
+        assertTrue(seen.getJSONArray("speeds").isNull(1))
+        assertEquals("[1,2,4]", seen.getJSONArray("left").toString())
+        val bare = JSONObject(SetRecordJson.of(ExerciseType.SQUAT, reps(), listOf(motion(5), motion(5)), 1, spot.copy(left = null))).getJSONObject("spot")
+        assertEquals(0, bare.getJSONArray("left").length())
+        assertEquals("", bare.getString("lift"))
     }
 
     @Test

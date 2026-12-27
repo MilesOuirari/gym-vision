@@ -20,6 +20,7 @@ import com.gymassistant.exercise.Pick
 import com.gymassistant.exercise.Stage
 import com.gymassistant.pose.Joint
 import com.gymassistant.pose.Pose
+import com.gymassistant.spot.Spot
 import kotlin.math.PI
 import kotlin.math.atan2
 import kotlin.math.cos
@@ -122,9 +123,27 @@ class OverlayView @JvmOverloads constructor(context: Context, attrs: AttributeSe
             val goal = feedback.goal
             if (goal != null && pose.isVisible(goal.joint)) drawGoal(canvas, pose, goal, torso, feedback) else drawRail(canvas, feedback)
         }
+        feedback.spot?.let { drawTrail(canvas, it) }
         drawBody(canvas, pose, feedback, torso, if (judged) 1f else 0.5f)
         if (judged) drawAngle(canvas, pose, feedback, torso)
         if (!judged) drawFrame(canvas) else drawLock(canvas, pose)
+    }
+
+    // --- The way of the weight ----------------------------------------------------------------
+
+    /** Where the bar has been in this repetition, fading with age. It turns rose when the lift hangs. */
+    private fun drawTrail(canvas: Canvas, spot: Spot) {
+        val way = spot.trail
+        val points = way.size / 2
+        if (points < 3) return
+        val color = if (spot.hanging || spot.failed) fault else ideal
+        for ((width, strength) in TRAIL) {
+            line.strokeWidth = width * density
+            for (i in 1 until points) {
+                line.color = withAlpha(color, strength * (0.15f + 0.85f * i / points))
+                canvas.drawLine(x(way[2 * i - 2]), y(way[2 * i - 1]), x(way[2 * i]), y(way[2 * i + 1]), line)
+            }
+        }
     }
 
     // --- The body -----------------------------------------------------------------------------
@@ -432,6 +451,9 @@ class OverlayView @JvmOverloads constructor(context: Context, attrs: AttributeSe
 
         /** The face keypoints are left out: they add clutter and no exercise uses them. */
         val BODY_JOINTS = Joint.entries.filter { it.ordinal >= Joint.LEFT_SHOULDER.ordinal }
+
+        /** Width in dp and strength of the two layers of the trail. */
+        val TRAIL = listOf(11f to 0.16f, 4f to 0.95f)
 
         val TRUNK = listOf(Joint.LEFT_SHOULDER, Joint.RIGHT_SHOULDER, Joint.LEFT_HIP, Joint.RIGHT_HIP)
 

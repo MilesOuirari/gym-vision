@@ -26,7 +26,8 @@ class NativeBridgeTest {
         override fun chipset() = "Snapdragon \"8\""
         override fun appVersion() = "1.2"
         val languages = ArrayList<String>()
-        override fun openCoach(exercise: ExerciseType, language: String) { opened += exercise; languages += language }
+        val spots = ArrayList<String>()
+        override fun openCoach(exercise: ExerciseType, language: String, spot: String) { opened += exercise; languages += language; spots += spot }
         override fun openProcessorTest() { processorTests++ }
         override fun speak(text: String, language: String, now: Boolean) { spoken += if (language == "en" && now) text else "$language ${if (now) "now" else "then"} $text" }
         val coach = ArrayList<String>()
@@ -94,12 +95,13 @@ class NativeBridgeTest {
     fun `startCoaching opens the coach for known exercises and ignores the rest`() {
         val host = FakeHost()
         val bridge = NativeBridge(host)
-        bridge.startCoaching("LUNGE", "de")
-        bridge.startCoaching("SQUAT", "xx")
-        bridge.startCoaching("YOGA", "de")
-        bridge.startCoaching(null, null)
+        bridge.startCoaching("LUNGE", "de", "{}")
+        bridge.startCoaching("SQUAT", "xx", null)
+        bridge.startCoaching("YOGA", "de", "")
+        bridge.startCoaching(null, null, null)
         assertEquals(listOf(ExerciseType.LUNGE, ExerciseType.SQUAT), host.opened)
         assertEquals(listOf("de", "en"), host.languages)
+        assertEquals(listOf("{}", ""), host.spots)
         bridge.openProcessorTest()
         assertEquals(1, host.processorTests)
     }

@@ -125,9 +125,9 @@ export const bridge = {
    * Opens the camera coach. In the browser there is no camera: a sample set "arrives" a moment
    * later through the same path a real one takes, so the report flow can be tried.
    */
-  startCoaching(exercise: string): void {
+  startCoaching(exercise: string, spot = ''): void {
     const n = native()
-    if (n) { n.startCoaching(exercise, previewLang()); return }
+    if (n) { n.startCoaching(exercise, previewLang(), spot); return }
     window.setTimeout(() => window.onNativeSet?.(JSON.stringify(sampleSet(previewLang(), Date.now()))), 700)
   },
 

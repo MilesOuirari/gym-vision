@@ -8,6 +8,7 @@ import androidx.camera.core.ImageProxy
 import com.gymassistant.exercise.ExerciseAnalyzer
 import com.gymassistant.exercise.ExerciseType
 import com.gymassistant.exercise.Feedback
+import com.gymassistant.exercise.Phrase
 import com.gymassistant.exercise.VoiceCoach
 import com.gymassistant.pose.BackLine
 import com.gymassistant.pose.BackLineReader
@@ -15,6 +16,9 @@ import com.gymassistant.pose.CropRegion
 import com.gymassistant.pose.MoveNetDecoder
 import com.gymassistant.pose.Pose
 import com.gymassistant.pose.PoseSmoother
+import com.gymassistant.spot.SpotSetup
+import com.gymassistant.spot.SpotVoice
+import com.gymassistant.spot.Spotter
 import java.nio.ByteBuffer
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
@@ -52,7 +56,7 @@ class PosePipeline(context: Context) {
         /** Frames fully processed per second, smoothed. */
         val framesPerSecond: Float,
         /** Something to say aloud, or null. */
-        val phrase: String?,
+        val phrase: Phrase?,
     )
 
     /** Called on the pipeline's thread, never on the main thread. */
@@ -65,6 +69,8 @@ class PosePipeline(context: Context) {
 
     @Volatile var config = Config()
     @Volatile var exercise = ExerciseType.SQUAT
+    /** What the spotter knows about the set, by exercise. A changed weight counts from the next frame. */
+    @Volatile var spotSetups: Map<ExerciseType, SpotSetup> = emptyMap()
     @Volatile var listener: Listener? = null
 
     /** The most recent engine state, for a screen that starts listening late. */
@@ -84,6 +90,9 @@ class PosePipeline(context: Context) {
     private var appliedConfig: Config? = null
     private var analyzer: ExerciseAnalyzer = ExerciseAnalyzer.create(exercise)
     private val voiceCoach = VoiceCoach()
+    private var spotter: Spotter? = spotterFor(exercise)
+    private val spotVoice = SpotVoice()
+    private var clockOffsetMs = 0L
     private val smoother = PoseSmoother()
     private val preprocessor = FramePreprocessor()
     private val output = FloatArray(MoveNetDecoder.OUTPUT_SIZE)
@@ -104,7 +113,7 @@ class PosePipeline(context: Context) {
         try {
             ensureEngine()
             val engine = engine ?: return
-            val now = SystemClock.elapsedRealtime()
+            val now = takenAt(image)
 
             val rotation = image.imageInfo.rotationDegrees
             val (uprightWidth, uprightHeight) = FramePreprocessor.uprightSize(image.width, image.height, rotation)
@@ -125,15 +134,24 @@ class PosePipeline(context: Context) {
 
             if (analyzer.type != exercise) {
                 analyzer = ExerciseAnalyzer.create(exercise)
+                spotter = spotterFor(exercise)
                 voiceCoach.reset()
+                spotVoice.reset()
             }
             if (resetRequested.getAndSet(false)) {
                 analyzer.reset()
+                spotter?.reset()
                 voiceCoach.reset()
+                spotVoice.reset()
             }
             val pose = if (analyzer.readsBack) smooth.withBack(backOf(rawPose, frame, image, region)) else smooth
-            val feedback = analyzer.analyze(pose)
-            val phrase = voiceCoach.phraseFor(feedback, now)
+            val judged = analyzer.analyze(pose)
+            // The spotter reads the joints as found: smoothing delays them, and more so the slower they move.
+            val feedback = spotter?.let {
+                spotSetups[judged.exercise]?.let { setup -> it.setup = setup }
+                it.watch(rawPose, judged)
+            } ?: judged
+            val phrase = spotVoice.phraseFor(feedback, now) ?: if (feedback.completedRep != null && feedback.spot != null) null else voiceCoach.phraseFor(feedback, now)?.let { Phrase(it) }
 
             inferenceMs = smoothed(inferenceMs, inferenceNs / 1_000_000f)
             if (lastFrameAtMs != 0L) frameIntervalMs = smoothed(frameIntervalMs, (now - lastFrameAtMs).toFloat())
@@ -146,6 +164,25 @@ class PosePipeline(context: Context) {
         } finally {
             image.close()
         }
+    }
+
+    private fun spotterFor(type: ExerciseType) = if (type in SpotSetup.WATCHED) Spotter(type) else null
+
+    /**
+     * When the picture was taken, on the clock of [SystemClock.elapsedRealtime]. A picture reaches this
+     * thread a varying time later, which would make a lift look faster or slower than it was.
+     */
+    private fun takenAt(image: ImageProxy): Long {
+        val now = SystemClock.elapsedRealtime()
+        val sensorMs = image.imageInfo.timestamp / 1_000_000
+        if (sensorMs <= 0) return now
+        // Cameras count from different moments: line their clock up with ours, again whenever it jumps.
+        val taken = sensorMs + clockOffsetMs
+        if (taken > now || now - taken > CLOCK_APART_MS) {
+            clockOffsetMs = now - sensorMs
+            return now
+        }
+        return taken
     }
 
     /** Releases the model. The pipeline cannot be used afterwards. */
@@ -307,5 +344,6 @@ class PosePipeline(context: Context) {
 
     private companion object {
         const val TAG = "PosePipeline"
+        const val CLOCK_APART_MS = 400L
     }
 }

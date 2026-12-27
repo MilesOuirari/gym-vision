@@ -11,7 +11,8 @@ import { back, navigate } from '../../app/router'
 import { useReducedMotion } from '../../app/settings'
 import type { Equipment } from '../../contracts/catalogue'
 import { muscleList, type MessageKey, useI18n } from '../../i18n'
-import { bridge, isNative } from '../../native/bridge'
+import { isNative } from '../../native/bridge'
+import { startCoaching } from '../../spot/spot'
 import { BodyStage } from '../../ui/BodyStage'
 import { CoachButton, Pill, RoundButton, Segmented } from '../../ui/controls'
 import { toast } from '../../ui/feedback'
@@ -58,7 +59,7 @@ function EquipmentDetail({ e, from }: { e: Equipment; from?: string }) {
   const coach = (): void => {
     if (!coached?.liveCoaching) return
     if (!isNative()) toast(t('preview_note'))
-    bridge.startCoaching(coached.liveCoaching)
+    startCoaching(coached.liveCoaching)
   }
 
   return (

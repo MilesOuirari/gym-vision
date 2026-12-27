@@ -1,0 +1,32 @@
+/* The spotter's part of the set report. */
+.spot { margin-top: 26px; }
+.spot h3 { font-size: 16px; font-weight: var(--fw-medium); }
+.spot-head { margin-top: 4px; font-size: 38px; line-height: 1.05; text-wrap: balance; }
+:root[dir="rtl"] .spot-head { font-size: 30px; line-height: 1.35; }
+.spot-sub { margin-top: 6px; font-size: 14px; line-height: 1.45; }
+.spot-curve { display: block; width: 100%; margin-top: 10px; overflow: visible; font-family: var(--font-num); font-weight: var(--fw-medium); }
+.spot-curve .sp { fill: none; stroke: var(--c-text-1); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.spot-curve .dt { fill: var(--c-text-1); stroke: var(--c-stage-1); stroke-width: 2; }
+.spot-curve .gh { fill: none; stroke: var(--c-text-3); stroke-width: 2; stroke-dasharray: 2 6; stroke-linecap: round; }
+.spot-curve .gd { fill: var(--c-stage-1); stroke: var(--c-text-3); stroke-width: 2; }
+.spot-curve .lim { stroke: var(--c-ideal); stroke-width: 2.5; stroke-dasharray: 0.1 7; stroke-linecap: round; }
+.spot-curve text { font-size: 13px; fill: var(--c-text-3); }
+.spot-curve .val { font-size: 16px; font-weight: var(--fw-semibold); fill: var(--c-text-1); }
+.spot-curve .lim-t { fill: var(--c-text-2); }
+:root[dir="rtl"] .spot-curve text { direction: rtl; }
+:root[dir="rtl"] .spot-curve .lim-t { font-family: var(--font-text); font-size: 12px; }
+.spot-curve .hit { fill: transparent; cursor: pointer; outline: none; }
+.spot-curve .hit:focus-visible { stroke: var(--c-ideal); stroke-width: 2; }
+.spot-ask { margin-top: 20px; }
+.spot-ask p { margin-top: 10px; font-size: var(--fs-small); line-height: 1.45; }
+.spot-more { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+.spot-more button { min-height: 56px; padding: 6px; border: 2px solid transparent; border-radius: 20px; background: var(--c-stage-3); font-size: 15px; font-weight: var(--fw-medium); text-align: center; line-height: 1.2; }
+.spot-more .num { font-size: 22px; }
+.spot-more button[data-guess] { border-color: var(--c-line-strong); }
+.spot-more button[aria-pressed="true"] { background: var(--c-action); color: var(--c-on-action); }
+.spot-next { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--c-line); }
+.spot-next b { display: block; margin-top: 4px; font-size: 44px; font-weight: var(--fw-semibold); line-height: 1.1; }
+:root[dir="rtl"] .spot-next b { text-align: right; }
+.spot-next p { margin-top: 6px; font-size: 15px; line-height: 1.45; text-wrap: pretty; }
+.spot .link { margin-top: 12px; white-space: normal; text-align: start; }
+.spot-safe { margin-top: 16px; font-size: var(--fs-small); line-height: 1.45; }

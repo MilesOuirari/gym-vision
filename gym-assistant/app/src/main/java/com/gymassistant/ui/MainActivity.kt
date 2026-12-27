@@ -33,9 +33,15 @@ import com.gymassistant.exercise.CoachWords
 import com.gymassistant.exercise.ExerciseType
 import com.gymassistant.exercise.Feedback
 import com.gymassistant.exercise.Grade
+import com.gymassistant.exercise.Phrase
 import com.gymassistant.exercise.RepResult
 import com.gymassistant.exercise.Stage
 import com.gymassistant.inference.PosePipeline
+import com.gymassistant.spot.Call
+import com.gymassistant.spot.Spot
+import com.gymassistant.spot.SpotJson
+import com.gymassistant.spot.SpotSetup
+import com.gymassistant.spot.SpotVoice
 import java.util.concurrent.atomic.AtomicReference
 import kotlin.math.roundToInt
 
@@ -64,6 +70,9 @@ class MainActivity : AppCompatActivity(), PosePipeline.Listener {
     private lateinit var setScore: TextView
     private lateinit var repStrip: RepStripView
     private lateinit var finishButton: TextView
+    private lateinit var loadRow: View
+    private lateinit var liftName: TextView
+    private lateinit var loadValue: TextView
     private lateinit var voiceButton: ImageButton
     private lateinit var permissionPanel: View
 
@@ -113,6 +122,9 @@ class MainActivity : AppCompatActivity(), PosePipeline.Listener {
         setScore = findViewById(R.id.setScore)
         repStrip = findViewById(R.id.repStrip)
         finishButton = findViewById(R.id.finishButton)
+        loadRow = findViewById(R.id.loadRow)
+        liftName = findViewById(R.id.liftName)
+        loadValue = findViewById(R.id.loadValue)
         voiceButton = findViewById(R.id.voiceButton)
         permissionPanel = findViewById(R.id.permissionPanel)
 
@@ -128,6 +140,7 @@ class MainActivity : AppCompatActivity(), PosePipeline.Listener {
 
         // The web interface opens this screen for one exercise.
         if (savedInstanceState == null) {
+            pipeline.spotSetups = SpotJson.read(intent.getStringExtra(EXTRA_SPOT))
             intent.getStringExtra(EXTRA_EXERCISE)?.let { name ->
                 val type = NativeBridge.exerciseNamed(name)
                 if (type == null) {
@@ -173,7 +186,7 @@ class MainActivity : AppCompatActivity(), PosePipeline.Listener {
         val rep = frame.feedback.completedRep
         if (rep != null || frame.phrase != null) {
             runOnUiThread {
-                rep?.let { showVerdict(frame.feedback.exercise, it, motion ?: RepMotion.EMPTY) }
+                rep?.let { showVerdict(frame.feedback.exercise, it, motion ?: RepMotion.EMPTY, frame.feedback.spot) }
                 frame.phrase?.let(::speak)
             }
         }
@@ -213,6 +226,7 @@ class MainActivity : AppCompatActivity(), PosePipeline.Listener {
         }
 
         showLive()
+        feedback.spot?.let { showSpot(it, feedback) }
         if (feedback.exercise.isHold) {
             repCount.value = (feedback.holdMs / 1000).toInt()
             setScore.text = if (feedback.bestHoldMs >= 1000) getString(R.string.coach_best_hold, (feedback.bestHoldMs / 1000).toInt()) else ""
@@ -224,7 +238,12 @@ class MainActivity : AppCompatActivity(), PosePipeline.Listener {
     }
 
     private fun cueOf(feedback: Feedback): Cue {
-        val (head, tail) = CoachWords.split(CoachWords.say(feedback.message, language))
+        val spot = feedback.spot
+        if (spot?.hanging == true) return Cue(spotWord(Call.PUSH, feedback.exercise), "", null)
+        if (spot?.failed == true) return Cue(spotWord(Call.LET_DOWN, feedback.exercise), "", Grade.FIX)
+        // Before the first rep the spotter asks for speed upward; without it, there is nothing to read.
+        val message = if (spot != null && spot.speeds.isEmpty() && feedback.stage == Stage.READY) SpotVoice.brief(feedback.exercise) else feedback.message
+        val (head, tail) = CoachWords.split(CoachWords.say(message, language))
         val grade = when {
             feedback.formOk == false -> Grade.FIX
             feedback.formOk == true && feedback.exercise.isHold -> Grade.ON_TARGET
@@ -245,27 +264,36 @@ class MainActivity : AppCompatActivity(), PosePipeline.Listener {
     private fun showSetup(title: String, detail: String) {
         setup.visibility = View.VISIBLE
         for (view in listOf(live, setLine, repStrip)) view.visibility = View.GONE
+        showLoad()
         if (setupTitle.text.toString() != title) setupTitle.text = title
         if (setupDetail.text.toString() != detail) setupDetail.text = detail
     }
 
     private fun showLive() {
+        showLoad()
+        val asking = loadRow.visibility == View.VISIBLE
+        for (view in listOf(setLine, repStrip)) view.visibility = if (asking) View.GONE else View.VISIBLE
         if (live.visibility == View.VISIBLE) return
         setup.visibility = View.GONE
-        for (view in listOf(live, setLine, repStrip)) {
+        for (view in listOf(live, setLine, repStrip).filterNot { asking && it !== live }) {
             view.visibility = View.VISIBLE
             view.alpha = 0f
             view.animate().alpha(1f).setDuration(240).start()
         }
     }
 
-    internal fun showVerdict(exercise: ExerciseType, rep: RepResult, motion: RepMotion) {
+    internal fun showVerdict(exercise: ExerciseType, rep: RepResult, motion: RepMotion, spot: Spot? = null) {
         // A rep that was still on its way here when the exercise was switched belongs to no set.
         if (exercise != pipeline.exercise) return
         WorkoutLog.add(exercise, rep, motion)
+        WorkoutLog.spotted(spot, pipeline.spotSetups[exercise])
         showSet()
         val grade = CoachStyle.gradeOf(rep)
-        verdict = if (rep.correct) {
+        val call = spot?.call ?: Call.GO_ON
+        verdict = if (spot != null && (rep.correct || call == Call.RACK || call == Call.RACK_FORM)) {
+            // Colour is for how the rep was done; what to do next is said without it.
+            Cue(spotWord(call, exercise, spot.loaded).ifEmpty { getString(R.string.coach_good_rep) }, speedText(spot, rep), grade.takeIf { call == Call.GO_ON || call == Call.STRONG })
+        } else if (rep.correct) {
             Cue(getString(R.string.coach_good_rep), getString(R.string.coach_rep_score, rep.score), grade)
         } else {
             val (head, tail) = CoachWords.split(CoachWords.say(rep.faults.first().message, language))
@@ -283,9 +311,75 @@ class MainActivity : AppCompatActivity(), PosePipeline.Listener {
         finishButton.setBackgroundResource(if (reps.isEmpty()) R.drawable.pill_quiet else R.drawable.pill_action)
         finishButton.setTextColor(color(if (reps.isEmpty()) R.color.text_primary else R.color.bg))
         if (pipeline.exercise.isHold) return
-        repStrip.setReps(reps)
+        val spot = WorkoutLog.spot
+        if (spot != null) repStrip.setSpeeds(reps, spot.limit) else repStrip.setReps(reps)
         repCount.value = reps.count { it.correct }
-        setScore.text = if (reps.isEmpty()) "" else getString(R.string.coach_score, reps.map { it.score }.average().roundToInt())
+        setScore.setTextColor(color(if (spot != null) R.color.text_primary else R.color.text_secondary))
+        setScore.text = if (spot != null) leftText(spot) else if (reps.isEmpty()) "" else getString(R.string.coach_score, reps.map { it.score }.average().roundToInt())
+    }
+
+    // --- The spotter --------------------------------------------------------------------------
+
+    private fun spotWord(call: Call, type: ExerciseType, loaded: Boolean = true) = SpotVoice.words(call, type, loaded)?.let { CoachWords.say(it, language) }.orEmpty()
+
+    /** "0.48 m/s"; without the person's height the speed is a share of the best rep's. */
+    private fun speedText(spot: Spot, rep: RepResult): String {
+        val speed = rep.speed ?: return getString(R.string.coach_rep_score, rep.score)
+        return if (spot.scaled) getString(R.string.spot_speed, speed) else if (spot.lost < 0.05f) getString(R.string.spot_full_speed) else getString(R.string.spot_slower, (spot.lost * 100).roundToInt())
+    }
+
+    private fun leftText(spot: Spot): String {
+        val left = spot.left ?: return ""
+        return when {
+            spot.failed || left.likely == 0 -> getString(R.string.spot_left_none)
+            left.plenty -> getString(R.string.spot_left_plenty)
+            else -> getString(R.string.spot_left, left.likely)
+        }
+    }
+
+    /** What happens within a lift; what a finished one showed comes with its verdict. */
+    private fun showSpot(spot: Spot, feedback: Feedback) {
+        if (!spot.failed || WorkoutLog.reps.isEmpty() || WorkoutLog.spot?.failed == true) return
+        WorkoutLog.spotted(spot, pipeline.spotSetups[feedback.exercise])
+        overlay.flash(Grade.FIX)
+        showSet()
+    }
+
+    /** What is on the bar, asked until the first rep is done. */
+    private fun showLoad() {
+        val setup = pipeline.spotSetups[pipeline.exercise]
+        val lift = setup?.lift
+        val ask = lift != null && WorkoutLog.reps.isEmpty()
+        loadRow.visibility = if (ask) View.VISIBLE else View.GONE
+        if (!ask) return
+        if (liftName.text.toString() != lift!!.name) liftName.text = lift.name
+        liftName.setCompoundDrawablesRelativeWithIntrinsicBounds(0, 0, if (setup.lifts.size > 1) R.drawable.ic_chevron else 0, 0)
+        val text = when {
+            lift.load <= 0f -> getString(R.string.spot_no_weight)
+            setup.pounds -> getString(R.string.spot_lb, (lift.load / KG_PER_LB).roundToInt())
+            else -> getString(R.string.spot_kg, if (lift.load % 1f == 0f) lift.load.toInt().toString() else String.format(resources.configuration.locales[0], "%.1f", lift.load))
+        }
+        if (loadValue.text.toString() != text) loadValue.text = text
+    }
+
+    private fun changeSetup(change: (SpotSetup) -> SpotSetup) {
+        val type = pipeline.exercise
+        val setup = pipeline.spotSetups[type] ?: return
+        pipeline.spotSetups = pipeline.spotSetups + (type to change(setup))
+        showLoad()
+    }
+
+    /** One step up or down; below the empty bar comes no weight at all. */
+    private fun changeLoad(up: Boolean) = changeSetup { setup ->
+        val lift = setup.lift ?: return@changeSetup setup
+        val step = if (setup.pounds) 5 * KG_PER_LB else lift.step
+        val next = when {
+            up && lift.load < lift.least -> lift.least
+            up -> lift.load + step
+            lift.load - step < lift.least - 0.01f -> 0f
+            else -> lift.load - step
+        }
+        setup.withLoad(next.coerceAtMost(500f))
     }
 
     private fun showExercise(type: ExerciseType) {
@@ -303,8 +397,8 @@ class MainActivity : AppCompatActivity(), PosePipeline.Listener {
         showSetup(getString(R.string.coach_getting_ready), getString(R.string.coach_getting_ready_sub))
     }
 
-    private fun speak(phrase: String) {
-        if (viewModel.voiceEnabled) voice.say(CoachWords.say(phrase, language), language, now = true)
+    private fun speak(phrase: Phrase) {
+        if (viewModel.voiceEnabled) voice.say(phrase.inLanguage(language), language, now = true, urgent = phrase.urgent)
     }
 
     // --- Controls -----------------------------------------------------------------------------
@@ -318,6 +412,9 @@ class MainActivity : AppCompatActivity(), PosePipeline.Listener {
             viewModel.frontCamera = !viewModel.frontCamera
             if (hasCameraPermission()) startCamera()
         }
+        findViewById<View>(R.id.loadLess).setOnClickListener { changeLoad(up = false) }
+        findViewById<View>(R.id.loadMore).setOnClickListener { changeLoad(up = true) }
+        liftName.setOnClickListener { changeSetup { it.copy(chosen = if (it.lifts.isEmpty()) 0 else (it.chosen + 1) % it.lifts.size) } }
         showVoiceState()
         voiceButton.setOnClickListener {
             viewModel.voiceEnabled = !viewModel.voiceEnabled
@@ -418,7 +515,11 @@ class MainActivity : AppCompatActivity(), PosePipeline.Listener {
         /** The [ExerciseType] name to start with, e.g. "SQUAT". */
         const val EXTRA_EXERCISE = "com.gymassistant.EXERCISE"
 
+        /** What the spotter should know (SpotJson). */
+        const val EXTRA_SPOT = "com.gymassistant.SPOT"
+
         private const val TAG = "MainActivity"
+        private const val KG_PER_LB = 0.45359237f
         private const val VERDICT_MS = 1800L
 
         /** So long may the person be out of place before the first rep until the instructions return. */

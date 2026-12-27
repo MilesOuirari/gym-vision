@@ -2,6 +2,7 @@ package com.gymassistant.exercise
 
 import com.gymassistant.pose.Joint
 import com.gymassistant.pose.Pose
+import com.gymassistant.spot.Spot
 
 enum class ExerciseType(
     val title: String,
@@ -102,6 +103,8 @@ data class RepResult(
     /** Time spent on the way down, and on the way up, in the sense of the load. */
     val loweringMs: Long = 0,
     val liftingMs: Long = 0,
+    /** Mean speed of the lift in m/s, where the spotter watched it. */
+    val speed: Float? = null,
 )
 
 /** What the assistant concluded from one camera frame. */
@@ -132,6 +135,8 @@ data class Feedback(
     val phase: Phase? = null,
     /** The line to reach, for the exercises where it is a height in the picture. */
     val goal: Goal? = null,
+    /** What the spotter sees, in the lifts it watches. */
+    val spot: Spot? = null,
 ) {
     val totalReps: Int get() = goodReps + badReps
 

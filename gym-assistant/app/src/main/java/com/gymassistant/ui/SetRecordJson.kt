@@ -5,6 +5,8 @@ import com.gymassistant.exercise.Grade
 import com.gymassistant.exercise.RepResult
 import com.gymassistant.exercise.SetReport
 import com.gymassistant.pose.Joint
+import com.gymassistant.spot.Spot
+import com.gymassistant.spot.SpotSetup
 import java.util.Locale
 
 /**
@@ -18,13 +20,13 @@ object SetRecordJson {
 
     /** The current set of [WorkoutLog], or "" when it has no repetitions. */
     fun ofWorkoutLog(): String =
-        of(WorkoutLog.exercise, WorkoutLog.reps.toList(), WorkoutLog.motions.toList(), WorkoutLog.finishedAtMs)
+        of(WorkoutLog.exercise, WorkoutLog.reps.toList(), WorkoutLog.motions.toList(), WorkoutLog.finishedAtMs, WorkoutLog.spot, WorkoutLog.spotSetup)
 
     /**
      * @param motions the movement of each repetition, in the order of [reps]; missing ones count as none
      * @param finishedAtMs ms since 1970 when the set ended
      */
-    fun of(exercise: ExerciseType, reps: List<RepResult>, motions: List<RepMotion>, finishedAtMs: Long): String {
+    fun of(exercise: ExerciseType, reps: List<RepResult>, motions: List<RepMotion>, finishedAtMs: Long, spot: Spot? = null, setup: SpotSetup? = null): String {
         if (reps.isEmpty()) return ""
         val report = SetReport(exercise, reps)
         val motionOf = { index: Int -> motions.getOrNull(index) ?: RepMotion.EMPTY }
@@ -56,6 +58,18 @@ object SetRecordJson {
                     array("grades") { for (grade in row.grades) value(grade?.let(::gradeName)) }
                     stringArray("joints", checkJoints(row.check.id, row.check.faultIds, reps, motions).map(::jointName))
                 }
+            }
+            if (spot != null) obj("spot") {
+                field("lift", setup?.lift?.id.orEmpty())
+                field("load", setup?.lift?.load ?: 0f)
+                field("goal", setup?.goal ?: 0)
+                field("reserve", setup?.reserve ?: 2)
+                field("scaled", spot.scaled)
+                field("limit", spot.limit)
+                field("own", (setup?.limit ?: 0f) > 0f)
+                field("failed", spot.failed)
+                array("speeds") { for (speed in spot.speeds) if (speed == null) value(null as String?) else value(speed) }
+                array("left") { spot.left?.let { value(it.low.toLong()); value(it.likely.toLong()); value(it.high.toLong()) } }
             }
             array("reps") {
                 for ((index, rep) in reps.withIndex()) obj {
@@ -148,6 +162,12 @@ class JsonWriter {
         body()
         first.removeAt(first.size - 1)
         out.append(']')
+    }
+
+    fun obj(name: String, body: JsonWriter.() -> Unit) {
+        key(name)
+        obj(body)
+        afterKeyedValue()
     }
 
     fun array(name: String, body: JsonWriter.() -> Unit) {

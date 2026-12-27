@@ -36,4 +36,17 @@
     <string name="engine_on">%1$s على %2$s</string>
     <string name="rep_strip_empty">لا تكرارات بعد</string>
     <string name="rep_strip_rep">التكرار %1$d: %2$d من 100</string>
+
+    <!-- The spotter -->
+    <string name="spot_speed">%1$.2f م/ث</string>
+    <string name="spot_full_speed">بكامل السرعة</string>
+    <string name="spot_slower">أبطأ بنسبة %1$d%%</string>
+    <string name="spot_left">بقي نحو %1$d</string>
+    <string name="spot_left_plenty">بقي الكثير</string>
+    <string name="spot_left_none">لم يبق شيء</string>
+    <string name="spot_no_weight">دون وزن</string>
+    <string name="spot_kg">%1$s كغ</string>
+    <string name="spot_lb">%1$d رطل</string>
+    <string name="spot_less">وزن أقل</string>
+    <string name="spot_more">وزن أكبر</string>
 </resources>

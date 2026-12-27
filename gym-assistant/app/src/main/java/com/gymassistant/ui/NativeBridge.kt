@@ -29,7 +29,8 @@ class NativeBridge(private val host: Host) {
         fun chipset(): String
         fun appVersion(): String
         /** [language] is the interface's: "en", "de", "fr" or "ar". */
-        fun openCoach(exercise: ExerciseType, language: String)
+        /** @param spot what the spotter should know, as SpotJson reads it, or "" */
+        fun openCoach(exercise: ExerciseType, language: String, spot: String)
         fun openProcessorTest()
         /** [now] cuts off what is being said. */
         fun speak(text: String, language: String, now: Boolean)
@@ -103,13 +104,13 @@ class NativeBridge(private val host: Host) {
     }
 
     @JavascriptInterface
-    fun startCoaching(exercise: String?, language: String?) {
+    fun startCoaching(exercise: String?, language: String?, spot: String?) {
         val type = exerciseNamed(exercise)
         if (type == null) {
             Log.w(TAG, "startCoaching: unknown exercise \"$exercise\" ignored")
             return
         }
-        host.onMain { host.openCoach(type, language?.takeIf { it in LANGUAGES } ?: "en") }
+        host.onMain { host.openCoach(type, language?.takeIf { it in LANGUAGES } ?: "en", spot.orEmpty().take(MAX_SPOT_CHARS)) }
     }
 
     @JavascriptInterface
@@ -364,6 +365,7 @@ class NativeBridge(private val host: Host) {
         private const val TAG = "GymBridge"
         private const val MAIN_TIMEOUT_S = 5L
         private const val MAX_SPOKEN_CHARS = 400
+        private const val MAX_SPOT_CHARS = 20_000
         private const val MAX_PROMPT_CHARS = 300
         private const val MAX_INSTRUCTION_CHARS = 4000
         private const val MAX_NOTE_CHARS = 600

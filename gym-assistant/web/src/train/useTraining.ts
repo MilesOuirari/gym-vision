@@ -7,8 +7,8 @@ import { translate } from '../i18n'
 import { bridge, type CoachLink } from '../native/bridge'
 import type { Action } from './actions'
 import { type Line, setsOf, Workout } from './engine'
-import type { Lifter } from './finding'
-import { change, type Person, personOr } from '../person/person'
+import { lifterOf } from './lifter'
+import { change, personOr } from '../person/person'
 import { type Kind, kcalOfItems, note } from '../person/log'
 import { aroundOf, newlyPassed, type Session, validSession } from '../session/build'
 import { FIRST_WORKOUT } from './machines'
@@ -30,12 +30,6 @@ const SILENT: Talk = { ears: 'off', text: '', unsure: null }
 
 /** The first workout on machines, for someone who has not planned anything. */
 export const FIRST_SESSION: Session = validSession({ v: 1, kind: 'gym', focus: 'full', place: 'gym', style: 'sets', steps: FIRST_WORKOUT.map((x) => ({ ...x, role: 'main' })) })!
-
-const lifterOf = (p: Person): Lifter => ({
-  bodyKg: p.basics.weightKg, sex: p.basics.sex, age: p.basics.age, since: p.since, care: p.care,
-  // Until the questions are answered these are only assumptions.
-  push: p.asked ? p.best.push : null, pull: p.asked ? p.best.pull : null,
-})
 
 export function useTraining(session: Session) {
   const { lang, units } = useSettings()

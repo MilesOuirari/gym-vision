@@ -8,8 +8,8 @@ import type { JointName } from './body'
 export interface GymNative {
   /** JSON of DeviceInfo. */
   deviceInfo(): string
-  /** Opens the camera coach for one exercise (a NativeExercise name such as "SQUAT"), in the interface's language. */
-  startCoaching(exercise: string, language: string): void
+  /** Opens the camera coach for one exercise (a NativeExercise name such as "SQUAT"), in the interface's language. `spot`: the JSON of a SpotBook, or "". */
+  startCoaching(exercise: string, language: string, spot: string): void
   /** Opens the processor test screen. */
   openProcessorTest(): void
   /** JSON of SetRecord for the most recent set, or "" if there is none yet. */
@@ -213,6 +213,53 @@ export interface DeviceInfo {
 export type Grade = 'on_target' | 'borderline' | 'fix'
 
 /** A finished set as the camera coach recorded it. */
+/** What the spotter should know before a heavy set (app/.../spot/SpotJson.kt). */
+export interface SpotBook {
+  /** 0 when it is not known; speeds are then only comparable with each other. */
+  heightCm: number
+  /** How many repetitions to stop before the last possible one. */
+  reserve: number
+  pounds: boolean
+  /** By NativeExercise. */
+  sets: Record<string, {
+    lifts: SpotLift[]
+    chosen: number
+    /** Earlier sets after which the person said how many were left. */
+    past: Array<{ speeds: Array<number | null>; left: number }>
+  }>
+}
+export interface SpotLift {
+  id: string
+  name: string
+  /** kg; 0 is no weight. */
+  load: number
+  step: number
+  least: number
+  reps: number
+  /** What could be lifted once, calculated from earlier sets; 0 when not known. */
+  best: number
+}
+/** What the spotter saw of a set. */
+export interface SpotRecord {
+  /** SpotLift.id, "" if there was no choice. */
+  lift: string
+  load: number
+  goal: number
+  reserve: number
+  /** Whether the speeds are in real metres. */
+  scaled: boolean
+  /** m/s at which nothing is left. */
+  limit: number
+  /** The limit is this person's, not the usual one. */
+  own: boolean
+  /** It ended in a lift that did not go up. */
+  failed: boolean
+  /** m/s of each repetition's lift; null where it could not be read. */
+  speeds: Array<number | null>
+  /** Repetitions left after the last one: least, likely, most. Empty when there is no saying. */
+  left: number[]
+}
+
 export interface SetRecord {
   exercise: string
   exerciseTitle: string
@@ -242,6 +289,8 @@ export interface SetRecord {
     joints: JointName[]
   }>
   reps: RepRecord[]
+  /** Only in squats, deadlifts and shoulder presses. */
+  spot?: SpotRecord
 }
 
 export interface RepRecord {

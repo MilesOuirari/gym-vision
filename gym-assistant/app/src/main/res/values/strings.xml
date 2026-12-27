@@ -55,4 +55,17 @@
     <string name="engine_on">%1$s on %2$s</string>
     <string name="rep_strip_empty">No reps yet</string>
     <string name="rep_strip_rep">Rep %1$d: %2$d of 100</string>
+
+    <!-- The spotter -->
+    <string name="spot_speed">%1$.2f m/s</string>
+    <string name="spot_full_speed">Full speed</string>
+    <string name="spot_slower">%1$d %% slower</string>
+    <string name="spot_left">About %1$d left</string>
+    <string name="spot_left_plenty">Plenty left</string>
+    <string name="spot_left_none">None left</string>
+    <string name="spot_no_weight">No weight</string>
+    <string name="spot_kg">%1$s kg</string>
+    <string name="spot_lb">%1$d lb</string>
+    <string name="spot_less">Less weight</string>
+    <string name="spot_more">More weight</string>
 </resources>

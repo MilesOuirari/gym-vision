@@ -143,5 +143,7 @@ export function sampleSet(lang: Lang = 'en', finishedAt = Date.now() - 4 * 60_00
       { id: 'squat_stand', title: w.stand, aim: null, grade: 'on_target', conclusion: w.on, values: REPS.map(() => 'yes'), grades: REPS.map(() => 'on_target'), joints: ['left_hip', 'right_hip'] },
     ],
     reps,
+    // Ten repetitions that get slower and slower: about two are left.
+    spot: { lift: 'back_squat', load: 60, goal: 10, reserve: 2, scaled: true, limit: 0.3, own: false, failed: false, speeds: [0.74, 0.76, 0.75, 0.73, 0.7, 0.68, 0.61, 0.57, 0.5, 0.44], left: [1, 2, 4] },
   }
 }

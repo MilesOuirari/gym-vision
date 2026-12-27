@@ -36,4 +36,17 @@
     <string name="engine_on">%1$s sur %2$s</string>
     <string name="rep_strip_empty">Pas encore de répétition</string>
     <string name="rep_strip_rep">Rép. %1$d : %2$d sur 100</string>
+
+    <!-- The spotter -->
+    <string name="spot_speed">%1$.2f m/s</string>
+    <string name="spot_full_speed">À pleine vitesse</string>
+    <string name="spot_slower">%1$d %% plus lent</string>
+    <string name="spot_left">Encore %1$d environ</string>
+    <string name="spot_left_plenty">Encore beaucoup</string>
+    <string name="spot_left_none">Plus aucune</string>
+    <string name="spot_no_weight">Sans charge</string>
+    <string name="spot_kg">%1$s kg</string>
+    <string name="spot_lb">%1$d lb</string>
+    <string name="spot_less">Moins de poids</string>
+    <string name="spot_more">Plus de poids</string>
 </resources>

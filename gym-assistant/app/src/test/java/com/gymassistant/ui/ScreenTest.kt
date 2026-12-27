@@ -25,6 +25,8 @@ import com.gymassistant.inference.PosePipeline
 import com.gymassistant.pose.Joint
 import com.gymassistant.pose.Keypoint
 import com.gymassistant.pose.Pose
+import com.gymassistant.spot.SpotJson
+import com.gymassistant.spot.Spotter
 import java.io.File
 import java.io.FileOutputStream
 import org.junit.Assert.assertEquals
@@ -94,12 +96,13 @@ class ScreenTest {
 
     // --- The screen ---------------------------------------------------------------------------
 
-    private inner class Coach(exercise: ExerciseType = ExerciseType.SQUAT, landscape: Boolean = false) {
+    private inner class Coach(exercise: ExerciseType = ExerciseType.SQUAT, landscape: Boolean = false, spot: String? = null) {
         private val controller = Robolectric.buildActivity(
             MainActivity::class.java,
-            android.content.Intent(app, MainActivity::class.java).putExtra(MainActivity.EXTRA_EXERCISE, exercise.name),
+            android.content.Intent(app, MainActivity::class.java).putExtra(MainActivity.EXTRA_EXERCISE, exercise.name).putExtra(MainActivity.EXTRA_SPOT, spot),
         ).setup()
         val activity: MainActivity = controller.get()
+        val spotter = spot?.let { Spotter(exercise, SpotJson.read(it).getValue(exercise)) }
         private val root: CoachLayout = activity.findViewById(R.id.root)
         private val wide = if (landscape) 2745 else 1236
         private val tall = if (landscape) 1236 else 2745
@@ -119,8 +122,9 @@ class ScreenTest {
         /** Plays the frames of a set into the screen, as the pipeline would. */
         fun play(sim: Simulation, frames: Int, pose: (Int, Long) -> Pose) = repeat(frames) { i ->
             lateinit var seen: Pose
-            val feedback = sim.frame { t -> pose(i, t).also { seen = it } }
-            feedback.completedRep?.let { activity.showVerdict(feedback.exercise, it, RepMotion.EMPTY) }
+            val judged = sim.frame { t -> pose(i, t).also { seen = it } }
+            val feedback = spotter?.watch(seen, judged) ?: judged
+            feedback.completedRep?.let { activity.showVerdict(feedback.exercise, it, RepMotion.EMPTY, feedback.spot) }
             activity.showFrame(PosePipeline.Frame(seen, feedback, 8f, 30f, null))
             ShadowLooper.idleMainLooper(33, java.util.concurrent.TimeUnit.MILLISECONDS)
         }
@@ -130,6 +134,15 @@ class ScreenTest {
             play(sim, frames) { i, t -> lifter(depth * (0.5f - 0.5f * kotlin.math.cos(2 * Math.PI * i / (frames - 1)).toFloat()), t, kneesIn) }
             play(sim, after) { _, t -> lifter(0f, t) }
         }
+
+        /** A heavy rep: down in 40 frames, and up in [up]. */
+        fun heavy(sim: Simulation, up: Int, depth: Float = 1f) {
+            sink(sim, depth)
+            play(sim, up) { i, t -> lifter(depth * (0.5f + 0.5f * kotlin.math.cos(Math.PI * i / (up - 1)).toFloat()), t) }
+            play(sim, 14) { _, t -> lifter(0f, t) }
+        }
+
+        fun sink(sim: Simulation, depth: Float = 1f) = play(sim, 40) { i, t -> lifter(depth * (0.5f - 0.5f * kotlin.math.cos(Math.PI * i / 39).toFloat()), t) }
 
         fun draw(name: String, scene: String? = null) {
             val picture = view<FrameLayout>(R.id.picture)
@@ -234,6 +247,121 @@ class ScreenTest {
         assertEquals(0, coach.count)
         assertTrue(WorkoutLog.reps.isEmpty())
         assertEquals("Back", coach.text(R.id.finishButton))
+    }
+
+    // --- The spotter --------------------------------------------------------------------------
+
+    private fun spotting(name: String = "Barbell", second: String = "Smith machine", height: Int = 180, load: Double = 82.5) =
+        """{"heightCm":$height,"reserve":2,"sets":{"SQUAT":{"chosen":0,"lifts":[
+        {"id":"back_squat","name":"$name","load":$load,"step":2.5,"least":20,"reps":10,"best":115},{"id":"smith_squat","name":"$second","load":60,"step":5,"least":15,"reps":10}]}}}"""
+
+    @Test
+    fun `the weight is asked before a heavy set and can be changed`() {
+        val coach = Coach(spot = spotting())
+        val sim = Simulation(SquatAnalyzer())
+        coach.play(sim, 60) { _, _ -> nobody }
+        assertTrue(coach.shows(R.id.loadRow))
+        coach.draw("spot_1_nobody", "stand")
+        coach.play(sim, 20) { _, t -> lifter(0f, t) }
+        assertEquals("82.5 kg", coach.text(R.id.loadValue))
+        assertEquals("Barbell", coach.text(R.id.liftName))
+        assertEquals("Ready", coach.cue)
+        coach.draw("spot_2_ready", "stand")
+        coach.view<View>(R.id.loadMore).performClick()
+        assertEquals("85 kg", coach.text(R.id.loadValue))
+        coach.view<View>(R.id.liftName).performClick()
+        assertEquals("Smith machine" to "60 kg", coach.text(R.id.liftName) to coach.text(R.id.loadValue))
+        repeat(9) { coach.view<View>(R.id.loadLess).performClick() }
+        assertEquals("15 kg", coach.text(R.id.loadValue))
+        coach.view<View>(R.id.loadLess).performClick()
+        assertEquals("No weight", coach.text(R.id.loadValue))
+        coach.view<View>(R.id.loadMore).performClick()
+        assertEquals("15 kg", coach.text(R.id.loadValue))
+        coach.heavy(sim, 24)
+        assertFalse(coach.shows(R.id.loadRow))
+        assertTrue(coach.shows(R.id.repStrip))
+        coach.activity.restartSet()
+        coach.play(sim, 5) { _, t -> lifter(0f, t) }
+        assertTrue(coach.shows(R.id.loadRow))
+        assertFalse(coach.shows(R.id.repStrip))
+    }
+
+    @Test
+    fun `a slowing set is counted down on the screen`() {
+        val coach = Coach(spot = spotting())
+        val sim = Simulation(SquatAnalyzer())
+        coach.play(sim, 20) { _, t -> lifter(0f, t) }
+        var up = 24f
+        val heads = ArrayList<String>()
+        while ("Rack it" !in heads && heads.size < 12) {
+            coach.heavy(sim, up.toInt())
+            heads += coach.cue
+            if (heads.size == 3) coach.draw("spot_3_third", "stand")
+            if (coach.cue == "One more") coach.draw("spot_4_one_more", "stand")
+            up *= 1.13f
+        }
+        coach.draw("spot_5_rack", "stand")
+        assertEquals("$heads", "Rack it", heads.last())
+        assertTrue("$heads", "One more" in heads || "Two more" in heads)
+        assertTrue(WorkoutLog.spot!!.speeds.size == heads.size)
+        assertEquals(82.5f, WorkoutLog.spotSetup!!.lift!!.load)
+    }
+
+    @Test
+    fun `a lift that hangs shows it, and one that fails too`() {
+        val coach = Coach(spot = spotting())
+        val sim = Simulation(SquatAnalyzer())
+        coach.play(sim, 20) { _, t -> lifter(0f, t) }
+        coach.heavy(sim, 30)
+        coach.heavy(sim, 38)
+        coach.heavy(sim, 46)
+        coach.sink(sim)
+        coach.play(sim, 30) { i, t -> lifter(1f - 0.45f * i / 29, t) }
+        coach.draw("spot_6_lifting", "squat")
+        coach.play(sim, 60) { _, t -> lifter(0.55f, t) }
+        assertEquals("Push!", coach.cue)
+        coach.draw("spot_7_push", "squat")
+        coach.play(sim, 20) { i, t -> lifter(0.55f + 0.45f * i / 19, t) }
+        assertEquals("Let it down safely", coach.cue)
+        assertEquals("None left", coach.text(R.id.setScore))
+        coach.draw("spot_8_down", "squat")
+        assertTrue(WorkoutLog.spot!!.failed)
+    }
+
+    @Test
+    fun `the spotter speaks the language of the app`() {
+        for ((language, names) in listOf("de" to ("Langhantel" to "x"), "fr" to ("Barre guidée" to "x"), "ar" to ("بار" to "x"))) {
+            CoachLanguage.set(app, language)
+            WorkoutLog.clear(ExerciseType.SQUAT)
+            val coach = Coach(spot = spotting(names.first, names.second, height = 0))
+            val sim = Simulation(SquatAnalyzer())
+            coach.play(sim, 20) { _, t -> lifter(0f, t) }
+            coach.draw("spot_${language}_1", "stand")
+            coach.heavy(sim, 24); coach.heavy(sim, 30); coach.heavy(sim, 40)
+            coach.draw("spot_${language}_2", "stand")
+        }
+    }
+
+    @Test
+    @Config(qualifiers = "w360dp-h640dp-xxhdpi")
+    fun `the weight fits a short phone`() {
+        val coach = Coach(spot = spotting("Smith machine"))
+        val sim = Simulation(SquatAnalyzer())
+        coach.play(sim, 20) { _, t -> lifter(0f, t) }
+        save(coach.view(R.id.root), "spot_short", 1080, 1920)
+        assertTrue(coach.view<View>(R.id.loadRow).height > 150)
+        assertTrue(coach.view<View>(R.id.cueHead).height > 0)
+    }
+
+    @Test
+    @Config(qualifiers = "w915dp-h412dp-land-xxhdpi")
+    fun `the weight fits a phone on its side`() {
+        val coach = Coach(landscape = true, spot = spotting())
+        val sim = Simulation(SquatAnalyzer())
+        coach.play(sim, 20) { _, t -> lifter(0f, t) }
+        coach.draw("spot_land_1", "stand")
+        repeat(3) { coach.heavy(sim, 30) }
+        coach.draw("spot_land_2", "stand")
     }
 
     @Test

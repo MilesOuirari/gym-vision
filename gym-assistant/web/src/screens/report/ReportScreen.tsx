@@ -13,7 +13,9 @@ import { navigate } from '../../app/router'
 import { formatLoad, useReducedMotion, useSettings } from '../../app/settings'
 import type { SetRecord } from '../../contracts/bridge'
 import { useI18n } from '../../i18n'
-import { bridge, isNative } from '../../native/bridge'
+import { SpotReport } from '../../spot/SpotReport'
+import { startCoaching } from '../../spot/spot'
+import { isNative } from '../../native/bridge'
 import { Pill, TopBar } from '../../ui/controls'
 import { toast } from '../../ui/feedback'
 import { GradeMark } from '../../ui/grade'
@@ -68,13 +70,14 @@ function Report({ id, r }: { id: string; r: SetRecord }) {
   const setNo = Math.max(1, list.filter((s) => s.record.exercise === r.exercise && s.record.finishedAt >= startOfDay && s.record.finishedAt <= r.finishedAt).length)
   const title = plan ? t('set_done', { n: Math.min(setNo, plan.sets), total: plan.sets }) : t('set_done_plain')
   const name = ex ? loc(ex.name) : r.exerciseTitle
-  const load = plan && plan.load > 0 ? `, ${formatLoad(plan.load, units, t(units === 'kg' ? 'kg' : 'lb'))} × ${r.reps.length}` : ` · ${t('reps_count', { n: r.reps.length })}`
+  const lifted = r.spot ? r.spot.load : plan?.load ?? 0
+  const load = lifted > 0 ? `, ${formatLoad(lifted, units, t(units === 'kg' ? 'kg' : 'lb'))} × ${r.reps.length}` : ` · ${t('reps_count', { n: r.reps.length })}`
   const bars = r.reps.map((rep, i) => ({ number: rep.number, score: rep.score, grade: grades[i], best: best?.number === rep.number }))
   const mmss = `${Math.floor(rest / 60)}:${String(rest % 60).padStart(2, '0')}`
   const replayTo = (rep: number, check?: string): void => navigate(`/replay/${id}/${rep}${check ? `?check=${check}` : ''}`)
   const again = (): void => {
     if (!isNative()) toast(t('preview_note'))
-    bridge.startCoaching(r.exercise)
+    startCoaching(r.exercise)
   }
   const appear = (d: number) => ({ initial: { opacity: 0, y: reduced ? 0 : 8 }, animate: { opacity: 1, y: 0 }, transition: { duration: DUR.sheet, ease: EASE.out, delay: d } })
 
@@ -103,6 +106,8 @@ function Report({ id, r }: { id: string; r: SetRecord }) {
         <h2 className="section-label">{t('rep_by_rep')}</h2>
         <RepStrip reps={bars} reduced={reduced} onSelect={(n) => replayTo(n)} delay={0.35} />
       </section>
+
+      {r.spot && r.spot.speeds.length > 0 && <SpotReport r={r} />}
 
       <section className="pad rep-list">
         <h2 className="section-label">{t('went_well')}</h2>

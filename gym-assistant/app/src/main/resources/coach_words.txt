@@ -338,3 +338,20 @@ Clean set: every check on target in every rep.|Sauberer Satz: jede Wdh. in jedem
 Solid, repeatable technique with small things to tidy up.|Solide, verlässliche Technik mit kleinen Punkten zum Feilen.|Technique solide et régulière, avec de petits détails à peaufiner.|أداء ثابت ومتقن مع تفاصيل صغيرة لتحسينها.
 A good set with a few things to tighten up.|Ein guter Satz mit ein paar Dingen zum Verbessern.|Une bonne série avec quelques points à resserrer.|مجموعة جيدة مع بعض الأمور لتحسينها.
 Several things to fix before adding weight or reps.|Einiges zu verbessern, bevor Gewicht oder Wdh. dazukommen.|Plusieurs points à corriger avant d’ajouter du poids ou des répétitions.|عدة أمور لتصحيحها قبل زيادة الوزن أو التكرارات.
+
+# --- The spotter (com.gymassistant.spot), who watches the speed of heavy lifts
+Ready — down slowly, up fast|Bereit — langsam runter, schnell hoch|Prêt — descendez lentement, remontez vite|جاهز — انزل ببطء واصعد بسرعة
+Ready — up fast, down slowly|Bereit — schnell hoch, langsam runter|Prêt — montez vite, redescendez lentement|جاهز — ارفع بسرعة وأنزل ببطء
+Down slowly, up fast|Langsam runter, schnell hoch|Descendez lentement, remontez vite|انزل ببطء واصعد بسرعة
+Up fast, down slowly|Schnell hoch, langsam runter|Montez vite, redescendez lentement|ارفع بسرعة وأنزل ببطء
+Strong|Stark|Puissant|قوي
+Push up fast|Schnell hoch|Remontez vite|ارفع بسرعة
+Two more|Noch zwei|Encore deux|تكراران آخران
+One more|Noch eine|Encore une|تكرار آخر
+Rack it|Ablegen|Reposez la barre|أعد البار
+Put it down|Absetzen|Posez la barre|أنزل البار
+Set it down|Absetzen|Reposez|أنزل الوزن
+Set done|Satz fertig|Série terminée|انتهت المجموعة
+Push!|Drück!|Poussez !|ادفع!
+Let it down safely|Sicher ablassen|Redescendez prudemment|أنزله بأمان
+Your form is going|Deine Technik lässt nach|Votre technique se dégrade|بدأت حركتك تفقد دقتها

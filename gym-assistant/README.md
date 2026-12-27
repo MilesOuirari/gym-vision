@@ -181,6 +181,18 @@ one thing only: fetching the live voice or the coach's bigger language model, if
   CPU core and the processor test. If the chosen processor is not available the app says why and
   carries on with the CPU.
 
+**AI Spotter** (2.16; squat, deadlift and shoulder press on the coaching screen)
+
+- Before the first rep it asks what is on the bar; the weight comes from "Train with me" or, the first
+  time, from the same careful first guess as "Finding your weight".
+- It reads **how fast every lift goes up** and estimates how many are left. After a rep it says the count
+  and, when it matters, "Push up fast", "Two more", "One more" or "Rack it". If the form goes together
+  with the speed it ends the set; if a lift hangs it calls "Push!", and "Let it down safely" if it sinks.
+- The set report shows the speed falling towards the limit, asks "How many more could you have done?"
+  and gives the **weight for the next set**. Each answer teaches it this person's own limit. The weight
+  goes back into "Train with me".
+- It **cannot hold the bar**. Set the safety pins every time.
+
 **Set report**
 
 "Finish set" goes back to the interface, which shows the score and a one-line verdict, the score of
@@ -325,6 +337,12 @@ camera frame ─► crop around the body ─► MoveNet (CPU / GPU / NPU) ─►
   is tried first, because every Hexagon NPU runs it; the float model needs a newer chip. The NPU
   is given the neural network only; the model's last steps, which turn heat maps into joint
   coordinates, stay on the CPU (`MoveNetGraph` in `inference/Compute.kt`).
+- **Spotter** (`app/.../spot`) — the bar is not looked for: in a squat it lies on the shoulders, in a
+  deadlift it hangs below them, in a press it is in the hands. `BarTrack` measures those joints' speed
+  between 10 % and 75 % of the way up, with the person's height as the ruler and the camera's own time
+  stamps. `Reserve` weighs many possible sets (how many reps in all, the last possible speed, the shape
+  of the slowdown, holding back) against the speeds seen; the best lift known and the person's own limit
+  narrow it down. The next weight comes from Epley's formula (`web/src/spot`).
 - **Self-check** — a GPU or NPU can accept a model and still compute it wrongly. Before either is
   used for coaching, the app runs the drawn test figure through it and compares the joints with
   the known answer; if they are wrong it says so and uses the CPU.
@@ -507,6 +525,13 @@ Not verified:
 - How much of the model each delegate takes beyond what the app asks for. `adb logcat -s tflite`
   prints how many nodes were handed over.
 - The voice output.
+- **The spotter (2.16) has not been tried by a person, nor on a phone.** Drawn lifters moving at known
+  speeds were read with a scatter of 5 to 6 % within a set. On a real video of two squats the four models
+  agree within about 11 %; whether that speed is right was not measured. The estimate of what is left was
+  tested on 500 made-up lifters per case: with two left it was off by 1.3 reps on average, 1.0 when the
+  best lift is known and 0.8 with the person's own limit; with five left it is off by about two. Its usual
+  limits (0.30 m/s in the squat, less in the deadlift) come from published studies, the one for the press
+  is an assumption. A bar path towards the camera, loose clothes and people walking by will make it worse.
 
 ## Credits and licences
 

@@ -6,6 +6,7 @@
 import { AnimatePresence, MotionConfig, motion } from 'motion/react'
 import { lazy, type ReactNode, Suspense, useEffect } from 'react'
 import { addSet } from './app/history'
+import { learn } from './spot/spot'
 import { type Direction, installBackHandler, isTab, navigate, type Route, useRouter } from './app/router'
 import { settings, useReducedMotion } from './app/settings'
 import { useDocumentLanguage, useI18n } from './i18n'
@@ -124,7 +125,7 @@ export function App() {
     if (reduced) document.documentElement.dataset.motion = 'reduce'
     else delete document.documentElement.dataset.motion
   }, [reduced])
-  useEffect(() => bridge.onSet((record) => { const id = addSet(record); navigate(`/report/${id}`) }), [])
+  useEffect(() => bridge.onSet((record) => { const id = addSet(record); learn(record); navigate(`/report/${id}`) }), [])
 
   if (route.name === 'dev') {
     return <Suspense fallback={null}>{location.hash.startsWith('#/dev/machine') ? <MachineLab /> : <FigureGallery />}</Suspense>

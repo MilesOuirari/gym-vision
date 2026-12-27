@@ -10,7 +10,8 @@ import { dayOf, useProgramme } from '../../app/programme'
 import { navigate } from '../../app/router'
 import { useReducedMotion } from '../../app/settings'
 import { muscleList, useI18n } from '../../i18n'
-import { bridge, isNative } from '../../native/bridge'
+import { isNative } from '../../native/bridge'
+import { startCoaching } from '../../spot/spot'
 import { ExercisePlayer } from '../../three/ExercisePlayer'
 import { BodyStage } from '../../ui/BodyStage'
 import { Pill, Segmented, TopBar } from '../../ui/controls'
@@ -38,7 +39,7 @@ export function ExerciseScreen({ id, k, n }: { id: string; k?: number; n?: numbe
   const start = (): void => {
     if (!x.liveCoaching) return
     if (!isNative()) toast(t('preview_note'))
-    bridge.startCoaching(x.liveCoaching)
+    startCoaching(x.liveCoaching)
   }
 
   return (

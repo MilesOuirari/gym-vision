@@ -15,7 +15,7 @@ import java.util.Locale
  */
 class CoachVoice(private val context: Context, private val onSilent: () -> Unit) {
 
-    private data class Line(val text: String, val locale: Locale, val now: Boolean)
+    private data class Line(val text: String, val locale: Locale, val now: Boolean, val urgent: Boolean)
 
     private var engine: TextToSpeech? = null
     private var ready = false
@@ -32,8 +32,8 @@ class CoachVoice(private val context: Context, private val onSilent: () -> Unit)
     private val quieter = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK).setAudioAttributes(sound).build()
 
     /** [now] cuts off what is being said; otherwise the line waits its turn. */
-    fun say(text: String, language: String, now: Boolean) {
-        val line = Line(text, Locale.forLanguageTag(language), now)
+    fun say(text: String, language: String, now: Boolean, urgent: Boolean = false) {
+        val line = Line(text, Locale.forLanguageTag(language), now, urgent)
         if (engine == null) start()
         if (ready) speak(line) else {
             if (now) waiting.clear()
@@ -92,6 +92,8 @@ class CoachVoice(private val context: Context, private val onSilent: () -> Unit)
             }
             spoken = line.locale
         }
+        engine.setSpeechRate(if (line.urgent) 1.2f else 1f)
+        engine.setPitch(if (line.urgent) 1.12f else 1f)
         audio.requestAudioFocus(quieter)
         last = "line${count++}"
         engine.speak(line.text, if (line.now) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD, null, last)
